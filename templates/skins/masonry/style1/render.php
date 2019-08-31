@@ -1,0 +1,48 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$ids = $this->listings;
+foreach($ids as $id)
+{
+    $listing = new LSD_Entity_Listing($id);
+?>
+<div class="lsd-col-<?php echo (12 / $this->columns); ?> <?php echo $this->filters_classes($id); ?>">
+    <div class="lsd-listing">
+        <div class="lsd-listing-image <?php echo $listing->image_class_wrapper(); ?>">
+            <?php echo $listing->get_cover_image(); ?>
+
+            <?php if($this->display_labels): ?>
+            <div class="lsd-listing-labels">
+                <?php echo $listing->get_labels(); ?>
+            </div>
+            <?php endif; ?>
+        </div>
+        <div class="lsd-listing-body">
+            <h3 class="lsd-listing-title">
+                <a href="<?php echo get_the_permalink($id); ?>"><?php echo get_the_title($id); ?></a>
+            </h3>
+            <div class="lsd-listing-address">
+                <?php echo $listing->get_address(false); ?>
+            </div>
+            
+			<div class="lsd-listing-contact-info lsd-viewstyle-grid-only">
+				<?php echo $listing->get_contact_info(); ?>
+			</div>
+			
+            <div class="lsd-listing-bottom-bar">
+                <?php if($this->display_share_buttons): ?>
+                <div class="lsd-listing-share">
+                    <?php echo $listing->get_share_buttons('archive'); ?>
+                </div>
+                <?php endif; ?>
+				
+				<div class="lsd-listing-price">
+					<?php echo $listing->get_price(); ?>
+				</div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php
+}

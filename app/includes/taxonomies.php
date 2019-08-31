@@ -1,0 +1,203 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+if(!class_exists('LSD_Taxonomies')):
+
+/**
+ * Listdom Taxonomies Class.
+ *
+ * @class LSD_Taxonomies
+ * @version	1.0.0
+ */
+class LSD_Taxonomies extends LSD_Base
+{
+    /**
+	 * Constructor method
+	 */
+	public function __construct()
+    {
+	}
+    
+    public function init()
+    {
+        // Listing Category
+        $Category = new LSD_Taxonomies_Category();
+        $Category->init();
+
+        // Listing Location
+        $Location = new LSD_Taxonomies_Location();
+        $Location->init();
+
+        // Listing Tag
+        $Tag = new LSD_Taxonomies_Tag();
+        $Tag->init();
+
+        // Listing Feature
+        $Feature = new LSD_Taxonomies_Feature();
+        $Feature->init();
+
+        // Listing Label
+        $Label = new LSD_Taxonomies_Label();
+        $Label->init();
+
+        // Initialize Pro Version
+        if($this->isPro())
+        {
+            // Listing Attribute
+            $Attribute = new LSD_Taxonomies_Attribute();
+            $Attribute->init();
+        }
+
+        // Redirect to Archive Page
+        add_filter('init', array($this, 'redirect'), 999);
+
+        // Listdom Taxonomy Template
+        add_filter('template_include', array($this, 'template'), 99);
+
+        // Listdom Archive Content
+        foreach($this->taxonomies() as $tax) add_action($tax.'_archive_content', array($this, 'content'));
+    }
+
+    public function redirect()
+    {
+        $url = NULL;
+
+        foreach($this->taxonomies() as $tax)
+        {
+            if(!isset($_GET[$tax])) continue;
+
+            $term = (int) sanitize_text_field($_GET[$tax]);
+            if(!$term) continue;
+
+            $url = get_term_link($term, $tax);
+
+            // Redirect to Term Page
+            if(is_string($url))
+            {
+                wp_redirect($url);
+                exit;
+            }
+        }
+    }
+
+    public function filter_sortable_columns($columns)
+    {
+        return $columns;
+    }
+
+    public function template($template)
+    {
+        // We're in an embed post
+        if(is_embed()) return $template;
+
+        // Listdom Settings
+        $settings = LSD_Options::settings();
+
+        // Listdom Location
+        if(is_tax(LSD_Base::TAX_LOCATION) and isset($settings['location_archive']) and trim($settings['location_archive']))
+        {
+            $file = 'taxonomy-'.LSD_Base::TAX_LOCATION.'.php';
+            $template = locate_template($file);
+
+            // Listdom Template
+            if($template == '') $template = lsd_template($file);
+        }
+        // Listdom Category
+        elseif(is_tax(LSD_Base::TAX_CATEGORY) and isset($settings['category_archive']) and trim($settings['category_archive']))
+        {
+            $file = 'taxonomy-'.LSD_Base::TAX_CATEGORY.'.php';
+            $template = locate_template($file);
+
+            // Listdom Template
+            if($template == '') $template = lsd_template($file);
+        }
+        // Listdom Feature
+        elseif(is_tax(LSD_Base::TAX_FEATURE) and isset($settings['feature_archive']) and trim($settings['feature_archive']))
+        {
+            $file = 'taxonomy-'.LSD_Base::TAX_FEATURE.'.php';
+            $template = locate_template($file);
+
+            // Listdom Template
+            if($template == '') $template = lsd_template($file);
+        }
+        // Listdom Tag
+        elseif(is_tax(LSD_Base::TAX_TAG) and isset($settings['tag_archive']) and trim($settings['tag_archive']))
+        {
+            $file = 'taxonomy-'.LSD_Base::TAX_TAG.'.php';
+            $template = locate_template($file);
+
+            // Listdom Template
+            if($template == '') $template = lsd_template($file);
+        }
+        // Listdom Label
+        elseif(is_tax(LSD_Base::TAX_LABEL) and isset($settings['label_archive']) and trim($settings['label_archive']))
+        {
+            $file = 'taxonomy-'.LSD_Base::TAX_LABEL.'.php';
+            $template = locate_template($file);
+
+            // Listdom Template
+            if($template == '') $template = lsd_template($file);
+        }
+
+        return $template;
+    }
+
+    /**
+     * @return void
+     */
+    public function content()
+    {
+        // Current Query
+        $q = get_queried_object();
+
+        // It's not a taxonomy query
+        if(!isset($q->taxonomy) or !isset($q->term_id)) return;
+
+        $taxonomy = $q->taxonomy;
+        $term_id = $q->term_id;
+
+        // It's not an Listdom taxonomy
+        if(!in_array($taxonomy, $this->taxonomies())) return;
+
+        // Listdom Settings
+        $settings = LSD_Options::settings();
+
+        if($taxonomy == LSD_Base::TAX_LOCATION)
+        {
+            $shortcode_id = $settings['location_archive'];
+            $filter = array(LSD_Base::TAX_LOCATION=>array($term_id));
+        }
+        elseif($taxonomy == LSD_Base::TAX_FEATURE)
+        {
+            $shortcode_id = $settings['feature_archive'];
+            $filter = array(LSD_Base::TAX_FEATURE=>array($term_id));
+        }
+        elseif($taxonomy == LSD_Base::TAX_CATEGORY)
+        {
+            $shortcode_id = $settings['category_archive'];
+            $filter = array(LSD_Base::TAX_CATEGORY=>array($term_id));
+        }
+        elseif($taxonomy == LSD_Base::TAX_TAG)
+        {
+            $shortcode_id = $settings['tag_archive'];
+            $filter = array(LSD_Base::TAX_TAG=>$q->name);
+        }
+        else
+        {
+            $shortcode_id = $settings['label_archive'];
+            $filter = array(LSD_Base::TAX_LABEL=>array($term_id));
+        }
+
+        $LSD = new LSD_Shortcodes_listdom();
+        echo $LSD->output(array
+        (
+            'id'=>$shortcode_id
+        ), array
+        (
+            'lsd_filter'=>$filter
+        ));
+    }
+}
+
+endif;

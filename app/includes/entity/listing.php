@@ -1,0 +1,340 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+if(!class_exists('LSD_Entity_Listing')):
+
+/**
+ * Listdom Listing Entity Class.
+ *
+ * @class LSD_Entity_Listing
+ * @version	1.0.0
+ */
+class LSD_Entity_Listing extends LSD_Entity
+{
+    public $post;
+
+    /**
+	 * Constructor method
+     * @param $post int|object
+	 */
+	public function __construct($post = NULL)
+    {
+        // Get the Post
+        $this->post = get_post($post);
+
+        // Call Parent Constructor
+        parent::__construct();
+	}
+
+	public function save(Array $data = array())
+    {
+        $category = isset($data['listing_category']) ? sanitize_text_field($data['listing_category']) : NULL;
+        $term = $category ? get_term_by('term_id', $category, LSD_Base::TAX_CATEGORY) : NULL;
+
+        // Listdom DB
+        $db = new LSD_db();
+
+        // Category is valid
+        if(trim($category) and !empty($term) and !is_wp_error($term))
+        {
+            wp_set_object_terms($this->post->ID, $term->term_id, LSD_Base::TAX_CATEGORY, false);
+        }
+        // A valid category is required!
+        else
+        {
+            LSD_Flash::add(__("A valid Listing Category is required.", 'listdom'), 'error');
+        }
+
+        update_post_meta($this->post->ID, 'lsd_object_type', (isset($data['object_type']) ? sanitize_text_field($data['object_type']) : 'marker'));
+        update_post_meta($this->post->ID, 'lsd_zoomlevel', (isset($data['zoomlevel']) ? sanitize_text_field($data['zoomlevel']) : $this->settings['map_backend_zl']));
+
+        // Lat / Long
+        $lat =(isset($data['latitude']) ? sanitize_text_field($data['latitude']) : $this->settings['map_backend_lt']);
+        $lng =(isset($data['longitude']) ? sanitize_text_field($data['longitude']) : $this->settings['map_backend_ln']);
+
+        // Geo Point on WP Meta Table
+        update_post_meta($this->post->ID, 'lsd_address', (isset($data['address']) ? sanitize_text_field($data['address']) : ''));
+        update_post_meta($this->post->ID, 'lsd_latitude', $lat);
+        update_post_meta($this->post->ID, 'lsd_longitude', $lng);
+
+        // Listdom Data ID
+        $data_id = $db->select("SELECT `id` FROM `#__lsd_data` WHERE `id`='".$this->post->ID."'");
+
+        // Insert Geo Point on Listdom Table
+        if(!$data_id) $db->q("INSERT INTO `#__lsd_data` (`id`, `latitude`, `longitude`) VALUES ('".$this->post->ID."', '".$lat."', '".$lng."')");
+        else $db->q("UPDATE `#__lsd_data` SET `latitude`='".$lat."', `longitude`='".$lng."' WHERE `id`='".$this->post->ID."'");
+
+        // Update Point Field
+        $db->q("UPDATE `#__lsd_data` SET `point`=Point(`latitude`, `longitude`)");
+
+        // Shape
+        update_post_meta($this->post->ID, 'lsd_shape_type', (isset($data['shape_type']) ? sanitize_text_field($data['shape_type']) : ''));
+        update_post_meta($this->post->ID, 'lsd_shape_paths', (isset($data['shape_paths']) ? sanitize_text_field($data['shape_paths']) : ''));
+        update_post_meta($this->post->ID, 'lsd_shape_radius', (isset($data['shape_radius']) ? sanitize_text_field($data['shape_radius']) : ''));
+
+        // Attributes
+        $attributes = isset($data['attributes']) ? $data['attributes'] : array();
+        update_post_meta($this->post->ID, 'lsd_attributes', $attributes);
+
+        // Save attributes one by one
+        foreach($attributes as $key=>$attribute)
+        {
+            update_post_meta($this->post->ID, 'lsd_attribute_'.$key, sanitize_text_field($attribute));
+        }
+
+        // Listing Link
+        update_post_meta($this->post->ID, 'lsd_link', ((isset($data['link']) and filter_var($data['link'], FILTER_VALIDATE_URL)) ? esc_url_raw($data['link']) : ''));
+
+        // Price Options
+        update_post_meta($this->post->ID, 'lsd_price', (isset($data['price']) ? sanitize_text_field($data['price']) : 0));
+        update_post_meta($this->post->ID, 'lsd_price_max', (isset($data['price_max']) ? sanitize_text_field($data['price_max']) : 0));
+        update_post_meta($this->post->ID, 'lsd_price_after', (isset($data['price_after']) ? sanitize_text_field($data['price_after']) : ''));
+        update_post_meta($this->post->ID, 'lsd_currency', (isset($data['currency']) ? sanitize_text_field($data['currency']) : 'USD'));
+
+        // Availability
+        update_post_meta($this->post->ID, 'lsd_ava', (isset($data['ava']) ? $data['ava'] : array()));
+
+        // Contact Details
+        update_post_meta($this->post->ID, 'lsd_email', (isset($data['email']) ? sanitize_text_field($data['email']) : ''));
+        update_post_meta($this->post->ID, 'lsd_phone', (isset($data['phone']) ? sanitize_text_field($data['phone']) : ''));
+
+        // Remark
+        update_post_meta($this->post->ID, 'lsd_remark', (isset($data['remark']) ? sanitize_text_field($data['remark']) : ''));
+
+        // Display Options
+        update_post_meta($this->post->ID, 'lsd_displ', (isset($data['displ']) ? $data['displ'] : array()));
+
+        // Gallery
+        update_post_meta($this->post->ID, 'lsd_gallery', (isset($data['gallery']) ? array_map('sanitize_text_field', $data['gallery']) : array()));
+    }
+
+    public function get_title()
+    {
+        $element = new LSD_Element_Title();
+        return $element->get($this->post->ID);
+    }
+
+    public function get_content($content)
+    {
+        $element = new LSD_Element_Content();
+        return $element->get($content);
+    }
+
+    public function get_remark()
+    {
+        $element = new LSD_Element_Remark();
+        return $element->get($this->post->ID);
+    }
+
+    public function get_excerpt($limit = 15, $read_more = false)
+    {
+        $element = new LSD_Element_Content();
+        return $element->excerpt($this->post->ID, $limit, $read_more);
+    }
+
+    public function get_features($method = 'list', $show_icons = true)
+    {
+        $element = new LSD_Element_Features($show_icons);
+
+        if($method == 'text') return $element->text($this->post->ID, '/');
+        else return $element->get($this->post->ID);
+    }
+
+    public function get_tags()
+    {
+        $element = new LSD_Element_Tags();
+        return $element->get($this->post->ID);
+    }
+
+    public function get_categories($show_color = true)
+    {
+        $element = new LSD_Element_Categories($show_color);
+        return $element->get($this->post->ID);
+    }
+
+    public function get_attributes($show_icons = false)
+    {
+        $element = new LSD_Element_Attributes();
+        return $element->get($this->post->ID, $show_icons);
+    }
+
+    public function get_map($args = array())
+    {
+        $element = new LSD_Element_Map();
+        return $element->get($this->post->ID, $args);
+    }
+
+    public function get_featured_image($size = 'full')
+    {
+        $element = new LSD_Element_Image();
+        return $element->get($size, $this->post->ID);
+    }
+
+    public function get_cover_image($size = array(390, 260))
+    {
+        $element = new LSD_Element_Image();
+        return $element->cover($size, $this->post->ID);
+    }
+
+    public function get_gallery($params = array())
+    {
+        $element = new LSD_Element_Gallery();
+        return $element->get($params, $this->post->ID);
+    }
+
+    public function get_address($icon = true)
+    {
+        $element = new LSD_Element_Address();
+        return $element->get($this->post->ID, $icon);
+    }
+
+    public function get_locations()
+    {
+        $element = new LSD_Element_Locations();
+        return $element->get($this->post->ID);
+    }
+
+    public function get_price()
+    {
+        $element = new LSD_Element_Price();
+        return $element->get($this->post->ID);
+    }
+
+    public function get_availability($oneday = false, $day = NULL)
+    {
+        $element = new LSD_Element_Availability($oneday, $day);
+        return $element->get($this->post->ID);
+    }
+
+    public function get_phone()
+    {
+        $phone = get_post_meta($this->post->ID, 'lsd_phone', true);
+        if(trim($phone) == '') return '';
+
+        return '<i class="fa fa-phone-square" aria-hidden="true"></i> '.$phone;
+    }
+
+    public function get_email()
+    {
+        $email = get_post_meta($this->post->ID, 'lsd_email', true);
+        if(trim($email) == '') return '';
+
+        return '<i class="fa fa-envelope" aria-hidden="true"></i> '.$email;
+    }
+
+    public function get_owner($layout = 'details', $args = array())
+    {
+        $element = new LSD_Element_Owner($layout, $args);
+        return $element->get($this->post->ID);
+    }
+
+    public function get_labels()
+    {
+        $element = new LSD_Element_Labels();
+        return $element->get($this->post->ID);
+    }
+
+    public function get_share_buttons($layout = 'archive', $args = array())
+    {
+        $element = new LSD_Element_Share($layout, $args);
+        return $element->get($this->post->ID);
+    }
+
+    public function get_marker()
+    {
+        $category = $this->get_data_category();
+        $icon = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_icon', true) : '';
+        $bgcolor = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_color', true) : '';
+
+        return '<div class="lsd-marker-container" style="background-color: '.$bgcolor.'">
+            <i class="'.$icon.' fa-fw"></i>
+        </div>';
+    }
+
+    public function get_infowindow()
+    {
+        $element = new LSD_Element_Infowindow();
+        $element->set_listing($this);
+
+        return $element->get($this->post->ID);
+    }
+
+    public function get_data_category()
+    {
+        $terms = wp_get_post_terms($this->post->ID, LSD_Base::TAX_CATEGORY, array());
+        if(!count($terms)) return false;
+
+        return $terms[0];
+    }
+
+    public function get_category_color()
+    {
+        $category = $this->get_data_category();
+        return get_term_meta($category->term_id, 'lsd_color', true);
+    }
+
+    public function get_contact_info()
+    {
+        $element = new LSD_Element_Contact();
+        $element->set_listing($this);
+
+        return $element->get($this->post->ID);
+    }
+
+    public function get_shape_fill_color()
+    {
+        return isset($this->settings['map_shape_fill_color']) ? $this->settings['map_shape_fill_color'] : '#1e90ff';
+    }
+
+    public function get_shape_fill_opacity()
+    {
+        return isset($this->settings['map_shape_fill_opacity']) ? $this->settings['map_shape_fill_opacity'] : '0.3';
+    }
+
+    public function get_shape_stroke_color()
+    {
+        return isset($this->settings['map_shape_stroke_color']) ? $this->settings['map_shape_stroke_color'] : '#1e74c7';
+    }
+
+    public function get_shape_stroke_opacity()
+    {
+        return isset($this->settings['map_shape_stroke_opacity']) ? $this->settings['map_shape_stroke_opacity'] : '0.8';
+    }
+
+    public function get_shape_stroke_weight()
+    {
+        return isset($this->settings['map_shape_stroke_weight']) ? $this->settings['map_shape_stroke_weight'] : '2';
+    }
+
+    public function image_class_wrapper()
+    {
+        return (has_post_thumbnail($this->post->ID) ? 'lsd-has-image' : 'lsd-has-no-image');
+    }
+
+    public function get_meta($key)
+    {
+        return get_post_meta($this->post->ID, $key, true);
+    }
+
+    public function is_shape()
+    {
+        return $this->get_meta('lsd_object_type') === 'shape';
+    }
+
+    public function update_visits()
+    {
+        $visits = $this->get_visits();
+        update_post_meta($this->post->ID, 'lsd_visits', ++$visits);
+    }
+
+    public function get_visits()
+    {
+        $visits = $this->get_meta('lsd_visits');
+        if(!$visits) $visits = apply_filters('lsd_listing_visits_start', 0);
+
+        return $visits;
+    }
+}
+
+endif;

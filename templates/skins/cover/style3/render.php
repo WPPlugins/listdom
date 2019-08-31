@@ -1,0 +1,31 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$ids = $this->listings;
+?>
+<?php foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
+
+    <div class="lsd-listing">
+        <div class="lsd-listing-image">
+            <?php echo $listing->get_featured_image(); ?>
+			
+			<div class="lsd-listing-detail">
+				
+                <div class="lsd-listing-labels">
+                    <?php echo $listing->get_labels(); ?>
+                </div>
+                
+				<h3 class="lsd-listing-title">
+					<a href="<?php echo get_the_permalink($id); ?>"><?php echo get_the_title($id); ?></a>
+				</h3>
+
+				<div class="lsd-listing-locations">
+					<?php echo $listing->get_locations(); ?>
+				</div>
+			</div>
+			
+        </div>
+    </div>
+
+<?php endforeach;

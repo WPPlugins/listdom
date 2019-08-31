@@ -1,0 +1,16 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+switch($this->style)
+{
+    case 'style2':
+
+        include lsd_template('skins/'.$this->skin.'/style2/render.php');
+        break;
+
+    default:
+
+        include lsd_template('skins/'.$this->skin.'/style1/render.php');
+        break;
+}

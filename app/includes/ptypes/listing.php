@@ -1,0 +1,235 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+if(!class_exists('LSD_PTypes_Listing')):
+
+/**
+ * Listdom Listing Post Types Class.
+ *
+ * @class LSD_PTypes_Listing
+ * @version	1.0.0
+ */
+class LSD_PTypes_Listing extends LSD_PTypes
+{
+    public $PT;
+    protected $settings;
+    protected $details_page_options;
+
+    /**
+	 * Constructor method
+	 */
+	public function __construct()
+    {
+        $this->PT = LSD_Base::PTYPE_LISTING;
+
+        // Listdom Settings
+        $this->settings = LSD_Options::settings();
+
+        // Details Page options
+        $this->details_page_options = LSD_Options::details_page();
+	}
+    
+    public function init()
+    {
+        add_action('init', array($this, 'register_post_type'));
+
+        add_filter('manage_'.$this->PT.'_posts_columns', array($this, 'filter_columns'));
+        add_action('manage_'.$this->PT.'_posts_custom_column', array($this, 'filter_columns_content'), 10, 2);
+        add_action('restrict_manage_posts', array($this, 'add_filters'));
+
+        add_action('add_meta_boxes', array($this, 'register_metaboxes'), 10, 2);
+        add_action('save_post', array($this, 'save'), 10);
+        add_filter('post_type_link', array($this, 'filter_link'), 10, 2);
+
+        $single = new LSD_PTypes_Listing_Single();
+        add_filter('the_content', array($single, 'filter_content'));
+        add_filter('lsd_ptype_listing_supports', array($single, 'add_comments_support'));
+        add_filter('template_include', array($single, 'template'));
+
+        $archive = new LSD_PTypes_Listing_Archive();
+        add_action('lsd_listings', array($archive, 'do_listings'), 10, 3);
+    }
+    
+    public function register_post_type()
+    {
+        $supports = apply_filters('lsd_ptype_listing_supports', array('title', 'editor', 'thumbnail', 'author'));
+
+        $args = array(
+            'labels'=>array
+            (
+                'name'=>__('Listings', 'listdom'),
+                'singular_name'=>__('Listing', 'listdom'),
+                'add_new'=>__('Add Listing', 'listdom'),
+                'add_new_item'=>__('Add New Listing', 'listdom'),
+                'edit_item'=>__('Edit Listing', 'listdom'),
+                'new_item'=>__('New Listing', 'listdom'),
+                'view_item'=>__('View Listing', 'listdom'),
+                'view_items'=>__('View Listings', 'listdom'),
+                'search_items'=>__('Search Listings', 'listdom'),
+                'not_found'=>__('No listings found!', 'listdom'),
+                'not_found_in_trash'=>__('No listings found in Trash!', 'listdom'),
+                'all_items'=>__('All Listings', 'listdom'),
+                'archives'=>__('Listing Archives', 'listdom'),
+            ),
+            'public'=>true,
+            'show_ui'=>true,
+            'show_in_menu'=>true,
+            'show_in_rest'=>false,
+            'supports'=>$supports,
+            'rewrite'=>array('slug'=>LSD_Options::slug()),
+            'menu_icon'=>'dashicons-media-text',
+            'menu_position'=>27,
+        );
+
+        register_post_type($this->PT, apply_filters('lsd_ptype_listing_args', $args));
+    }
+
+    public function filter_columns($columns)
+    {
+        // Move the date column to the end
+        $date = $columns['date'];
+        $author = $columns['author'];
+
+        unset($columns['date']);
+        unset($columns['author']);
+
+        $columns['address'] = __('Address', 'listdom');
+        $columns['category'] = __('Category', 'listdom');
+        $columns['type'] = __('Type', 'listdom');
+        $columns['author'] = $author;
+        $columns['date'] = $date;
+
+        return $columns;
+    }
+
+    public function filter_columns_content($column_name, $post_id)
+    {
+        if($column_name == 'category')
+        {
+            $terms = wp_get_object_terms($post_id, LSD_Base::TAX_CATEGORY);
+            echo (isset($terms[0]) and isset($terms[0]->name)) ? $terms[0]->name : '';
+        }
+        elseif($column_name == 'address')
+        {
+            echo get_post_meta($post_id, 'lsd_address', true);
+        }
+        elseif($column_name == 'type')
+        {
+            echo ucfirst(get_post_meta($post_id, 'lsd_object_type', true));
+        }
+    }
+
+    public function add_filters($post_type)
+    {
+        if($post_type != LSD_Base::PTYPE_LISTING) return;
+
+        $taxonomy = LSD_Base::TAX_CATEGORY;
+        if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
+            'show_option_all'=>__('Show all categories', 'listdom'),
+            'taxonomy'=>$taxonomy,
+            'name'=>$taxonomy,
+            'value_field'=>'slug',
+            'orderby'=>'name',
+            'order'=>'ASC',
+            'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
+            'show_count'=>false,
+            'hide_empty'=>false,
+        ));
+
+        $taxonomy = LSD_Base::TAX_LOCATION;
+        if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
+            'show_option_all'=>__('Show all locations', 'listdom'),
+            'taxonomy'=>$taxonomy,
+            'name'=>$taxonomy,
+            'value_field'=>'slug',
+            'orderby'=>'name',
+            'order'=>'ASC',
+            'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
+            'show_count'=>false,
+            'hide_empty'=>false,
+        ));
+
+        $taxonomy = LSD_Base::TAX_FEATURE;
+        if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
+            'show_option_all'=>__('Show all features', 'listdom'),
+            'taxonomy'=>$taxonomy,
+            'name'=>$taxonomy,
+            'value_field'=>'slug',
+            'orderby'=>'name',
+            'order'=>'ASC',
+            'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
+            'show_count'=>false,
+            'hide_empty'=>false,
+        ));
+
+        $taxonomy = LSD_Base::TAX_LABEL;
+        if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
+            'show_option_all'=>__('Show all labels', 'listdom'),
+            'taxonomy'=>$taxonomy,
+            'name'=>$taxonomy,
+            'value_field'=>'slug',
+            'orderby'=>'name',
+            'order'=>'ASC',
+            'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
+            'show_count'=>false,
+            'hide_empty'=>false,
+        ));
+    }
+    
+    public function register_metaboxes()
+    {
+        add_meta_box('lsd_metabox_address', __('Location', 'listdom'), array($this, 'metabox_address'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_details', __('Details', 'listdom'), array($this, 'metabox_details'), $this->PT, 'normal', 'high');
+
+        // Register Metaboxes
+        do_action('lsd_register_metaboxes');
+    }
+
+    public function metabox_address($post)
+    {
+        // Generate output
+        include $this->include_html_file('metaboxes/listing/address.php', array('return_path'=>true));
+    }
+
+    public function metabox_details($post)
+    {
+        // Generate output
+        include $this->include_html_file('metaboxes/listing/details.php', array('return_path'=>true));
+    }
+
+    public function save($post_id)
+    {
+        // Nonce is not set!
+        if(!isset($_POST['_lsdnonce'])) return;
+
+        // Nonce is not valid!
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_listing_cpt')) return;
+
+        // We don't need to do anything on post auto save
+        if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
+
+        // Get Listdom Data
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+
+        // Sanitization
+        array_walk_recursive($lsd, 'sanitize_text_field');
+
+        // Save the data
+        $entity = new LSD_Entity_Listing($post_id);
+        $entity->save($lsd);
+    }
+
+    public function filter_link($url, $post)
+    {
+        if(LSD_Base::PTYPE_LISTING == get_post_type($post))
+        {
+            $link = get_post_meta($post->ID, 'lsd_link', true);
+            return (trim($link) and filter_var($link, FILTER_VALIDATE_URL)) ? $link : $url;
+        }
+
+        return $url;
+    }
+}
+
+endif;

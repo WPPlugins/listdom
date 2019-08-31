@@ -1,0 +1,66 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$ids = $this->listings;
+?>
+<div class="lsd-skin-<?php echo $this->id; ?>-carousel lsd-owl-carousel">
+    <?php foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
+    <div class="lsd-listing">
+		<div>
+			<div class="lsd-listing-image <?php echo $listing->image_class_wrapper(); ?>">
+			
+                <?php echo $listing->get_cover_image(); ?>
+				
+				<?php if($this->display_labels): ?>
+                <div class="lsd-listing-labels">
+                    <?php echo $listing->get_labels(); ?>
+                </div>
+                <?php endif; ?>
+				
+            </div>
+            <div class="lsd-listing-body">
+				
+                <h3 class="lsd-listing-title">
+                    <a href="<?php echo get_the_permalink($id); ?>"><?php echo get_the_title($id); ?></a>
+                </h3>
+				
+				<div class="lsd-listing-price-categories">
+				
+					<?php if($listing->get_price()): ?>
+					<div class="lsd-listing-price lsd-color-m-bg <?php echo $listing->get_text_class() ?>">
+						<?php echo $listing->get_price(); ?>
+					</div>
+					<?php endif; ?>
+					
+					<div class="lsd-listing-categories">
+						<?php echo $listing->get_categories(); ?>
+					</div>
+					
+				</div>
+				
+				<div class="lsd-listing-availability">
+						<?php echo $listing->get_availability(true); ?>
+					</div>
+				
+				<div class="lsd-listing-bottom-bar">
+                  
+					<?php if($this->display_share_buttons): ?>
+						<div class="lsd-listing-share">
+							<?php echo $listing->get_share_buttons('archive'); ?>
+						</div>
+					<?php endif; ?>
+					
+					<div class="lsd-listing-locations">
+						<?php echo $listing->get_locations(); ?>
+					</div>
+				
+					
+					
+                </div>
+				
+            </div>
+		</div>
+    </div>
+    <?php endforeach; ?>
+</div>

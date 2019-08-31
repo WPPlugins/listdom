@@ -1,0 +1,248 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+if(!class_exists('LSD_Taxonomies_Category')):
+
+/**
+ * Listdom Category Taxonomy Class.
+ *
+ * @class LSD_Taxonomies_Category
+ * @version	1.0.0
+ */
+class LSD_Taxonomies_Category extends LSD_Taxonomies
+{
+    /**
+	 * Constructor method
+	 */
+	public function __construct()
+    {
+	}
+    
+    public function init()
+    {
+        add_action('init', array($this, 'register'));
+        add_action('add_meta_boxes', array($this, 'register_metaboxes'), 10, 2);
+
+        add_action(LSD_Base::TAX_CATEGORY.'_add_form_fields', array($this, 'add_form'));
+        add_action(LSD_Base::TAX_CATEGORY.'_edit_form_fields', array($this, 'edit_form'));
+        add_action('created_'.LSD_Base::TAX_CATEGORY, array($this, 'save_metadata'));
+        add_action('edited_'.LSD_Base::TAX_CATEGORY, array($this, 'save_metadata'));
+
+        add_filter('manage_edit-'.LSD_Base::TAX_CATEGORY.'_columns', array($this, 'filter_columns'));
+        add_filter('manage_'.LSD_Base::TAX_CATEGORY.'_custom_column', array($this, 'filter_columns_content'), 10, 3);
+        add_filter('manage_edit-'.LSD_Base::TAX_CATEGORY.'_sortable_columns', array($this, 'filter_sortable_columns'));
+    }
+
+    public function register()
+    {
+        $args = array(
+            'label'=>__('Categories', 'listdom'),
+            'labels'=>array(
+                'name'=>__('Categories', 'listdom'),
+                'singular_name'=>__('Category', 'listdom'),
+                'all_items'=>__('All Categories', 'listdom'),
+                'edit_item'=>__('Edit Category', 'listdom'),
+                'view_item'=>__('View Category', 'listdom'),
+                'update_item'=>__('Update Category', 'listdom'),
+                'add_new_item'=>__('Add New Category', 'listdom'),
+                'new_item_name'=>__('New Category Name', 'listdom'),
+                'popular_items'=>__('Popular Categories', 'listdom'),
+                'search_items'=>__('Search Categories', 'listdom'),
+                'separate_items_with_commas'=>__('Separate categories with commas', 'listdom'),
+                'add_or_remove_items'=>__('Add or remove categories', 'listdom'),
+                'choose_from_most_used'=>__('Choose from the most used categories', 'listdom'),
+                'not_found'=>__('No categories found.', 'listdom'),
+            ),
+            'public'=>true,
+            'show_ui'=>true,
+            'show_in_rest'=>false,
+            'hierarchical'=>false,
+            'has_archive'=>true,
+            'rewrite'=>array('slug'=>LSD_Options::category_slug()),
+            'meta_box_cb'=>false,
+        );
+
+        register_taxonomy(
+            LSD_Base::TAX_CATEGORY,
+            LSD_Base::PTYPE_LISTING,
+            apply_filters('lsd_taxonomy_category_args', $args)
+        );
+
+        register_taxonomy_for_object_type(LSD_Base::TAX_CATEGORY, LSD_Base::PTYPE_LISTING);
+    }
+
+    public function metabox_cateory($post)
+    {
+        $terms = wp_get_object_terms($post->ID, LSD_Base::TAX_CATEGORY, array('orderby'=>'term_id', 'order'=>'ASC'));
+
+        $category = NULL;
+        if(isset($terms[0]) and isset($terms[0]->term_id)) $category = $terms[0]->term_id;
+
+        echo '<p>'.__('Please select mandatory category first.', 'listdom').'</p>';
+        echo wp_dropdown_categories(array
+        (
+            'echo' => 0,
+            'hide_empty' => 0,
+            'name' => 'lsd[listing_category]',
+            'id' => 'lsd_listing_category',
+            'taxonomy' => LSD_Base::TAX_CATEGORY,
+            'show_option_none' => '-----',
+            'selected' => $category,
+            'class' => 'widefat'
+        ));
+    }
+
+    public function register_metaboxes()
+    {
+        add_meta_box('lsd_metabox_category', __('Category', 'listdom').' <span class="required">*</span>', array($this, 'metabox_cateory'), LSD_Base::PTYPE_LISTING, 'side', 'low');
+    }
+
+    public function add_form()
+    {
+        ?>
+        <div class="form-field">
+            <label for="lsd_icon"><?php _e('Icon', 'listdom'); ?></label>
+            <?php echo LSD_Form::iconpicker(array(
+                'name'=>'lsd_icon',
+                'id'=>'lsd_icon',
+                'value'=>'',
+            )); ?>
+            <p class="description"><?php _e("The icon is needed for listings' markers and some other sections.", 'listdom'); ?></p>
+        </div>
+        <div class="form-field">
+            <label for="lsd_color"><?php _e('Color', 'listdom'); ?></label>
+            <?php echo LSD_Form::colorpicker(array(
+                'name'=>'lsd_color',
+                'id'=>'lsd_color',
+                'default'=>'#1d7ed3',
+                'value'=>'#1d7ed3',
+            )); ?>
+            <p class="description"><?php _e("It's listings' markers color.", 'listdom'); ?></p>
+        </div>
+        <div class="form-field">
+            <label for="lsd_image"><?php _e('Image', 'listdom'); ?></label>
+            <?php echo LSD_Form::imagepicker(array(
+                'name'=>'lsd_image',
+                'id'=>'lsd_image',
+                'value'=>'',
+            )); ?>
+            <p class="description"><?php _e("The image used for category views/shortcodes.", 'listdom'); ?></p>
+        </div>
+        <?php
+    }
+
+    public function edit_form($term)
+    {
+        $icon = get_metadata('term', $term->term_id, 'lsd_icon', true);
+        $color = get_metadata('term', $term->term_id, 'lsd_color', true);
+        $image = get_metadata('term', $term->term_id, 'lsd_image', true);
+        ?>
+        <tr class="form-field">
+            <th scope="row" valign="top">
+                <label for="lsd_icon"><?php _e('Icon', 'listdom'); ?></label>
+            </th>
+            <td>
+                <?php echo LSD_Form::iconpicker(array(
+                    'name'=>'lsd_icon',
+                    'id'=>'lsd_icon',
+                    'value'=>$icon,
+                )); ?>
+                <p class="description"><?php _e("The icon is needed for listings' markers and some other sections.", 'listdom'); ?></p>
+            </td>
+        </tr>
+        <tr class="form-field">
+            <th scope="row" valign="top">
+                <label for="lsd_color"><?php _e('Marker Color', 'listdom'); ?></label>
+            </th>
+            <td>
+                <?php echo LSD_Form::colorpicker(array(
+                    'name'=>'lsd_color',
+                    'id'=>'lsd_color',
+                    'default'=>'#1d7ed3',
+                    'value'=>$color,
+                )); ?>
+                <p class="description"><?php _e("It's listings' markers color.", 'listdom'); ?></p>
+            </td>
+        </tr>
+        <tr class="form-field">
+            <th scope="row" valign="top">
+                <label for="lsd_image"><?php _e('Image', 'listdom'); ?></label>
+            </th>
+            <td>
+                <?php echo LSD_Form::imagepicker(array(
+                    'name'=>'lsd_image',
+                    'id'=>'lsd_image',
+                    'value'=>$image,
+                )); ?>
+                <p class="description"><?php _e("The image used for category views/shortcodes.", 'listdom'); ?></p>
+            </td>
+        </tr>
+        <?php
+    }
+
+    public function save_metadata($term_id)
+    {
+        // It's quick edit
+        if(!isset($_POST['lsd_icon'])) return false;
+
+        $icon = isset($_POST['lsd_icon']) ? sanitize_text_field($_POST['lsd_icon']) : '';
+        $color = isset($_POST['lsd_color']) ? sanitize_text_field($_POST['lsd_color']) : '';
+        $image = isset($_POST['lsd_image']) ? sanitize_text_field($_POST['lsd_image']) : '';
+
+        update_term_meta($term_id, 'lsd_icon', $icon);
+        update_term_meta($term_id, 'lsd_color', $color);
+        update_term_meta($term_id, 'lsd_image', $image);
+    }
+
+    public function get_terms()
+    {
+        return get_terms(array(
+            'taxonomy' => LSD_Base::TAX_CATEGORY,
+            'hide_empty' => false,
+        ));
+    }
+
+    public function filter_columns($columns)
+    {
+        $name = isset($columns['name']) ? $columns['name'] : NULL;
+        $slug = isset($columns['slug']) ? $columns['slug'] : NULL;
+        $posts = isset($columns['posts']) ? $columns['posts'] : NULL;
+
+        unset($columns['name']);
+        unset($columns['description']);
+        unset($columns['slug']);
+        unset($columns['posts']);
+
+        $columns['image'] = __('Image', 'listdom');
+        $columns['icon'] = __('Icon', 'listdom');
+        $columns['name'] = $name;
+        $columns['slug'] = $slug;
+        $columns['posts'] = $posts;
+
+        return $columns;
+    }
+
+    public function filter_columns_content($content, $column_name, $term_id)
+    {
+        switch($column_name)
+        {
+            case 'image':
+
+                $content = wp_get_attachment_image(get_metadata('term', $term_id, 'lsd_image', true), array(50, 50));
+                break;
+
+            case 'icon':
+
+                $content = '<div class="lsd-preview-color" style="background-color: '.get_metadata('term', $term_id, 'lsd_color', true).'"><div class="lsd-icon-wrapper"><i class="'.get_metadata('term', $term_id, 'lsd_icon', true).' fa-lg"></i></div></div>';
+                break;
+
+            default:
+                break;
+        }
+
+        return $content;
+    }
+}
+
+endif;

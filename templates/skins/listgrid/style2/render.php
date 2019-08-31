@@ -1,0 +1,77 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$ids = $this->listings;
+?>
+<?php $i = 1; foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
+
+    <?php if($this->columns and $i == 1): ?>
+        <div class="lsd-row">
+    <?php endif; ?>
+
+    <div class="lsd-col-<?php echo ($this->default_view == 'list' ? 12 : (12 / $this->columns)); ?>">
+        <div class="lsd-listing">
+            <div class="lsd-listing-image <?php echo $listing->image_class_wrapper(); ?>">
+                <?php echo $listing->get_cover_image(); ?>
+
+				<?php if($this->display_labels): ?>
+                <div class="lsd-listing-labels">
+                    <?php echo $listing->get_labels(); ?>
+                </div>
+                <?php endif; ?>
+            </div>
+            <div class="lsd-listing-body">
+				
+                <h3 class="lsd-listing-title">
+                    <a href="<?php echo get_the_permalink($id); ?>"><?php echo get_the_title($id); ?></a>
+                </h3>
+				
+				<p class="lsd-listing-content lsd-viewstyle-list-only">
+                    <?php echo $listing->get_excerpt(12); ?>
+                </p>
+				
+				<div class="lsd-listing-price-categories">
+				
+					<?php if($listing->get_price()): ?>
+					<div class="lsd-listing-price lsd-color-m-bg <?php echo $listing->get_text_class() ?>">
+						<?php echo $listing->get_price(); ?>
+					</div>
+					<?php endif; ?>
+					
+					<div class="lsd-listing-categories">
+						<?php echo $listing->get_categories(); ?>
+					</div>
+					
+				</div>
+				
+				<div class="lsd-listing-availability">
+						<?php echo $listing->get_availability(true); ?>
+					</div>
+				
+				<div class="lsd-listing-bottom-bar">
+                  
+					<?php if($this->display_share_buttons): ?>
+						<div class="lsd-listing-share">
+							<?php echo $listing->get_share_buttons('archive'); ?>
+						</div>
+					<?php endif; ?>
+					
+					<div class="lsd-listing-locations">
+						<?php echo $listing->get_locations(); ?>
+					</div>
+				
+					
+					
+                </div>
+				
+            </div>
+        </div>
+    </div>
+
+    <?php if($this->columns and $i == $this->columns): ?>
+        </div>
+    <?php $i = 0; endif; ?>
+
+<?php $i++; endforeach; ?>
+<?php /** Close the unclosed Row **/ if($this->columns and $i != 1 and $i != $this->columns) echo '</div>';

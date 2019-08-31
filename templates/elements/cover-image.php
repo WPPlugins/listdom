@@ -1,0 +1,9 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$image = get_the_post_thumbnail($post_id, $size);
+?>
+<a class="lsd-cover-img-wrapper <?php echo (trim($image) ? 'lsd-has-image' : ''); ?>" href="<?php echo esc_url(get_the_permalink($post_id)); ?>">
+    <?php echo (trim($image) ? $image : '<div class="lsd-no-image"><i class="fa fa-camera fa-5x"></i></div>'); ?>
+</a>

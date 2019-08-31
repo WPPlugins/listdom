@@ -1,0 +1,23 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$email = get_post_meta($post_id, 'lsd_email', true);
+$phone = get_post_meta($post_id, 'lsd_phone', true);
+
+// No data
+if(!$email and !$phone) return '';
+?>
+<div class="lsd-contact-info">
+    <ul>
+
+        <?php if($phone): ?>
+        <li><strong><i class="fa fa-phone"></i></strong><span><?php echo $phone; ?></span></li>
+        <?php endif; ?>
+
+        <?php if($email): ?>
+        <li><strong><i class="fa fa-envelope"></i></strong><span><?php echo $email; ?></span></li>
+        <?php endif; ?>
+
+    </ul>
+</div>

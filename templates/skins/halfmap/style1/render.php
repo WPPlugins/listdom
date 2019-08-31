@@ -1,0 +1,60 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$ids = $this->listings;
+?>
+<?php $i = 1; foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
+
+    <?php if($this->columns and $i == 1): ?>
+        <div class="lsd-row">
+    <?php endif; ?>
+
+    <div class="lsd-col-<?php echo ($this->default_view == 'list' ? 12 : (12 / $this->columns)); ?>">
+        <div class="lsd-listing">
+            <div class="lsd-listing-image <?php echo $listing->image_class_wrapper(); ?>">
+                <?php echo $listing->get_cover_image($sizes[$this->columns]); ?>
+				
+                <?php if($this->display_labels): ?>
+                <div class="lsd-listing-labels">
+                    <?php echo $listing->get_labels(); ?>
+                </div>
+                <?php endif; ?>
+				
+            </div>
+            <div class="lsd-listing-body">
+                <h3 class="lsd-listing-title">
+                    <a href="<?php echo get_the_permalink($id); ?>"><?php echo get_the_title($id); ?></a>
+                </h3>
+				
+                <div class="lsd-listing-address">
+                    <?php echo $listing->get_address(false); ?>
+                </div>
+				
+				<div class="lsd-listing-contact-info">
+                    <?php echo $listing->get_contact_info(); ?>
+                </div>
+                
+                <div class="lsd-listing-bottom-bar">
+                  
+					<?php if($this->display_share_buttons): ?>
+						<div class="lsd-listing-share">
+							<?php echo $listing->get_share_buttons('archive'); ?>
+						</div>
+					<?php endif; ?>
+					
+					<div class="lsd-listing-price">
+						<?php echo $listing->get_price(); ?>
+					</div>
+					
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <?php if($this->columns and $i == $this->columns): ?>
+        </div>
+    <?php $i = 0; endif; ?>
+
+<?php $i++; endforeach; ?>
+<?php /** Close the unclosed Row **/ if($this->columns and $i != 1 and $i != $this->columns) echo '</div>';

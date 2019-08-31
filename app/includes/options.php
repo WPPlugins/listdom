@@ -1,0 +1,288 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+if(!class_exists('LSD_Options')):
+
+/**
+ * Listdom Main Class.
+ *
+ * @class LSD_Options
+ * @version	1.0.0
+ */
+class LSD_Options extends LSD_Base
+{
+    /**
+	 * Constructor method
+	 */
+	public function __construct()
+    {
+	}
+
+    public static function settings()
+    {
+        return self::parse_args(
+            get_option('lsd_settings', array()),
+            self::defaults('settings')
+        );
+	}
+
+    public static function styles()
+    {
+        return self::parse_args(
+            get_option('lsd_styles', array()),
+            self::defaults('styles')
+        );
+    }
+
+    public static function details_page()
+    {
+        return self::parse_args(
+            get_option('lsd_details_page', array()),
+            self::defaults('details_page')
+        );
+    }
+
+    public static function socials()
+    {
+        $socials = get_option('lsd_socials', array());
+        if(count($socials)) return $socials;
+
+        return self::parse_args(
+            $socials,
+            self::defaults('socials')
+        );
+    }
+
+    public static function details_page_pattern()
+    {
+        $default = self::defaults('details_page_pattern');
+        $pattern = get_option('lsd_details_page_pattern', '');
+
+        return trim($pattern) ? $pattern : $default;
+    }
+
+    public static function defaults($option = 'settings')
+    {
+        switch($option)
+        {
+            case 'styles';
+
+                return array('CSS' => '');
+                break;
+
+            case 'socials';
+
+                return array(
+                    'facebook'=>array(
+                        'key'=>'facebook',
+                        'profile'=>1,
+                        'archive_share'=>1,
+                        'single_share'=>1
+                    ),
+                    'twitter'=>array(
+                        'key'=>'twitter',
+                        'profile'=>1,
+                        'archive_share'=>1,
+                        'single_share'=>1
+                    ),
+                    'pinterest'=>array(
+                        'key'=>'pinterest',
+                        'profile'=>0,
+                        'archive_share'=>0,
+                        'single_share'=>1
+                    ),
+                    'linkedin'=>array(
+                        'key'=>'linkedin',
+                        'profile'=>1,
+                        'archive_share'=>0,
+                        'single_share'=>1
+                    )
+                );
+
+                break;
+
+            case 'details_page';
+
+                return array(
+                    'general'=>array(
+                        'style'=>'style1',
+                        'theme_template'=>'',
+                        'comments'=>1,
+                        'displ'=>'0',
+                    ),
+                    'elements'=>array(
+                        'labels'=>array('enabled'=>1, 'show_title'=>0),
+                        'image'=>array('enabled'=>1, 'show_title'=>0),
+                        'gallery'=>array('enabled'=>1, 'show_title'=>0),
+                        'title'=>array('enabled'=>1, 'show_title'=>0),
+                        'categories'=>array('enabled'=>1, 'show_title'=>1),
+                        'price'=>array('enabled'=>1, 'show_title'=>0),
+                        'tags'=>array('enabled'=>1, 'show_title'=>1),
+                        'content'=>array('enabled'=>1, 'show_title'=>0),
+                        'attributes'=>array('enabled'=>1, 'show_title'=>1, 'show_icons'=>0),
+                        'features'=>array('enabled'=>1, 'show_title'=>1, 'show_icons'=>0),
+                        'contact'=>array('enabled'=>1, 'show_title'=>1),
+                        'remark'=>array('enabled'=>1, 'show_title'=>0),
+                        'locations'=>array('enabled'=>1, 'show_title'=>0),
+                        'address'=>array('enabled'=>1, 'show_title'=>0),
+                        'map'=>array('enabled'=>1, 'show_title'=>0),
+                        'availability'=>array('enabled'=>1, 'show_title'=>1),
+                        'owner'=>array('enabled'=>1, 'show_title'=>0),
+                        'share'=>array('enabled'=>1, 'show_title'=>0),
+                    )
+                );
+
+                break;
+
+            case 'details_page_pattern':
+
+                return '{labels}{image}{gallery}{title}{categories}{price}{tags}{content}{attributes}{features}{contact}{remark}{locations}{address}{map}{availability}{owner}{share}';
+                break;
+
+            case 'mapcontrols':
+
+                return array(
+                    'zoom'=>'RIGHT_BOTTOM',
+                    'maptype'=>'TOP_LEFT',
+                    'streetview'=>'RIGHT_BOTTOM',
+                    'draw'=>'TOP_CENTER',
+                    'gps'=>'RIGHT_BOTTOM',
+                    'scale'=>'0',
+                    'fullscreen'=>'1',
+                );
+
+                break;
+
+            case 'sorts':
+
+                return array(
+                    'default'=>array(
+                        'orderby' => 'post_date',
+                        'order' => 'DESC'
+                    ),
+                    'display' => 1,
+                    'options'=>array(
+                        'post_date' => array(
+                            'status' => '1',
+                            'name' => __('List Date', 'listdom'),
+                            'order' => 'DESC',
+                        ),
+                        'title' => array(
+                            'status' => '1',
+                            'name' => __('Listing Title', 'listdom'),
+                            'order' => 'ASC',
+                        ),
+                        'modified' => array(
+                            'status' => '1',
+                            'name' => __('Last Update', 'listdom'),
+                            'order' => 'DESC',
+                        ),
+                        'comment_count' => array(
+                            'status' => '1',
+                            'name' => __('Comments', 'listdom'),
+                            'order' => 'DESC',
+                        ),
+                        'ID' => array(
+                            'status' => '1',
+                            'name' => __('Listing ID', 'listdom'),
+                            'order' => 'DESC',
+                        ),
+                    )
+                );
+
+                break;
+
+            default:
+
+                return array(
+                    'map_provider' => 'googlemap',
+                    'map_backend_zl' => 6,
+                    'map_backend_lt' => '37.0625',
+                    'map_backend_ln' => '-95.677068',
+                    'map_shape_fill_color' => '#1e90ff',
+                    'map_shape_fill_opacity' => '0.3',
+                    'map_shape_stroke_color' => '#1e74c7',
+                    'map_shape_stroke_opacity' => '0.8',
+                    'map_shape_stroke_weight' => '2',
+                    'googlemaps_api_key' => '',
+                    'mapbox_access_token' => '',
+                    'dply_main_color' => '#2b93ff',
+                    'dply_secondary_color' => '#f43d3d',
+                    'dply_main_font' => 'lato',
+                    'listings_slug' => 'listings',
+                    'category_slug' => 'listing-category',
+                    'location_slug' => 'listing-location',
+                    'tag_slug' => 'listing-tag',
+                    'feature_slug' => 'listing-feature',
+                    'label_slug' => 'listing-label',
+                    'grecaptcha_status' => 0,
+                    'grecaptcha_sitekey' => '',
+                    'grecaptcha_secretkey' => '',
+                    'location_archive' => '',
+                    'category_archive' => '',
+                    'tag_archive' => '',
+                    'feature_archive' => '',
+                    'label_archive' => '',
+                );
+        }
+    }
+
+    public static function slug()
+    {
+        $settings = self::settings();
+        $slug = isset($settings['listings_slug']) ? $settings['listings_slug'] : 'listings';
+
+        return strtolower($slug);
+    }
+
+    public static function location_slug()
+    {
+        $settings = self::settings();
+        $slug = isset($settings['location_slug']) ? $settings['location_slug'] : 'listing-location';
+
+        return strtolower($slug);
+    }
+
+    public static function category_slug()
+    {
+        $settings = self::settings();
+        $slug = isset($settings['category_slug']) ? $settings['category_slug'] : 'listing-category';
+
+        return strtolower($slug);
+    }
+
+    public static function tag_slug()
+    {
+        $settings = self::settings();
+        $slug = isset($settings['tag_slug']) ? $settings['tag_slug'] : 'listing-tag';
+
+        return strtolower($slug);
+    }
+
+    public static function feature_slug()
+    {
+        $settings = self::settings();
+        $slug = isset($settings['feature_slug']) ? $settings['feature_slug'] : 'listing-feature';
+
+        return strtolower($slug);
+    }
+
+    public static function label_slug()
+    {
+        $settings = self::settings();
+        $slug = isset($settings['label_slug']) ? $settings['label_slug'] : 'listing-label';
+
+        return strtolower($slug);
+    }
+
+    public static function mapbox_token()
+    {
+        $settings = self::settings();
+        $token = isset($settings['mapbox_access_token']) ? $settings['mapbox_access_token'] : '';
+
+        return apply_filters('lsd_mapbox_token', trim($token));
+    }
+}
+
+endif;
