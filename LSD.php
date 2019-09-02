@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '1.0.0';
+	public $version = '1.0.1';
     
     /**
 	 * The single instance of the class.
@@ -97,7 +97,7 @@ final class Listdom
         if(!defined('LSD_DIRNAME')) define('LSD_DIRNAME', basename(LSD_ABSPATH));
 
         // Listdom Plugin Base Name
-        if(!defined('LSD_BASENAME')) define('LSD_BASENAME', plugin_basename(LSD_ABSPATH.'/listdom.php')); // listdom/listdom.php
+        if(!defined('LSD_BASENAME')) define('LSD_BASENAME', plugin_basename(LSD_ABSPATH.'/listdom.php')); // listdom/listdom.php or listdom-pro/listdom.php
 
         // Listdom Version
         if(!defined('LSD_VERSION')) define('LSD_VERSION', $this->version);

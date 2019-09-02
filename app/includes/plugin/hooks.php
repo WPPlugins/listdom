@@ -247,6 +247,8 @@ class LSD_Plugin_Hooks
             delete_option('lsd_styles');
             delete_option('lsd_todo_flush');
             delete_option('lsd_installation_time');
+            delete_option('lsd_purchase_code');
+            delete_option('lsd_activation_id');
         }
     }
 }
