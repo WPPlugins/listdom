@@ -3,6 +3,16 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>V1.0.2 <span>September 7th, 2019</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-updated"><?php _e('[PRO] Improved design of GPS icon in map module.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed some tiny issues.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>V1.0.1 <span>September 2nd, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>

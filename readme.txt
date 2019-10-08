@@ -1,23 +1,52 @@
-=== Listdom - Advanced Business Directory Plugin ===
+=== Listdom - Advanced Directory and Listing Plugin ===
 Contributors: totalery
 Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.2.2
-Stable tag: 1.0.1
+Tested up to: 5.2.3
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Listdom is the king of business directory plugins that allows you to create an advanced classifieds website to showcase the listings in over 80 different skins and styles.
+Listdom is the king of WordPress directory and listing plugins that allows you to create an advanced classifieds website to showcase the listings in over 80 different skins and styles.
 
 == Description ==
 
-Listdom is the king of business directory plugins that allows you to create an advanced classifieds website to showcase the listings in over 80 different skins and styles.
+WordPress directory and listing plugin is a powerful free tool to create listing, directory and classifieds websites with modern and simple tools. Listdom has more than 80 different skins and views which are responsive, mobile-friendly, and Free. Also it has so many features which cannot find all of them in one plugin as free and in one package. Using Listdom listing plugin is as simple as WordPress and it is following all standard that this CMS has, On the other hand it is fully compatible with other plugins that follow WordPress rules.
 
-Demo website: [https://totalery.com/listdom/](https://totalery.com/listdom/)
+*   [Demo](https://totalery.com/listdom/)
+*   [Documentation](https://totalery.com/listdom/documentation/)
+*   [Support](https://totalery.com/support/)
+*   [Features](https://totalery.com/listdom/features/)
+*   [Live Chat](https://totalery.com/)
+
+**WordPress Listing Plugin**
+
+[Listdom](https://totalery.com/listdom/) has developed according to latest best practices, design patters, trending design methods and technologies. We are offering all the advanced features that a directory and listing plugin need in [Listdom Pro](https://totalery.com/listdom/), our pro and lite version has so many features which you can use to create listing, directory and classifieds website as you want.
+Listdom Lite offer you everything that you need to create amazing listings and show them in 80 different ways.
+
+As you know, WordPress does not have any built-in feature that you create listing and directory website, so Listdom is here to help you to create a website as you wish. Listdom is an amazing plugin which allow you to create your website so simple and it is compatible with WordPress and all plugins that follow WordPress standard. Listdom is compatible with all themes and you do not need to have extra CSS for that.
+
+**Amazing Documentation and Support**
+
+Listdom has an amazing documentation which explain everything about this powerful WordPress listing plugin. We are explaining the features step by step and you can see everything here.
+Also we have Support and Live Chat which everyone can contact us and we will address everything as soon as possible.
+
+Demo Link: [https://totalery.com/listdom/](https://totalery.com/listdom/)
+Support: [https://totalery.com/support/](https://totalery.com/support/)
+Live Chat: [https://totalery.com/](https://totalery.com/)
 
 Here you can have a look on some of listdom features!
+
+**Developer Features**
+
+*   Full developers friendly
+*   Support changing archive page and single page structure in the active them
+*   100% use of WordPress structure
+*   Override the skins and styles in the active theme
+*   Define different filters for shortcodes to show different views
+*   Ability to fire custom functions using WordPress actions API
 
 **Key Features**
 
@@ -58,6 +87,33 @@ Here you can have a look on some of listdom features!
 *   SEO Plugins Compatibility
 *   Block Editor Compatibility
 
+**Display Features**
+
+*	[Half Map / Split View](https://totalery.com/listdom/demo/half-map-split-view/)
+*	[List + Grid View](https://totalery.com/listdom/demo/listgrid-view/)
+*   [List Views](https://totalery.com/listdom/demo/list-view/)
+*   [Grid Views](https://totalery.com/listdom/demo/grid-view/)
+*   [Table views](https://totalery.com/listdom/demo/table-view/)
+*   [Masonry views](https://totalery.com/listdom/demo/masonry-view/)
+*   [Archive Pages](https://totalery.com/listdom/demo/archive-pages/)
+*   Font Awesome icons
+*   [Define colors for the skins as you wish](https://totalery.com/listdom/documentation/settings/general/)
+*   Use predefined colors
+*   Map views
+*   Mixed views
+*   Cover views
+*   Support different skins for views
+*   Carousel Views
+*   Slider views
+*   Show listings on the Google Maps based on their location
+*   Custom color for settings
+*   Category filter option
+*   Location filter option
+*   Tags filter option
+*   Features filter option
+*   Author filter options
+*   Search option
+
 **Upcoming Features!**
 
 *   Powerful and Complete REST API
@@ -68,10 +124,6 @@ Here you can have a look on some of listdom features!
 *   Import / Export
 *   Bookmark Listings
 *   And many more ...
-
-Support Center: [https://totalery.com/support/](https://totalery.com/support/)
-Documentation: [https://totalery.com/listdom/documentation/](https://totalery.com/listdom/documentation/)
-Features: [https://totalery.com/listdom/features/](https://totalery.com/listdom/features/)
 
 Do you have a right to left website?! Do not worry! Listdom is RTL ready!
 
@@ -121,8 +173,12 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 
 == Changelog ==
 
+= 1.0.2 =
+* [PRO] Improved design of GPS icon in the map module.
+* Fixed some tiny issues.
+
 = 1.0.1 =
 * [PRO] Improved activation and update process!
 
 = 1.0.0 =
-* Initial version released with lots of features!
+* Initial version released with lots of features.
