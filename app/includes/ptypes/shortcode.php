@@ -91,45 +91,45 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
 
     public function register_meta_boxes()
     {
-        add_meta_box('lsd_metabox_shortcode', __('Shortcode', 'listdom'), array($this, 'meta_box_shortcode'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_default_sort', __('Default Sort', 'listdom'), array($this, 'meta_box_default_sort'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_sort_options', __('Sort Options', 'listdom'), array($this, 'meta_box_sort_options'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_map_controls', __('Map Controls', 'listdom'), array($this, 'meta_box_map_controls'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_display_options', __('Display Options', 'listdom'), array($this, 'meta_box_display_options'), $this->PT, 'normal', 'default');
-        add_meta_box('lsd_metabox_filter_options', __('Filter Options', 'listdom'), array($this, 'meta_box_filter_options'), $this->PT, 'normal', 'default');
+        add_meta_box('lsd_metabox_shortcode', __('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_default_sort', __('Default Sort', 'listdom'), array($this, 'metabox_default_sort'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_sort_options', __('Sort Options', 'listdom'), array($this, 'metabox_sort_options'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_map_controls', __('Map Controls', 'listdom'), array($this, 'metabox_map_controls'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_display_options', __('Display Options', 'listdom'), array($this, 'metabox_display_options'), $this->PT, 'normal', 'default');
+        add_meta_box('lsd_metabox_filter_options', __('Filter Options', 'listdom'), array($this, 'metabox_filter_options'), $this->PT, 'normal', 'default');
     }
 
-    public function meta_box_shortcode($post)
+    public function metabox_shortcode($post)
     {
         // Generate output
         include $this->include_html_file('metaboxes/shortcode/shortcode.php', array('return_path'=>true));
     }
 
-    public function meta_box_map_controls($post)
+    public function metabox_map_controls($post)
     {
         // Generate output
         include $this->include_html_file('metaboxes/shortcode/map-controls.php', array('return_path'=>true));
     }
 
-    public function meta_box_default_sort($post)
+    public function metabox_default_sort($post)
     {
         // Generate output
         include $this->include_html_file('metaboxes/shortcode/default-sort.php', array('return_path'=>true));
     }
 
-    public function meta_box_sort_options($post)
+    public function metabox_sort_options($post)
     {
         // Generate output
         include $this->include_html_file('metaboxes/shortcode/sort-options.php', array('return_path'=>true));
     }
 
-    public function meta_box_display_options($post)
+    public function metabox_display_options($post)
     {
         // Generate output
         include $this->include_html_file('metaboxes/shortcode/display-options.php', array('return_path'=>true));
     }
 
-    public function meta_box_filter_options($post)
+    public function metabox_filter_options($post)
     {
         // Generate output
         include $this->include_html_file('metaboxes/shortcode/filter-options.php', array('return_path'=>true));

@@ -3,6 +3,8 @@
 defined('ABSPATH') or die();
 
 $post_attributes = get_post_meta($post_id, 'lsd_attributes', true);
+
+if(!is_array($post_attributes)) $post_attributes = array();
 if(!count($post_attributes)) return '';
 
 $taxonomy = new LSD_Taxonomies_Attribute();
@@ -24,7 +26,7 @@ foreach($terms as $term)
     if($all_categories) $categories = array();
 
     // This attribute is not specified for listing category
-    if(!$all_categories or (count($categories) and !in_array($category->term_id, $categories))) continue;
+    if(!$all_categories and (count($categories) and !isset($categories[$category->term_id]))) continue;
     $attributes[$term->term_id] = $term;
 }
 ?>

@@ -1,0 +1,39 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$action = isset($this->form['page']) ? get_page_link($this->form['page']) : home_url();
+$shortcode = (isset($this->form['shortcode']) and trim($this->form['shortcode'])) ? $this->form['shortcode'] : '';
+$style = (isset($this->form['style']) and trim($this->form['style'])) ? trim(strtolower($this->form['style'])) : 'default';
+
+// Add JS codes to footer
+$assets = new LSD_Assets();
+$assets->footer('<script type="text/javascript">
+jQuery(document).ready(function()
+{
+    jQuery("#lsd_search_'.$this->id.'").listdomSearchForm(
+    {
+        id: "'.$this->id.'",
+        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
+        sf: "'.json_encode($this->sf).'"
+    });
+});
+</script>');
+?>
+<div class="lsd-search lsd-search-style-<?php echo $style; ?>" id="lsd_search_<?php echo $this->id; ?>">
+
+    <?php if(is_array($this->filters) and count($this->filters)): ?>
+    <form action="<?php echo esc_url($action); ?>" class="lsd-search-form">
+        <?php
+            $HTML = '';
+            foreach($this->filters as $row) $HTML .= $this->row($row);
+
+            // Print the Search Form
+            echo apply_filters('lsd_search_form_html', $HTML);
+        ?>
+    </form>
+    <?php else: ?>
+    <?php echo (current_user_can('administrator') ? $this->alert(sprintf(__("No filter specified for this search form. You can add some using %s.", 'listdom'), '<a href="'.get_edit_post_link($this->id).'">'.__('search builder', 'listdom').'</a>')) : ''); ?>
+    <?php endif; ?>
+
+</div>

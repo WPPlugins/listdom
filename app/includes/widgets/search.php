@@ -59,95 +59,14 @@ class LSD_Widgets_Search extends WP_Widget
         </p>';
 
         echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('page').'">'.__('Results Page', 'listdom').'</label>
-            '.LSD_Form::pages(array(
-                'id' => $this->get_field_id('page'),
-                'name' => $this->get_field_name('page'),
-                'value' => (isset($instance['page']) and $instance['page']) ? $instance['page'] : NULL,
+            <label for="'.$this->get_field_id('search_id').'">'.__('Search Form', 'listdom').'</label>
+            '.LSD_Form::searches(array(
+                'id' => $this->get_field_id('search_id'),
+                'name' => $this->get_field_name('search_id'),
+                'value' => (isset($instance['search_id']) and $instance['search_id']) ? $instance['search_id'] : NULL,
                 'class' => 'widefat',
             )).'
         </p>';
-
-        echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('shortcode').'">'.__('Target Shortcode', 'listdom').'</label>
-            '.LSD_Form::shortcodes(array(
-                'id' => $this->get_field_id('shortcode'),
-                'name' => $this->get_field_name('shortcode'),
-                'value' => (isset($instance['shortcode']) and $instance['shortcode']) ? $instance['shortcode'] : NULL,
-                'class' => 'widefat',
-                'only_archive_skins' => true,
-                'show_empty' => true,
-            )).'
-        </p>';
-
-        echo '<p class="description">'.sprintf(__('The search widget send the query to %s option so you should select the page that you want to see results there! Also if there are multiple shortcode / widgets in your selected page, then you should specify %s too otherwise all the shortcodes / widgets will be filtered!', 'listdom'), '<strong>'.__('Results Page', 'listdom').'</strong>', '<strong>'.__('Target Shortcode', 'listdom').'</strong>').'</p>';
-        echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('hide_empty').'">'.__('Hide Empty Terms', 'listdom').'</label>
-            '.LSD_Form::switcher(array(
-                'id' => $this->get_field_id('hide_empty'),
-                'name' => $this->get_field_name('hide_empty'),
-                'value' => isset($instance['hide_empty']) ? $instance['hide_empty'] : 0,
-            )).'
-        </p>';
-
-        echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('show_count').'">'.__('Show Listing Count', 'listdom').'</label>
-            '.LSD_Form::switcher(array(
-                'id' => $this->get_field_id('show_count'),
-                'name' => $this->get_field_name('show_count'),
-                'value' => isset($instance['show_count']) ? $instance['show_count'] : 0,
-            )).'
-        </p>';
-
-        echo '<h3 class="lsd-mt-5">'.__('Search Fields', 'listdom').'</h3>';
-
-        $fields = array(
-            'textsearch' => array('title'=>__('Text Search', 'listdom'), 'methods'=>array('text-input'=>__('Text Input', 'listdom'))),
-            LSD_Base::TAX_CATEGORY => array('title'=>__('Category', 'listdom'), 'methods'=>array('dropdown'=>__('Dropdown', 'listdom'))),
-            LSD_Base::TAX_LOCATION => array('title'=>__('Location', 'listdom'), 'methods'=>array('dropdown'=>__('Dropdown', 'listdom'))),
-            LSD_Base::TAX_TAG => array('title'=>__('Tag', 'listdom'), 'methods'=>array('dropdown'=>__('Dropdown', 'listdom'))),
-            LSD_Base::TAX_FEATURE => array('title'=>__('Feature', 'listdom'), 'methods'=>array('dropdown'=>__('Dropdown', 'listdom'))),
-            LSD_Base::TAX_LABEL => array('title'=>__('Label', 'listdom'), 'methods'=>array('dropdown'=>__('Dropdown', 'listdom'))),
-        );
-
-        $sf = (isset($instance['sf']) and is_array($instance['sf']) and count($instance['sf'])) ? $instance['sf'] : array(
-            'textsearch' => array('status'=>1, 'method'=>'text-input'),
-            LSD_Base::TAX_CATEGORY => array('status'=>1, 'method'=>'dropdown'),
-            LSD_Base::TAX_LOCATION => array('status'=>1, 'method'=>'dropdown'),
-            LSD_Base::TAX_TAG => array('status'=>0, 'method'=>'dropdown'),
-            LSD_Base::TAX_FEATURE => array('status'=>0, 'method'=>'dropdown'),
-            LSD_Base::TAX_LABEL => array('status'=>0, 'method'=>'dropdown'),
-        );
-
-        echo '<ul class="lsd-sortable lsd-search-fields">';
-        foreach($sf as $key=>$options)
-        {
-            $field = (isset($fields[$key]) and is_array($fields[$key])) ? $fields[$key] : NULL;
-            if(!$field) continue;
-
-            echo '<li class="lsd-mb-4"><div class="lsd-row">
-                <div class="lsd-col-5">
-                    <div class="lsd-mb-2">
-                        <i class="fa fa-arrows lsd-handler"></i> <label for="'.$this->get_field_id('sf_'.$key.'_status').'">'.$field['title'].'</label>
-                    </div>
-                    '.LSD_Form::switcher(array(
-                        'id' => $this->get_field_id('sf_'.$key.'_status'),
-                        'name' => $this->get_field_name('sf').'['.$key.'][status]',
-                        'value' => $options['status'],
-                    )).'
-                </div>
-                <div class="lsd-col-7 lsd-pt-4">
-                    '.LSD_Form::select(array(
-                        'id' => $this->get_field_id('sf_'.$key.'_method'),
-                        'name' => $this->get_field_name('sf').'['.$key.'][method]',
-                        'class' => 'widefat',
-                        'value' => $options['method'],
-                        'options' => $field['methods'],
-                    )).'
-                </div>
-            </div></li>';
-        }
-        echo '</ul>';
 
         echo '</div>';
     }
@@ -156,11 +75,7 @@ class LSD_Widgets_Search extends WP_Widget
     {
         $instance = array();
         $instance['title'] = isset($new_instance['title']) ? $new_instance['title'] : '';
-        $instance['page'] = isset($new_instance['page']) ? $new_instance['page'] : '';
-        $instance['shortcode'] = isset($new_instance['shortcode']) ? $new_instance['shortcode'] : '';
-        $instance['hide_empty'] = isset($new_instance['hide_empty']) ? $new_instance['hide_empty'] : 0;
-        $instance['show_count'] = isset($new_instance['show_count']) ? $new_instance['show_count'] : 0;
-        $instance['sf'] = isset($new_instance['sf']) ? $new_instance['sf'] : array();
+        $instance['search_id'] = isset($new_instance['search_id']) ? $new_instance['search_id'] : '';
 
         return $instance;
     }

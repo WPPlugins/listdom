@@ -39,7 +39,7 @@ class LSD_Widgets_Shortcode extends WP_Widget
         $shortcode_id = isset($instance['shortcode_id']) ? $instance['shortcode_id'] : 0;
 
         // Print the skin output
-        $shortcode = new LSD_Shortcodes_listdom();
+        $shortcode = new LSD_Shortcodes_Listdom();
         echo $shortcode->widget($shortcode_id);
 
         // After Widget

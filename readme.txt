@@ -5,7 +5,7 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
 Tested up to: 5.2.3
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -172,6 +172,12 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.1.0 =
+* Added Advanced Search Builder.
+* Added ability to hide email, fax, mobile, etc. in owner element.
+* Improved search widget to work with search builder!
+* Fixed some issues.
 
 = 1.0.2 =
 * [PRO] Improved design of GPS icon in the map module.

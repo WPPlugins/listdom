@@ -3,6 +3,10 @@
 defined('ABSPATH') or die();
 
 $owner_id = get_post_field('post_author', $post_id);
+$display_tel = (!isset($this->args['display_tel']) or (isset($this->args['display_tel']) and $this->args['display_tel'])) ? true : false;
+$display_email = (!isset($this->args['display_email']) or (isset($this->args['display_email']) and $this->args['display_email'])) ? true : false;
+$display_mobile = (!isset($this->args['display_mobile']) or (isset($this->args['display_mobile']) and $this->args['display_mobile'])) ? true : false;
+$display_fax = (!isset($this->args['display_fax']) or (isset($this->args['display_fax']) and $this->args['display_fax'])) ? true : false;
 ?>
 <?php if($this->layout == 'image-name'): $size = isset($this->args['size']) ? $this->args['size'] : 48; ?>
 <div class="lsd-owner-image-name">
@@ -59,17 +63,19 @@ $owner_id = get_post_field('post_author', $post_id);
 			
 			<div class="lsd-owner-information-part-2">
 			
-				<?php if(isset($user['lsd_phone'][0]) and trim($user['lsd_phone'][0])): ?>
+				<?php if($display_tel and isset($user['lsd_phone'][0]) and trim($user['lsd_phone'][0])): ?>
 				<div class="lsd-owner-phone" title="<?php esc_attr_e('Phone', 'listdom'); ?>"><i class="fa fa-phone"></i> <?php echo $user['lsd_phone'][0]; ?></div>
 				<?php endif; ?>
 
+                <?php if($display_email): ?>
 				<div class="lsd-owner-email" title="<?php esc_attr_e('Email', 'listdom'); ?>"><i class="fa fa-envelope"></i> <?php echo get_the_author_meta('email', $owner_id); ?></div>
+                <?php endif; ?>
 
-				<?php if(isset($user['lsd_mobile'][0]) and trim($user['lsd_mobile'][0])): ?>
+				<?php if($display_mobile and isset($user['lsd_mobile'][0]) and trim($user['lsd_mobile'][0])): ?>
 				<div class="lsd-owner-mobile" title="<?php esc_attr_e('Mobile', 'listdom'); ?>"><i class="fa fa-mobile"></i> <?php echo $user['lsd_mobile'][0]; ?></div>
 				<?php endif; ?>
 
-				<?php if(isset($user['lsd_fax'][0]) and trim($user['lsd_fax'][0])): ?>
+				<?php if($display_fax and isset($user['lsd_fax'][0]) and trim($user['lsd_fax'][0])): ?>
 				<div class="lsd-owner-fax" title="<?php esc_attr_e('Fax', 'listdom'); ?>"><i class="fa fa-fax"></i> <?php echo $user['lsd_fax'][0]; ?></div>
 				<?php endif; ?>
 			</div>

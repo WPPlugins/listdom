@@ -38,7 +38,7 @@ class LSD_PTypes extends LSD_Base
         global $post_type;
 
         // It's not one of Listdom Post Types
-		if(!in_array($post_type, array(LSD_Base::PTYPE_LISTING, LSD_Base::PTYPE_SHORTCODE)) or 'bottom' !== $which) return;
+		if(!in_array($post_type, $this->postTypes()) or 'bottom' !== $which) return;
         
         $counts = (array) wp_count_posts($post_type);
         
@@ -63,6 +63,13 @@ class LSD_PTypes extends LSD_Base
                 ?>
                 <p class="lsd-blank-state-message"><?php _e("You can create different shortcodes by selecting the map skin, style and filtering listings.", 'listdom'); ?></p>
                 <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php _e('Create your first shortcode', 'listdom'); ?></a>
+                <?php
+                break;
+
+            case LSD_Base::PTYPE_SEARCH:
+                ?>
+                <p class="lsd-blank-state-message"><?php _e("You can create various search form by inserting different fields, rows etc.!", 'listdom'); ?></p>
+                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php _e('Create your first search form', 'listdom'); ?></a>
                 <?php
                 break;
         }

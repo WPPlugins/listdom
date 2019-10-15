@@ -189,7 +189,7 @@ class LSD_Taxonomies extends LSD_Base
             $filter = array(LSD_Base::TAX_LABEL=>array($term_id));
         }
 
-        $LSD = new LSD_Shortcodes_listdom();
+        $LSD = new LSD_Shortcodes_Listdom();
         echo $LSD->output(array
         (
             'id'=>$shortcode_id
@@ -197,6 +197,12 @@ class LSD_Taxonomies extends LSD_Base
         (
             'lsd_filter'=>$filter
         ));
+    }
+
+    public static function id($taxonomy, $term)
+    {
+        $term = get_term_by('name', $term, $taxonomy);
+        return $term ? (int) $term->term_id : 0;
     }
 }
 

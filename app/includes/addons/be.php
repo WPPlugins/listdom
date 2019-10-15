@@ -37,8 +37,13 @@ class LSD_Addons_BE extends LSD_Addons
         // Include Assets
         add_action('lsd_admin_assets', array($this, 'assets'), 9999);
 
-        // Block Editor Status for Listings
-        add_filter('lsd_ptype_listing_args', array($this, 'enable_be'), 9999);
+        // Block Editor Status for Post Types
+        foreach(array('listing', 'shortcode', 'search') as $post_type)
+        {
+            add_filter('lsd_ptype_'.$post_type.'_args', array($this, 'enable_be'), 9999);
+        }
+
+        // Block Editor Status for Taxonomies
         foreach(array('location', 'tag', 'feature', 'label') as $taxonomy)
         {
             add_filter('lsd_taxonomy_'.$taxonomy.'_args', array($this, 'enable_be'), 9999);

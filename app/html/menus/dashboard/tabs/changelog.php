@@ -3,7 +3,34 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
-    <h2>V1.0.2 <span>September 7th, 2019</span></h2>
+    <h2>v1.1.0 <span>October 15th, 2019</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit.php?post_type='.LSD_Base::PTYPE_SEARCH)); ?>"><?php _e('Added Advanced Search Builder', 'listdom'); ?></a></span>
+            <ul class="lsd-sub-changelog">
+                <li><?php _e('Ability to create different search forms with different rows, styles and fields.', 'listdom'); ?></li>
+                <li><?php _e('Added price field with options.', 'listdom'); ?></li>
+                <li><?php _e('Added address field.', 'listdom'); ?></li>
+                <li><?php _e('Added dropdown search method.', 'listdom'); ?></li>
+                <li><?php _e('Added radio input search method.', 'listdom'); ?></li>
+                <li><?php _e('Added checkboxes search method.', 'listdom'); ?></li>
+                <li><?php _e('Added text input search method.', 'listdom'); ?></li>
+                <li><?php _e('Added dropdown+ search method.', 'listdom'); ?></li>
+                <li><?php _e('Added Min/Max input search method.', 'listdom'); ?></li>
+            </ul>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('Added ability to hide email, fax, mobile, etc. in owner element.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-updated"><?php _e('Improved search widget to work with search builder!', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed some issues.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
+    <h2>v1.0.2 <span>September 7th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>
             <span class="lsd-changelog-updated"><?php _e('[PRO] Improved design of GPS icon in map module.', 'listdom'); ?></span>
@@ -13,14 +40,14 @@ defined('ABSPATH') or die();
         </li>
     </ul>
 
-    <h2>V1.0.1 <span>September 2nd, 2019</span></h2>
+    <h2>v1.0.1 <span>September 2nd, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>
             <span class="lsd-changelog-updated"><?php _e('[PRO] Improved activation and update process!', 'listdom'); ?></span>
         </li>
     </ul>
 
-    <h2>V1.0.0 <span>August 25th, 2019</span></h2>
+    <h2>v1.0.0 <span>August 25th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>
             <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE)); ?>"><?php _e('Added Shortcode Generator', 'listdom'); ?></a></span>

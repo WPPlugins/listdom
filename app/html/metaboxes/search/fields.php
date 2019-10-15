@@ -1,0 +1,69 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+$meta_fields = get_post_meta($post->ID, 'lsd_fields', true);
+if(!is_array($meta_fields)) $meta_fields = array();
+
+// Add a default row
+if(!count($meta_fields)) $meta_fields[] = array('type'=>'row', 'buttons'=>1);
+
+// Reset Keys
+$meta_fields = array_values($meta_fields);
+
+$builder = new LSD_Search_Builder();
+$fields = $builder->getAvailableFields($meta_fields);
+
+// Add JS codes to footer
+$assets = new LSD_Assets();
+$assets->footer('<script type="text/javascript">
+jQuery(document).ready(function()
+{
+    jQuery(".lsd-search-fields-metabox").listdomSearchBuilder(
+    {
+        ajax_url: "'.admin_url('admin-ajax.php', NULL).'"
+    });
+});
+</script>');
+?>
+<div class="lsd-metabox lsd-search-fields-metabox">
+    <div class="lsd-search-top-buttons">
+        <div class="lsd-row">
+            <div class="lsd-col-12">
+                <ul>
+                    <li><button type="button" class="button" id="lsd_search_add_row"><?php _e('Add row', 'listdom'); ?></button></li>
+                    <li><button type="button" class="button" id="lsd_search_more_options"><?php _e('More Options', 'listdom'); ?></button></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="lsd-search-container">
+        <div class="lsd-row">
+           <div class="lsd-col-9 lsd-search-sandbox">
+                <?php foreach($meta_fields as $i=>$row): $i = $i + 1; ?>
+                <div class="<?php echo ($row['type'] == 'more_options' ? 'lsd-search-more-options' : 'lsd-search-row'); ?>" id="lsd_search_row_<?php echo $i; ?>" data-i="<?php echo $i; ?>">
+                    <input type="hidden" name="lsd[fields][<?php echo $i; ?>][type]" value="<?php echo (isset($row['type']) and trim($row['type'])) ? $row['type'] : 'row'; ?>">
+
+                    <div class="lsd-search-filters">
+                        <?php if(isset($row['filters']) and is_array($row['filters'])) foreach($row['filters'] as $key=>$data) echo $builder->params($key, $data, $i); ?>
+                    </div>
+
+                    <ul class="lsd-search-row-actions">
+                        <li class="lsd-search-row-actions-sort lsd-row-handler"><i class="fa fa-arrows"></i></li>
+                        <li class="lsd-search-row-actions-delete" data-confirm="0" data-i="<?php echo $i; ?>"><i class="fa fa-trash"></i></li>
+                    </ul>
+                    <?php if($row['type'] == 'row') echo $builder->row($row, $i) ?>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <div class="lsd-col-3 lsd-search-available-fields">
+                <h3><?php _e('Available Fields', 'listdom'); ?></h3>
+                <div id="lsd_search_available_fields">
+                    <?php foreach($fields as $field): ?>
+                    <div class="lsd-search-field" id="lsd_search_available_fields_<?php echo $field['key']; ?>" data-key="<?php echo $field['key']; ?>"><?php echo $field['title']; ?></div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

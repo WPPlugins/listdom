@@ -374,7 +374,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function owner()
     {
-        $owner = $this->entity->get_owner();
+        $owner = $this->entity->get_owner('details', $this->details_page_options['elements']['owner']);
 
         // Don't show anything if nothing found
         if(trim($owner) == '') return '';

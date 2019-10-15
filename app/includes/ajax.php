@@ -36,7 +36,7 @@ class LSD_Ajax extends LSD_Base
         $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
 
         // Listdom Shortcode
-        $LSD = new LSD_Shortcodes_listdom();
+        $LSD = new LSD_Shortcodes_Listdom();
 
         // Skin
         $skin = (isset($atts['lsd_display']) and isset($atts['lsd_display']['skin'])) ? sanitize_text_field($atts['lsd_display']['skin']) : $LSD->get_default_skin();

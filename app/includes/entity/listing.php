@@ -73,6 +73,9 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_shape_paths', (isset($data['shape_paths']) ? sanitize_text_field($data['shape_paths']) : ''));
         update_post_meta($this->post->ID, 'lsd_shape_radius', (isset($data['shape_radius']) ? sanitize_text_field($data['shape_radius']) : ''));
 
+        // Remove Existing Attributes
+        $db->q("DELETE FROM `#__postmeta` WHERE `post_id`='".$this->post->ID."' AND `meta_key` LIKE '%lsd_attribute_%'");
+
         // Attributes
         $attributes = isset($data['attributes']) ? $data['attributes'] : array();
         update_post_meta($this->post->ID, 'lsd_attributes', $attributes);

@@ -42,7 +42,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
         $style = isset($instance['style']) ? $instance['style'] : '';
 
         // Print the skin output
-        $shortcode = new LSD_Shortcodes_listdom();
+        $shortcode = new LSD_Shortcodes_Listdom();
         echo $shortcode->skin('singlemap', array
         (
             'lsd_display'=>array(

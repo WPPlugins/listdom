@@ -37,7 +37,8 @@ class LSD_Assets extends LSD_Base
         add_action('wp_head', array($this, 'CSS'), 9999);
 
         // Register Listdom function to be called in WordPress footer hook
-        add_action('wp_footer', array($this, 'load_footer'), 9999);
+        if(is_admin()) add_action('admin_footer', array($this, 'load_footer'), 9999);
+        else add_action('wp_footer', array($this, 'load_footer'), 9999);
 
         // Load Google Maps async
         add_filter('script_loader_tag', array($this, 'async_googlemaps'), 99, 2);
@@ -81,7 +82,7 @@ class LSD_Assets extends LSD_Base
         if(!$this->should_include('backend')) return;
 
         // Include Listdom backend script file
-        wp_enqueue_script('lsd-admin-script', $this->lsd_asset_url('js/backend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'), false, true);
+        wp_enqueue_script('lsd-admin-script', $this->lsd_asset_url('js/backend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable'), false, true);
 
         // WordPress Media Thickbox
         wp_enqueue_media();
@@ -285,19 +286,10 @@ class LSD_Assets extends LSD_Base
             $taxonomy = $screen->taxonomy;
 
             // It's one of Listdom taxonomy pages
-            if(trim($taxonomy) and in_array($taxonomy, array(
-                LSD_Base::TAX_LOCATION,
-                LSD_Base::TAX_CATEGORY,
-                LSD_Base::TAX_TAG,
-                LSD_Base::TAX_ATTRIBUTE,
-                LSD_Base::TAX_FEATURE,
-            ))) return true;
+            if(trim($taxonomy) and in_array($taxonomy, $this->taxonomies())) return true;
 
             // It's one of Listdom post type pages
-            if(trim($post_type) and in_array($post_type, array(
-                LSD_Base::PTYPE_LISTING,
-                LSD_Base::PTYPE_SHORTCODE,
-            ))) return true;
+            if(trim($post_type) and in_array($post_type, $this->postTypes())) return true;
 
             // It's one of Listdom pages or the pages that Listdom should work fine
             if(trim($base) and in_array($base, array(

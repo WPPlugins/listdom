@@ -14,6 +14,7 @@ class LSD_Base
 {
     const PTYPE_LISTING = 'listdom-listing';
     const PTYPE_SHORTCODE = 'listdom-shortcode';
+    const PTYPE_SEARCH = 'listdom-search';
     const TAX_LOCATION = 'listdom-location';
     const TAX_CATEGORY = 'listdom-category';
     const TAX_TAG = 'listdom-tag';
@@ -217,10 +218,42 @@ class LSD_Base
             if(strpos($key, 'sf-') === false) continue;
 
             $parameter = substr($key, 3);
-            if(in_array($parameter, array('label', 'location', 'tag', 'category', 'feature'))) $parameter = 'listdom-'.$parameter;
 
-            $sf[$parameter] = sanitize_text_field($value);
+            // Attribute
+            if(strpos($parameter, 'att-') !== false)
+            {
+                if(!isset($sf['attributes'])) $sf['attributes'] = array();
+
+                $parameter = substr($parameter, 4);
+                if(strpos($parameter, 'price-bt-') !== false)
+                {
+                    if(!isset($sf['attributes']['price-bt'])) $sf['attributes']['price-bt'] = '';
+                    $sf['attributes']['price-bt'] .= sanitize_text_field($value).':';
+                }
+                else $sf['attributes'][$parameter] = sanitize_text_field($value);
+            }
+            else
+            {
+                if(in_array($parameter, array('label', 'location', 'tag', 'category', 'feature'))) $parameter = 'listdom-'.$parameter;
+
+                $values = array();
+                if(is_array($value))
+                {
+                    foreach($value as $term)
+                    {
+                        if(is_numeric($term)) $values[] = sanitize_text_field($term);
+                        else $values[] = LSD_Taxonomies::id($parameter, sanitize_text_field($term));
+                    }
+                }
+
+                // Force to Integer
+                if(!is_array($value) and !is_numeric($value)) $value = LSD_Taxonomies::id($parameter, $value);
+
+                $sf[$parameter] = (is_array($value) and count($values)) ? $values : sanitize_text_field($value);
+            }
         }
+
+        if(isset($sf['attributes']) and isset($sf['attributes']['price-bt'])) $sf['attributes']['price-bt'] = trim($sf['attributes']['price-bt'], ': ');
 
         return count($sf) ? $sf : $default;
     }
@@ -233,6 +266,15 @@ class LSD_Base
             LSD_Base::TAX_TAG,
             LSD_Base::TAX_FEATURE,
             LSD_Base::TAX_LABEL
+        );
+    }
+
+    public function postTypes()
+    {
+        return array(
+            LSD_Base::PTYPE_LISTING,
+            LSD_Base::PTYPE_SHORTCODE,
+            LSD_Base::PTYPE_SEARCH
         );
     }
 

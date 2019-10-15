@@ -49,6 +49,13 @@ class LSD_Form extends LSD_Base
         if(!count($args)) return false;
 
         $options = '';
+
+        // Show Empty Option
+        if(isset($args['show_empty']) and $args['show_empty'])
+        {
+            $options .= '<option value="" '.((isset($args['value']) and esc_attr($args['value']) == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? $args['empty_label'] : '-----').'</option>';
+        }
+
         foreach($args['options'] as $value=>$label) $options .= '<option value="'.esc_attr($value).'" '.((isset($args['value']) and trim($args['value']) != '' and $args['value'] == $value) ? 'selected="selected"' : '').'>'.$label.'</option>';
 
         $attributes = '';
@@ -263,6 +270,28 @@ class LSD_Form extends LSD_Base
 
         // Dropdown Field
         return self::select($args);
+    }
+
+    public static function searches($args)
+    {
+        if(!count($args)) return false;
+
+        $options = '';
+
+        $query = array('post_type'=>LSD_Base::PTYPE_SEARCH, 'posts_per_page'=>'-1');
+        $searches = get_posts($query);
+
+        // Show Empty Option
+        if(isset($args['show_empty']) and $args['show_empty'])
+        {
+            $options .= '<option value="" '.((isset($args['value']) and esc_attr($args['value']) == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? $args['empty_label'] : '-----').'</option>';
+        }
+
+        foreach($searches as $search) $options .= '<option value="'.esc_attr($search->ID).'" '.((isset($args['value']) and $args['value'] == $search->ID) ? 'selected="selected"' : '').'>'.$search->post_title.'</option>';
+
+        return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'lsd-search').'">
+            '.$options.'                       
+        </select>';
     }
 
     public static function submit($args = array())

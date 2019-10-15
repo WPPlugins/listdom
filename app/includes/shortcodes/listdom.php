@@ -2,15 +2,15 @@
 // no direct access
 defined('ABSPATH') or die();
 
-if(!class_exists('LSD_Shortcodes_listdom')):
+if(!class_exists('LSD_Shortcodes_Listdom')):
 
 /**
  * Listdom Main Shortcode Class.
  *
- * @class LSD_Shortcodes_listdom
+ * @class LSD_Shortcodes_Listdom
  * @version	1.0.0
  */
-class LSD_Shortcodes_listdom extends LSD_Shortcodes
+class LSD_Shortcodes_Listdom extends LSD_Shortcodes
 {
     /**
 	 * Constructor method

@@ -110,6 +110,8 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
 
         $image = isset($_POST['lsd_image']) ? sanitize_text_field($_POST['lsd_image']) : '';
         update_term_meta($term_id, 'lsd_image', $image);
+
+        return true;
     }
 
     public function get_terms()

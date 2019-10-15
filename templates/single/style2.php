@@ -28,7 +28,7 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 ?>
 <div class="lsd-row">
     <div class="lsd-col-8">
-		<div class="lsd-single-page-section">
+		<div class="lsd-single-page-section lsd-single-image-gallery">
 			<div class="lsd-single-image-wrapper">
 				<?php 
 					if($image) echo $image; 
@@ -86,10 +86,14 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		<?php endif; ?>
 		
 		<div class="lsd-single-page-section lsd-single-page-section-map">
-			<?php if($locations) echo $locations; ?>
-			<?php if($address) echo $address; ?>
 			
-			<h2 class="lsd-single-page-section-title"><?php _e('Map View', 'listdom') ?></h2>
+			<div class="lsd-single-page-section-map-top">
+				<?php if($locations) echo $locations; ?>
+				<?php if($address) echo $address; ?>
+			
+				<h2 class="lsd-single-page-section-title"><?php _e('Map View', 'listdom') ?></h2>
+			</div>
+			
 			<div class="lsd-listing-googlemap">
 				<?php echo $map; ?>
 			</div>

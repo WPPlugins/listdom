@@ -38,6 +38,8 @@ $settings = LSD_Options::settings();
                     </div>
                 </div>
             </div>
+
+            <?php if($this->isPro()): ?>
             <div class="lsd-map-provider-dependency lsd-map-provider-dependency-leaflet">
                 <div class="lsd-form-row">
                     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
@@ -54,6 +56,8 @@ $settings = LSD_Options::settings();
                     </div>
                 </div>
             </div>
+            <?php endif; ?>
+
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => __('Default Zoom Level', 'listdom'),

@@ -1,0 +1,109 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+if(!class_exists('LSD_Search_Helper')):
+
+/**
+ * Listdom Search Helper Class.
+ *
+ * @class LSD_Search_Helper
+ * @version	1.0.0
+ */
+class LSD_Search_Helper extends LSD_Base
+{
+    /**
+	 * Constructor method
+	 */
+	public function __construct()
+    {
+	}
+
+    public function get_type_by_key($key)
+    {
+        if(in_array($key, $this->taxonomies())) return 'taxonomy';
+        elseif(strpos($key, 'att') !== false)
+        {
+            $ex = explode('-', $key);
+            return get_term_meta($ex[1], 'lsd_field_type', true);
+        }
+        elseif($key == 'price') return 'price';
+        elseif($key == 'address') return 'address';
+        else return 'textsearch';
+    }
+
+    public function get_terms($filter, $numeric = false)
+    {
+        $key = isset($filter['key']) ? $filter['key'] : NULL;
+
+        if(in_array($key, $this->taxonomies()))
+        {
+            $results = get_terms(array(
+                'taxonomy' => $key,
+                'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : NULL),
+            ));
+
+            $terms = array();
+            foreach($results as $result) $terms[$result->term_id] = $result->name;
+
+            return $terms;
+        }
+        elseif(strpos($key, 'att') !== false)
+        {
+            $ex = explode('-', $key);
+
+            $order = "`meta_value`";
+            if($numeric) $order = "CAST(`meta_value` as unsigned)";
+
+            $db = new LSD_db();
+            $results = $db->select("SELECT `meta_value` FROM `#__postmeta` WHERE `meta_key`='lsd_attribute_".$ex[1]."' AND `meta_value`!='' GROUP BY `meta_value` ORDER BY ".$order." ASC", 'loadColumn');
+
+            $terms = array();
+            foreach($results as $result) $terms[$result] = $result;
+
+            return $terms;
+        }
+        else return array();
+    }
+
+    public function get_term_id($taxonomy, $name)
+    {
+        $term = get_term_by('name', $name, $taxonomy);
+
+        if(isset($term->term_id)) return $term->term_id;
+        else return NULL;
+    }
+
+    public function column($count, $buttons = false)
+    {
+        if($count <= 1)
+        {
+            $field_column = $buttons ? 'lsd-col-10' : 'lsd-col-12';
+            $button_column = 'lsd-col-2';
+        }
+        elseif($count == 2)
+        {
+            $field_column = $buttons ? 'lsd-col-5' : 'lsd-col-6';
+            $button_column = 'lsd-col-2';
+        }
+        elseif($count == 3)
+        {
+            $field_column = $buttons ? 'lsd-col-3' : 'lsd-col-4';
+            $button_column = 'lsd-col-3';
+        }
+        elseif($count == 4)
+        {
+            $field_column = $buttons ? 'lsd-col-2' : 'lsd-col-3';
+            $button_column = 'lsd-col-4';
+        }
+        else
+        {
+            $field_column = 'lsd-col-2';
+            $button_column = 'lsd-col-2';
+        }
+
+        return array($field_column, $button_column);
+    }
+}
+
+endif;

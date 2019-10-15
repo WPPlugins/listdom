@@ -198,13 +198,24 @@ class LSD_Skins extends LSD_Base
         }
 
         // Tags
-        if(isset($this->filter_options[LSD_Base::TAX_TAG]) and trim($this->filter_options[LSD_Base::TAX_TAG]))
+        if(isset($this->filter_options[LSD_Base::TAX_TAG]))
         {
-            $tax_query[] = array(
-                'taxonomy'=>LSD_Base::TAX_TAG,
-                'field'=>'name',
-                'terms'=>explode(',', sanitize_text_field(trim($this->filter_options[LSD_Base::TAX_TAG], ', ')))
-            );
+            if(is_array($this->filter_options[LSD_Base::TAX_TAG]))
+            {
+                $tax_query[] = array(
+                    'taxonomy'=>LSD_Base::TAX_TAG,
+                    'field'=>'term_id',
+                    'terms'=>$this->filter_options[LSD_Base::TAX_TAG]
+                );
+            }
+            elseif(trim($this->filter_options[LSD_Base::TAX_TAG]))
+            {
+                $tax_query[] = array(
+                    'taxonomy'=>LSD_Base::TAX_TAG,
+                    'field'=>'name',
+                    'terms'=>explode(',', sanitize_text_field(trim($this->filter_options[LSD_Base::TAX_TAG], ', ')))
+                );
+            }
         }
 
         // Features
@@ -232,7 +243,24 @@ class LSD_Skins extends LSD_Base
 
     public function query_meta()
     {
-        return array();
+        $meta_query = array();
+
+        if(isset($this->filter_options['attributes']) and is_array($this->filter_options['attributes']) and count($this->filter_options['attributes']))
+        {
+            foreach($this->filter_options['attributes'] as $key=>$value)
+            {
+                if(trim($value) == '') continue;
+
+                $q = LSD_Query::attribute($key, $value);
+
+                if(!$q) continue;
+
+                // Add to Meta Query
+                $meta_query[] = $q;
+            }
+        }
+
+        return $meta_query;
     }
 
     public function query_author()

@@ -22,7 +22,7 @@ class LSD_Shortcodes extends LSD_Base
     public function init()
     {
         // Listdom Shortcode
-        $Listdom = new LSD_Shortcodes_listdom();
+        $Listdom = new LSD_Shortcodes_Listdom();
         $Listdom->init();
 
         // SimpleMap Shortcode
