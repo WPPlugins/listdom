@@ -249,7 +249,7 @@ class LSD_Skins extends LSD_Base
         {
             foreach($this->filter_options['attributes'] as $key=>$value)
             {
-                if(trim($value) == '') continue;
+                if((is_array($value) and !count($value)) or (!is_array($value) and trim($value) == '')) continue;
 
                 $q = LSD_Query::attribute($key, $value);
 

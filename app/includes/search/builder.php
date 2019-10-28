@@ -135,6 +135,7 @@ class LSD_Search_Builder extends LSD_Base
         $methods =  array(
             'taxonomy' => array(
                 'dropdown' => __('Dropdown', 'listdom'),
+                'dropdown-multiple' => __('Dropdown (Multiple Selection)', 'listdom'),
                 'checkboxes' => __('Checkboxes', 'listdom'),
                 'radio' => __('Radio Buttons', 'listdom'),
                 'text-input' => __('Text Input', 'listdom'),
@@ -152,6 +153,7 @@ class LSD_Search_Builder extends LSD_Base
             ),
             'dropdown' => array(
                 'dropdown' => __('Dropdown', 'listdom'),
+                'dropdown-multiple' => __('Dropdown (Multiple Selection)', 'listdom'),
                 'text-input' => __('Text Input', 'listdom'),
                 'checkboxes' => __('Checkboxes', 'listdom'),
                 'radio' => __('Radio Buttons', 'listdom'),

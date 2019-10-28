@@ -220,6 +220,17 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
             $output .= '</select>';
         }
+        elseif($method == 'dropdown-multiple')
+        {
+            $current = $this->current($name, explode(',', $default));
+
+            $output .= '<select name="'.$name.'[]" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'" multiple>';
+
+            $terms = $this->helper->get_terms($filter);
+            foreach($terms as $key=>$term) $output .= '<option value="'.$key.'" '.(in_array($key, $current) ? 'selected="selected"' : '').'>'.$term.'</option>';
+
+            $output .= '</select>';
+        }
         elseif($method == 'text-input')
         {
             $output .= '<input type="text" name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'" value="'.$current.'">';
@@ -339,9 +350,22 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         if($method == 'dropdown')
         {
             $output .= '<select name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'">';
+            $output .= '<option value="">'.__($placeholder, 'listdom').'</option>';
 
             $terms = $this->helper->get_terms($filter, true);
             foreach($terms as $key=>$term) $output .= '<option value="'.$term.'" '.($current == $term ? 'selected="selected"' : '').'>'.$term.'</option>';
+
+            $output .= '</select>';
+        }
+        elseif($method == 'dropdown-multiple')
+        {
+            $name = 'sf-'.$key.'-in';
+            $current = $this->current($name, explode(',', $default));
+
+            $output .= '<select name="'.$name.'[]" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'" multiple>';
+
+            $terms = $this->helper->get_terms($filter, true);
+            foreach($terms as $key=>$term) $output .= '<option value="'.$term.'" '.(in_array($term, $current) ? 'selected="selected"' : '').'>'.$term.'</option>';
 
             $output .= '</select>';
         }

@@ -3,6 +3,19 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v1.1.1 <span>October 16th, 2019</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php _e('Added multiple dropdown search methods.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-updated"><?php _e('Improved dummy data importer to import a default search form too.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed some issues on settings page.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>v1.1.0 <span>October 15th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>

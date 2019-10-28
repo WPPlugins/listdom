@@ -398,7 +398,7 @@ class LSD_Dummy extends LSD_Base
 
         foreach($shortcodes as $shortcode)
         {
-            // Calendar exists
+            // Shortcode Exists
             if(post_exists($shortcode['title'], 'listdom')) continue;
 
             $post = array('post_title'=>$shortcode['title'], 'post_content'=>'listdom', 'post_type'=>LSD_Base::PTYPE_SHORTCODE, 'post_status'=>'publish');
@@ -407,7 +407,104 @@ class LSD_Dummy extends LSD_Base
             foreach($shortcode['meta'] as $key=>$value) update_post_meta($post_id, $key, $value);
         }
 
-        $this->response(array('success' => 1));
+        // Searches
+        $searches = array(
+            array(
+                'title'=>'Default Search',
+                'meta'=>array(
+                    'lsd_form'=>array(
+                        'style'=>'default',
+                        'page'=>'',
+                        'shortcode'=>'',
+                    ),
+                    'lsd_fields'=>array(
+                        1=>array(
+                            'type'=>'row',
+                            'filters'=>array(
+                                's'=>array(
+                                    'key'=>'s',
+                                    'title'=>'Text Search',
+                                    'method'=>'text-input',
+                                    'placeholder'=>'',
+                                    'max_placeholder'=>'',
+                                    'default_value'=>'',
+                                    'max_default_value'=>'',
+                                    'min'=>'0',
+                                    'max'=>'100',
+                                    'increment'=>'10',
+                                    'th_separator'=>'1',
+                                ),
+                            ),
+                            'buttons'=>'1',
+                        ),
+                        2=>array(
+                            'type'=>'more_options',
+                        ),
+                        3=>array(
+                            'type'=>'row',
+                            'filters'=>array(
+                                'listdom-category'=>array(
+                                    'key'=>'listdom-category',
+                                    'title'=>'Categories',
+                                    'method'=>'dropdown',
+                                    'hide_empty'=>'1',
+                                    'placeholder'=>'',
+                                    'max_placeholder'=>'',
+                                    'default_value'=>'',
+                                    'max_default_value'=>'',
+                                    'min'=>'0',
+                                    'max'=>'100',
+                                    'increment'=>'10',
+                                    'th_separator'=>'1',
+                                ),
+                                'listdom-location'=>array(
+                                    'key'=>'listdom-location',
+                                    'title'=>'Locations',
+                                    'method'=>'dropdown',
+                                    'hide_empty'=>'1',
+                                    'placeholder'=>'',
+                                    'max_placeholder'=>'',
+                                    'default_value'=>'',
+                                    'max_default_value'=>'',
+                                    'min'=>'0',
+                                    'max'=>'100',
+                                    'increment'=>'10',
+                                    'th_separator'=>'1',
+                                ),
+                                'listdom-label'=>array(
+                                    'key'=>'listdom-label',
+                                    'title'=>'Labels',
+                                    'method'=>'dropdown',
+                                    'hide_empty'=>'1',
+                                    'placeholder'=>'',
+                                    'max_placeholder'=>'',
+                                    'default_value'=>'',
+                                    'max_default_value'=>'',
+                                    'min'=>'0',
+                                    'max'=>'100',
+                                    'increment'=>'10',
+                                    'th_separator'=>'1',
+                                ),
+                            ),
+                            'buttons'=>'0',
+                        ),
+                    ),
+                )
+            ),
+        );
+
+        foreach($searches as $search)
+        {
+            // Search Exists
+            if(post_exists($search['title'], 'listdom')) continue;
+
+            $post = array('post_title'=>$search['title'], 'post_content'=>'listdom', 'post_type'=>LSD_Base::PTYPE_SEARCH, 'post_status'=>'publish');
+            $post_id = wp_insert_post($post);
+
+            foreach($search['meta'] as $key=>$value) update_post_meta($post_id, $key, $value);
+        }
+
+        $this->response(array('success'=>1));
     }
 }
 

@@ -27,6 +27,15 @@ jQuery(document).ready(function()
 </script>');
 ?>
 <div class="lsd-metabox lsd-search-fields-metabox">
+    <div class="lsd-search-top-guide lsd-mt-4">
+        <div class="lsd-alert lsd-info">
+            <ul>
+                <li><?php _e("You can create as many row as you like and put any amount of fields into each row.", 'listdom'); ?></li>
+                <li><?php _e('Drag the fields from "Available Fields" section into rows.', 'listdom'); ?></li>
+                <li><?php echo sprintf(__('To put some filds in %s section you can put a "More Options" row above of them.', 'listdom'), '<strong>'.__("More Options", 'listdom').'</strong>'); ?></li>
+            </ul>
+        </div>
+    </div>
     <div class="lsd-search-top-buttons">
         <div class="lsd-row">
             <div class="lsd-col-12">

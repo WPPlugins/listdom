@@ -29,14 +29,18 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                     )); ?></div>
                 </div>
                 <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style1">
-                    <p class="description">
-                        <?php _e('You can change the order and configuration of elements using the right side panel.', 'listdom'); ?>
-                    </p>
+                    <div class="lsd-col-12">
+                        <p class="description">
+                            <?php _e('You can change the order and configuration of elements using the right side panel.', 'listdom'); ?>
+                        </p>
+                    </div>
                 </div>
-                <div class="lsd-style-dependency lsd-style-dependency-style2">
-                    <p class="description">
-                        <?php _e("You can disable / enable the elements and change their configuration using the right side panel. Order of elements won't be considered and they will appear on their own position if enabled.", 'listdom'); ?>
-                    </p>
+                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style2">
+                    <div class="lsd-col-12">
+                        <p class="description">
+                            <?php _e("You can disable / enable the elements and change their configuration using the right side panel. Order of elements won't be considered and they will appear on their own position if enabled.", 'listdom'); ?>
+                        </p>
+                    </div>
                 </div>
                 <div class="lsd-form-row">
                     <div class="lsd-col-6"><?php echo LSD_Form::label(array(
@@ -49,9 +53,13 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                         'value'=>(isset($details_page['general']['theme_template']) ? $details_page['general']['theme_template'] : ''),
                         'options'=>$templates
                     )); ?></div>
-                    <p class="description lsd-col-12">
-                        <?php echo sprintf(__("Some themes supports multiple layouts for %s so you can select your desired layout for listing details pages. If you're not sure about this option, just select default. Also don't select an archive layout if your theme supports archive layouts as well.", 'listdom'), '<strong>'.__('single pages', 'listdom').'</strong>'); ?>
-                    </p>
+                </div>
+                <div class="lsd-form-row">
+                    <div class="lsd-col-12">
+                        <p class="description">
+                            <?php echo sprintf(__("Some themes supports multiple layouts for %s so you can select your desired layout for listing details pages. If you're not sure about this option, just select default. Also don't select an archive layout if your theme supports archive layouts as well.", 'listdom'), '<strong>'.__('single pages', 'listdom').'</strong>'); ?>
+                        </p>
+                    </div>
                 </div>
                 <div class="lsd-form-row">
                     <?php if($this->isLite()): echo $this->alert($this->missFeatureMessage(__('Display Options Per Listing', 'listdom')), 'warning'); ?>
@@ -93,7 +101,7 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                     <div class="lsd-col-12">
                         <ul class="lsd-elements lsd-sortable">
                             <?php foreach($details_page['elements'] as $key=>$element): ?>
-                                <li id="lsd_element_<?php echo $key; ?>" class="<?php echo (!$element['enabled'] ? 'lsd-element-disabled' : ''); ?>">
+                                <li id="lsd_element_<?php echo $key; ?>" class="<?php echo (!$element['enabled'] ? 'lsd-element-disabled' : ''); ?> <?php echo (($key == 'attributes' and $this->isLite()) ? 'lsd-element-need-pro' : ''); ?>">
                                     <?php
                                         $elm = LSD_Element::instance($key);
                                         if(is_object($elm)) echo $elm->form($element);

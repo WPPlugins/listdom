@@ -53,7 +53,7 @@ $th_separator = isset($data['th_separator']) ? $data['th_separator'] : 1;
             </div>
             <?php endif; ?>
 
-            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-text-input lsd-search-method-number-input lsd-search-method-dropdown lsd-search-method-dropdown-plus lsd-search-method-mm-input">
+            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-text-input lsd-search-method-number-input lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-dropdown-plus lsd-search-method-mm-input">
                 <label for="lsd_fields_<?php echo $i; ?>_filters_<?php echo $key; ?>_placeholder"><?php _e('Placeholder', 'listdom'); ?></label>
                 <input class="widefat" id="lsd_fields_<?php echo $i; ?>_filters_<?php echo $key; ?>_placeholder" type="text" name="lsd[fields][<?php echo $i; ?>][filters][<?php echo $key; ?>][placeholder]" value="<?php echo $placeholder; ?>" placeholder="<?php esc_attr_e('Optional Placeholder', 'listdom'); ?>">
             </div>

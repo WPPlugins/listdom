@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.2.3
-Stable tag: 1.1.0
+Tested up to: 5.2.4
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -172,6 +172,11 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.1.1 =
+* Added multiple dropdown search methods.
+* Improved dummy data importer to import a default search form too.
+* Fixed some issues on settings page.
 
 = 1.1.0 =
 * Added Advanced Search Builder.

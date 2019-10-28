@@ -230,7 +230,7 @@ class LSD_Base
                     if(!isset($sf['attributes']['price-bt'])) $sf['attributes']['price-bt'] = '';
                     $sf['attributes']['price-bt'] .= sanitize_text_field($value).':';
                 }
-                else $sf['attributes'][$parameter] = sanitize_text_field($value);
+                else $sf['attributes'][$parameter] = is_array($value) ? $value : sanitize_text_field($value);
             }
             else
             {
@@ -247,7 +247,7 @@ class LSD_Base
                 }
 
                 // Force to Integer
-                if(!is_array($value) and !is_numeric($value)) $value = LSD_Taxonomies::id($parameter, $value);
+                if(!is_array($value) and trim($value) != '' and !is_numeric($value)) $value = LSD_Taxonomies::id($parameter, $value);
 
                 $sf[$parameter] = (is_array($value) and count($values)) ? $values : sanitize_text_field($value);
             }

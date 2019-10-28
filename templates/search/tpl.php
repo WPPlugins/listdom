@@ -15,7 +15,7 @@ jQuery(document).ready(function()
     {
         id: "'.$this->id.'",
         ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
-        sf: "'.json_encode($this->sf).'"
+        sf: '.json_encode($this->sf).'
     });
 });
 </script>');
