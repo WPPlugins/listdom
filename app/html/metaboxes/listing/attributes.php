@@ -31,11 +31,11 @@ $attributes = $taxonomy->get_terms();
         ?>
         <div class="lsd-form-row lsd-category-specific <?php echo trim($categories_class); ?>">
             <?php if($type != 'separator'): ?>
-            <div class="lsd-col-2 lsd-text-right">
+            <div class="lsd-col-3 lsd-text-right">
                 <?php echo LSD_Form::label(array('for'=>'lsd_listing_atributes'.$attribute->term_id, 'title'=>$attribute->name)); ?>
             </div>
             <?php endif; ?>
-            <div class="lsd-col-<?php echo ($type != 'separator' ? '8' : '12'); ?>">
+            <div class="lsd-col-<?php echo ($type != 'separator' ? '9' : '12'); ?>">
                 <?php
                     if($type == 'dropdown') echo LSD_Form::select(array(
                         'id'=>'lsd_listing_atributes'.$attribute->term_id,

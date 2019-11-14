@@ -20,7 +20,7 @@ jQuery(document).ready(function()
 });
 </script>');
 ?>
-<div class="lsd-search lsd-search-style-<?php echo $style; ?>" id="lsd_search_<?php echo $this->id; ?>">
+<div class="lsd-search lsd-search-style-<?php echo $style; ?> lsd-search-default-style" id="lsd_search_<?php echo $this->id; ?>">
 
     <?php if(is_array($this->filters) and count($this->filters)): ?>
     <form action="<?php echo esc_url($action); ?>" class="lsd-search-form">

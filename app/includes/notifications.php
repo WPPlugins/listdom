@@ -67,10 +67,35 @@ class LSD_Notifications extends LSD_Base
 
         $to = get_the_author_meta('email', $owner_id);
         $subject = __('New Contact Message', 'listdom');
+
+        $template = "Hi,<br><br>Following contact received from [listing].<br><br>Name: [name]<br>Email: [email]<br>Phone: [phone]<br>Message: [message]<br><br>Regards";
+
+        $name = isset($args['name']) ? $args['name'] : '';
+        $email = isset($args['email']) ? $args['email'] : '';
+        $phone = isset($args['phone']) ? $args['phone'] : '';
         $message = isset($args['message']) ? $args['message'] : '';
 
+        $content = str_replace('[listing]', '<a href="'.get_permalink($post_id).'">'.get_the_title($post_id).'</a>', $template);
+        $content = str_replace('[name]', $name, $content);
+        $content = str_replace('[email]', $email, $content);
+        $content = str_replace('[phone]', $phone, $content);
+        $content = str_replace('[message]', $message, $content);
+
+        // Set Email Type to HTML
+        add_filter('wp_mail_content_type', array($this, 'html_email_type'));
+
         // Send the mail
-        return wp_mail($to, html_entity_decode(stripslashes($subject), ENT_HTML5), wpautop(stripslashes($message)));
+        $mail = wp_mail($to, html_entity_decode(stripslashes($subject), ENT_HTML5), wpautop(stripslashes($content)));
+
+        // Remove the HTML Email filter
+        remove_filter('wp_mail_content_type', array($this, 'html_email_type'));
+
+        return $mail;
+    }
+
+    public function html_email_type($content_type)
+    {
+        return 'text/html';
     }
 }
 

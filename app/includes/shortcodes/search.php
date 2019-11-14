@@ -53,6 +53,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         // Form
         $this->form = isset($this->atts['lsd_form']) ? $this->atts['lsd_form'] : array();
 
+        // Overwrite Form Options
+        if(isset($this->atts['page']) and trim($this->atts['page'])) $this->form['page'] = $this->atts['page'];
+        if(isset($this->atts['shortcode']) and trim($this->atts['shortcode'])) $this->form['shortcode'] = $this->atts['shortcode'];
+
         // Current Values
         $this->sf = $this->get_sf();
 
@@ -91,11 +95,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
             $row .= '<div class="lsd-search-row '.($this->more_options ? 'lsd-search-included-in-more' : '').'"><div class="lsd-row">';
 
-            foreach($filters as $filter)
-            {
-                $row .= $this->filter($filter);
-            }
-
+            foreach($filters as $filter) $row .= $this->filter($filter);
             if($buttons) $row .= $this->buttons();
 
             $row .= '</div></div>';
@@ -115,6 +115,9 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
     public function buttons()
     {
         $buttons = '<div class="lsd-search-buttons '.$this->col_button.'">';
+
+        // Shortcode Input
+        if(isset($this->form['shortcode']) and trim($this->form['shortcode'])) $buttons .= '<input type="hidden" name="sf-shortcode" value="'.esc_attr($this->form['shortcode']).'">';
 
         // Submit Button
         $buttons .= '<div class="lsd-search-buttons-submit"><button type="submit" class="lsd-search-button">'.__('Search', 'listdom').'</button></div>';
@@ -212,7 +215,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         if($method == 'dropdown')
         {
-            $output .= '<select name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'">';
+            $output .= '<select class="'.$key.'" name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'">';
             $output .= '<option value="">'.__($placeholder, 'listdom').'</option>';
 
             $terms = $this->helper->get_terms($filter);
@@ -224,7 +227,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         {
             $current = $this->current($name, explode(',', $default));
 
-            $output .= '<select name="'.$name.'[]" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'" multiple>';
+            $output .= '<select class="'.$key.'" name="'.$name.'[]" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'" multiple>';
 
             $terms = $this->helper->get_terms($filter);
             foreach($terms as $key=>$term) $output .= '<option value="'.$key.'" '.(in_array($key, $current) ? 'selected="selected"' : '').'>'.$term.'</option>';
@@ -233,19 +236,19 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
         elseif($method == 'text-input')
         {
-            $output .= '<input type="text" name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'" value="'.$current.'">';
+            $output .= '<input class="'.$key.'" type="text" name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'" value="'.$current.'">';
         }
         elseif($method == 'checkboxes')
         {
             $current = $this->current($name, explode(',', $default));
 
             $terms = $this->helper->get_terms($filter);
-            foreach($terms as $key=>$term) $output .= '<label><input type="checkbox" name="'.$name.'[]" value="'.$key.'" '.(in_array($key, $current) ? 'checked="checked"' : '').'>'.$term.'</label>';
+            foreach($terms as $key=>$term) $output .= '<label><input type="checkbox" class="'.$key.'" name="'.$name.'[]" value="'.$key.'" '.(in_array($key, $current) ? 'checked="checked"' : '').'>'.$term.'</label>';
         }
         elseif($method == 'radio')
         {
             $terms = $this->helper->get_terms($filter);
-            foreach($terms as $key=>$term) $output .= '<label><input type="radio" name="'.$name.'" value="'.$key.'" '.($current == $key ? 'checked="checked"' : '').'>'.$term.'</label>';
+            foreach($terms as $key=>$term) $output .= '<label><input type="radio" class="'.$key.'" name="'.$name.'" value="'.$key.'" '.($current == $key ? 'checked="checked"' : '').'>'.$term.'</label>';
         }
 
         $output .= '</div>';

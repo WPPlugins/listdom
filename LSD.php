@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '1.1.1';
+	public $version = '1.2.0';
     
     /**
 	 * The single instance of the class.
@@ -197,6 +197,10 @@ final class Listdom
         // Listdom Search
         $Search = new LSD_Search();
         $Search->init();
+
+        // Dashboard
+        $Dashboard = new LSD_Dashboard();
+        $Dashboard->init();
 
         // Initialize Pro Features
         if($main->isPro())

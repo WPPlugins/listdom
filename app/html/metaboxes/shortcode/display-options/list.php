@@ -72,21 +72,21 @@ $list = isset($options['list']) ? $options['list'] : array();
             )); ?>
         </div>
     </div>
-    <div class="lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
-        <div class="lsd-form-row">
-            <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                'title' => __('Clustering', 'listdom'),
-                'for' => 'lsd_display_options_skin_list_clustering',
-            )); ?></div>
-            <div class="lsd-col-6">
-                <?php echo LSD_Form::switcher(array(
-                    'id' => 'lsd_display_options_skin_list_clustering',
-                    'toggle' => '#lsd_display_options_skin_list_clustering_options',
-                    'name' => 'lsd[display][list][clustering]',
-                    'value' => (isset($list['clustering']) ? $list['clustering'] : '1')
-                )); ?>
-            </div>
+    <div class="lsd-form-row">
+        <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+            'title' => __('Clustering', 'listdom'),
+            'for' => 'lsd_display_options_skin_list_clustering',
+        )); ?></div>
+        <div class="lsd-col-6">
+            <?php echo LSD_Form::switcher(array(
+                'id' => 'lsd_display_options_skin_list_clustering',
+                'toggle' => '#lsd_display_options_skin_list_clustering_options',
+                'name' => 'lsd[display][list][clustering]',
+                'value' => (isset($list['clustering']) ? $list['clustering'] : '1')
+            )); ?>
         </div>
+    </div>
+    <div class="lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
         <div id="lsd_display_options_skin_list_clustering_options" <?php echo ((!isset($list['clustering']) or (isset($list['clustering']) and $list['clustering'])) ? '' : 'style="display: none;"'); ?>>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(

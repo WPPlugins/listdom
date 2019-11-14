@@ -3,6 +3,34 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v1.2.0 <span>November 5th, 2019</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php _e('[PRO] Added dashboard shortcode to add and manage listings from frontend.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('[PRO] Added clustering feature for leaflet map.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('Added search functionality to the shortcode builder for different skins.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed some issues on search builder.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed an issue in availability form.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed an issue in warning of Google Maps API Key.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed an issue in saving the attributes.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed a query issue on skins.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>v1.1.1 <span>October 16th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>

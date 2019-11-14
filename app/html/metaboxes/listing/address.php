@@ -50,7 +50,7 @@ $shape = LSD_Shape::get(array(
     </div>
     <?php
         // Show Warning of Missing Google Maps API Key
-        if(!isset($this->settings['googlemaps_api_key']) or (isset($this->settings['googlemaps_api_key']) and !trim($this->settings['googlemaps_api_key']))) echo $this->alert(sprintf(__('You should insert Google Maps API key in %s menu first!', 'listdom'), '<a href="'.admin_url('admin.php?page=listdom-settings').'" target="_blank"><strong>'.__('settings', 'listdom').'</strong></a>'), 'warning');
+        if(LSD_Map_Provider::def() == LSD_MP_GOOGLE and (!isset($this->settings['googlemaps_api_key']) or (isset($this->settings['googlemaps_api_key']) and !trim($this->settings['googlemaps_api_key'])))) echo $this->alert(sprintf(__('You should insert Google Maps API key in %s menu first!', 'listdom'), '<a href="'.admin_url('admin.php?page=listdom-settings').'" target="_blank"><strong>'.__('settings', 'listdom').'</strong></a>'), 'warning');
     ?>
     <div class="lsd-tabs lsd-object-type-tabs">
         <ul class="nav-tab-wrapper">

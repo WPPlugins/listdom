@@ -72,21 +72,21 @@ $listgrid = isset($options['listgrid']) ? $options['listgrid'] : array();
             )); ?>
         </div>
     </div>
-    <div class="lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
-        <div class="lsd-form-row">
-            <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                'title' => __('Clustering', 'listdom'),
-                'for' => 'lsd_display_options_skin_listgrid_clustering',
-            )); ?></div>
-            <div class="lsd-col-6">
-                <?php echo LSD_Form::switcher(array(
-                    'id' => 'lsd_display_options_skin_listgrid_clustering',
-                    'toggle' => '#lsd_display_options_skin_listgrid_clustering_options',
-                    'name' => 'lsd[display][listgrid][clustering]',
-                    'value' => (isset($listgrid['clustering']) ? $listgrid['clustering'] : '1')
-                )); ?>
-            </div>
+    <div class="lsd-form-row">
+        <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+            'title' => __('Clustering', 'listdom'),
+            'for' => 'lsd_display_options_skin_listgrid_clustering',
+        )); ?></div>
+        <div class="lsd-col-6">
+            <?php echo LSD_Form::switcher(array(
+                'id' => 'lsd_display_options_skin_listgrid_clustering',
+                'toggle' => '#lsd_display_options_skin_listgrid_clustering_options',
+                'name' => 'lsd[display][listgrid][clustering]',
+                'value' => (isset($listgrid['clustering']) ? $listgrid['clustering'] : '1')
+            )); ?>
         </div>
+    </div>
+    <div class="lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
         <div id="lsd_display_options_skin_listgrid_clustering_options" <?php echo ((!isset($listgrid['clustering']) or (isset($listgrid['clustering']) and $listgrid['clustering'])) ? '' : 'style="display: none;"'); ?>>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(

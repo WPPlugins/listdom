@@ -17,6 +17,9 @@ class LSD_Skins extends LSD_Base
     protected $atts = array();
     protected $skin_options = array();
     protected $filter_options = array();
+    protected $search_options = array();
+    protected $sm_shortcode = array();
+    protected $sm_position = array();
     protected $mapcontrols = array();
     protected $sorts = array();
     protected $sortbar = false;
@@ -95,6 +98,11 @@ class LSD_Skins extends LSD_Base
         // Skin Options
         $this->skin_options = (isset($this->atts['lsd_display']) and isset($this->atts['lsd_display'][$this->skin])) ? $this->atts['lsd_display'][$this->skin] : array();
 
+        // Search Options
+        $this->search_options = isset($this->atts['lsd_search']) ? $this->atts['lsd_search'] : array();
+        $this->sm_shortcode = (isset($this->search_options['shortcode']) and trim($this->search_options['shortcode'])) ? $this->search_options['shortcode'] : NULL;
+        $this->sm_position = (isset($this->search_options['position']) and trim($this->search_options['position'])) ? $this->search_options['position'] : 'top';
+
         // Filter Options
         $this->filter_options = isset($this->atts['lsd_filter']) ? $this->atts['lsd_filter'] : array();
 
@@ -139,8 +147,12 @@ class LSD_Skins extends LSD_Base
 
     public function query()
     {
+        // Post Type
         $this->args['post_type'] = LSD_Base::PTYPE_LISTING;
         $this->args['ignore_sticky_posts'] = true;
+
+        // Status
+        $this->args['post_status'] = array('publish');
 
         // Keyword
         $this->args['s'] = $this->query_keyword();
@@ -506,6 +518,12 @@ class LSD_Skins extends LSD_Base
             'slider'=>__('Slider', 'listdom'),
             'cover'=>__('Cover View', 'listdom'),
         );
+    }
+
+    public function get_search_module()
+    {
+        global $post;
+        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.(($post and isset($post->ID)) ? $post->ID : '').'" shortcode="'.$this->id.'"]');
     }
 
     public function get_sortbar()

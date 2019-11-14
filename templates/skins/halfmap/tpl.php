@@ -26,6 +26,14 @@ jQuery(document).ready(function()
 ?>
 <div class="lsd-halfmap-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m lsd-map-position-<?php echo esc_attr($this->map_position); ?>" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>" data-view="<?php echo esc_attr($this->default_view); ?>">
 
+    <?php if($this->sm_shortcode and $this->sm_position == 'top'): ?>
+    <div class="lsd-row">
+        <div class="lsd-col-12">
+            <?php echo $this->get_search_module(); ?>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <div class="lsd-row">
 
         <div class="lsd-halfmap-view-map-section-wrapper lsd-col-6">
@@ -45,6 +53,8 @@ jQuery(document).ready(function()
         </div>
 
         <div class="lsd-halfmap-view-list-section-wrapper lsd-col-6">
+
+            <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo $this->get_search_module(); ?>
 
             <?php echo $this->get_sortbar(); ?>
 

@@ -47,7 +47,7 @@ jQuery(document).ready(function()
         args: "'.http_build_query(array('args'=>$args), '', '&').'",
         richmarker: "",
         infobox: "",
-        clustering: "",
+        clustering: '.((isset($args['clustering']) and $args['clustering']) ? 'true' : 'false').',
         clustering_images: "'.$assets->lsd_asset_url(((isset($args['clustering_images']) and trim($args['clustering_images'])) ? $args['clustering_images'] : 'img/cluster1/m')).'",
         styles: "",
         mapcontrols: "",

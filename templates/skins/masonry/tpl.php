@@ -24,7 +24,11 @@ jQuery(document).ready(function()
 ?>
 <div class="lsd-masonry-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>">
 
+    <?php if($this->sm_shortcode and $this->sm_position == 'top') echo $this->get_search_module(); ?>
+
     <?php if(trim($this->filter_by)) echo $this->filters(); ?>
+
+    <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo $this->get_search_module(); ?>
 
     <div class="lsd-masonry-view-listings-wrapper">
         <div class="lsd-listing-wrapper lsd-row">

@@ -3,6 +3,9 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-singlemap-view-wrapper <?php echo esc_attr($this->html_class); ?>">
+
+    <?php if($this->sm_shortcode) echo $this->get_search_module(); ?>
+
     <?php echo lsd_map($this->listings, array
     (
         'provider'=>$this->map_provider,

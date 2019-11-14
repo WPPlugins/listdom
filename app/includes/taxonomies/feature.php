@@ -58,7 +58,7 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
             'has_archive'=>true,
             'show_in_rest'=>false,
             'publicly_queryable'=>true,
-            'rewrite'=>array('slug'=>LSD_Options::feature_slug())
+            'rewrite'=>array('slug'=>LSD_Options::feature_slug()),
         );
 
         register_taxonomy(

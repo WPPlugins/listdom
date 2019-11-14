@@ -33,6 +33,16 @@ class LSD_File extends LSD_Base
     {
         return file_put_contents($path, $content);
     }
+
+    public static function append($path, $content)
+    {
+        return file_put_contents($path, $content, FILE_APPEND);
+    }
+
+    public static function delete($path)
+    {
+        unlink($path);
+    }
 }
 
 endif;

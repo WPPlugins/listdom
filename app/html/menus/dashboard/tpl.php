@@ -3,7 +3,7 @@
 defined('ABSPATH') or die();
 ?>
 <div class="wrap about-wrap lsd-wrap">
-    <h1><?php _e('Listdom', 'listdom'); ?></h1>
+    <h1><?php echo sprintf(__('Listdom %s', 'listdom'), '<span>v'.LSD_VERSION.'</span>'); ?></h1>
 
     <?php if($this->isLite() and $this->isPastFromInstallationTime(604800)): // 7 days ?>
     <p>

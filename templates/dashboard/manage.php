@@ -1,0 +1,73 @@
+<?php
+// no direct access
+defined('ABSPATH') or die();
+
+// Add JS codes to footer
+$assets = new LSD_Assets();
+$assets->footer('<script type="text/javascript">
+jQuery(document).ready(function()
+{
+    jQuery("#lsd_dashboard").listdomDashboard(
+    {
+        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
+        page: '.json_encode($this->page).',
+        nonce: "'.wp_create_nonce('lsd_dashboard').'"
+    });
+});
+</script>');
+?>
+<div class="lsd-dashboard" id="lsd_dashboard">
+
+    <?php if(current_user_can('edit_posts') or $this->guest_status): ?>
+    <div class="lsd-row lsd-dashboard-manage-listings">
+        <div class="lsd-col-12">
+            <a href="<?php echo $this->get_form_link(); ?>" class="lsd-add-listing lsd-color-m-bg <?php echo $this->get_text_class(); ?>">
+				<i class="fa fa-plus fa-lg"></i>
+			</a>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <div class="lsd-row lsd-dashboard-listings-list">
+        <div class="lsd-col-12">
+
+            <?php if(count($this->listings)): ?>
+            <ul>
+                <?php foreach($this->listings as $listing): $status = get_post_status_object(get_post_status($listing->ID)); ?>
+                <li id="lsd_dashboard_listing_<?php echo $listing->ID; ?>">
+                    <div class="lsd-row">
+                        <div class="lsd-col-6">
+							
+							<span class="lsd-dashboard-status" title="<?php echo $status->label; ?>">
+								<?php if($listing->post_status == 'publish'): ?>
+									<i class="fa fa-check-circle-o"></i>
+								<?php else: ?>
+									<i class="fa fa-file-text-o"></i>
+								<?php endif; ?>
+							</span>
+							
+                            <?php if(current_user_can('edit_posts')): ?>
+                            <a class="lsd-dashboard-edit-link" href="<?php echo $this->get_form_link($listing->ID); ?>"><?php echo get_the_title($listing->ID); ?></a>
+                            <?php else: echo get_the_title($listing->ID); ?>
+                            <?php endif; ?>
+
+                        </div>
+                        <div class="lsd-col-6 lsd-dashboard-listing-actions">
+                            <a class="lsd-dashboard-view" href="<?php echo get_post_permalink($listing->ID); ?>" target="_blank" title="<?php esc_attr_e('View', 'listdom'); ?>">
+								<i class="fa fa-eye"></i>
+							</a>
+
+                            <?php if(current_user_can('delete_posts')): ?>
+								<span class="lsd-dashboard-delete" data-id="<?php echo $listing->ID; ?>" data-confirm="0" title="<?php esc_attr_e('Delete', 'listdom'); ?>"><i class="fa fa-trash"></i></span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+            <?php else: echo $this->alert(sprintf(__("No listing found! %s your first listing now.", 'listdom'), '<a href="'.$this->get_form_link().'">'.__('Add', 'listdom').'</a>'), 'info'); ?>
+            <?php endif; ?>
+
+        </div>
+    </div>
+</div>

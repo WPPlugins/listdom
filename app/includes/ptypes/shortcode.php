@@ -92,6 +92,7 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
     public function register_meta_boxes()
     {
         add_meta_box('lsd_metabox_shortcode', __('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_search', __('Search', 'listdom'), array($this, 'metabox_search'), $this->PT, 'side', 'default');
         add_meta_box('lsd_metabox_default_sort', __('Default Sort', 'listdom'), array($this, 'metabox_default_sort'), $this->PT, 'side', 'default');
         add_meta_box('lsd_metabox_sort_options', __('Sort Options', 'listdom'), array($this, 'metabox_sort_options'), $this->PT, 'side', 'default');
         add_meta_box('lsd_metabox_map_controls', __('Map Controls', 'listdom'), array($this, 'metabox_map_controls'), $this->PT, 'side', 'default');
@@ -103,6 +104,12 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
     {
         // Generate output
         include $this->include_html_file('metaboxes/shortcode/shortcode.php', array('return_path'=>true));
+    }
+
+    public function metabox_search($post)
+    {
+        // Generate output
+        include $this->include_html_file('metaboxes/shortcode/search.php', array('return_path'=>true));
     }
 
     public function metabox_map_controls($post)
@@ -155,6 +162,10 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         // Display Options
         $display = isset($lsd['display']) ? $lsd['display'] : array();
         update_post_meta($post_id, 'lsd_display', $display);
+
+        // Search Options
+        $search = isset($lsd['search']) ? $lsd['search'] : array();
+        update_post_meta($post_id, 'lsd_search', $search);
 
         // Skin
         update_post_meta($post_id, 'lsd_skin', (isset($display['skin']) ? $display['skin'] : ''));

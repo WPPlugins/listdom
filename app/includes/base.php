@@ -242,12 +242,12 @@ class LSD_Base
                     foreach($value as $term)
                     {
                         if(is_numeric($term)) $values[] = sanitize_text_field($term);
-                        else $values[] = LSD_Taxonomies::id($parameter, sanitize_text_field($term));
+                        else $values[] = LSD_Taxonomies::id(sanitize_text_field($term), $parameter);
                     }
                 }
 
                 // Force to Integer
-                if(!is_array($value) and trim($value) != '' and !is_numeric($value)) $value = LSD_Taxonomies::id($parameter, $value);
+                if(!is_array($value) and trim($value) != '' and !is_numeric($value)) $value = LSD_Taxonomies::id($value, $parameter);
 
                 $sf[$parameter] = (is_array($value) and count($values)) ? $values : sanitize_text_field($value);
             }
@@ -328,6 +328,56 @@ class LSD_Base
         if(!$installation_time) return false;
 
         return ($installation_time + $seconds) < time();
+    }
+
+    public function current_url()
+    {
+        // get $_SERVER
+        $server = $_SERVER;
+
+        // Check protocol
+        $page_url = 'http';
+        if(isset($server['HTTPS']) and $server['HTTPS'] == 'on') $page_url .= 's';
+
+        // Get domain
+        $site_domain = (isset($server['HTTP_HOST']) and trim($server['HTTP_HOST']) != '') ? $server['HTTP_HOST'] : $server['SERVER_NAME'];
+
+        $page_url .= '://';
+        $page_url .= $site_domain.$server['REQUEST_URI'];
+
+        // Return full URL
+        return $page_url;
+    }
+
+    public function remove_qs_var($key, $url = '')
+    {
+        if(trim($url) == '') $url = $this->current_url();
+
+        $url = preg_replace('/(.*)(\?|&)'.$key.'=[^&]+?(&)(.*)/i', '$1$2$4', $url .'&');
+        $url = substr($url, 0, -1);
+
+        return $url;
+    }
+
+    public function add_qs_var($key, $value, $url = '')
+    {
+        if(trim($url) == '') $url = $this->current_url();
+
+        $url = preg_replace('/(.*)(\?|&)'.$key.'=[^&]+?(&)(.*)/i', '$1$2$4', $url.'&');
+        $url = substr($url, 0, -1);
+
+        if(strpos($url, '?') === false)
+            return $url.'?'.$key.'='.$value;
+        else
+            return $url.'&'.$key.'='.$value;
+    }
+
+    public function add_qs_vars($vars, $url = '')
+    {
+        if(trim($url) == '') $url = $this->current_url();
+
+        foreach($vars as $key=>$value) $url = $this->add_qs_var($key, $value, $url);
+        return $url;
     }
 
     public function render_price($price, $currency)
@@ -1226,6 +1276,15 @@ class LSD_Base
         echo json_encode($response, JSON_NUMERIC_CHECK);
         exit;
 	}
+
+    public static function log($message, $append = true)
+    {
+        $path = LSD_LOG_DIR.'debug.log';
+        if(LSD_File::exists($path) and !$append) LSD_File::delete($path);
+
+        if($append) LSD_File::append($path, $message);
+        else LSD_File::write($path, $message);
+    }
 }
 
 endif;

@@ -215,7 +215,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
-        // Save the data
+        // Save the Data
         $entity = new LSD_Entity_Listing($post_id);
         $entity->save($lsd);
     }

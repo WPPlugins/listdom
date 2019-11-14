@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.2.4
-Stable tag: 1.1.1
+Tested up to: 5.3
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,7 @@ Here you can have a look on some of listdom features!
 **Key Features**
 
 *   Different skins inclusing list, grid, masonry, single map, halfmap, carousel, slider and many more!
+*   Listing Frontend Submission [PRO]
 *   Listing Owner Module
 *   Contact Owner
 *   Social Share Module
@@ -118,7 +119,7 @@ Here you can have a look on some of listdom features!
 
 *   Powerful and Complete REST API
 *   Mobile Application!
-*   Listing Frontend Submission
+*   Advanced Notification System
 *   Claim Listing
 *   Rate and Reviews
 *   Import / Export
@@ -172,6 +173,16 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.2.0 =
+* [PRO] Added dashboard shortcode to add and manage listings from frontend.
+* [PRO] Added clustering feature for leaflet map.
+* Added search functionality to the shortcode builder for different skins.
+* Fixed some issues on search builder.
+* Fixed an issue in availability form.
+* Fixed an issue in warning of Google Maps API Key.
+* Fixed an issue in saving the attributes.
+* Fixed a query issue on skins.
 
 = 1.1.1 =
 * Added multiple dropdown search methods.

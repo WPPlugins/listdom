@@ -176,6 +176,38 @@ $settings = LSD_Options::settings();
             </div>
         </div>
         <div class="lsd-settings-form-group">
+            <h3><?php _e('Frontend Submission', 'listdom'); ?></h3>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => __('Page', 'listdom'),
+                    'for' => 'lsd_settings_submission_page',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::pages(array(
+                        'id' => 'lsd_settings_submission_page',
+                        'value' => (isset($settings['submission_page']) ? $settings['submission_page'] : NULL),
+                        'name' => 'lsd[submission_page]',
+                        'show_empty' => true,
+                    )); ?>
+                    <p class="description"><?php echo sprintf(__("Put %s shortcode into the page.", 'listdom'), '<code>[listdom-dashboard]</code>'); ?></p>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => __('Guest', 'listdom'),
+                    'for' => 'lsd_settings_submission_guest',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::switcher(array(
+                        'id' => 'lsd_settings_submission_guest',
+                        'value' => (isset($settings['submission_guest']) ? $settings['submission_guest'] : 0),
+                        'name' => 'lsd[submission_guest]',
+                    )); ?>
+                    <p class="description"><?php _e("Enable listing submission for guest users!", 'listdom'); ?></p>
+                </div>
+            </div>
+        </div>
+        <div class="lsd-settings-form-group">
             <h3><?php _e('Display Options', 'listdom'); ?></h3>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(

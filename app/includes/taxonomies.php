@@ -199,10 +199,44 @@ class LSD_Taxonomies extends LSD_Base
         ));
     }
 
-    public static function id($taxonomy, $term)
+    public static function id($term, $taxonomy)
     {
-        $term = get_term_by('name', $term, $taxonomy);
-        return $term ? (int) $term->term_id : 0;
+        if(is_array($term))
+        {
+            $ids = array();
+            foreach($term as $t)
+            {
+                $term = get_term_by('name', $t, $taxonomy);
+                if($term and isset($term->term_id)) $ids[] = (int) $term->term_id;
+            }
+
+            return $ids;
+        }
+        else
+        {
+            $term = get_term_by('name', $term, $taxonomy);
+            return $term ? (int) $term->term_id : 0;
+        }
+    }
+
+    public static function name($term, $taxonomy)
+    {
+        if(is_array($term))
+        {
+            $names = array();
+            foreach($term as $t)
+            {
+                $term = get_term_by('term_id', $t, $taxonomy);
+                if($term and isset($term->name)) $names[] = $term->name;
+            }
+
+            return $names;
+        }
+        else
+        {
+            $term = get_term_by('term_id', $term, $taxonomy);
+            return $term ? $term->name : NULL;
+        }
     }
 }
 

@@ -16,19 +16,42 @@ $remark = get_post_meta($post->ID, 'lsd_remark', true);
 
 $gallery = get_post_meta($post->ID, 'lsd_gallery', true);
 if(!is_array($gallery)) $gallery = array();
+
+// Approval
+$guest_email = get_post_meta($post->ID, 'lsd_guest_email', true);
+$guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
 ?>
 <div class="lsd-metabox">
 
-    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-mb-0">
+    <?php if(current_user_can('edit_others_posts') and in_array($post->post_status, array('pending')) and trim($guest_email)): ?>
+    <div class="lsd-approval lsd-mt-4 lsd-mb-4">
         <div class="lsd-form-row">
             <div class="lsd-col-2"></div>
-            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php _e('Price Options', 'listdom'); ?></h3></div>
+            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php _e('Submitter Request', 'listdom'); ?></h3></div>
+        </div>
+        <div class="lsd-alert lsd-info">
+            <div class="lsd-form-row">
+                <div class="lsd-col-2 lsd-text-right"><?php _e('Email', 'listdom'); ?></div>
+                <div class="lsd-col-8"><?php echo $guest_email; ?></div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2 lsd-text-right"><?php _e('Message', 'listdom'); ?></div>
+                <div class="lsd-col-8"><?php echo nl2br($guest_message); ?></div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-mb-0">
+        <div class="lsd-form-row">
+            <div class="lsd-col-3"></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Price Options', 'listdom'); ?></h3></div>
         </div>
         <div class="lsd-form-row">
-            <div class="lsd-col-2 lsd-text-right">
+            <div class="lsd-col-3 lsd-text-right">
                 <label for="lsd_currency"><?php _e('Currency', 'listdom'); ?></label>
             </div>
-            <div class="lsd-col-8">
+            <div class="lsd-col-9">
                 <select name="lsd[currency]" id="lsd_currency">
                     <?php foreach(LSD_Base::get_currencies() as $symbol=>$currency): ?>
                     <option value="<?php echo esc_attr($currency); ?>" <?php echo ($price_currency == $currency ? 'selected="selected"' : ''); ?>><?php echo $symbol; ?></option>
@@ -37,44 +60,44 @@ if(!is_array($gallery)) $gallery = array();
             </div>
         </div>
         <div class="lsd-form-row">
-            <div class="lsd-col-2 lsd-text-right">
+            <div class="lsd-col-3 lsd-text-right">
                 <label for="lsd_price"><?php _e('Price', 'listdom'); ?></label>
             </div>
-            <div class="lsd-col-8">
+            <div class="lsd-col-9">
                 <input type="text" name="lsd[price]" id="lsd_price" placeholder="<?php esc_attr_e('Price', 'listdom'); ?>" value="<?php echo esc_attr($price); ?>" />
             </div>
         </div>
         <div class="lsd-form-row">
-            <div class="lsd-col-2 lsd-text-right">
+            <div class="lsd-col-3 lsd-text-right">
                 <label for="lsd_price_max"><?php _e('Price (Max)', 'listdom'); ?></label>
             </div>
-            <div class="lsd-col-8">
+            <div class="lsd-col-9">
                 <input type="text" name="lsd[price_max]" id="lsd_price_max" placeholder="<?php esc_attr_e('Price (Max)', 'listdom'); ?>" value="<?php echo esc_attr($price_max); ?>" />
             </div>
         </div>
         <div class="lsd-form-row">
-            <div class="lsd-col-2 lsd-text-right">
+            <div class="lsd-col-3 lsd-text-right">
                 <label for="lsd_price_after"><?php _e('Price Description', 'listdom'); ?></label>
             </div>
-            <div class="lsd-col-8">
+            <div class="lsd-col-9">
                 <input type="text" name="lsd[price_after]" id="lsd_price_after" placeholder="<?php esc_attr_e('Per night, Per cup, ...', 'listdom'); ?>" value="<?php echo esc_attr($price_after); ?>" />
             </div>
         </div>
     </div>
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
-            <div class="lsd-col-2"></div>
-            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php _e('Work Hours', 'listdom'); ?></h3></div>
+            <div class="lsd-col-3"></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Work Hours', 'listdom'); ?></h3></div>
         </div>
         <?php foreach(LSD_Main::get_weekdays() as $weekday): $daycode = $weekday['code']; ?>
         <div class="lsd-form-row" id="lsd-ava-<?php echo esc_attr($daycode); ?>">
-            <div class="lsd-col-2 lsd-text-right">
+            <div class="lsd-col-3 lsd-text-right">
                 <label for="lsd_ava<?php echo esc_attr($daycode); ?>"><?php _e($weekday['day'], 'listdom'); ?></label>
             </div>
-            <div class="lsd-col-4 lsd-ava-hours">
+            <div class="lsd-col-7 lsd-ava-hours">
                 <input type="text" name="lsd[ava][<?php echo esc_attr($daycode); ?>][hours]" id="lsd_ava<?php echo esc_attr($daycode); ?>" placeholder="<?php esc_attr_e('9 - 18, 9 AM to 9 PM', 'listdom'); ?>" value="<?php echo ((isset($ava[$daycode]) and isset($ava[$daycode]['hours'])) ? esc_attr($ava[$daycode]['hours']) : ''); ?>" />
             </div>
-            <div class="lsd-col-1">
+            <div class="lsd-col-2">
                 <label>
                     <input type="hidden" name="lsd[ava][<?php echo esc_attr($daycode); ?>][off]" value="0">
                     <input type="checkbox" name="lsd[ava][<?php echo esc_attr($daycode); ?>][off]" value="1" class="lsd-ava-off" data-daycode="<?php echo esc_attr($daycode); ?>" <?php echo ((isset($ava[$daycode]) and isset($ava[$daycode]['off']) and $ava[$daycode]['off']) ? 'checked="checked"' : ''); ?>>
@@ -86,61 +109,71 @@ if(!is_array($gallery)) $gallery = array();
     </div>
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
-            <div class="lsd-col-2"></div>
-            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php _e('Contact Details', 'listdom'); ?></h3></div>
+            <div class="lsd-col-3"></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Contact Details', 'listdom'); ?></h3></div>
         </div>
         <div class="lsd-form-row">
-            <div class="lsd-col-2 lsd-text-right">
+            <div class="lsd-col-3 lsd-text-right">
                 <label for="lsd_email"><?php _e('Email', 'listdom'); ?></label>
             </div>
-            <div class="lsd-col-8">
+            <div class="lsd-col-9">
                 <input type="email" name="lsd[email]" id="lsd_email" placeholder="<?php esc_attr_e('Email', 'listdom'); ?>" value="<?php echo esc_attr($email); ?>" />
             </div>
         </div>
         <div class="lsd-form-row">
-            <div class="lsd-col-2 lsd-text-right">
+            <div class="lsd-col-3 lsd-text-right">
                 <label for="lsd_phone"><?php _e('Phone', 'listdom'); ?></label>
             </div>
-            <div class="lsd-col-8">
+            <div class="lsd-col-9">
                 <input type="tel" name="lsd[phone]" id="lsd_phone" placeholder="<?php esc_attr_e('Phone', 'listdom'); ?>" value="<?php echo esc_attr($phone); ?>" />
             </div>
         </div>
     </div>
     <div class="lsd-form-row">
-        <div class="lsd-col-2 lsd-text-right">
+        <div class="lsd-col-3 lsd-text-right">
             <label for="lsd_link"><?php _e('Listing Link', 'listdom'); ?></label>
         </div>
-        <div class="lsd-col-8">
-            <input type="url" name="lsd[link]" id="lsd_link" placeholder="<?php esc_attr_e('http://anothersite.com/listing-page/', 'listdom'); ?>" value="<?php echo esc_attr($link); ?>" />
-            <p class="description"><?php _e("If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!", 'listdom'); ?></p>
+        <div class="lsd-col-9">
+            <input type="url" name="lsd[link]" id="lsd_link" placeholder="<?php esc_attr_e('http://anothersite.com/listing-page/', 'listdom'); ?>" value="<?php echo esc_attr($link); ?>" />    
         </div>
+		<div class="lsd-col-3">
+		</div>
+		<div class="lsd-col-9">
+			<p class="description"><?php _e("If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!", 'listdom'); ?></p>
+		</div>
     </div>
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
-            <div class="lsd-col-2"></div>
-            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php _e('Remark', 'listdom'); ?></h3></div>
+            <div class="lsd-col-3"></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Remark', 'listdom'); ?></h3></div>
         </div>
-        <div class="lsd-form-row">
-            <div class="lsd-col-2 lsd-text-right">
+        <div class="lsd-form-row lsd-remark-row">
+            <div class="lsd-col-3 lsd-text-right">
                 <label for="lsd_remark"><?php _e('Owner Message', 'listdom'); ?></label>
             </div>
-            <div class="lsd-col-8">
+            <div class="lsd-col-9">
                 <textarea name="lsd[remark]" id="lsd_remark" rows="8" placeholder="<?php esc_attr_e('Owner message to the visitors ...', 'listdom'); ?>"><?php echo esc_html($remark); ?></textarea>
                 <p class="description"><?php _e("It will show to the visitors in a different style so you can use it as remark or an ad remark!", 'listdom'); ?></p>
             </div>
         </div>
     </div>
+
+    <?php if(current_user_can('upload_files')): ?>
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-gallery-container">
         <div class="lsd-form-row">
-            <div class="lsd-col-2"></div>
-            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php _e('Gallery', 'listdom'); ?></h3></div>
+            <div class="lsd-col-3"></div>
+            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php _e('Gallery', 'listdom'); ?></h3></div>
+			<div class="lsd-col-7 lsd-gallery-buttons">
+				<button class="button lsd-select-gallery-button lsd-color-m-bg <?php echo $this->get_text_class() ?>" data-for="#lsd_listing_gallery" data-name="lsd[gallery][]" type="button"><?php _e('Add Images', 'listdom'); ?></button>
+                <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo $this->get_text_class() ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php _e('Remove All Images', 'listdom'); ?></button>
+			</div>
         </div>
         <div class="lsd-form-row">
-            <div class="lsd-col-2 lsd-text-right">
-                <button class="button lsd-select-gallery-button" data-for="#lsd_listing_gallery" data-name="lsd[gallery][]"><?php _e('Add Images', 'listdom'); ?></button>
-                <button class="button lsd-remove-gallery-button <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" ><?php _e('Remove All Images', 'listdom'); ?></button>
+			
+            <div class="lsd-col-3">
+                
             </div>
-            <div class="lsd-col-8">
+            <div class="lsd-col-9">
                 <ul id="lsd_listing_gallery" class="lsd-listing-gallery lsd-sortable">
                     <?php foreach($gallery as $id): $image = wp_get_attachment_image_src($id, array(160, 160)); if(!$image) continue; ?>
                     <li data-id="<?php echo $id; ?>">
@@ -153,5 +186,6 @@ if(!is_array($gallery)) $gallery = array();
             </div>
         </div>
     </div>
+    <?php endif; ?>
 
 </div>
