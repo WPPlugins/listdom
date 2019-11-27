@@ -77,7 +77,10 @@ class LSD_PTypes_Listing extends LSD_PTypes
             'show_in_menu'=>true,
             'show_in_rest'=>false,
             'supports'=>$supports,
-            'rewrite'=>array('slug'=>LSD_Options::slug()),
+            'rewrite'=>array(
+                'slug'=>LSD_Options::slug(),
+                'ep_mask'=>LSD_Base::EP_LISTING
+            ),
             'menu_icon'=>'dashicons-media-text',
             'menu_position'=>27,
         );
@@ -135,6 +138,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
             'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
             'show_count'=>false,
             'hide_empty'=>false,
+            'hierarchical'=>1,
         ));
 
         $taxonomy = LSD_Base::TAX_LOCATION;
@@ -217,7 +221,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         // Save the Data
         $entity = new LSD_Entity_Listing($post_id);
-        $entity->save($lsd);
+        $entity->save($lsd, true);
     }
 
     public function filter_link($url, $post)

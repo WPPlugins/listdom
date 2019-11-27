@@ -5,7 +5,7 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
 Tested up to: 5.3
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,13 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.2.1 =
+* [PRO] Added hierarchical support for category taxonomy.
+* Added an dashboard notification system to manage the system emails.
+* Added HTML marker to leaflet.
+* Improved leaflet clustering for polygon, rectangle and polylines.
+* Fixed an issue in leaflet clustering.
 
 = 1.2.0 =
 * [PRO] Added dashboard shortcode to add and manage listings from frontend.

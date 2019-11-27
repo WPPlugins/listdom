@@ -57,7 +57,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             'public'=>true,
             'show_ui'=>true,
             'show_in_rest'=>false,
-            'hierarchical'=>false,
+            'hierarchical'=>($this->isPro() ? true : false),
             'has_archive'=>true,
             'rewrite'=>array('slug'=>LSD_Options::category_slug()),
             'meta_box_cb'=>false,
@@ -89,7 +89,10 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             'taxonomy' => LSD_Base::TAX_CATEGORY,
             'show_option_none' => '-----',
             'selected' => $category,
-            'class' => 'widefat'
+            'class' => 'widefat',
+            'hierarchical'=>1,
+            'orderby' => 'name',
+            'order' => 'ASC',
         ));
     }
 

@@ -41,6 +41,8 @@ class LSD_Search_Helper extends LSD_Base
             $results = get_terms(array(
                 'taxonomy' => $key,
                 'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : NULL),
+                'orderby' => 'name',
+                'order' => 'ASC',
             ));
 
             $terms = array();
@@ -103,6 +105,54 @@ class LSD_Search_Helper extends LSD_Base
         }
 
         return array($field_column, $button_column);
+    }
+
+    public function hierarchical_dropdown($filter, $args = array())
+    {
+        $key = isset($filter['key']) ? $filter['key'] : '';
+        $title = isset($filter['title']) ? $filter['title'] : '';
+        $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
+
+        $id = isset($args['id']) ? $args['id'] : NULL;
+        $name = isset($args['name']) ? $args['name'] : 'sf-'.$key;
+        $current = isset($args['current']) ? $args['current'] : NULL;
+
+        $output = '<select class="'.$key.'" name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'">';
+        $output .= '<option value="">'.__($placeholder, 'listdom').'</option>';
+        $output .= $this->hierarchical_dropdown_options($filter, 0, $current, 0);
+        $output .= '</select>';
+
+        return $output;
+    }
+
+    public function hierarchical_dropdown_options($filter, $parent = 0, $current = NULL, $level = 0)
+    {
+        $key = isset($filter['key']) ? $filter['key'] : NULL;
+
+        $terms = get_terms(array(
+            'taxonomy' => $key,
+            'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : NULL),
+            'parent' => $parent,
+            'orderby' => 'name',
+            'order' => 'ASC',
+        ));
+
+        $prefix = '';
+        for($i = 0; $i < $level; $i++) $prefix .= '-';
+
+        $output = '';
+        foreach($terms as $term)
+        {
+            $output .= '<option value="'.$term->term_id.'" '.($current == $term->term_id ? 'selected="selected"' : '').'>'.$prefix.(trim($prefix) ? ' ' : '').$term->name.'</option>';
+
+            $children = get_term_children($term->term_id, $key);
+            if(is_array($children) and count($children))
+            {
+                $output .= $this->hierarchical_dropdown_options($filter, $term->term_id, $current, $level+1);
+            }
+        }
+
+        return $output;
     }
 }
 

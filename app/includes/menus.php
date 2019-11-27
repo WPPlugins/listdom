@@ -42,6 +42,7 @@ class LSD_Menus extends LSD_Base
         add_menu_page(__('Listdom', 'listdom'), __('Listdom', 'listdom'), 'manage_options', 'listdom', array($this->dashboard, 'output'), 'dashicons-location', 26);
         add_submenu_page('listdom', __('Shortcodes', 'listdom'), __('Shortcodes', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE);
         add_submenu_page('listdom', __('Search Builder', 'listdom'), __('Search Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH);
+        add_submenu_page('listdom', __('Notifications', 'listdom'), __('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION);
         add_submenu_page('listdom', __('Settings', 'listdom'), __('Settings', 'listdom'), 'manage_options', 'listdom-settings', array($this->settings, 'output'));
 
         add_submenu_page('listdom', __('Documentation', 'listdom'), __('Documentation', 'listdom'), 'manage_options', 'https://totalery.com/listdom/documentation/', NULL);
@@ -54,7 +55,7 @@ class LSD_Menus extends LSD_Base
         $post_type = $current_screen->post_type;
 
         // Don't do anything if the post type is not Listdom shortcode and Listdom search
-        if($post_type != LSD_Base::PTYPE_SHORTCODE and $post_type != LSD_Base::PTYPE_SEARCH) return $parent_file;
+        if(!in_array($post_type, array(LSD_Base::PTYPE_SHORTCODE, LSD_Base::PTYPE_SEARCH, LSD_Base::PTYPE_NOTIFICATION))) return $parent_file;
 
         return 'listdom';
     }
@@ -65,7 +66,7 @@ class LSD_Menus extends LSD_Base
         $post_type = $current_screen->post_type;
 
         // Don't do anything if the post type is not Listdom shortcode and Listdom search
-        if($post_type != LSD_Base::PTYPE_SHORTCODE and $post_type != LSD_Base::PTYPE_SEARCH) return $submenu_file;
+        if(!in_array($post_type, array(LSD_Base::PTYPE_SHORTCODE, LSD_Base::PTYPE_SEARCH, LSD_Base::PTYPE_NOTIFICATION))) return $submenu_file;
 
         return 'edit.php?post_type='.$post_type;
     }

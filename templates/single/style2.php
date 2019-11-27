@@ -90,13 +90,15 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 			<div class="lsd-single-page-section-map-top">
 				<?php if($locations) echo $locations; ?>
 				<?php if($address) echo $address; ?>
-			
+				<?php if($map): ?>
 				<h2 class="lsd-single-page-section-title"><?php _e('Map View', 'listdom') ?></h2>
+				<?php endif; ?>
 			</div>
-			
+			<?php if($map): ?>
 			<div class="lsd-listing-googlemap">
 				<?php echo $map; ?>
 			</div>
+			<?php endif; ?>
 		</div>
 		
 		<?php if($share): ?>

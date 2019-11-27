@@ -43,10 +43,10 @@ class LSD_Element_Categories extends LSD_Element
         $category = $entity->get_data_category();
         if(!$category) return '';
 
-        $style = '';
-        if($this->show_color) $style = $this->styles($category->term_id);
-
-        return '<a href="'.get_term_link($category->term_id).'" '.$style.'>'.$category->name.'</a>';
+        // Generate output
+        ob_start();
+        include lsd_template('elements/categories.php');
+        return ob_get_clean();
     }
 
     public function styles($category_id)

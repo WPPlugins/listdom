@@ -21,81 +21,73 @@ class LSD_Notifications extends LSD_Base
 
     public function init()
     {
-        // Contact Form
-        add_action('wp_ajax_lsd_owner_contact', array($this, 'pre_contact'));
-        add_action('wp_ajax_nopriv_lsd_owner_contact', array($this, 'pre_contact'));
+        // Notification Post Type
+        $PType = new LSD_PTypes_Notification();
+        $PType->init();
 
-        // Contact Email
-        add_action('lsd_contact_owner', array($this, 'contact'));
+        // Dispatcher
+        $Dispatcher = new LSD_Notifications_Dispatcher();
+        $Dispatcher->init();
+
+        // Send Emails
+        $EmailPrepare = new LSD_Notifications_Email_Prepare();
+        $EmailPrepare->init();
 	}
 
-    public function pre_contact()
+    public static function get_notification_hooks()
     {
-        $name = isset($_POST['lsd_name']) ? sanitize_text_field($_POST['lsd_name']) : '';
-        $email = isset($_POST['lsd_email']) ? sanitize_text_field($_POST['lsd_email']) : '';
-        $phone = isset($_POST['lsd_phone']) ? sanitize_text_field($_POST['lsd_phone']) : '';
-        $message = isset($_POST['lsd_message']) ? sanitize_text_field($_POST['lsd_message']) : '';
-        $post_id = isset($_POST['lsd_post_id']) ? sanitize_text_field($_POST['lsd_post_id']) : '';
+        $hooks = array(
+            'lsd_contact_owner' => __('Contact Owner', 'listdom'),
+            'lsd_new_listing' => __('New Listing', 'listdom'),
+        );
 
-        // Post ID is not set
-        if(!trim($post_id)) $this->response(array('success'=>0, 'message'=>__("Invalid request!", 'listdom')));
+        return apply_filters('lsd_notification_hooks', $hooks);
+    }
 
-        // Check if security nonce is set
-        if(!isset($_POST['_wpnonce'])) $this->response(array('success'=>0, 'message'=>__("Security nonce is required.", 'listdom')));
+    public static function placeholders()
+    {
+        $placeholders = array(
+            'lsd_contact_owner' => array(
+                'name' => __('Name field of contact form', 'listdom'),
+                'email' => __('Email field of contact form', 'listdom'),
+                'phone' => __('Phone field of contact form', 'listdom'),
+                'message' => __('Sent message', 'listdom'),
+                'listing_link' => __('Link to the listing', 'listdom'),
+            ),
+            'lsd_new_listing' => array(
+                'listing_status' => __('Status of new listing', 'listdom'),
+                'listing_date' => __('Listing creation date', 'listdom'),
+                'listing_title' => __('Title to the listing', 'listdom'),
+                'owner_name' => __('Name of listing owner', 'listdom'),
+                'owner_email' => __('Email or listing owner', 'listdom'),
+                'listing_link' => __('Link to the listing', 'listdom'),
+                'admin_link' => __('Link to the listing manage page in WordPress backend', 'listdom'),
+            ),
+            'general' => array(
+                'site_name' => __('Subject of the website', 'listdom'),
+                'site_url' => __('Home URL of the website', 'listdom'),
+                'site_description' => __('Description of the website', 'listdom'),
+                'site_link' => __('Link to the website. Subject of website will use as link title', 'listdom'),
+                'admin_email' => __('Email of website Admin', 'listdom'),
+            ),
+        );
 
-        // Verify that the nonce is valid
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_contact_'.$post_id)) $this->response(array('success'=>0, 'message'=>__("Security nonce is invalid.", 'listdom')));
+        return apply_filters('lsd_notification_placeholders', $placeholders);
+    }
 
-        $g_recaptcha_response = isset($_POST['g-recaptcha-response']) ? sanitize_text_field($_POST['g-recaptcha-response']) : NULL;
-        if(!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(array('success'=>0, 'message'=>__("Google recaptcha is invalid.", 'listdom')));
-
-        do_action('lsd_contact_owner', array(
-            'name' => $name,
-            'email' => $email,
-            'phone' => $phone,
-            'message' => $message,
-            'post_id' => $post_id,
+    public function get($hook)
+    {
+        return get_posts(array(
+            'post_type' => LSD_Base::PTYPE_NOTIFICATION,
+            'posts_per_page' => '-1',
+            'post_status' => 'publish',
+            'meta_query' => array(
+                array(
+                    'key' => 'lsd_hook',
+                    'value' => $hook,
+                ),
+            )
         ));
-
-        $this->response(array('success'=>1, 'message'=>__("Your message sent successfully.", 'listdom')));
-    }
-
-	public function contact($args)
-    {
-        $post_id = isset($args['post_id']) ? $args['post_id'] : NULL;
-        $owner_id = get_post_field('post_author', $post_id);
-
-        $to = get_the_author_meta('email', $owner_id);
-        $subject = __('New Contact Message', 'listdom');
-
-        $template = "Hi,<br><br>Following contact received from [listing].<br><br>Name: [name]<br>Email: [email]<br>Phone: [phone]<br>Message: [message]<br><br>Regards";
-
-        $name = isset($args['name']) ? $args['name'] : '';
-        $email = isset($args['email']) ? $args['email'] : '';
-        $phone = isset($args['phone']) ? $args['phone'] : '';
-        $message = isset($args['message']) ? $args['message'] : '';
-
-        $content = str_replace('[listing]', '<a href="'.get_permalink($post_id).'">'.get_the_title($post_id).'</a>', $template);
-        $content = str_replace('[name]', $name, $content);
-        $content = str_replace('[email]', $email, $content);
-        $content = str_replace('[phone]', $phone, $content);
-        $content = str_replace('[message]', $message, $content);
-
-        // Set Email Type to HTML
-        add_filter('wp_mail_content_type', array($this, 'html_email_type'));
-
-        // Send the mail
-        $mail = wp_mail($to, html_entity_decode(stripslashes($subject), ENT_HTML5), wpautop(stripslashes($content)));
-
-        // Remove the HTML Email filter
-        remove_filter('wp_mail_content_type', array($this, 'html_email_type'));
-
-        return $mail;
-    }
-
-    public function html_email_type($content_type)
-    {
-        return 'text/html';
     }
 }
 

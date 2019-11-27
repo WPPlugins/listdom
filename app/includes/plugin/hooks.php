@@ -166,7 +166,7 @@ class LSD_Plugin_Hooks
             INDEX `latitude` (`latitude`,`longitude`)
         ) $charset_collate;";
 
-        require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+        require_once ABSPATH.'wp-admin/includes/upgrade.php';
         dbDelta($sql);
 
         update_option('lsd_db_version', LSD_Base::DB_VERSION);
@@ -249,6 +249,7 @@ class LSD_Plugin_Hooks
             delete_option('lsd_installation_time');
             delete_option('lsd_purchase_code');
             delete_option('lsd_activation_id');
+            delete_option('lsd_version');
         }
     }
 }

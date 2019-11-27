@@ -27,7 +27,7 @@ class LSD_Entity_Listing extends LSD_Entity
         parent::__construct();
 	}
 
-	public function save(Array $data = array())
+	public function save(Array $data = array(), $trigger_actions = true)
     {
         $category = isset($data['listing_category']) ? sanitize_text_field($data['listing_category']) : NULL;
         $term = $category ? get_term_by('term_id', $category, LSD_Base::TAX_CATEGORY) : NULL;
@@ -114,6 +114,9 @@ class LSD_Entity_Listing extends LSD_Entity
             update_post_meta($this->post->ID, 'lsd_guest_email', (isset($data['guest_email']) ? sanitize_text_field($data['guest_email']) : ''));
             update_post_meta($this->post->ID, 'lsd_guest_message', (isset($data['guest_message']) ? sanitize_text_field($data['guest_message']) : ''));
         }
+
+        // New Listing Action
+        if($trigger_actions and !$data_id) do_action('lsd_new_listing', $this->post->ID);
     }
 
     public function get_title()

@@ -3,6 +3,25 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v1.2.1 <span>November 27th, 2019</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php _e('[PRO] Added hierarchical support for category taxonomy.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION)); ?>"><?php _e('Added an dashboard notification system to manage the system emails.', 'listdom'); ?></a></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('Added HTML marker to leaflet.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-updated"><?php _e('Improved leaflet clustering for polygon, rectangle and polylines.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed an issue in leaflet clustering.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>v1.2.0 <span>November 5th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>

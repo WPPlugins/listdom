@@ -214,22 +214,15 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $featured_image = isset($lsd['featured_image']) ? sanitize_text_field($lsd['featured_image']) : '';
         set_post_thumbnail($id, $featured_image);
 
+        // Publish Listing
+        if($status == 'publish' and get_post_status($id) != 'published') wp_publish_post($id);
+
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
         // Save the Data
         $entity = new LSD_Entity_Listing($id);
-        $entity->save($lsd);
-
-        // Publish Listing
-        if($status == 'publish' and get_post_status($id) != 'published')
-        {
-            wp_publish_post($id);
-        }
-
-        // Do Action
-        if($method == 'updated') do_action('lsd_dashboard_listing_updated', $id);
-        else do_action('lsd_dashboard_listing_added', $id);
+        $entity->save($lsd, true);
 
         $message = '';
         if($status == 'pending') $message = __('The listing submitted. It will publish as soon as possible.', 'listdom');

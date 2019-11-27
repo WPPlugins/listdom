@@ -67,6 +67,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // It's not singular page of listing
         if(!is_singular($this->PT)) return $content;
 
+        // Is it an endpoint?
+        if($ep = LSD_Endpoints::is()) return LSD_Endpoints::output($ep);
+
         // Single Page Pattern
         $this->pattern = LSD_Options::details_page_pattern();
 

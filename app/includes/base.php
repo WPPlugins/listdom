@@ -15,12 +15,14 @@ class LSD_Base
     const PTYPE_LISTING = 'listdom-listing';
     const PTYPE_SHORTCODE = 'listdom-shortcode';
     const PTYPE_SEARCH = 'listdom-search';
+    const PTYPE_NOTIFICATION = 'listdom-notification';
     const TAX_LOCATION = 'listdom-location';
     const TAX_CATEGORY = 'listdom-category';
     const TAX_TAG = 'listdom-tag';
     const TAX_FEATURE = 'listdom-feature';
     const TAX_ATTRIBUTE = 'listdom-attribute';
     const TAX_LABEL = 'listdom-label';
+    const EP_LISTING = 701;
     const DB_VERSION = 1;
 
     /**
@@ -232,6 +234,10 @@ class LSD_Base
                 }
                 else $sf['attributes'][$parameter] = is_array($value) ? $value : sanitize_text_field($value);
             }
+            elseif(in_array($parameter, array('s', 'shortcode')))
+            {
+                $sf[$parameter] = sanitize_text_field($value);
+            }
             else
             {
                 if(in_array($parameter, array('label', 'location', 'tag', 'category', 'feature'))) $parameter = 'listdom-'.$parameter;
@@ -274,7 +280,8 @@ class LSD_Base
         return array(
             LSD_Base::PTYPE_LISTING,
             LSD_Base::PTYPE_SHORTCODE,
-            LSD_Base::PTYPE_SEARCH
+            LSD_Base::PTYPE_SEARCH,
+            LSD_Base::PTYPE_NOTIFICATION
         );
     }
 

@@ -215,13 +215,11 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         if($method == 'dropdown')
         {
-            $output .= '<select class="'.$key.'" name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'">';
-            $output .= '<option value="">'.__($placeholder, 'listdom').'</option>';
-
-            $terms = $this->helper->get_terms($filter);
-            foreach($terms as $key=>$term) $output .= '<option value="'.$key.'" '.($current == $key ? 'selected="selected"' : '').'>'.$term.'</option>';
-
-            $output .= '</select>';
+            $output .= $this->helper->hierarchical_dropdown($filter, array(
+                'id' => $id,
+                'name' => $name,
+                'current' => $current,
+            ));
         }
         elseif($method == 'dropdown-multiple')
         {

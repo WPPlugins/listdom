@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '1.2.0';
+	public $version = '1.2.1';
     
     /**
 	 * The single instance of the class.
@@ -174,6 +174,10 @@ final class Listdom
         $Addons = new LSD_Addons();
         $Addons->init();
 
+        // Listdom Endpoints
+        $Endpoints = new LSD_Endpoints();
+        $Endpoints->init();
+
         // Listdom Compatibility
         $Compatibility = new LSD_Compatibility();
         $Compatibility->init();
@@ -201,6 +205,10 @@ final class Listdom
         // Dashboard
         $Dashboard = new LSD_Dashboard();
         $Dashboard->init();
+
+        // Upgrade
+        $Upgrade = new LSD_Upgrade();
+        $Upgrade->init();
 
         // Initialize Pro Features
         if($main->isPro())
