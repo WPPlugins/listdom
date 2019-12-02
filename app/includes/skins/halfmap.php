@@ -12,10 +12,10 @@ if(!class_exists('LSD_Skins_Halfmap')):
  */
 class LSD_Skins_Halfmap extends LSD_Skins
 {
-    protected $skin = 'halfmap';
-    protected $default_style = 'style1';
-    protected $map_position;
-    protected $map_height;
+    public $skin = 'halfmap';
+    public $default_style = 'style1';
+    public $map_position;
+    public $map_height;
 
     /**
      * Constructor method

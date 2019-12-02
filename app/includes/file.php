@@ -43,6 +43,16 @@ class LSD_File extends LSD_Base
     {
         unlink($path);
     }
+
+    public static function download($url)
+    {
+        $request = wp_remote_get($url);
+        $type = wp_remote_retrieve_header($request, 'content-type');
+
+        if(!$type) return false;
+
+        return wp_remote_retrieve_body($request);
+    }
 }
 
 endif;

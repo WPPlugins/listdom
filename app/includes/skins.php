@@ -12,38 +12,38 @@ if(!class_exists('LSD_Skins')):
  */
 class LSD_Skins extends LSD_Base
 {
-    protected $args = array();
-    protected $listings = array();
-    protected $atts = array();
-    protected $skin_options = array();
-    protected $filter_options = array();
-    protected $search_options = array();
-    protected $sm_shortcode = array();
-    protected $sm_position = array();
-    protected $mapcontrols = array();
-    protected $sorts = array();
-    protected $sortbar = false;
-    protected $orderby = 'post_date';
-    protected $order = 'DESC';
-    protected $skin = 'list';
-    protected $settings = array();
-    protected $id;
-    protected $next_page = 1;
-    protected $page = 1;
-    protected $limit = 300;
-    protected $found_listings;
-    protected $style;
-    protected $default_style;
-    protected $load_more = false;
-    protected $display_labels = false;
-    protected $display_share_buttons = false;
-    protected $columns = 1;
-    protected $default_view = 'grid';
-    protected $html_class = '';
-    protected $widget = false;
-    protected $post_id;
-    protected $mapsearch = false;
-    protected $map_provider = 'leaflet';
+    public $args = array();
+    public $listings = array();
+    public $atts = array();
+    public $skin_options = array();
+    public $filter_options = array();
+    public $search_options = array();
+    public $sm_shortcode = array();
+    public $sm_position = array();
+    public $mapcontrols = array();
+    public $sorts = array();
+    public $sortbar = false;
+    public $orderby = 'post_date';
+    public $order = 'DESC';
+    public $skin = 'list';
+    public $settings = array();
+    public $id;
+    public $next_page = 1;
+    public $page = 1;
+    public $limit = 300;
+    public $found_listings;
+    public $style;
+    public $default_style;
+    public $load_more = false;
+    public $display_labels = false;
+    public $display_share_buttons = false;
+    public $columns = 1;
+    public $default_view = 'grid';
+    public $html_class = '';
+    public $widget = false;
+    public $post_id;
+    public $mapsearch = false;
+    public $map_provider = 'leaflet';
 
     /**
 	 * Constructor method
@@ -139,6 +139,9 @@ class LSD_Skins extends LSD_Base
             // Disable Draw feature
             if(isset($this->mapcontrols['draw'])) $this->mapcontrols['draw'] = '0';
         }
+
+        // Set to Payload Options
+        LSD_Payload::set('shortcode', $this);
     }
 
     public function after_start()
@@ -417,7 +420,7 @@ class LSD_Skins extends LSD_Base
         $args['order'] = isset($search['order']) ? sanitize_text_field($search['order']) : $this->order;
 
         // Limit
-        $args['posts_per_page'] = $limitType == 'map' ? sanitize_text_field($this->skin_options['maplimit']) : sanitize_text_field($this->skin_options['limit']);
+        $args['posts_per_page'] = ($limitType == 'map' and isset($this->skin_options['maplimit'])) ? sanitize_text_field($this->skin_options['maplimit']) : sanitize_text_field($this->skin_options['limit']);
 
         // Page
         $args['paged'] = isset($search['page']) ? sanitize_text_field($search['page']) : 1;
@@ -491,6 +494,9 @@ class LSD_Skins extends LSD_Base
     public function listings_html()
     {
         $path = lsd_template('skins/'.$this->skin.'/render.php');
+
+        // File not Found!
+        if(!LSD_File::exists($path)) return '';
 
         ob_start();
         include $path;

@@ -12,7 +12,7 @@ if(!class_exists('LSD_Skins_Singlemap')):
  */
 class LSD_Skins_Singlemap extends LSD_Skins
 {
-    protected $skin = 'singlemap';
+    public $skin = 'singlemap';
 
     /**
 	 * Constructor method

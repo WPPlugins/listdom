@@ -3,6 +3,19 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v1.3.0 <span>December 2nd, 2019</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Advanced Markers', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('[PRO] Added advanced import and export system.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed an issue in map search feature.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>v1.2.1 <span>November 27th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>

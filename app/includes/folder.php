@@ -45,6 +45,19 @@ class LSD_Folder extends LSD_Base
     {
         return is_dir($path);
     }
+
+    public static function create($path)
+    {
+        // Directory Exists Already
+        if(LSD_Folder::exists($path)) return true;
+
+        // Check Parent Directory
+        $parent = substr($path, 0, strrpos($path, '/', -2) + 1);
+        $return = LSD_Folder::create($parent);
+
+        // Create Directory
+        return ($return && is_writable($parent)) ? mkdir($path, 0755) : false;
+    }
 }
 
 endif;

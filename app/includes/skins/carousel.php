@@ -12,8 +12,8 @@ if(!class_exists('LSD_Skins_Carousel')):
  */
 class LSD_Skins_Carousel extends LSD_Skins
 {
-    protected $skin = 'carousel';
-    protected $default_style = 'style1';
+    public $skin = 'carousel';
+    public $default_style = 'style1';
 
     /**
      * Constructor method

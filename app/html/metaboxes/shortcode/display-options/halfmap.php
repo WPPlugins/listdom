@@ -163,6 +163,12 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
         <p class="description"><?php _e("Maps height in pixels. Don't insert any unit like px, etc.", 'listdom'); ?></p>
     </div>
 </div>
+
+<?php
+    // Action for Third Party Plugins
+    do_action('lsd_shortcode_map_options', 'halfmap', $options);
+?>
+
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
         'title' => __('Listings Per Row', 'listdom'),
@@ -172,7 +178,7 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_halfmap_columns',
             'name' => 'lsd[display][halfmap][columns]',
-            'options' => array('2'=>2, '3'=>3),
+            'options' => array('2'=>2, '3'=>3, '4'=>4),
             'value' => (isset($halfmap['columns']) ? $halfmap['columns'] : '2')
         )); ?>
         <p class="description"><?php _e("It used for grid view.", 'listdom'); ?></p>

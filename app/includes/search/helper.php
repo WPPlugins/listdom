@@ -40,7 +40,7 @@ class LSD_Search_Helper extends LSD_Base
         {
             $results = get_terms(array(
                 'taxonomy' => $key,
-                'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : NULL),
+                'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : 0),
                 'orderby' => 'name',
                 'order' => 'ASC',
             ));

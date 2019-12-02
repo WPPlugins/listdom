@@ -28,6 +28,10 @@ $options = get_post_meta($post->ID, 'lsd_display', true);
         <?php foreach($skins->get_skins() as $skin=>$label): ?>
         <div class="lsd-skin-display-options" id="lsd_skin_display_options_<?php echo $skin; ?>">
             <?php $this->include_html_file('metaboxes/shortcode/display-options/'.$skin.'.php', array('parameters'=>array('options'=>$options))); ?>
+            <?php
+                // Action for Third Party Plugins
+                do_action('lsd_shortcode_display_options', $skin, $options);
+            ?>
         </div>
         <?php endforeach; ?>
     </div>

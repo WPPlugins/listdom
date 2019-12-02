@@ -5,7 +5,7 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
 Tested up to: 5.3
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,11 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.3.0 =
+* [ADDON] Released Advanced Markers addon!
+* [PRO] Added advanced import and export system.
+* Fixed an issue in map search feature.
 
 = 1.2.1 =
 * [PRO] Added hierarchical support for category taxonomy.

@@ -35,7 +35,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_carousel_columns',
             'name' => 'lsd[display][carousel][columns]',
-            'options' => array('1'=>1, '2'=>2, '3'=>3, '4'=>4),
+            'options' => array('1'=>1, '2'=>2, '3'=>3, '4'=>4, '6'=>6),
             'value' => (isset($carousel['columns']) ? $carousel['columns'] : '3')
         )); ?>
     </div>

@@ -27,6 +27,7 @@ class LSD_Menus_Settings extends LSD_Menus
         add_action('wp_ajax_lsd_save_socials', array($this, 'save_socials'));
         add_action('wp_ajax_lsd_save_styles', array($this, 'save_styles'));
         add_action('wp_ajax_lsd_save_details_page', array($this, 'save_details_page'));
+        add_action('wp_ajax_lsd_save_addons', array($this, 'save_addons'));
     }
     
     public function output()
@@ -167,6 +168,29 @@ class LSD_Menus_Settings extends LSD_Menus
 
         // Save final options
         update_option('lsd_details_page', $final);
+
+        // Print the response
+        $this->response(array('success'=>1));
+    }
+
+    public function save_addons()
+    {
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+
+        // Check if nonce is not set
+        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+
+        // Verify that the nonce is valid.
+        if(!wp_verify_nonce($wpnonce, 'lsd_addons_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+
+        // Get Listdom options
+        $lsd = isset($_POST['addons']) ? $_POST['addons'] : array();
+
+        // Sanitization
+        array_walk_recursive($lsd, 'sanitize_text_field');
+
+        // Save options
+        update_option('lsd_addons', $lsd);
 
         // Print the response
         $this->response(array('success'=>1));

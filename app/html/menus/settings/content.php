@@ -29,6 +29,11 @@ switch($this->tab)
         $this->include_html_file('menus/settings/tabs/social-networks.php');
         break;
 
+    case 'addons':
+
+        $this->include_html_file('menus/settings/tabs/addons.php');
+        break;
+
     default:
 
         $this->include_html_file('menus/settings/tabs/general.php');

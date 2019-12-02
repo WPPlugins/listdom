@@ -151,6 +151,11 @@ $list = isset($options['list']) ? $options['list'] : array();
             <p class="description"><?php _e("It's for Map. If you increase the limit to more than 300, then the page may loads pretty slow. We suggest you to use filter options to filter only the listings that you want to show.", 'listdom'); ?></p>
         </div>
     </div>
+
+    <?php
+        // Action for Third Party Plugins
+        do_action('lsd_shortcode_map_options', 'list', $options);
+    ?>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(

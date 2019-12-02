@@ -12,8 +12,8 @@ if(!class_exists('LSD_Skins_Slider')):
  */
 class LSD_Skins_Slider extends LSD_Skins
 {
-    protected $skin = 'slider';
-    protected $default_style = 'style1';
+    public $skin = 'slider';
+    public $default_style = 'style1';
 
     /**
      * Constructor method

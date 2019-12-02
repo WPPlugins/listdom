@@ -151,6 +151,11 @@ $grid = isset($options['grid']) ? $options['grid'] : array();
             <p class="description"><?php _e("It's for Map. If you increase the limit to more than 300, then the page may loads pretty slow. We suggest you to use filter options to filter only the listings that you want to show.", 'listdom'); ?></p>
         </div>
     </div>
+
+    <?php
+        // Action for Third Party Plugins
+        do_action('lsd_shortcode_map_options', 'grid', $options);
+    ?>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
@@ -161,7 +166,7 @@ $grid = isset($options['grid']) ? $options['grid'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_grid_columns',
             'name' => 'lsd[display][grid][columns]',
-            'options' => array('2'=>2, '3'=>3, '4'=>4),
+            'options' => array('2'=>2, '3'=>3, '4'=>4, '6'=>6),
             'value' => (isset($grid['columns']) ? $grid['columns'] : '3')
         )); ?>
     </div>

@@ -41,7 +41,7 @@ class LSD_Entity_Listing extends LSD_Entity
             wp_set_object_terms($this->post->ID, $term->term_id, LSD_Base::TAX_CATEGORY, false);
         }
         // A valid category is required!
-        else
+        elseif($trigger_actions)
         {
             LSD_Flash::add(__("A valid Listing Category is required.", 'listdom'), 'error');
         }
@@ -205,10 +205,10 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_price()
+    public function get_price($minimized = false)
     {
         $element = new LSD_Element_Price();
-        return $element->get($this->post->ID);
+        return $element->get($this->post->ID, $minimized);
     }
 
     public function get_availability($oneday = false, $day = NULL)
@@ -257,9 +257,12 @@ class LSD_Entity_Listing extends LSD_Entity
         $icon = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_icon', true) : '';
         $bgcolor = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_color', true) : '';
 
-        return '<div class="lsd-marker-container" style="background-color: '.$bgcolor.'">
+        $marker = '<div class="lsd-marker-container" style="background-color: '.$bgcolor.'">
             <i class="'.$icon.' fa-fw"></i>
         </div>';
+
+        // Apply Filters
+        return apply_filters('lsd_marker', $marker, $this);
     }
 
     public function get_infowindow()
@@ -267,7 +270,10 @@ class LSD_Entity_Listing extends LSD_Entity
         $element = new LSD_Element_Infowindow();
         $element->set_listing($this);
 
-        return $element->get($this->post->ID);
+        $infowindow = $element->get($this->post->ID);
+
+        // Apply Filters
+        return apply_filters('lsd_infowindow', $infowindow, $this);
     }
 
     public function get_data_category()

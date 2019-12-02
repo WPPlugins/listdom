@@ -12,8 +12,8 @@ if(!class_exists('LSD_Skins_Grid')):
  */
 class LSD_Skins_Grid extends LSD_Skins
 {
-    protected $skin = 'grid';
-    protected $default_style = 'style1';
+    public $skin = 'grid';
+    public $default_style = 'style1';
 
     /**
      * Constructor method

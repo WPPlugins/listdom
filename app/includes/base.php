@@ -69,6 +69,14 @@ class LSD_Base
     {
         return LSD_ABSPATH;
     }
+
+    public function get_upload_path()
+    {
+        // Create
+        LSD_Folder::create(LSD_UP_DIR);
+
+        return LSD_UP_DIR;
+    }
     
     public function lsd_url()
     {
@@ -88,6 +96,16 @@ class LSD_Base
     public function get_post_meta($post_id)
     {
         $raw_data = get_post_meta($post_id, '', true);
+
+        $data = array();
+        foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : NULL;
+
+        return $data;
+    }
+
+    public function get_term_meta($term_id)
+    {
+        $raw_data = get_term_meta($term_id, '', true);
 
         $data = array();
         foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : NULL;
@@ -387,7 +405,17 @@ class LSD_Base
         return $url;
     }
 
-    public function render_price($price, $currency)
+    public static function minimize($number)
+    {
+        if($number < 1000) return round($number);
+        elseif($number >= 1000 and $number < 100000) return round($number/1000, 1).'K';
+        elseif($number >= 100000 and $number < 1000000) return round($number/1000).'K';
+        elseif($number >= 1000000) return round($number/1000000, 2).'M';
+
+        return round($number);
+    }
+
+    public function render_price($price, $currency, $minimized = false)
     {
         // return Free if price is 0
         if($price == '0') return __('Free', 'mec');
@@ -402,7 +430,13 @@ class LSD_Base
         // Disable decimals if not needed
         if(strpos($price, '.') === false) $decimal_separator = false;
 
-        $rendered = number_format($price, ($decimal_separator === false ? 0 : 2), ($decimal_separator === false ? '' : $decimal_separator), $thousand_separator);
+        // Minimize
+        if($minimized) $rendered = $this->minimize($price);
+        else
+        {
+            $rendered = number_format($price, ($decimal_separator === false ? 0 : 2), ($decimal_separator === false ? '' : $decimal_separator), $thousand_separator);
+        }
+
         $sign = $this->get_currency_sign($currency);
 
         if($currency_sign_position == 'after') $rendered = $rendered.$sign;

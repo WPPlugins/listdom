@@ -107,6 +107,10 @@ $singlemap = isset($options['singlemap']) ? $options['singlemap'] : array();
         <?php endif; ?>
     </div>
 </div>
+<?php
+    // Action for Third Party Plugins
+    do_action('lsd_shortcode_map_options', 'singlemap', $options);
+?>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
         'title' => __('Limit', 'listdom'),

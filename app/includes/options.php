@@ -62,6 +62,16 @@ class LSD_Options extends LSD_Base
         return trim($pattern) ? $pattern : $default;
     }
 
+    public static function addons($addon = NULL)
+    {
+        $addons = self::parse_args(
+            get_option('lsd_addons', array()),
+            self::defaults('addons')
+        );
+
+        return ($addon ? (isset($addons[$addon]) ? $addons[$addon] : array()) : $addons);
+    }
+
     public static function defaults($option = 'settings')
     {
         switch($option)
@@ -191,6 +201,11 @@ class LSD_Options extends LSD_Base
                     )
                 );
 
+                break;
+
+            case 'addons':
+
+                return array();
                 break;
 
             default:

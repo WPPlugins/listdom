@@ -12,8 +12,8 @@ if(!class_exists('LSD_Skins_List')):
  */
 class LSD_Skins_List extends LSD_Skins
 {
-    protected $skin = 'list';
-    protected $default_style = 'style1';
+    public $skin = 'list';
+    public $default_style = 'style1';
 
     /**
      * Constructor method

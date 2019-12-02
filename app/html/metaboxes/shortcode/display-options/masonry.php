@@ -54,7 +54,7 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_masonry_columns',
             'name' => 'lsd[display][masonry][columns]',
-            'options' => array('2'=>2, '3'=>3, '4'=>4),
+            'options' => array('2'=>2, '3'=>3, '4'=>4, '6'=>6),
             'value' => (isset($masonry['columns']) ? $masonry['columns'] : '3')
         )); ?>
     </div>

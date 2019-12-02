@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '1.2.1';
+	public $version = '1.3.0';
     
     /**
 	 * The single instance of the class.
@@ -110,6 +110,12 @@ final class Listdom
 
 		// Listdom Logs Directory
         if(!defined('LSD_LOG_DIR')) define('LSD_LOG_DIR', $upload_dir['basedir'] . '/lsd-logs/');
+
+        // Listdom Upload Directory
+        if(!defined('LSD_UP_DIR'))
+        {
+            define('LSD_UP_DIR', $upload_dir['basedir'] . '/listdom/');
+        }
 
         // Listdom Map Providers
         if(!defined('LSD_MP_GOOGLE')) define('LSD_MP_GOOGLE', 'googlemap');

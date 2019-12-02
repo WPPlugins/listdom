@@ -26,7 +26,7 @@ class LSD_Element_Price extends LSD_Element
         $this->label = __('Price', 'listdom');
 	}
 
-	public function get($post_id = NULL)
+	public function get($post_id = NULL, $minimized = false)
     {
         if(is_null($post_id))
         {

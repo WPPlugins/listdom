@@ -14,6 +14,8 @@ class LSD_Menus extends LSD_Base
 {
     protected $dashboard;
     protected $settings;
+    protected $ix;
+    public $tab;
 
     /**
 	 * Constructor method
@@ -27,6 +29,7 @@ class LSD_Menus extends LSD_Base
         // Initialize menus
         $this->dashboard = new LSD_Menus_Dashboard();
         $this->settings = new LSD_Menus_Settings();
+        $this->ix = new LSD_Menus_IX();
 
         // Register Listdom Menus
         add_action('admin_menu', array($this, 'register_menus'), 1);
@@ -44,6 +47,7 @@ class LSD_Menus extends LSD_Base
         add_submenu_page('listdom', __('Search Builder', 'listdom'), __('Search Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH);
         add_submenu_page('listdom', __('Notifications', 'listdom'), __('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION);
         add_submenu_page('listdom', __('Settings', 'listdom'), __('Settings', 'listdom'), 'manage_options', 'listdom-settings', array($this->settings, 'output'));
+        add_submenu_page('listdom', __('Import / Export', 'listdom'), __('Import / Export', 'listdom'), 'manage_options', 'listdom-ix', array($this->ix, 'output'));
 
         add_submenu_page('listdom', __('Documentation', 'listdom'), __('Documentation', 'listdom'), 'manage_options', 'https://totalery.com/listdom/documentation/', NULL);
         add_submenu_page('listdom', __('Support', 'listdom'), __('Support', 'listdom'), 'manage_options', 'https://totalery.com/support/', NULL);

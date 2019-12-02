@@ -298,6 +298,7 @@ class LSD_Assets extends LSD_Base
             // It's one of Listdom pages or the pages that Listdom should work fine
             if(trim($base) and in_array($base, array(
                 'listdom_page_listdom-settings',
+                'listdom_page_listdom-ix',
                 'toplevel_page_listdom',
                 'widgets',
             ))) return true;

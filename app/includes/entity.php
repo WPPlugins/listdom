@@ -12,7 +12,7 @@ if(!class_exists('LSD_Entity')):
  */
 class LSD_Entity extends LSD_Base
 {
-    protected $settings;
+    public $settings;
 
     /**
 	 * Constructor method

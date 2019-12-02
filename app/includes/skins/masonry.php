@@ -12,9 +12,9 @@ if(!class_exists('LSD_Skins_Masonry')):
  */
 class LSD_Skins_Masonry extends LSD_Skins
 {
-    protected $skin = 'masonry';
-    protected $default_style = 'style1';
-    protected $filter_by = LSD_Base::TAX_CATEGORY;
+    public $skin = 'masonry';
+    public $default_style = 'style1';
+    public $filter_by = LSD_Base::TAX_CATEGORY;
 
     /**
      * Constructor method

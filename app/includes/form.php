@@ -41,7 +41,7 @@ class LSD_Form extends LSD_Base
     public static function input($args = array(), $type = 'text')
     {
         if(!count($args)) return false;
-        return '<input type="'.esc_attr($type).'" name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" value="'.(isset($args['value']) ? esc_attr($args['value']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'">';
+        return '<input type="'.esc_attr($type).'" name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" value="'.(isset($args['value']) ? esc_attr($args['value']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'">';
     }
 
     public static function select($args = array())
@@ -292,6 +292,12 @@ class LSD_Form extends LSD_Base
         return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'lsd-search').'">
             '.$options.'                       
         </select>';
+    }
+
+    public static function file($args = array())
+    {
+        if(!count($args)) return false;
+        return LSD_Form::input($args, 'file');
     }
 
     public static function submit($args = array())
