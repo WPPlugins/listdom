@@ -239,6 +239,20 @@ class LSD_Options extends LSD_Base
                     'tag_archive' => '',
                     'feature_archive' => '',
                     'label_archive' => '',
+                    'submission_module' => array(
+                        'address' => 1,
+                        'price' => 1,
+                        'availability' => 1,
+                        'contact' => 1,
+                        'remark' => 1,
+                        'gallery' => 1,
+                        'attributes' => 1,
+                        'locations' => 1,
+                        'tags' => 1,
+                        'features' => 1,
+                        'labels' => 1,
+                        'image' => 1,
+                    ),
                 );
         }
     }

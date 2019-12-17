@@ -30,7 +30,7 @@ $content = get_post_meta($post->ID, 'lsd_content', true);
             )); ?>
         </div>
     </div>
-    <div class="lsd-notification-top-guide lsd-mt-4 lsd-mb-4">
+    <div class="lsd-notification-guide lsd-mt-4 lsd-mb-4">
         <div class="lsd-alert lsd-info">
             <ul>
                 <li><?php _e("Notification title will be used as email subject.", 'listdom'); ?></li>

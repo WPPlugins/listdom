@@ -4,7 +4,7 @@ defined('ABSPATH') or die();
 ?>
 <div class="lsd-ix-wrap">
 
-    <h3><?php _e('Export Listings', 'listdom'); ?></h3>
+    <h3><?php _e('Export', 'listdom'); ?></h3>
     <div class="lsd-form-row">
         <div class="lsd-col-12">
             <ul>
@@ -13,15 +13,15 @@ defined('ABSPATH') or die();
         </div>
     </div>
 
-    <h3><?php _e('Import Listings', 'listdom'); ?></h3>
+    <h3><?php _e('Import', 'listdom'); ?></h3>
     <form id="lsd_ix_listdom_import_form" class="lsd-mt-4" enctype="multipart/form-data">
         <div class="lsd-form-row">
-            <div class="lsd-col-3">
+            <div class="lsd-col-4">
                 <?php echo LSD_Form::file(array(
                     'id' => 'lsd_ix_listdom_import_file_input',
                 )); ?>
             </div>
-            <div class="lsd-col-2 lsd-text-left">
+            <div class="lsd-col-1 lsd-text-left">
                 <?php echo LSD_Form::hidden(array(
                     'id' => 'lsd_ix_listdom_import_file',
                     'name' => 'ix[file]',
@@ -32,7 +32,9 @@ defined('ABSPATH') or die();
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-12">
-                <p id="lsd_ix_listdom_import_message"></p>
+                <p id="lsd_ix_listdom_import_message">
+                </p>
+                <?php echo $this->alert(__("You should upload only JSON file exported from Listdom!", 'listdom'), 'info'); ?>
             </div>
         </div>
     </form>
@@ -47,11 +49,14 @@ jQuery('#lsd_ix_listdom_import_file_input').on('change', function()
     fd.append('_wpnonce', '<?php echo wp_create_nonce('lsd_ix_listdom_upload'); ?>');
     fd.append('file', jQuery(this).prop('files')[0]);
 
-    // Alert
     var $alert = jQuery("#lsd_ix_listdom_import_message");
+    var $submit = jQuery("#lsd_ix_listdom_import_submit");
 
     // Remove Alert
     $alert.html('');
+
+    // Disable Button
+    $submit.attr('disabled', 'disabled');
 
     jQuery.ajax(
     {
@@ -67,7 +72,7 @@ jQuery('#lsd_ix_listdom_import_file_input').on('change', function()
         if(response.success === 1)
         {
             jQuery("#lsd_ix_listdom_import_file").val(response.data.file);
-            jQuery("#lsd_ix_listdom_import_submit").removeAttr('disabled');
+            $submit.removeAttr('disabled');
 
             // Show Alert
             $alert.html(listdom_alertify(response.message, 'lsd-success'));

@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Listdom\n"
-"POT-Creation-Date: 2019-08-25 13:24-0400\n"
-"PO-Revision-Date: 2019-08-25 13:24-0400\n"
+"POT-Creation-Date: 2019-12-15 12:54-0500\n"
+"PO-Revision-Date: 2019-12-15 12:54-0500\n"
 "Last-Translator: Howard <howard@realtyna.com>\n"
 "Language-Team: Totalery <info@totalery.com>\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.2.3\n"
+"X-Generator: Poedit 2.2.4\n"
 "X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e;_x;_ex;esc_attr__;"
 "esc_attr_e;esc_attr_x;_n;_nx\n"
 "X-Poedit-Basepath: ../..\n"
@@ -24,7 +24,7 @@ msgstr ""
 msgid "Cheating huh?"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs.php:6
+#: app/html/menus/dashboard/tabs.php:6 app/includes/shortcodes/dashboard.php:60
 msgid "Dashboard"
 msgstr ""
 
@@ -36,128 +36,288 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/activation.php:9
+#: app/html/menus/dashboard/tabs/activation.php:11
 #: app/includes/activation.php:36
 msgid "Activation"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/activation.php:12
+#: app/html/menus/dashboard/tabs/activation.php:14
 msgid "Purchase Code"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/activation.php:21
+#: app/html/menus/dashboard/tabs/activation.php:23
 msgid "Purchase code is required for auto update and customer service!"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/activation.php:26
-#: app/html/menus/dashboard/tabs/activation.php:50
-#: app/html/menus/dashboard/tabs/activation.php:55
+#: app/html/menus/dashboard/tabs/activation.php:28
+#: app/html/menus/dashboard/tabs/activation.php:79
+#: app/html/menus/dashboard/tabs/activation.php:84
 msgid "Activate"
 msgstr ""
 
+#: app/html/menus/dashboard/tabs/activation.php:39
+#, php-format
+msgid "Purchase Code: %s"
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/activation.php:40
+msgid ""
+"This installation is activated so you will receive automatic updates on your "
+"website!"
+msgstr ""
+
 #: app/html/menus/dashboard/tabs/changelog.php:9
+#, php-format
+msgid "[ADDON] Released %s addon!"
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:9
+msgid "Advanced Markers"
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:12
+msgid "[PRO] Added advanced import and export system."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:15
+msgid "Fixed an issue in map search feature."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:22
+msgid "[PRO] Added hierarchical support for category taxonomy."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:25
+msgid "Added an dashboard notification system to manage the system emails."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:28
+msgid "Added HTML marker to leaflet."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:31
+msgid "Improved leaflet clustering for polygon, rectangle and polylines."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:34
+msgid "Fixed an issue in leaflet clustering."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:41
+msgid ""
+"[PRO] Added dashboard shortcode to add and manage listings from frontend."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:44
+msgid "[PRO] Added clustering feature for leaflet map."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:47
+msgid ""
+"Added search functionality to the shortcode builder for different skins."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:50
+msgid "Fixed some issues on search builder."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:53
+msgid "Fixed an issue in availability form."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:56
+msgid "Fixed an issue in warning of Google Maps API Key."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:59
+msgid "Fixed an issue in saving the attributes."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:62
+msgid "Fixed a query issue on skins."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:69
+msgid "Added multiple dropdown search methods."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:72
+msgid "Improved dummy data importer to import a default search form too."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:75
+msgid "Fixed some issues on settings page."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:82
+msgid "Added Advanced Search Builder"
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:84
+msgid ""
+"Ability to create different search forms with different rows, styles and "
+"fields."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:85
+msgid "Added price field with options."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:86
+msgid "Added address field."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:87
+msgid "Added dropdown search method."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:88
+msgid "Added radio input search method."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:89
+msgid "Added checkboxes search method."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:90
+msgid "Added text input search method."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:91
+msgid "Added dropdown+ search method."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:92
+msgid "Added Min/Max input search method."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:96
+msgid "Added ability to hide email, fax, mobile, etc. in owner element."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:99
+msgid "Improved search widget to work with search builder!"
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:102
+msgid "Fixed some issues."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:109
+msgid "[PRO] Improved design of GPS icon in map module."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:112
+msgid "Fixed some tiny issues."
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:119
+msgid "[PRO] Improved activation and update process!"
+msgstr ""
+
+#: app/html/menus/dashboard/tabs/changelog.php:126
 msgid "Added Shortcode Generator"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:11
+#: app/html/menus/dashboard/tabs/changelog.php:128
 msgid ""
 "Ability to select shortcode skin from 10 different skins and many styles."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:12
+#: app/html/menus/dashboard/tabs/changelog.php:129
 msgid ""
 "Ability to filter listings using category, tag, label, location, feature and "
 "author filter options!"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:13
+#: app/html/menus/dashboard/tabs/changelog.php:130
 msgid "Ability to select default order options."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:14
+#: app/html/menus/dashboard/tabs/changelog.php:131
 msgid "Ability to disable / enable sort bar and its options!"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:15
+#: app/html/menus/dashboard/tabs/changelog.php:132
 msgid "Ability to select map provider per shortcode!"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:16
+#: app/html/menus/dashboard/tabs/changelog.php:133
 msgid "Added many configuration options to achieve your desired look and feel!"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:20
+#: app/html/menus/dashboard/tabs/changelog.php:137
 msgid "Added Listing Category"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:22
+#: app/html/menus/dashboard/tabs/changelog.php:139
 msgid ""
 "Ability to select an icon for each category. The icon will show in category "
 "shortcodes and map markers."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:23
+#: app/html/menus/dashboard/tabs/changelog.php:140
 msgid "Ability to select a color for each category. It use in markers."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:24
+#: app/html/menus/dashboard/tabs/changelog.php:141
 msgid ""
 "Ability to select an image for each category. The image will show in "
 "category shortcodes."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:25
+#: app/html/menus/dashboard/tabs/changelog.php:142
 msgid ""
 "Added ability to filter listings by one or multiple categories in the "
 "shortcode generator."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:29
+#: app/html/menus/dashboard/tabs/changelog.php:146
 msgid "Added Hierarchical Listing Location"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:31
+#: app/html/menus/dashboard/tabs/changelog.php:148
 msgid ""
 "Ability to select an image for each location. The image will show in "
 "location shortcodes."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:32
+#: app/html/menus/dashboard/tabs/changelog.php:149
 msgid ""
 "Added ability to filter listings by one or multiple locations in the "
 "shortcode generator."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:36
+#: app/html/menus/dashboard/tabs/changelog.php:153
 msgid "Added Listing Tags"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:39
+#: app/html/menus/dashboard/tabs/changelog.php:156
 msgid "Added Listing Features"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:42
+#: app/html/menus/dashboard/tabs/changelog.php:159
 msgid "Added Listing Labels"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:45
+#: app/html/menus/dashboard/tabs/changelog.php:162
 msgid "Added Attributes"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:47
+#: app/html/menus/dashboard/tabs/changelog.php:164
 msgid ""
 "Ability to create personalized fields for listing using attributes feature."
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:48
+#: app/html/menus/dashboard/tabs/changelog.php:165
 msgid "Added ability to create attributes per category!"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:52
+#: app/html/menus/dashboard/tabs/changelog.php:169
 msgid "Fixed an issue in listing link!"
 msgstr ""
 
-#: app/html/menus/dashboard/tabs/changelog.php:55
+#: app/html/menus/dashboard/tabs/changelog.php:172
 msgid "Improved clustering feature of Google Maps."
 msgstr ""
 
@@ -244,10 +404,14 @@ msgstr ""
 msgid "Dummy Data imported completely."
 msgstr ""
 
-#: app/html/menus/dashboard/tpl.php:6 app/includes/addons/be.php:53
-#: app/includes/addons/kc.php:41 app/includes/addons/vc.php:40
-#: app/includes/menus.php:42
-msgid "Listdom"
+#: app/html/menus/dashboard/tpl.php:6
+#, php-format
+msgid "Listdom %s"
+msgstr ""
+
+#: app/html/menus/dashboard/tpl.php:6
+#, php-format
+msgid "Listdom Pro %s"
 msgstr ""
 
 #: app/html/menus/dashboard/tpl.php:15
@@ -258,40 +422,105 @@ msgid ""
 "and Grid skins."
 msgstr ""
 
-#: app/html/menus/settings/tabs.php:6
+#: app/html/menus/ix/tabs.php:6 app/html/menus/ix/tabs/json.php:11
+msgid "JSON"
+msgstr ""
+
+#: app/html/menus/ix/tabs/json.php:7
+msgid "Export"
+msgstr ""
+
+#: app/html/menus/ix/tabs/json.php:16 app/html/menus/ix/tabs/json.php:30
+#: app/html/menus/ix/tabs/json.php:117 app/html/menus/ix/tabs/json.php:133
+msgid "Import"
+msgstr ""
+
+#: app/html/menus/ix/tabs/json.php:37
+msgid "You should upload only JSON file exported from Listdom!"
+msgstr ""
+
+#: app/html/menus/ix/tabs/json.php:105
+msgid "Please wait ..."
+msgstr ""
+
+#: app/html/menus/ix/tabs/json.php:136
+msgid ""
+"An error occurred! Most probably maximum execution time reached so try "
+"increasing the maximum execution time of your server."
+msgstr ""
+
+#: app/html/menus/ix/tpl.php:6 app/html/menus/ix/tpl.php:15
+#: app/includes/menus.php:50
+msgid "Import / Export"
+msgstr ""
+
+#: app/html/menus/ix/tpl.php:8
+msgid "Simply import / export listings in your desired format!"
+msgstr ""
+
+#: app/html/menus/settings/tabs.php:8
 #: app/html/menus/settings/tabs/details-page.php:15
 msgid "General"
 msgstr ""
 
-#: app/html/menus/settings/tabs.php:7
+#: app/html/menus/settings/tabs.php:9
 #: app/html/menus/settings/tabs/archive-pages.php:10
 #: app/html/menus/settings/tabs/social-networks.php:16
 msgid "Archive Pages"
 msgstr ""
 
-#: app/html/menus/settings/tabs.php:8 app/html/menus/settings/tabs/slugs.php:10
+#: app/html/menus/settings/tabs.php:10
+#: app/html/menus/settings/tabs/slugs.php:10
 msgid "Slugs"
 msgstr ""
 
-#: app/html/menus/settings/tabs.php:9
+#: app/html/menus/settings/tabs.php:11
 #: app/html/menus/settings/tabs/social-networks.php:12
 msgid "Social Networks"
 msgstr ""
 
-#: app/html/menus/settings/tabs.php:10
+#: app/html/menus/settings/tabs.php:12
 #: app/html/menus/settings/tabs/styles.php:8
 msgid "Custom Styles"
 msgstr ""
 
-#: app/html/menus/settings/tabs.php:11
+#: app/html/menus/settings/tabs.php:13
 #: app/html/menus/settings/tabs/social-networks.php:17
 msgid "Details Page"
 msgstr ""
 
+#: app/html/menus/settings/tabs.php:16
+msgid "Addons"
+msgstr ""
+
+#: app/html/menus/settings/tabs/addons.php:15
+#: app/html/menus/settings/tabs/addons.php:39
+#: app/html/menus/settings/tabs/addons.php:44
+#: app/html/menus/settings/tabs/archive-pages.php:102
+#: app/html/menus/settings/tabs/archive-pages.php:126
+#: app/html/menus/settings/tabs/archive-pages.php:131
+#: app/html/menus/settings/tabs/details-page.php:121
+#: app/html/menus/settings/tabs/details-page.php:145
+#: app/html/menus/settings/tabs/details-page.php:150
+#: app/html/menus/settings/tabs/general.php:345
+#: app/html/menus/settings/tabs/general.php:369
+#: app/html/menus/settings/tabs/general.php:374
+#: app/html/menus/settings/tabs/slugs.php:101
+#: app/html/menus/settings/tabs/slugs.php:125
+#: app/html/menus/settings/tabs/slugs.php:130
+#: app/html/menus/settings/tabs/social-networks.php:59
+#: app/html/menus/settings/tabs/social-networks.php:83
+#: app/html/menus/settings/tabs/social-networks.php:88
+#: app/html/menus/settings/tabs/styles.php:24
+#: app/html/menus/settings/tabs/styles.php:48
+#: app/html/menus/settings/tabs/styles.php:53 templates/dashboard/form.php:101
+msgid "Save"
+msgstr ""
+
 #: app/html/menus/settings/tabs/archive-pages.php:13
 #: app/html/menus/settings/tabs/slugs.php:27
-#: app/includes/ptypes/listing.php:182 app/includes/taxonomies/location.php:42
-#: app/includes/widgets/search.php:107 templates/widgets/search.php:45
+#: app/includes/ptypes/listing.php:186 app/includes/taxonomies/location.php:42
+#: templates/dashboard/form.php:57
 msgid "Location"
 msgstr ""
 
@@ -311,11 +540,11 @@ msgid ""
 msgstr ""
 
 #: app/html/menus/settings/tabs/archive-pages.php:30
-#: app/html/menus/settings/tabs/slugs.php:41 app/includes/ptypes/listing.php:98
+#: app/html/menus/settings/tabs/slugs.php:41
+#: app/includes/ptypes/listing.php:101
 #: app/includes/ptypes/listing/single.php:426
 #: app/includes/taxonomies/category.php:43
-#: app/includes/taxonomies/category.php:98 app/includes/widgets/search.php:106
-#: templates/widgets/search.php:29
+#: app/includes/taxonomies/category.php:101 templates/dashboard/form.php:110
 msgid "Category"
 msgstr ""
 
@@ -328,7 +557,6 @@ msgstr ""
 
 #: app/html/menus/settings/tabs/archive-pages.php:47
 #: app/html/menus/settings/tabs/slugs.php:55 app/includes/taxonomies/tag.php:33
-#: app/includes/widgets/search.php:108 templates/widgets/search.php:61
 msgid "Tag"
 msgstr ""
 
@@ -342,8 +570,7 @@ msgstr ""
 
 #: app/html/menus/settings/tabs/archive-pages.php:64
 #: app/html/menus/settings/tabs/slugs.php:69
-#: app/includes/taxonomies/feature.php:42 app/includes/widgets/search.php:109
-#: templates/widgets/search.php:77
+#: app/includes/taxonomies/feature.php:42
 msgid "Feature"
 msgstr ""
 
@@ -356,30 +583,8 @@ msgstr ""
 
 #: app/html/menus/settings/tabs/archive-pages.php:81
 #: app/html/menus/settings/tabs/slugs.php:83
-#: app/includes/taxonomies/label.php:38 app/includes/widgets/search.php:110
-#: templates/widgets/search.php:93
+#: app/includes/taxonomies/label.php:38
 msgid "Label"
-msgstr ""
-
-#: app/html/menus/settings/tabs/archive-pages.php:102
-#: app/html/menus/settings/tabs/archive-pages.php:126
-#: app/html/menus/settings/tabs/archive-pages.php:131
-#: app/html/menus/settings/tabs/details-page.php:113
-#: app/html/menus/settings/tabs/details-page.php:137
-#: app/html/menus/settings/tabs/details-page.php:142
-#: app/html/menus/settings/tabs/general.php:309
-#: app/html/menus/settings/tabs/general.php:333
-#: app/html/menus/settings/tabs/general.php:338
-#: app/html/menus/settings/tabs/slugs.php:101
-#: app/html/menus/settings/tabs/slugs.php:125
-#: app/html/menus/settings/tabs/slugs.php:130
-#: app/html/menus/settings/tabs/social-networks.php:59
-#: app/html/menus/settings/tabs/social-networks.php:83
-#: app/html/menus/settings/tabs/social-networks.php:88
-#: app/html/menus/settings/tabs/styles.php:24
-#: app/html/menus/settings/tabs/styles.php:48
-#: app/html/menus/settings/tabs/styles.php:53
-msgid "Save"
 msgstr ""
 
 #: app/html/menus/settings/tabs/details-page.php:8
@@ -388,6 +593,7 @@ msgstr ""
 
 #: app/html/menus/settings/tabs/details-page.php:18
 #: app/html/metaboxes/listing/display.php:14
+#: app/html/metaboxes/search/form.php:11
 #: app/html/metaboxes/shortcode/display-options/carousel.php:17
 #: app/html/metaboxes/shortcode/display-options/cover.php:17
 #: app/html/metaboxes/shortcode/display-options/grid.php:17
@@ -397,7 +603,7 @@ msgstr ""
 #: app/html/metaboxes/shortcode/display-options/masonry.php:17
 #: app/html/metaboxes/shortcode/display-options/slider.php:17
 #: app/html/metaboxes/shortcode/display-options/table.php:17
-#: app/includes/element/map.php:94 app/includes/widgets/alllistings.php:98
+#: app/includes/element/map.php:100 app/includes/widgets/alllistings.php:98
 #: app/includes/widgets/simplemap.php:83
 msgid "Style"
 msgstr ""
@@ -430,24 +636,24 @@ msgstr ""
 msgid "Style 2"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:33
+#: app/html/menus/settings/tabs/details-page.php:34
 msgid ""
 "You can change the order and configuration of elements using the right side "
 "panel."
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:38
+#: app/html/menus/settings/tabs/details-page.php:41
 msgid ""
 "You can disable / enable the elements and change their configuration using "
 "the right side panel. Order of elements won't be considered and they will "
 "appear on their own position if enabled."
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:43
+#: app/html/menus/settings/tabs/details-page.php:47
 msgid "Theme Layout"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:53
+#: app/html/menus/settings/tabs/details-page.php:60
 #, php-format
 msgid ""
 "Some themes supports multiple layouts for %s so you can select your desired "
@@ -456,16 +662,16 @@ msgid ""
 "archive layouts as well."
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:53
+#: app/html/menus/settings/tabs/details-page.php:60
 msgid "single pages"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:57
-#: app/html/menus/settings/tabs/details-page.php:60
+#: app/html/menus/settings/tabs/details-page.php:65
+#: app/html/menus/settings/tabs/details-page.php:68
 msgid "Display Options Per Listing"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:67
+#: app/html/menus/settings/tabs/details-page.php:75
 #: app/html/metaboxes/shortcode/map-controls.php:20
 #: app/html/metaboxes/shortcode/map-controls.php:30
 #: app/html/metaboxes/shortcode/map-controls.php:40
@@ -473,34 +679,34 @@ msgstr ""
 #: app/html/metaboxes/shortcode/map-controls.php:62
 #: app/html/metaboxes/shortcode/map-controls.php:78
 #: app/html/metaboxes/shortcode/map-controls.php:86
-#: app/includes/element/gallery.php:78 app/includes/element/map.php:55
-#: app/includes/element/map.php:108 app/includes/element/map.php:150
-#: app/includes/element/map.php:160 app/includes/form.php:239
+#: app/includes/element/gallery.php:83 app/includes/element/map.php:56
+#: app/includes/element/map.php:114 app/includes/element/map.php:156
+#: app/includes/element/map.php:166 app/includes/form.php:246
 #: app/includes/widgets/alllistings.php:111
 msgid "Disabled"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:68
+#: app/html/menus/settings/tabs/details-page.php:76
 msgid "Admin Only"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:69
+#: app/html/menus/settings/tabs/details-page.php:77
 msgid "Admin & Listing Owner"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:74
+#: app/html/menus/settings/tabs/details-page.php:82
 msgid ""
 "You're able to disable / enable elements per listing or select a certain "
 "layout for each listing. You can select who can access to the display "
 "options here!"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:80 app/includes/base.php:127
-#: app/includes/options.php:183
+#: app/html/menus/settings/tabs/details-page.php:88 app/includes/base.php:155
+#: app/includes/options.php:193
 msgid "Comments"
 msgstr ""
 
-#: app/html/menus/settings/tabs/details-page.php:91
+#: app/html/menus/settings/tabs/details-page.php:99
 #: app/html/metaboxes/listing/display.php:29
 msgid "Elements"
 msgstr ""
@@ -527,133 +733,154 @@ msgid ""
 "a free key from Google."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:44
+#: app/html/menus/settings/tabs/general.php:46
 msgid "Mapbox Access Token"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:53
+#: app/html/menus/settings/tabs/general.php:55
 #, php-format
 msgid ""
 "If you want to use mapbox tiles you can get one from %s website otherwise "
 "OSM tiles will load in the maps."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:59
+#: app/html/menus/settings/tabs/general.php:63
 msgid "Default Zoom Level"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:71
-#: app/html/menus/settings/tabs/general.php:84
+#: app/html/menus/settings/tabs/general.php:75
+#: app/html/menus/settings/tabs/general.php:88
 msgid "It's for Google Maps in Add/Edit Map Objects menu."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:76
+#: app/html/menus/settings/tabs/general.php:80
 msgid "Default Latitude"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:90
+#: app/html/menus/settings/tabs/general.php:94
 msgid "Default Longitude"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:98
+#: app/html/menus/settings/tabs/general.php:102
 msgid "It's for Google Maps in Add/Edit Listing menu."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:104
+#: app/html/menus/settings/tabs/general.php:108
 msgid "Shape Display Options"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:112
+#: app/html/menus/settings/tabs/general.php:116
 msgid "Fill Color"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:124
+#: app/html/menus/settings/tabs/general.php:128
 msgid "Fill Opacity"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:136
+#: app/html/menus/settings/tabs/general.php:140
 msgid "Border Color"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:148
+#: app/html/menus/settings/tabs/general.php:152
 msgid "Border Opacity"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:160
+#: app/html/menus/settings/tabs/general.php:164
 msgid "Border Weight"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:175 app/includes/displ.php:38
-#: app/includes/ptypes/shortcode.php:98
+#: app/html/menus/settings/tabs/general.php:179
+msgid "Frontend Submission"
+msgstr ""
+
+#: app/html/menus/settings/tabs/general.php:182
+msgid "Page"
+msgstr ""
+
+#: app/html/menus/settings/tabs/general.php:192
+#, php-format
+msgid "Put %s shortcode into the page."
+msgstr ""
+
+#: app/html/menus/settings/tabs/general.php:197
+msgid "Guest"
+msgstr ""
+
+#: app/html/menus/settings/tabs/general.php:206
+msgid "Enable listing submission for guest users!"
+msgstr ""
+
+#: app/html/menus/settings/tabs/general.php:211 app/includes/displ.php:38
+#: app/includes/ptypes/shortcode.php:99
 msgid "Display Options"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:178
+#: app/html/menus/settings/tabs/general.php:214
 msgid "Main Color"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:187
+#: app/html/menus/settings/tabs/general.php:223
 msgid ""
 "Choose from one of predefined colors in order to match it with your theme "
 "and acheive your desired look."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:189
-#: app/html/menus/settings/tabs/general.php:214
+#: app/html/menus/settings/tabs/general.php:225
+#: app/html/menus/settings/tabs/general.php:250
 msgid "Or"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:191
-#: app/html/menus/settings/tabs/general.php:216
+#: app/html/menus/settings/tabs/general.php:227
+#: app/html/menus/settings/tabs/general.php:252
 msgid "Manually select your desired color."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:203
+#: app/html/menus/settings/tabs/general.php:239
 msgid "Secondary Color"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:212
+#: app/html/menus/settings/tabs/general.php:248
 msgid "Choose secondary color from one of predefined colors."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:228
+#: app/html/menus/settings/tabs/general.php:264
 msgid "Main Font"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:237
+#: app/html/menus/settings/tabs/general.php:273
 msgid "Use your theme / desired font if you don't like the default font."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:242
+#: app/html/menus/settings/tabs/general.php:278
 msgid "Google recaptcha"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:245
+#: app/html/menus/settings/tabs/general.php:281
 msgid "Status"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:255
+#: app/html/menus/settings/tabs/general.php:291
 msgid ""
 "Protect Listdom forms against spammer robots using Google recaptcha feature."
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:261
+#: app/html/menus/settings/tabs/general.php:297
 msgid "Site Key"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:274
+#: app/html/menus/settings/tabs/general.php:310
 msgid "Secret Key"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:288
+#: app/html/menus/settings/tabs/general.php:324
 msgid "Integrations"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:291
+#: app/html/menus/settings/tabs/general.php:327
 msgid "Block Editor"
 msgstr ""
 
-#: app/html/menus/settings/tabs/general.php:300
+#: app/html/menus/settings/tabs/general.php:336
 msgid "Enable block editor for listings"
 msgstr ""
 
@@ -688,7 +915,7 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: app/html/menus/settings/tpl.php:6 app/includes/menus.php:44
+#: app/html/menus/settings/tpl.php:6 app/includes/menus.php:49
 msgid "Settings"
 msgstr ""
 
@@ -710,12 +937,13 @@ msgid "It shows below your name on your profile information."
 msgstr ""
 
 #: app/html/metaboxes/author/form.php:20
-#: app/html/metaboxes/listing/details.php:102
-#: app/html/metaboxes/listing/details.php:105 templates/elements/owner.php:63
+#: app/html/metaboxes/listing/details.php:125
+#: app/html/metaboxes/listing/details.php:128 templates/elements/owner.php:67
 msgid "Phone"
 msgstr ""
 
-#: app/html/metaboxes/author/form.php:26 templates/elements/owner.php:69
+#: app/html/metaboxes/author/form.php:26 app/includes/element/owner.php:86
+#: templates/elements/owner.php:75
 msgid "Mobile"
 msgstr ""
 
@@ -723,18 +951,20 @@ msgstr ""
 msgid "Please insert your mobile number."
 msgstr ""
 
-#: app/html/metaboxes/author/form.php:33 templates/elements/owner.php:73
+#: app/html/metaboxes/author/form.php:33 app/includes/element/owner.php:96
+#: templates/elements/owner.php:79
 msgid "Fax"
 msgstr ""
 
 #: app/html/metaboxes/listing/address.php:37
-#: app/includes/element/address.php:26 app/includes/ptypes/listing.php:97
+#: app/includes/element/address.php:26 app/includes/ptypes/listing.php:100
 #: app/includes/ptypes/listing/single.php:355
-#: app/includes/widgets/simplemap.php:64 templates/skins/table/tpl.php:40
+#: app/includes/search/builder.php:125 app/includes/widgets/simplemap.php:64
+#: templates/skins/table/tpl.php:42
 msgid "Address"
 msgstr ""
 
-#: app/html/metaboxes/listing/address.php:39
+#: app/html/metaboxes/listing/address.php:39 app/includes/ix/mapping.php:95
 msgid "Listing Address"
 msgstr ""
 
@@ -767,99 +997,349 @@ msgstr ""
 msgid "No attribute are available."
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:25
+#: app/html/metaboxes/listing/details.php:30
+msgid "Submitter Request"
+msgstr ""
+
+#: app/html/metaboxes/listing/details.php:34
+#: app/html/metaboxes/listing/details.php:117
+#: app/html/metaboxes/listing/details.php:120 app/includes/element/owner.php:76
+#: templates/dashboard/form.php:82 templates/elements/owner.php:71
+msgid "Email"
+msgstr ""
+
+#: app/html/metaboxes/listing/details.php:38 templates/dashboard/form.php:87
+msgid "Message"
+msgstr ""
+
+#: app/html/metaboxes/listing/details.php:48
 msgid "Price Options"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:29
+#: app/html/metaboxes/listing/details.php:52 app/includes/ix/mapping.php:88
 msgid "Currency"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:41
-#: app/html/metaboxes/listing/details.php:44 app/includes/element/price.php:26
-#: app/includes/ptypes/listing/single.php:557 templates/skins/table/tpl.php:44
+#: app/html/metaboxes/listing/details.php:64
+#: app/html/metaboxes/listing/details.php:67 app/includes/element/price.php:26
+#: app/includes/ix/mapping.php:67 app/includes/ptypes/listing/single.php:558
+#: app/includes/search/builder.php:117 templates/skins/table/tpl.php:45
 msgid "Price"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:49
-#: app/html/metaboxes/listing/details.php:52
+#: app/html/metaboxes/listing/details.php:72
+#: app/html/metaboxes/listing/details.php:75
 msgid "Price (Max)"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:57
+#: app/html/metaboxes/listing/details.php:80
 msgid "Price Description"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:60
+#: app/html/metaboxes/listing/details.php:83
 msgid "Per night, Per cup, ..."
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:67
+#: app/html/metaboxes/listing/details.php:90
 msgid "Work Hours"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:75
+#: app/html/metaboxes/listing/details.php:98
 msgid "9 - 18, 9 AM to 9 PM"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:81
+#: app/html/metaboxes/listing/details.php:104
 #: templates/elements/availability.php:14
 #: templates/elements/availability.php:28
 msgid "Off"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:90
+#: app/html/metaboxes/listing/details.php:113
 msgid "Contact Details"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:94
-#: app/html/metaboxes/listing/details.php:97 templates/elements/owner.php:66
-msgid "Email"
-msgstr ""
-
-#: app/html/metaboxes/listing/details.php:111
+#: app/html/metaboxes/listing/details.php:134 app/includes/ix/mapping.php:116
 msgid "Listing Link"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:114
+#: app/html/metaboxes/listing/details.php:137
 msgid "http://anothersite.com/listing-page/"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:115
+#: app/html/metaboxes/listing/details.php:142
 msgid ""
 "If you fill it, then it will be used to override default details page link. "
 "You can use it for linking the listing to an external or custom page!"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:121
+#: app/html/metaboxes/listing/details.php:148
 msgid "Remark"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:125
+#: app/html/metaboxes/listing/details.php:152
 #: app/includes/ptypes/listing/single.php:454
 msgid "Owner Message"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:128
+#: app/html/metaboxes/listing/details.php:155
 msgid "Owner message to the visitors ..."
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:129
+#: app/html/metaboxes/listing/details.php:156
 msgid ""
 "It will show to the visitors in a different style so you can use it as "
 "remark or an ad remark!"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:136
+#: app/html/metaboxes/listing/details.php:165
 msgid "Gallery"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:140
+#: app/html/metaboxes/listing/details.php:167
 msgid "Add Images"
 msgstr ""
 
-#: app/html/metaboxes/listing/details.php:141
+#: app/html/metaboxes/listing/details.php:168
 msgid "Remove All Images"
+msgstr ""
+
+#: app/html/metaboxes/notification/content.php:13
+#: app/includes/ptypes/notification.php:75
+msgid "Hook"
+msgstr ""
+
+#: app/html/metaboxes/notification/content.php:36
+msgid "Notification title will be used as email subject."
+msgstr ""
+
+#: app/html/metaboxes/notification/content.php:37
+msgid ""
+"Please assign your notification to the correct hook otherwise it won't work "
+"as expected!"
+msgstr ""
+
+#: app/html/metaboxes/notification/content.php:38
+#, php-format
+msgid ""
+"You can use %s of right side to insert dynamic data into the notification "
+"content and subject."
+msgstr ""
+
+#: app/html/metaboxes/notification/content.php:38
+msgid "#placeholders#"
+msgstr ""
+
+#: app/html/metaboxes/notification/content.php:39
+msgid "You can add custom recipients to the email using CC and BCC options."
+msgstr ""
+
+#: app/html/metaboxes/notification/content.php:40
+msgid "Shortcodes and HTML codes are allowed in content."
+msgstr ""
+
+#: app/html/metaboxes/notification/content.php:41
+msgid "If you want to disable a notification, you can simply unpublish it."
+msgstr ""
+
+#: app/html/metaboxes/notification/recipients.php:26
+msgid "Original Recipient"
+msgstr ""
+
+#: app/html/metaboxes/notification/recipients.php:36
+#: app/html/metaboxes/notification/recipients.php:51
+#: app/html/metaboxes/notification/recipients.php:65
+msgid "Comma separated emails ..."
+msgstr ""
+
+#: app/html/metaboxes/notification/recipients.php:46
+msgid "CC Recipients"
+msgstr ""
+
+#: app/html/metaboxes/notification/recipients.php:60
+msgid "BCC Recipients"
+msgstr ""
+
+#: app/html/metaboxes/search/fields.php:33
+msgid ""
+"You can create as many row as you like and put any amount of fields into "
+"each row."
+msgstr ""
+
+#: app/html/metaboxes/search/fields.php:34
+msgid "Drag the fields from \"Available Fields\" section into rows."
+msgstr ""
+
+#: app/html/metaboxes/search/fields.php:35
+#, php-format
+msgid ""
+"To put some fields in %s section you can put a \"More Options\" row above of "
+"them."
+msgstr ""
+
+#: app/html/metaboxes/search/fields.php:35
+#: app/html/metaboxes/search/fields.php:44
+#: app/includes/shortcodes/search.php:108
+msgid "More Options"
+msgstr ""
+
+#: app/html/metaboxes/search/fields.php:43
+msgid "Add row"
+msgstr ""
+
+#: app/html/metaboxes/search/fields.php:69
+msgid "Available Fields"
+msgstr ""
+
+#: app/html/metaboxes/search/form.php:16 app/includes/base.php:1278
+msgid "Default"
+msgstr ""
+
+#: app/html/metaboxes/search/form.php:16
+msgid "Sidebar"
+msgstr ""
+
+#: app/html/metaboxes/search/form.php:16
+msgid "Float"
+msgstr ""
+
+#: app/html/metaboxes/search/form.php:23 app/html/metaboxes/search/form.php:45
+msgid "Results Page"
+msgstr ""
+
+#: app/html/metaboxes/search/form.php:31
+msgid ""
+"If you want to include it in a skin you don't need to select results page "
+"and shortcode. You can leave them empty!"
+msgstr ""
+
+#: app/html/metaboxes/search/form.php:36 app/html/metaboxes/search/form.php:45
+msgid "Target Shortcode"
+msgstr ""
+
+#: app/html/metaboxes/search/form.php:45
+#, php-format
+msgid ""
+"The search widget send the query to %s option so you should select the page "
+"that you want to see results there! Also if there are multiple shortcode / "
+"widgets in your selected page, then you should specify %s too otherwise all "
+"the shortcodes / widgets will be filtered!"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:34
+#: app/includes/ptypes/listing/single.php:600
+#: app/includes/widgets/alllistings.php:80 app/includes/widgets/search.php:57
+#: app/includes/widgets/shortcode.php:56 app/includes/widgets/simplemap.php:59
+#: app/includes/widgets/taxonomycloud.php:58 app/includes/widgets/terms.php:58
+#: templates/dashboard/form.php:49
+msgid "Title"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:35
+msgid "Field Title"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:38
+msgid "Method"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:39
+msgid "Display Method"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:48
+msgid "Hide Empty Terms"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:49
+msgid "Only display those terms that have listings"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:50
+#: app/html/metaboxes/search/params.php:85 app/includes/element.php:59
+#: app/includes/element/attributes.php:81
+#: app/includes/element/attributes.php:89 app/includes/element/features.php:90
+#: app/includes/element/features.php:98 app/includes/element/gallery.php:69
+#: app/includes/element/map.php:82 app/includes/element/owner.php:61
+#: app/includes/element/owner.php:71 app/includes/element/owner.php:81
+#: app/includes/element/owner.php:91 app/includes/element/owner.php:101
+#: app/includes/widgets/taxonomycloud.php:73
+#: app/includes/widgets/taxonomycloud.php:80 app/includes/widgets/terms.php:73
+#: app/includes/widgets/terms.php:81 app/includes/widgets/terms.php:89
+msgid "Yes"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:51
+#: app/html/metaboxes/search/params.php:86 app/includes/element.php:60
+#: app/includes/element/attributes.php:82
+#: app/includes/element/attributes.php:88 app/includes/element/features.php:91
+#: app/includes/element/features.php:97 app/includes/element/gallery.php:70
+#: app/includes/element/map.php:83 app/includes/element/owner.php:62
+#: app/includes/element/owner.php:71 app/includes/element/owner.php:81
+#: app/includes/element/owner.php:91 app/includes/element/owner.php:101
+#: app/includes/widgets/taxonomycloud.php:72
+#: app/includes/widgets/taxonomycloud.php:81 app/includes/widgets/terms.php:72
+#: app/includes/widgets/terms.php:80 app/includes/widgets/terms.php:88
+msgid "No"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:57
+msgid "Placeholder"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:58
+msgid "Optional Placeholder"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:61
+msgid "Max Placeholder"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:62
+msgid "Optional Max Placeholder"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:66
+msgid "Default Value"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:67
+#: app/html/metaboxes/search/params.php:71
+msgid "Optional"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:70
+msgid "Max Default Value"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:75
+msgid "Min / Max / Increment"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:77
+msgid "Min"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:78
+msgid "Max"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:79
+msgid "Increment"
+msgstr ""
+
+#: app/html/metaboxes/search/params.php:83
+#: app/html/metaboxes/search/params.php:84
+msgid "Thousands Separator"
+msgstr ""
+
+#: app/html/metaboxes/search/row.php:11
+msgid "Search Buttons"
+msgstr ""
+
+#: app/html/metaboxes/search/shortcode.php:7
+msgid ""
+"Either insert this shortcode into any page, widget or select this search "
+"form in the Listdom shortcodes."
 msgstr ""
 
 #: app/html/metaboxes/shortcode/default-sort.php:17
@@ -896,7 +1376,7 @@ msgid ""
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/carousel.php:12
-#: app/includes/skins.php:477
+#: app/includes/skins.php:529
 msgid "Carousel"
 msgstr ""
 
@@ -912,24 +1392,24 @@ msgid "Style 4"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/carousel.php:31
-#: app/html/metaboxes/shortcode/display-options/grid.php:157
-#: app/html/metaboxes/shortcode/display-options/grid.php:180
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:168
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:192
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:172
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:196
+#: app/html/metaboxes/shortcode/display-options/grid.php:162
+#: app/html/metaboxes/shortcode/display-options/grid.php:185
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:174
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:198
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:177
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:201
 #: app/html/metaboxes/shortcode/display-options/masonry.php:50
 #: app/html/metaboxes/shortcode/display-options/masonry.php:73
 msgid "Listings Per Row"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/carousel.php:45
-#: app/html/metaboxes/shortcode/display-options/grid.php:171
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:183
-#: app/html/metaboxes/shortcode/display-options/list.php:157
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:187
+#: app/html/metaboxes/shortcode/display-options/grid.php:176
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:189
+#: app/html/metaboxes/shortcode/display-options/list.php:162
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:192
 #: app/html/metaboxes/shortcode/display-options/masonry.php:64
-#: app/html/metaboxes/shortcode/display-options/singlemap.php:112
+#: app/html/metaboxes/shortcode/display-options/singlemap.php:116
 #: app/html/metaboxes/shortcode/display-options/slider.php:31
 #: app/html/metaboxes/shortcode/display-options/table.php:31
 #: app/includes/widgets/alllistings.php:116
@@ -938,37 +1418,37 @@ msgid "Limit"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/carousel.php:58
-#: app/html/metaboxes/shortcode/display-options/grid.php:199
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:211
-#: app/html/metaboxes/shortcode/display-options/list.php:185
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:215
+#: app/html/metaboxes/shortcode/display-options/grid.php:204
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:217
+#: app/html/metaboxes/shortcode/display-options/list.php:190
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:220
 #: app/html/metaboxes/shortcode/display-options/masonry.php:78
 msgid "Display Labels"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/carousel.php:67
-#: app/html/metaboxes/shortcode/display-options/grid.php:208
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:220
-#: app/html/metaboxes/shortcode/display-options/list.php:194
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:224
+#: app/html/metaboxes/shortcode/display-options/grid.php:213
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:226
+#: app/html/metaboxes/shortcode/display-options/list.php:199
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:229
 #: app/html/metaboxes/shortcode/display-options/masonry.php:87
 msgid "Display listing labels on the image or not."
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/carousel.php:72
-#: app/html/metaboxes/shortcode/display-options/grid.php:213
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:225
-#: app/html/metaboxes/shortcode/display-options/list.php:199
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:229
+#: app/html/metaboxes/shortcode/display-options/grid.php:218
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:231
+#: app/html/metaboxes/shortcode/display-options/list.php:204
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:234
 #: app/html/metaboxes/shortcode/display-options/masonry.php:92
 msgid "Display Share Buttons"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/carousel.php:81
-#: app/html/metaboxes/shortcode/display-options/grid.php:222
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:234
-#: app/html/metaboxes/shortcode/display-options/list.php:208
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:238
+#: app/html/metaboxes/shortcode/display-options/grid.php:227
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:240
+#: app/html/metaboxes/shortcode/display-options/list.php:213
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:243
 #: app/html/metaboxes/shortcode/display-options/masonry.php:101
 msgid "Display share buttons on the image or not."
 msgstr ""
@@ -1009,7 +1489,7 @@ msgstr ""
 #: app/html/metaboxes/shortcode/display-options/list.php:31
 #: app/html/metaboxes/shortcode/display-options/listgrid.php:31
 #: app/html/metaboxes/shortcode/display-options/singlemap.php:17
-#: app/includes/element/map.php:81 app/includes/widgets/alllistings.php:85
+#: app/includes/element/map.php:87 app/includes/widgets/alllistings.php:85
 #: app/includes/widgets/simplemap.php:70
 msgid "Map Provider"
 msgstr ""
@@ -1036,11 +1516,11 @@ msgstr ""
 msgid "Map Style"
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/grid.php:78
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:62
-#: app/html/metaboxes/shortcode/display-options/list.php:78
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:78
-#: app/html/metaboxes/shortcode/display-options/singlemap.php:48
+#: app/html/metaboxes/shortcode/display-options/grid.php:77
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:61
+#: app/html/metaboxes/shortcode/display-options/list.php:77
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:77
+#: app/html/metaboxes/shortcode/display-options/singlemap.php:47
 #: app/includes/widgets/alllistings.php:108
 msgid "Clustering"
 msgstr ""
@@ -1141,9 +1621,9 @@ msgid ""
 "listings that you want to show."
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/grid.php:180
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:192
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:196
+#: app/html/metaboxes/shortcode/display-options/grid.php:185
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:198
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:201
 #: app/html/metaboxes/shortcode/display-options/masonry.php:73
 #, php-format
 msgid ""
@@ -1151,19 +1631,19 @@ msgid ""
 "if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc."
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/grid.php:185
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:197
-#: app/html/metaboxes/shortcode/display-options/list.php:171
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:201
+#: app/html/metaboxes/shortcode/display-options/grid.php:190
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:203
+#: app/html/metaboxes/shortcode/display-options/list.php:176
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:206
 #: app/html/metaboxes/shortcode/display-options/table.php:45
 #: templates/elements/loadmore.php:9
 msgid "Load More"
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/grid.php:194
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:206
-#: app/html/metaboxes/shortcode/display-options/list.php:180
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:210
+#: app/html/metaboxes/shortcode/display-options/grid.php:199
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:212
+#: app/html/metaboxes/shortcode/display-options/list.php:185
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:215
 #: app/html/metaboxes/shortcode/display-options/table.php:54
 msgid "This is for loading new listings into the page."
 msgstr ""
@@ -1198,8 +1678,8 @@ msgstr ""
 msgid "Maps height in pixels. Don't insert any unit like px, etc."
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/halfmap.php:178
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:182
+#: app/html/metaboxes/shortcode/display-options/halfmap.php:184
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:187
 msgid "It used for grid view."
 msgstr ""
 
@@ -1215,6 +1695,7 @@ msgid "List"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/list.php:57
+#: app/html/metaboxes/shortcode/search.php:33
 msgid "Show before list view"
 msgstr ""
 
@@ -1222,7 +1703,7 @@ msgstr ""
 msgid "Show after list view"
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/list.php:166
+#: app/html/metaboxes/shortcode/display-options/list.php:171
 msgid "Number of Listings Per Page"
 msgstr ""
 
@@ -1245,21 +1726,21 @@ msgstr ""
 msgid "Show after list + grid view"
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:157
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:162
 msgid "Default View"
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:164
-#: app/includes/skins.php:472
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:169
+#: app/includes/skins.php:524
 msgid "Grid View"
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:164
-#: app/includes/skins.php:471
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:169
+#: app/includes/skins.php:523
 msgid "List View"
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/listgrid.php:167
+#: app/html/metaboxes/shortcode/display-options/listgrid.php:172
 msgid "You can change the default view that will show on the page."
 msgstr ""
 
@@ -1280,7 +1761,7 @@ msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/masonry.php:39
 #: app/html/metaboxes/shortcode/filter-options.php:13
-#: app/includes/element/categories.php:28
+#: app/includes/element/categories.php:28 app/includes/search/builder.php:55
 #: app/includes/taxonomies/category.php:40
 #: app/includes/taxonomies/category.php:42
 #: app/includes/widgets/taxonomycloud.php:51 app/includes/widgets/terms.php:51
@@ -1291,9 +1772,10 @@ msgstr ""
 #: app/html/metaboxes/shortcode/filter-options.php:32
 #: app/includes/element/locations.php:26
 #: app/includes/ptypes/listing/single.php:369
-#: app/includes/taxonomies/location.php:39
+#: app/includes/search/builder.php:63 app/includes/taxonomies/location.php:39
 #: app/includes/taxonomies/location.php:41
 #: app/includes/widgets/taxonomycloud.php:52 app/includes/widgets/terms.php:52
+#: templates/dashboard/form.php:128
 msgid "Locations"
 msgstr ""
 
@@ -1301,19 +1783,21 @@ msgstr ""
 #: app/html/metaboxes/shortcode/filter-options.php:59
 #: app/includes/element/features.php:29
 #: app/includes/ptypes/listing/single.php:469
-#: app/includes/taxonomies/feature.php:39
+#: app/includes/search/builder.php:79 app/includes/taxonomies/feature.php:39
 #: app/includes/taxonomies/feature.php:41
 #: app/includes/widgets/taxonomycloud.php:53 app/includes/widgets/terms.php:53
-#: templates/single/style2.php:120
+#: templates/dashboard/form.php:150 templates/single/style2.php:126
 msgid "Features"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/masonry.php:42
 #: app/html/metaboxes/shortcode/filter-options.php:78
 #: app/includes/element/labels.php:26
-#: app/includes/ptypes/listing/single.php:543
-#: app/includes/taxonomies/label.php:35 app/includes/taxonomies/label.php:37
+#: app/includes/ptypes/listing/single.php:544
+#: app/includes/search/builder.php:87 app/includes/taxonomies/label.php:35
+#: app/includes/taxonomies/label.php:37
 #: app/includes/widgets/taxonomycloud.php:54 app/includes/widgets/terms.php:54
+#: templates/dashboard/form.php:161
 msgid "Labels"
 msgstr ""
 
@@ -1325,11 +1809,11 @@ msgid ""
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/singlemap.php:12
-#: app/includes/skins.php:470
+#: app/includes/skins.php:522
 msgid "Single Map"
 msgstr ""
 
-#: app/html/metaboxes/shortcode/display-options/singlemap.php:121
+#: app/html/metaboxes/shortcode/display-options/singlemap.php:125
 msgid ""
 "If you increase the limit to more than 300, then the page may loads pretty "
 "slow. We suggest you to use filter options to filter only the listings that "
@@ -1342,7 +1826,7 @@ msgid "Using %s skin, you can show a slider of istings with different styles."
 msgstr ""
 
 #: app/html/metaboxes/shortcode/display-options/slider.php:12
-#: app/includes/skins.php:478
+#: app/includes/skins.php:530
 msgid "Slider"
 msgstr ""
 
@@ -1374,9 +1858,10 @@ msgid ""
 msgstr ""
 
 #: app/html/metaboxes/shortcode/filter-options.php:51
-#: app/includes/element/tags.php:26 app/includes/ptypes/listing/single.php:585
-#: app/includes/taxonomies/tag.php:30 app/includes/taxonomies/tag.php:32
-#: app/includes/widgets/taxonomycloud.php:50 app/includes/widgets/terms.php:50
+#: app/includes/element/tags.php:26 app/includes/ptypes/listing/single.php:586
+#: app/includes/search/builder.php:71 app/includes/taxonomies/tag.php:30
+#: app/includes/taxonomies/tag.php:32 app/includes/widgets/taxonomycloud.php:50
+#: app/includes/widgets/terms.php:50 templates/dashboard/form.php:139
 msgid "Tags"
 msgstr ""
 
@@ -1401,7 +1886,7 @@ msgid "You can manage the map controls/buttons."
 msgstr ""
 
 #: app/html/metaboxes/shortcode/map-controls.php:18
-#: app/includes/element/map.php:115
+#: app/includes/element/map.php:121
 msgid "Zoom Control"
 msgstr ""
 
@@ -1451,14 +1936,14 @@ msgid "Draw and GPS Controls"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/map-controls.php:76
-#: app/includes/element/map.php:145
+#: app/includes/element/map.php:151
 msgid "Scale Control"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/map-controls.php:79
 #: app/html/metaboxes/shortcode/map-controls.php:87
-#: app/includes/element/gallery.php:77 app/includes/element/map.php:108
-#: app/includes/element/map.php:150 app/includes/element/map.php:160
+#: app/includes/element/gallery.php:82 app/includes/element/map.php:114
+#: app/includes/element/map.php:156 app/includes/element/map.php:166
 #: app/includes/widgets/alllistings.php:110
 msgid "Enabled"
 msgstr ""
@@ -1477,6 +1962,23 @@ msgstr ""
 msgid ""
 "Offers the option to open the map in fullscreen mode. This control is "
 "enabled by default on mobile devices, and is disabled by default on desktop."
+msgstr ""
+
+#: app/html/metaboxes/shortcode/search.php:11 app/includes/ptypes/search.php:49
+#: app/includes/widgets/search.php:62
+msgid "Search Form"
+msgstr ""
+
+#: app/html/metaboxes/shortcode/search.php:21
+msgid "Include a search form to the skin. Search Form is disabled by default."
+msgstr ""
+
+#: app/html/metaboxes/shortcode/search.php:26
+msgid "Search Position"
+msgstr ""
+
+#: app/html/metaboxes/shortcode/search.php:33
+msgid "Show on top"
 msgstr ""
 
 #: app/html/metaboxes/shortcode/shortcode.php:7
@@ -1498,11 +2000,26 @@ msgstr ""
 msgid "Default Order"
 msgstr ""
 
+#: app/includes/activation.php:67
+msgid "Purchase code is invalid or its activation limit reached!"
+msgstr ""
+
+#: app/includes/activation.php:82
+msgid "Something went wrong!"
+msgstr ""
+
+#: app/includes/addons/be.php:58 app/includes/addons/kc.php:41
+#: app/includes/addons/vc.php:40 app/includes/menus.php:45
+msgid "Listdom"
+msgstr ""
+
 #: app/includes/addons/kc.php:42 app/includes/addons/vc.php:44
+#: app/includes/ptypes/notification.php:94
 msgid "Content"
 msgstr ""
 
 #: app/includes/addons/kc.php:47 app/includes/addons/vc.php:51
+#: app/includes/ptypes/search.php:79 app/includes/ptypes/search.php:96
 #: app/includes/ptypes/shortcode.php:42 app/includes/ptypes/shortcode.php:72
 #: app/includes/ptypes/shortcode.php:94 app/includes/widgets/shortcode.php:61
 msgid "Shortcode"
@@ -1512,200 +2029,196 @@ msgstr ""
 msgid "Select one of predefined shortcodes."
 msgstr ""
 
-#: app/includes/base.php:35
+#: app/includes/base.php:38
 msgid "HTML file is empty!"
 msgstr ""
 
-#: app/includes/base.php:40
+#: app/includes/base.php:43
 msgid "HTML file is not exists! Check the file path please."
 msgstr ""
 
-#: app/includes/base.php:99
+#: app/includes/base.php:127
 msgid "Top Left"
 msgstr ""
 
-#: app/includes/base.php:99
+#: app/includes/base.php:127
 msgid "Top Center"
 msgstr ""
 
-#: app/includes/base.php:99
+#: app/includes/base.php:127
 msgid "Top Right"
 msgstr ""
 
-#: app/includes/base.php:100
+#: app/includes/base.php:128
 msgid "Left Top"
 msgstr ""
 
-#: app/includes/base.php:100
+#: app/includes/base.php:128
 msgid "Left Center"
 msgstr ""
 
-#: app/includes/base.php:100
+#: app/includes/base.php:128
 msgid "Left Bottom"
 msgstr ""
 
-#: app/includes/base.php:101
+#: app/includes/base.php:129
 msgid "Right Top"
 msgstr ""
 
-#: app/includes/base.php:101
+#: app/includes/base.php:129
 msgid "Right Center"
 msgstr ""
 
-#: app/includes/base.php:101
+#: app/includes/base.php:129
 msgid "Right Bottom"
 msgstr ""
 
-#: app/includes/base.php:102
+#: app/includes/base.php:130
 msgid "Bottom Left"
 msgstr ""
 
-#: app/includes/base.php:102
+#: app/includes/base.php:130
 msgid "Bottom Center"
 msgstr ""
 
-#: app/includes/base.php:102
+#: app/includes/base.php:130
 msgid "Bottom Right"
 msgstr ""
 
-#: app/includes/base.php:112 app/includes/options.php:168
+#: app/includes/base.php:140 app/includes/options.php:178
 msgid "List Date"
 msgstr ""
 
-#: app/includes/base.php:117 app/includes/element/title.php:26
-#: app/includes/options.php:173
+#: app/includes/base.php:145 app/includes/element/title.php:26
+#: app/includes/ix/mapping.php:41 app/includes/options.php:183
 msgid "Listing Title"
 msgstr ""
 
-#: app/includes/base.php:122 app/includes/options.php:178
+#: app/includes/base.php:150 app/includes/options.php:188
 msgid "Last Update"
 msgstr ""
 
-#: app/includes/base.php:132 app/includes/options.php:188
+#: app/includes/base.php:160 app/includes/options.php:198
 msgid "Listing ID"
 msgstr ""
 
-#: app/includes/base.php:137
+#: app/includes/base.php:165
 msgid "Author"
 msgstr ""
 
-#: app/includes/base.php:248
+#: app/includes/base.php:325
 #, php-format
 msgid "Upgrade to %s first!"
 msgstr ""
 
-#: app/includes/base.php:248 app/includes/base.php:250
-#: app/includes/base.php:255 app/includes/base.php:256
+#: app/includes/base.php:325 app/includes/base.php:327
+#: app/includes/base.php:332 app/includes/base.php:333
 msgid "Pro Version"
 msgstr ""
 
-#: app/includes/base.php:249
+#: app/includes/base.php:326
 #, php-format
 msgid "%s needed!"
 msgstr ""
 
-#: app/includes/base.php:249 app/includes/lite.php:41
+#: app/includes/base.php:326 app/includes/lite.php:41
 msgid "Upgrade"
 msgstr ""
 
-#: app/includes/base.php:250
+#: app/includes/base.php:327
 #, php-format
 msgid ""
 "You're using %s of listdom. You should upgrade to %s now to enjoy all "
 "features of listdom!"
 msgstr ""
 
-#: app/includes/base.php:250
+#: app/includes/base.php:327
 msgid "Lite Version"
 msgstr ""
 
-#: app/includes/base.php:255
+#: app/includes/base.php:332
 #, php-format
 msgid ""
 "%s are not included in lite version. You can upgrade to %s now to enjoy all "
 "features of listdom!"
 msgstr ""
 
-#: app/includes/base.php:255 app/includes/base.php:256
+#: app/includes/base.php:332 app/includes/base.php:333
 msgid "This feature"
 msgstr ""
 
-#: app/includes/base.php:256
+#: app/includes/base.php:333
 #, php-format
 msgid ""
 "%s is not included in lite version. You can upgrade to %s now to enjoy all "
 "features of listdom!"
 msgstr ""
 
-#: app/includes/base.php:291
+#: app/includes/base.php:428
 msgid "Free"
 msgstr ""
 
-#: app/includes/base.php:1135
-msgid "Default"
-msgstr ""
-
-#: app/includes/base.php:1136
+#: app/includes/base.php:1279
 msgid "Apple Maps Esque"
 msgstr ""
 
-#: app/includes/base.php:1137
+#: app/includes/base.php:1280
 msgid "Blue Essence"
 msgstr ""
 
-#: app/includes/base.php:1138
+#: app/includes/base.php:1281
 msgid "Blue Water"
 msgstr ""
 
-#: app/includes/base.php:1139
+#: app/includes/base.php:1282
 msgid "CDO"
 msgstr ""
 
-#: app/includes/base.php:1140 app/includes/socials/facebook.php:23
+#: app/includes/base.php:1283 app/includes/socials/facebook.php:23
 msgid "Facebook"
 msgstr ""
 
-#: app/includes/base.php:1141
+#: app/includes/base.php:1284
 msgid "Intown Map"
 msgstr ""
 
-#: app/includes/base.php:1142
+#: app/includes/base.php:1285
 msgid "Light Dream"
 msgstr ""
 
-#: app/includes/base.php:1143
+#: app/includes/base.php:1286
 msgid "Midnight"
 msgstr ""
 
-#: app/includes/base.php:1144
+#: app/includes/base.php:1287
 msgid "Pale Down"
 msgstr ""
 
-#: app/includes/base.php:1145
+#: app/includes/base.php:1288
 msgid "Shades of Grey"
 msgstr ""
 
-#: app/includes/base.php:1146
+#: app/includes/base.php:1289
 msgid "Subtle Grayscale"
 msgstr ""
 
-#: app/includes/base.php:1147
+#: app/includes/base.php:1290
 msgid "Ultra Light"
 msgstr ""
 
-#: app/includes/base.php:1154
+#: app/includes/base.php:1297
 msgid "Lato"
 msgstr ""
 
-#: app/includes/base.php:1155
+#: app/includes/base.php:1298
 msgid "Roboto"
 msgstr ""
 
-#: app/includes/base.php:1156
+#: app/includes/base.php:1299
 msgid "Raleway"
 msgstr ""
 
-#: app/includes/base.php:1157
+#: app/includes/base.php:1300
 msgid "Open Sans"
 msgstr ""
 
@@ -1809,34 +2322,16 @@ msgstr ""
 msgid "Parking Capacity"
 msgstr ""
 
-#: app/includes/element.php:51 app/includes/element/attributes.php:73
-#: app/includes/element/features.php:82 app/includes/element/gallery.php:62
-#: app/includes/element/map.php:74
+#: app/includes/element.php:57 app/includes/element/attributes.php:79
+#: app/includes/element/features.php:88 app/includes/element/gallery.php:67
+#: app/includes/element/map.php:80 app/includes/element/owner.php:59
 msgid "Show Title"
-msgstr ""
-
-#: app/includes/element.php:53 app/includes/element/attributes.php:75
-#: app/includes/element/attributes.php:83 app/includes/element/features.php:84
-#: app/includes/element/features.php:92 app/includes/element/gallery.php:64
-#: app/includes/element/map.php:76 app/includes/widgets/taxonomycloud.php:73
-#: app/includes/widgets/taxonomycloud.php:80 app/includes/widgets/terms.php:73
-#: app/includes/widgets/terms.php:81 app/includes/widgets/terms.php:89
-msgid "Yes"
-msgstr ""
-
-#: app/includes/element.php:54 app/includes/element/attributes.php:76
-#: app/includes/element/attributes.php:82 app/includes/element/features.php:85
-#: app/includes/element/features.php:91 app/includes/element/gallery.php:65
-#: app/includes/element/map.php:77 app/includes/widgets/taxonomycloud.php:72
-#: app/includes/widgets/taxonomycloud.php:81 app/includes/widgets/terms.php:72
-#: app/includes/widgets/terms.php:80 app/includes/widgets/terms.php:88
-msgid "No"
 msgstr ""
 
 #: app/includes/element/attributes.php:26
 #: app/includes/taxonomies/attribute.php:42
 #: app/includes/taxonomies/attribute.php:44
-#: app/includes/taxonomies/attribute.php:310
+#: app/includes/taxonomies/attribute.php:313 templates/dashboard/form.php:71
 msgid "Attributes"
 msgstr ""
 
@@ -1844,7 +2339,7 @@ msgstr ""
 msgid "Attributes Element"
 msgstr ""
 
-#: app/includes/element/attributes.php:80 app/includes/element/features.php:89
+#: app/includes/element/attributes.php:86 app/includes/element/features.php:95
 msgid "Show Icons"
 msgstr ""
 
@@ -1856,7 +2351,7 @@ msgstr ""
 msgid "Contact Information"
 msgstr ""
 
-#: app/includes/element/content.php:26
+#: app/includes/element/content.php:26 app/includes/ix/mapping.php:47
 msgid "Listing Content"
 msgstr ""
 
@@ -1868,11 +2363,12 @@ msgstr ""
 msgid "Image Gallery"
 msgstr ""
 
-#: app/includes/element/gallery.php:69
+#: app/includes/element/gallery.php:74
 msgid "Lightbox"
 msgstr ""
 
-#: app/includes/element/image.php:26
+#: app/includes/element/image.php:26 app/includes/ix/mapping.php:144
+#: templates/dashboard/form.php:173
 msgid "Featured Image"
 msgstr ""
 
@@ -1884,19 +2380,19 @@ msgstr ""
 msgid "Map"
 msgstr ""
 
-#: app/includes/element/map.php:103
+#: app/includes/element/map.php:109
 msgid "Google Places"
 msgstr ""
 
-#: app/includes/element/map.php:125
+#: app/includes/element/map.php:131
 msgid "Map Type"
 msgstr ""
 
-#: app/includes/element/map.php:135
+#: app/includes/element/map.php:141
 msgid "Street View"
 msgstr ""
 
-#: app/includes/element/map.php:155
+#: app/includes/element/map.php:161
 msgid "Fullscreen"
 msgstr ""
 
@@ -1904,11 +2400,15 @@ msgstr ""
 msgid "Owner"
 msgstr ""
 
+#: app/includes/element/owner.php:66
+msgid "Tel"
+msgstr ""
+
 #: app/includes/element/remark.php:26
 msgid "Remark / Owner Message"
 msgstr ""
 
-#: app/includes/element/share.php:30 app/includes/ptypes/listing/single.php:571
+#: app/includes/element/share.php:30 app/includes/ptypes/listing/single.php:572
 msgid "Share"
 msgstr ""
 
@@ -1916,19 +2416,171 @@ msgstr ""
 msgid "A valid Listing Category is required."
 msgstr ""
 
-#: app/includes/form.php:132
+#: app/includes/form.php:139
 msgid "Upload/Select image"
 msgstr ""
 
-#: app/includes/form.php:133
+#: app/includes/form.php:140
 msgid "Remove image"
 msgstr ""
 
-#: app/includes/lite.php:50 app/includes/menus.php:46
+#: app/includes/ix/mapping.php:34
+msgid "Unique ID"
+msgstr ""
+
+#: app/includes/ix/mapping.php:37
+msgid ""
+"It's required if you want to update the listings later. If you don't map it "
+"then listdom tries to update the existing listing with same title and "
+"content!"
+msgstr ""
+
+#: app/includes/ix/mapping.php:53
+msgid "Listing Date"
+msgstr ""
+
+#: app/includes/ix/mapping.php:56
+msgid "A date field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:60 app/includes/ptypes/listing/single.php:383
+msgid "Listing Owner"
+msgstr ""
+
+#: app/includes/ix/mapping.php:63
+msgid ""
+"An email field should get mapped. If mapped then listdom will create a user "
+"if not exists and assign the listing to the user."
+msgstr ""
+
+#: app/includes/ix/mapping.php:70 app/includes/ix/mapping.php:77
+msgid "A numeric field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:74
+msgid "Price Max"
+msgstr ""
+
+#: app/includes/ix/mapping.php:81
+msgid "Price After"
+msgstr ""
+
+#: app/includes/ix/mapping.php:84 app/includes/ix/mapping.php:91
+#: app/includes/ix/mapping.php:98
+msgid "A text field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:102
+msgid "Listing Latitude"
+msgstr ""
+
+#: app/includes/ix/mapping.php:105
+msgid "A latitude field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:109
+msgid "Listing Longitude"
+msgstr ""
+
+#: app/includes/ix/mapping.php:112
+msgid "A longitude field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:119
+msgid "A URL field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:123
+msgid "Listing Email"
+msgstr ""
+
+#: app/includes/ix/mapping.php:126
+msgid "An email field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:130
+msgid "Listing Phone"
+msgstr ""
+
+#: app/includes/ix/mapping.php:133
+msgid "An phone field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:137
+msgid "Listing Remark"
+msgstr ""
+
+#: app/includes/ix/mapping.php:140
+msgid "An text field should get mapped."
+msgstr ""
+
+#: app/includes/ix/mapping.php:147
+msgid "A URL field should get mapped. It should contain image URL."
+msgstr ""
+
+#: app/includes/ix/mapping.php:151 app/includes/ptypes/listing/single.php:530
+msgid "Listing Gallery"
+msgstr ""
+
+#: app/includes/ix/mapping.php:154
+msgid "A URL field should get mapped. It should contain URLs to images."
+msgstr ""
+
+#: app/includes/ix/mapping.php:158
+msgid "Listing Category"
+msgstr ""
+
+#: app/includes/ix/mapping.php:161
+msgid ""
+"A text field should get mapped. Listdom will create a category using the "
+"text if not exists and assign listing to that category."
+msgstr ""
+
+#: app/includes/ix/mapping.php:165
+msgid "Listing Locations"
+msgstr ""
+
+#: app/includes/ix/mapping.php:168
+msgid ""
+"A text field should get mapped. Listdom will create locations using the text "
+"if not exists and assign listing to locations."
+msgstr ""
+
+#: app/includes/ix/mapping.php:172
+msgid "Listing Tags"
+msgstr ""
+
+#: app/includes/ix/mapping.php:175
+msgid ""
+"A text field should get mapped. Listdom will create tags using the text if "
+"not exists and assign listing to tags."
+msgstr ""
+
+#: app/includes/ix/mapping.php:179 app/includes/ptypes/listing/single.php:251
+msgid "Listing Features"
+msgstr ""
+
+#: app/includes/ix/mapping.php:182
+msgid ""
+"A text field should get mapped. Listdom will create features using the text "
+"if not exists and assign listing to features."
+msgstr ""
+
+#: app/includes/ix/mapping.php:186
+msgid "Listing Labels"
+msgstr ""
+
+#: app/includes/ix/mapping.php:189
+msgid ""
+"A text field should get mapped. Listdom will create labels using the text if "
+"not exists and assign listing to labels."
+msgstr ""
+
+#: app/includes/lite.php:50 app/includes/menus.php:52
 msgid "Documentation"
 msgstr ""
 
-#: app/includes/lite.php:51 app/includes/menus.php:47
+#: app/includes/lite.php:51 app/includes/menus.php:53
 msgid "Support"
 msgstr ""
 
@@ -1940,32 +2592,137 @@ msgstr ""
 msgid "Leaflet"
 msgstr ""
 
-#: app/includes/menus.php:43 app/includes/ptypes/shortcode.php:41
+#: app/includes/menus.php:46 app/includes/ptypes/shortcode.php:41
 msgid "Shortcodes"
 msgstr ""
 
-#: app/includes/notifications.php:41
-msgid "Invalid request!"
+#: app/includes/menus.php:47
+msgid "Search Builder"
 msgstr ""
 
-#: app/includes/notifications.php:44
-msgid "Security nonce is required."
+#: app/includes/menus.php:48 app/includes/ptypes/notification.php:45
+msgid "Notifications"
 msgstr ""
 
-#: app/includes/notifications.php:47
-msgid "Security nonce is invalid."
+#: app/includes/menus/ix.php:86
+msgid "Security nonce missed!"
 msgstr ""
 
-#: app/includes/notifications.php:50
-msgid "Google recaptcha is invalid."
+#: app/includes/menus/ix.php:89
+msgid "Security nonce is invalid!"
+msgstr ""
+
+#: app/includes/menus/ix.php:94
+msgid "Please upload a file first!"
+msgstr ""
+
+#: app/includes/menus/ix.php:100
+msgid "Invalid file extension! Only JSON files are allowed."
+msgstr ""
+
+#: app/includes/menus/ix.php:110
+msgid "The file is uploaded! You can import the file now."
+msgstr ""
+
+#: app/includes/menus/ix.php:117
+msgid "An error occurred during uploading the file!"
+msgstr ""
+
+#: app/includes/menus/ix.php:154
+msgid "Listings imported successfully!"
+msgstr ""
+
+#: app/includes/notifications.php:40
+msgid "Contact Owner"
+msgstr ""
+
+#: app/includes/notifications.php:41 app/includes/ptypes/listing.php:66
+msgid "New Listing"
+msgstr ""
+
+#: app/includes/notifications.php:51
+msgid "Name field of contact form"
+msgstr ""
+
+#: app/includes/notifications.php:52
+msgid "Email field of contact form"
+msgstr ""
+
+#: app/includes/notifications.php:53
+msgid "Phone field of contact form"
+msgstr ""
+
+#: app/includes/notifications.php:54
+msgid "Sent message"
+msgstr ""
+
+#: app/includes/notifications.php:55 app/includes/notifications.php:63
+msgid "Link to the listing"
+msgstr ""
+
+#: app/includes/notifications.php:58
+msgid "Status of new listing"
+msgstr ""
+
+#: app/includes/notifications.php:59
+msgid "Listing creation date"
 msgstr ""
 
 #: app/includes/notifications.php:60
-msgid "Your message sent successfully."
+msgid "Title to the listing"
+msgstr ""
+
+#: app/includes/notifications.php:61
+msgid "Name of listing owner"
+msgstr ""
+
+#: app/includes/notifications.php:62
+msgid "Email or listing owner"
+msgstr ""
+
+#: app/includes/notifications.php:64
+msgid "Link to the listing manage page in WordPress backend"
+msgstr ""
+
+#: app/includes/notifications.php:67
+msgid "Subject of the website"
+msgstr ""
+
+#: app/includes/notifications.php:68
+msgid "Home URL of the website"
 msgstr ""
 
 #: app/includes/notifications.php:69
-msgid "New Contact Message"
+msgid "Description of the website"
+msgstr ""
+
+#: app/includes/notifications.php:70
+msgid "Link to the website. Subject of website will use as link title"
+msgstr ""
+
+#: app/includes/notifications.php:71
+msgid "Email of website Admin"
+msgstr ""
+
+#: app/includes/notifications/dispatcher.php:38
+msgid "Invalid request!"
+msgstr ""
+
+#: app/includes/notifications/dispatcher.php:41
+msgid "Security nonce is required."
+msgstr ""
+
+#: app/includes/notifications/dispatcher.php:44
+msgid "Security nonce is invalid."
+msgstr ""
+
+#: app/includes/notifications/dispatcher.php:47
+#: app/includes/shortcodes/dashboard.php:166
+msgid "Google recaptcha is invalid."
+msgstr ""
+
+#: app/includes/notifications/dispatcher.php:57
+msgid "Your message sent successfully."
 msgstr ""
 
 #: app/includes/ptypes.php:57
@@ -1986,6 +2743,23 @@ msgstr ""
 msgid "Create your first shortcode"
 msgstr ""
 
+#: app/includes/ptypes.php:71
+msgid ""
+"You can create various search form by inserting different fields, rows etc.!"
+msgstr ""
+
+#: app/includes/ptypes.php:72
+msgid "Create your first search form"
+msgstr ""
+
+#: app/includes/ptypes.php:78
+msgid "You can create various notifications to be sent in different hooks!"
+msgstr ""
+
+#: app/includes/ptypes.php:79
+msgid "Create your first notification"
+msgstr ""
+
 #: app/includes/ptypes/listing.php:63
 msgid "Add Listing"
 msgstr ""
@@ -1998,11 +2772,7 @@ msgstr ""
 msgid "Edit Listing"
 msgstr ""
 
-#: app/includes/ptypes/listing.php:66
-msgid "New Listing"
-msgstr ""
-
-#: app/includes/ptypes/listing.php:67
+#: app/includes/ptypes/listing.php:67 app/includes/shortcodes/dashboard.php:229
 msgid "View Listing"
 msgstr ""
 
@@ -2030,94 +2800,188 @@ msgstr ""
 msgid "Listing Archives"
 msgstr ""
 
-#: app/includes/ptypes/listing.php:99 app/includes/taxonomies/attribute.php:259
+#: app/includes/ptypes/listing.php:102
+#: app/includes/taxonomies/attribute.php:262
 msgid "Type"
 msgstr ""
 
-#: app/includes/ptypes/listing.php:129
+#: app/includes/ptypes/listing.php:132
 msgid "Show all categories"
 msgstr ""
 
-#: app/includes/ptypes/listing.php:142
+#: app/includes/ptypes/listing.php:146
 msgid "Show all locations"
 msgstr ""
 
-#: app/includes/ptypes/listing.php:155
+#: app/includes/ptypes/listing.php:159
 msgid "Show all features"
 msgstr ""
 
-#: app/includes/ptypes/listing.php:168
+#: app/includes/ptypes/listing.php:172
 msgid "Show all labels"
 msgstr ""
 
-#: app/includes/ptypes/listing.php:183
+#: app/includes/ptypes/listing.php:187 templates/dashboard/form.php:64
 msgid "Details"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:171 templates/single/style2.php:112
+#: app/includes/ptypes/listing/single.php:173 templates/single/style2.php:118
 msgid "Author Info"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:185
+#: app/includes/ptypes/listing/single.php:187
 #: app/includes/ptypes/listing/single.php:398 templates/single/style2.php:72
 msgid "Listing Details"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:199
-#: app/includes/ptypes/listing/single.php:412 templates/single/style2.php:129
+#: app/includes/ptypes/listing/single.php:201
+#: app/includes/ptypes/listing/single.php:412 templates/single/style2.php:135
 msgid "Availability Time"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:222
+#: app/includes/ptypes/listing/single.php:223
 #: app/includes/ptypes/listing/single.php:440 templates/single/style2.php:63
 msgid "Description"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:236 templates/single/style2.php:81
+#: app/includes/ptypes/listing/single.php:237 templates/single/style2.php:81
 msgid "Author Remark"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:250
-msgid "Listing Features"
-msgstr ""
-
-#: app/includes/ptypes/listing/single.php:264 templates/single/style2.php:92
+#: app/includes/ptypes/listing/single.php:265 templates/single/style2.php:94
 msgid "Map View"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:293 templates/single/style2.php:100
+#: app/includes/ptypes/listing/single.php:293 templates/single/style2.php:106
 msgid "Share Listing"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:316 templates/single/style2.php:137
+#: app/includes/ptypes/listing/single.php:316 templates/single/style2.php:143
 msgid "Listing Contact"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:383
-msgid "Listing Owner"
-msgstr ""
-
-#: app/includes/ptypes/listing/single.php:499
+#: app/includes/ptypes/listing/single.php:500
 msgid "See on the Map"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:513
+#: app/includes/ptypes/listing/single.php:514
 msgid "Listing Image"
 msgstr ""
 
-#: app/includes/ptypes/listing/single.php:529
-msgid "Listing Gallery"
-msgstr ""
-
-#: app/includes/ptypes/listing/single.php:599
-#: app/includes/widgets/alllistings.php:80 app/includes/widgets/search.php:57
-#: app/includes/widgets/shortcode.php:56 app/includes/widgets/simplemap.php:59
-#: app/includes/widgets/taxonomycloud.php:58 app/includes/widgets/terms.php:58
-msgid "Title"
-msgstr ""
-
-#: app/includes/ptypes/listing/single.php:613
+#: app/includes/ptypes/listing/single.php:614
 msgid "Contact Info"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:46
+msgid "Notification"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:47
+msgid "Add Notification"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:48
+msgid "Add New Notification"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:49
+msgid "Edit Notification"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:50
+msgid "New Notification"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:51
+msgid "View Notification"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:52
+msgid "View Notifications"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:53
+msgid "Search Notifications"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:54
+msgid "No notifications found!"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:55
+msgid "No notifications found in Trash!"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:56
+msgid "All Notifications"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:57
+msgid "Notification Archives"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:92
+msgid "Placeholders"
+msgstr ""
+
+#: app/includes/ptypes/notification.php:93
+msgid "Recipients"
+msgstr ""
+
+#: app/includes/ptypes/search.php:48
+msgid "Search Forms"
+msgstr ""
+
+#: app/includes/ptypes/search.php:50
+msgid "Add Search"
+msgstr ""
+
+#: app/includes/ptypes/search.php:51
+msgid "Add New Search Form"
+msgstr ""
+
+#: app/includes/ptypes/search.php:52
+msgid "Edit Search Form"
+msgstr ""
+
+#: app/includes/ptypes/search.php:53
+msgid "New Search Form"
+msgstr ""
+
+#: app/includes/ptypes/search.php:54
+msgid "View Search Form"
+msgstr ""
+
+#: app/includes/ptypes/search.php:55
+msgid "View Search Forms"
+msgstr ""
+
+#: app/includes/ptypes/search.php:56
+msgid "Search Search Forms"
+msgstr ""
+
+#: app/includes/ptypes/search.php:57
+msgid "No search forms found!"
+msgstr ""
+
+#: app/includes/ptypes/search.php:58
+msgid "No search forms found in Trash!"
+msgstr ""
+
+#: app/includes/ptypes/search.php:59
+msgid "All Search Forms"
+msgstr ""
+
+#: app/includes/ptypes/search.php:60
+msgid "Search Form Archives"
+msgstr ""
+
+#: app/includes/ptypes/search.php:95
+msgid "Form"
+msgstr ""
+
+#: app/includes/ptypes/search.php:97
+msgid "Fields"
 msgstr ""
 
 #: app/includes/ptypes/shortcode.php:43
@@ -2164,20 +3028,133 @@ msgstr ""
 msgid "Shortcode Archives"
 msgstr ""
 
-#: app/includes/ptypes/shortcode.php:95
-msgid "Default Sort"
+#: app/includes/ptypes/shortcode.php:95 app/includes/shortcodes/search.php:123
+msgid "Search"
 msgstr ""
 
 #: app/includes/ptypes/shortcode.php:96
-msgid "Sort Options"
+msgid "Default Sort"
 msgstr ""
 
 #: app/includes/ptypes/shortcode.php:97
+msgid "Sort Options"
+msgstr ""
+
+#: app/includes/ptypes/shortcode.php:98
 msgid "Map Controls"
 msgstr ""
 
-#: app/includes/ptypes/shortcode.php:99
+#: app/includes/ptypes/shortcode.php:100
 msgid "Filter Options"
+msgstr ""
+
+#: app/includes/search/builder.php:47
+msgid "Text Search"
+msgstr ""
+
+#: app/includes/search/builder.php:137 app/includes/search/builder.php:151
+#: app/includes/search/builder.php:155 app/includes/taxonomies/attribute.php:91
+#: app/includes/taxonomies/attribute.php:159
+msgid "Dropdown"
+msgstr ""
+
+#: app/includes/search/builder.php:138 app/includes/search/builder.php:156
+msgid "Dropdown (Multiple Selection)"
+msgstr ""
+
+#: app/includes/search/builder.php:139 app/includes/search/builder.php:158
+msgid "Checkboxes"
+msgstr ""
+
+#: app/includes/search/builder.php:140 app/includes/search/builder.php:159
+msgid "Radio Buttons"
+msgstr ""
+
+#: app/includes/search/builder.php:141 app/includes/search/builder.php:144
+#: app/includes/search/builder.php:147 app/includes/search/builder.php:157
+#: app/includes/search/builder.php:162 app/includes/taxonomies/attribute.php:87
+#: app/includes/taxonomies/attribute.php:155
+msgid "Text Input"
+msgstr ""
+
+#: app/includes/search/builder.php:150 app/includes/taxonomies/attribute.php:88
+#: app/includes/taxonomies/attribute.php:156
+msgid "Number Input"
+msgstr ""
+
+#: app/includes/search/builder.php:152 app/includes/search/builder.php:165
+msgid "Dropdown+"
+msgstr ""
+
+#: app/includes/search/builder.php:166
+msgid "Min/Max Input"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:90
+#, php-format
+msgid ""
+"Unfortunately you don't have permission to view this page. Please %s first."
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:90
+msgid "login"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:115
+msgid "Unfortunately you don't have permission to create or edit listings."
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:123
+msgid "Sorry! Selected post is not a listing."
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:129
+msgid "Sorry! You don't have access to modify this listing."
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:160
+#: app/includes/shortcodes/dashboard.php:241
+#: app/includes/shortcodes/dashboard.php:300
+msgid "Security nonce is missing!"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:163
+#: app/includes/shortcodes/dashboard.php:244
+#: app/includes/shortcodes/dashboard.php:303
+msgid "Security nonce is not valid!"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:175
+msgid "Please fill listing title field!"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:178
+msgid "Please insert your email!"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:228
+msgid "The listing submitted. It will publish as soon as possible."
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:229
+#, php-format
+msgid "The listing published. %s"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:238
+msgid "You should be logged in to upload image!"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:252
+msgid "Please upload an image!"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:260
+msgid "Only JPG and PNG images are allowed!"
+msgstr ""
+
+#: app/includes/shortcodes/dashboard.php:270
+msgid "The image is uploaded!"
 msgstr ""
 
 #: app/includes/shortcodes/simplemap.php:46
@@ -2199,23 +3176,23 @@ msgstr ""
 msgid "Select Category"
 msgstr ""
 
-#: app/includes/skins.php:473
+#: app/includes/skins.php:525
 msgid "List+Grid View"
 msgstr ""
 
-#: app/includes/skins.php:474
+#: app/includes/skins.php:526
 msgid "Half Map / Split View"
 msgstr ""
 
-#: app/includes/skins.php:475
+#: app/includes/skins.php:527
 msgid "Table View"
 msgstr ""
 
-#: app/includes/skins.php:476
+#: app/includes/skins.php:528
 msgid "Masonry View"
 msgstr ""
 
-#: app/includes/skins.php:479
+#: app/includes/skins.php:531
 msgid "Cover View"
 msgstr ""
 
@@ -2245,6 +3222,14 @@ msgstr ""
 
 #: app/includes/socials/twitter.php:29
 msgid "Tweet"
+msgstr ""
+
+#: app/includes/statuses.php:104 app/includes/statuses.php:106
+msgid "Expired"
+msgstr ""
+
+#: app/includes/statuses.php:114 app/includes/statuses.php:116
+msgid "Waiting For Payment"
 msgstr ""
 
 #: app/includes/taxonomies/attribute.php:45
@@ -2304,17 +3289,6 @@ msgstr ""
 msgid "Field Type"
 msgstr ""
 
-#: app/includes/taxonomies/attribute.php:87
-#: app/includes/taxonomies/attribute.php:155
-#: app/includes/widgets/search.php:105
-msgid "Text Input"
-msgstr ""
-
-#: app/includes/taxonomies/attribute.php:88
-#: app/includes/taxonomies/attribute.php:156
-msgid "Number Input"
-msgstr ""
-
 #: app/includes/taxonomies/attribute.php:89
 #: app/includes/taxonomies/attribute.php:157
 msgid "Email Input"
@@ -2325,14 +3299,6 @@ msgstr ""
 msgid "URL Input"
 msgstr ""
 
-#: app/includes/taxonomies/attribute.php:91
-#: app/includes/taxonomies/attribute.php:159
-#: app/includes/widgets/search.php:106 app/includes/widgets/search.php:107
-#: app/includes/widgets/search.php:108 app/includes/widgets/search.php:109
-#: app/includes/widgets/search.php:110
-msgid "Dropdown"
-msgstr ""
-
 #: app/includes/taxonomies/attribute.php:92
 #: app/includes/taxonomies/attribute.php:160
 msgid "Separator"
@@ -2340,7 +3306,7 @@ msgstr ""
 
 #: app/includes/taxonomies/attribute.php:96
 #: app/includes/taxonomies/attribute.php:166
-#: app/includes/taxonomies/attribute.php:260
+#: app/includes/taxonomies/attribute.php:263
 msgid "Values"
 msgstr ""
 
@@ -2383,7 +3349,7 @@ msgstr ""
 
 #: app/includes/taxonomies/attribute.php:122
 #: app/includes/taxonomies/attribute.php:198
-#: app/includes/taxonomies/attribute.php:261
+#: app/includes/taxonomies/attribute.php:264
 msgid "Index"
 msgstr ""
 
@@ -2399,10 +3365,10 @@ msgstr ""
 
 #: app/includes/taxonomies/attribute.php:127
 #: app/includes/taxonomies/attribute.php:207
-#: app/includes/taxonomies/attribute.php:257
-#: app/includes/taxonomies/category.php:105
-#: app/includes/taxonomies/category.php:143
-#: app/includes/taxonomies/category.php:218
+#: app/includes/taxonomies/attribute.php:260
+#: app/includes/taxonomies/category.php:108
+#: app/includes/taxonomies/category.php:146
+#: app/includes/taxonomies/category.php:221
 #: app/includes/taxonomies/feature.php:77
 #: app/includes/taxonomies/feature.php:94
 #: app/includes/taxonomies/feature.php:128
@@ -2457,36 +3423,36 @@ msgstr ""
 msgid "Please select mandatory category first."
 msgstr ""
 
-#: app/includes/taxonomies/category.php:111
-#: app/includes/taxonomies/category.php:151
+#: app/includes/taxonomies/category.php:114
+#: app/includes/taxonomies/category.php:154
 msgid "The icon is needed for listings' markers and some other sections."
 msgstr ""
 
-#: app/includes/taxonomies/category.php:114
+#: app/includes/taxonomies/category.php:117
 #: app/includes/taxonomies/label.php:73 app/includes/taxonomies/label.php:90
 msgid "Color"
 msgstr ""
 
-#: app/includes/taxonomies/category.php:121
-#: app/includes/taxonomies/category.php:165
+#: app/includes/taxonomies/category.php:124
+#: app/includes/taxonomies/category.php:168
 msgid "It's listings' markers color."
 msgstr ""
 
-#: app/includes/taxonomies/category.php:124
-#: app/includes/taxonomies/category.php:170
-#: app/includes/taxonomies/category.php:217
+#: app/includes/taxonomies/category.php:127
+#: app/includes/taxonomies/category.php:173
+#: app/includes/taxonomies/category.php:220
 #: app/includes/taxonomies/location.php:77
 #: app/includes/taxonomies/location.php:93
-#: app/includes/taxonomies/location.php:134
+#: app/includes/taxonomies/location.php:136
 msgid "Image"
 msgstr ""
 
-#: app/includes/taxonomies/category.php:130
-#: app/includes/taxonomies/category.php:178
+#: app/includes/taxonomies/category.php:133
+#: app/includes/taxonomies/category.php:181
 msgid "The image used for category views/shortcodes."
 msgstr ""
 
-#: app/includes/taxonomies/category.php:156
+#: app/includes/taxonomies/category.php:159
 msgid "Marker Color"
 msgstr ""
 
@@ -2705,39 +3671,6 @@ msgstr ""
 msgid "A search form to filter listings!"
 msgstr ""
 
-#: app/includes/widgets/search.php:62 app/includes/widgets/search.php:83
-msgid "Results Page"
-msgstr ""
-
-#: app/includes/widgets/search.php:72 app/includes/widgets/search.php:83
-msgid "Target Shortcode"
-msgstr ""
-
-#: app/includes/widgets/search.php:83
-#, php-format
-msgid ""
-"The search widget send the query to %s option so you should select the page "
-"that you want to see results there! Also if there are multiple shortcode / "
-"widgets in your selected page, then you should specify %s too otherwise all "
-"the shortcodes / widgets will be filtered!"
-msgstr ""
-
-#: app/includes/widgets/search.php:85
-msgid "Hide Empty Terms"
-msgstr ""
-
-#: app/includes/widgets/search.php:94
-msgid "Show Listing Count"
-msgstr ""
-
-#: app/includes/widgets/search.php:102
-msgid "Search Fields"
-msgstr ""
-
-#: app/includes/widgets/search.php:105
-msgid "Text Search"
-msgstr ""
-
 #: app/includes/widgets/shortcode.php:22
 msgid "(Listdom) Shortcode"
 msgstr ""
@@ -2842,24 +3775,70 @@ msgid ""
 "%s. Please update your WordPress to latest version first."
 msgstr ""
 
-#: templates/elements/owner.php:84
-msgid "Your Name"
+#: templates/dashboard/form.php:35
+msgid "Back to Listings"
 msgstr ""
 
-#: templates/elements/owner.php:88
+#: templates/dashboard/form.php:79
+msgid "To Reviewer"
+msgstr ""
+
+#: templates/dashboard/form.php:83 templates/elements/owner.php:94
 msgid "Your Email"
 msgstr ""
 
-#: templates/elements/owner.php:92
-msgid "Your Phone"
+#: templates/dashboard/form.php:88
+msgid "Message to Reviewer"
+msgstr ""
+
+#: templates/dashboard/form.php:146
+msgid "Tag1,Tag2,Tag3"
+msgstr ""
+
+#: templates/dashboard/form.php:187
+msgid "Remove Image"
+msgstr ""
+
+#: templates/dashboard/manage.php:56
+msgid "View"
+msgstr ""
+
+#: templates/dashboard/manage.php:61
+msgid "Delete"
+msgstr ""
+
+#: templates/dashboard/manage.php:68
+#, php-format
+msgid "No listing found! %s your first listing now."
+msgstr ""
+
+#: templates/dashboard/manage.php:68
+msgid "Add"
+msgstr ""
+
+#: templates/elements/owner.php:90
+msgid "Your Name"
 msgstr ""
 
 #: templates/elements/owner.php:98
+msgid "Your Phone"
+msgstr ""
+
+#: templates/elements/owner.php:104
 msgid "I'm interested in ...."
 msgstr ""
 
-#: templates/elements/owner.php:106
+#: templates/elements/owner.php:111
 msgid "Send"
+msgstr ""
+
+#: templates/search/tpl.php:36
+#, php-format
+msgid "No filter specified for this search form. You can add some using %s."
+msgstr ""
+
+#: templates/search/tpl.php:36
+msgid "search builder"
 msgstr ""
 
 #: templates/skins/cover/style1/render.php:28
@@ -2869,11 +3848,11 @@ msgstr ""
 msgid "Read More"
 msgstr ""
 
-#: templates/skins/table/tpl.php:36
+#: templates/skins/table/tpl.php:39
 msgid "Tile"
 msgstr ""
 
-#: templates/skins/table/tpl.php:52
+#: templates/skins/table/tpl.php:51
 msgid "Contact"
 msgstr ""
 
@@ -2882,12 +3861,4 @@ msgstr ""
 #: templates/taxonomy-shortcodes/image.php:26
 #: templates/taxonomy-shortcodes/simple.php:9
 msgid "No item found!"
-msgstr ""
-
-#: templates/widgets/search.php:20
-msgid "Insert your keyword ..."
-msgstr ""
-
-#: templates/widgets/search.php:107
-msgid "Search"
 msgstr ""

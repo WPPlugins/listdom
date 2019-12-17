@@ -79,6 +79,9 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Guest Status
         $this->guest_status = (isset($this->settings['submission_guest']) and $this->settings['submission_guest']) ? true : false;
 
+        // Payload
+        LSD_Payload::set('dashboard', $this);
+
         // Dashboard
         return ($this->mode == 'manage' ? $this->manage() : $this->form());
 	}
@@ -316,6 +319,23 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Response
         $this->response(array('success' => 1));
+    }
+
+    public function is_enabled($module)
+    {
+        // Option not Found!
+        if(!isset($this->settings['submission_module'])) return true;
+
+        // Module not Found!
+        if(isset($this->settings['submission_module']) and !isset($this->settings['submission_module'][$module])) return true;
+
+        // Module is disabled
+        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and !$this->settings['submission_module'][$module]) return false;
+
+        // Module is enabled only for admin and editor
+        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and $this->settings['submission_module'][$module] == 2 and !current_user_can('edit_others_pages')) return false;
+
+        return true;
     }
 }
 

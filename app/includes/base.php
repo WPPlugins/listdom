@@ -77,6 +77,13 @@ class LSD_Base
 
         return LSD_UP_DIR;
     }
+
+    public function get_upload_url()
+    {
+        // WordPress Upload Directory
+        $upload_dir = wp_upload_dir();
+        return $upload_dir['baseurl'].'/listdom/';
+    }
     
     public function lsd_url()
     {

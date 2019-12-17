@@ -44,11 +44,25 @@ class LSD_IX extends LSD_Base
                 'post_parent', 'post_mime_type'
             ) as $key) unset($listing[$key]);
 
+            $metas = $this->get_post_meta($listing_id);
+
+            // Remove Useless Keys
+            foreach($metas as $key => $value)
+            {
+                if(in_array($key, array(
+                    '_edit_last', '_edit_lock', '_thumbnail_id',
+                    'lsd_attributes', 'lsd_gallery',
+                )) or strpos($key, 'lsd_attribute_') !== false) unset($metas[$key]);
+            }
+
             // Meta Values
-            $listing['meta'] = $this->get_post_meta($listing_id);
+            $listing['meta'] = $metas;
 
             // Taxonomies
             $listing['taxonomies'] = $this->get_taxonomies($listing_id);
+
+            // Gallery
+            $listing['gallery'] = $this->get_gallery($listing_id);
 
             // Featured Image
             $listing['image'] = get_the_post_thumbnail_url($listing_id, 'full');
@@ -113,8 +127,34 @@ class LSD_IX extends LSD_Base
             'post_password' => (isset($listing['post_password']) ? $listing['post_password'] : ''),
         );
 
-        $exists = post_exists($listing['post_title'], (isset($listing['post_content']) ? $listing['post_content'] : ''), '', LSD_Base::PTYPE_LISTING);
-        if($exists) $post['ID'] = $exists;
+        // Don't Duplicate the Listing by Unique ID
+        if(isset($listing['unique_id']) and trim($listing['unique_id']))
+        {
+            $db = new LSD_db();
+
+            $exists = $db->select("SELECT `post_id` FROM `#__postmeta` WHERE `meta_value`='".$listing['unique_id']."' AND `meta_key`='lsd_sys_unique_id'", 'loadResult');
+            if($exists) $post['ID'] = $exists;
+        }
+        // Don't Duplicate the Listing by Title and Content
+        else
+        {
+            $exists = post_exists($listing['post_title'], (isset($listing['post_content']) ? $listing['post_content'] : ''), '', LSD_Base::PTYPE_LISTING);
+            if($exists) $post['ID'] = $exists;
+        }
+
+        // Insert User
+        if(isset($listing['post_author']) and trim($listing['post_author']) and filter_var($listing['post_author'], FILTER_VALIDATE_EMAIL))
+        {
+            $email = $listing['post_author'];
+
+            $exists = email_exists($email);
+            if($exists) $post['post_author'] = $exists;
+            else
+            {
+                $user_id = register_new_user($email, $email);
+                if(!is_wp_error($user_id)) $post['post_author'] = $user_id;
+            }
+        }
 
         // Insert / Update Post
         $post_id = wp_insert_post($post);
@@ -167,8 +207,19 @@ class LSD_IX extends LSD_Base
         // Import Image
         if(isset($listing['image']) and trim($listing['image']))
         {
-            $attachment_id = $this->attach($listing['image']);
+            $attachment_id = $this->attach(trim($listing['image']));
             if($attachment_id) set_post_thumbnail($post_id, $attachment_id);
+        }
+
+        // Import Gallery
+        $gallery = array();
+        if(isset($listing['gallery']) and is_array($listing['gallery']) and count($listing['gallery']))
+        {
+            foreach($listing['gallery'] as $image)
+            {
+                $attachment_id = $this->attach(trim($image));
+                if($attachment_id) $gallery[] = $attachment_id;
+            }
         }
 
         // Import Attributes
@@ -219,7 +270,7 @@ class LSD_IX extends LSD_Base
         $data = array(
             'listing_category' => NULL,
             'object_type' => (isset($metas['lsd_object_type']) ? $metas['lsd_object_type'] : 'marker'),
-            'zoomlevel' => (isset($metas['lsd_zoomlevel']) ? $metas['lsd_zoomlevel'] : NULL),
+            'zoomlevel' => (isset($metas['lsd_zoomlevel']) ? $metas['lsd_zoomlevel'] : 6),
             'latitude' => (isset($metas['lsd_latitude']) ? $metas['lsd_latitude'] : NULL),
             'longitude' => (isset($metas['lsd_longitude']) ? $metas['lsd_longitude'] : NULL),
             'address' => (isset($metas['lsd_address']) ? $metas['lsd_address'] : ''),
@@ -237,7 +288,7 @@ class LSD_IX extends LSD_Base
             'phone' => (isset($metas['lsd_phone']) ? $metas['lsd_phone'] : ''),
             'remark' => (isset($metas['lsd_remark']) ? $metas['lsd_remark'] : ''),
             'displ' => (isset($metas['lsd_displ']) ? $metas['lsd_displ'] : array()),
-            'gallery' => (isset($metas['lsd_gallery']) ? $metas['lsd_gallery'] : array()),
+            'gallery' => $gallery,
         );
 
         if(isset($metas['lsd_guest_email']))
@@ -305,8 +356,8 @@ class LSD_IX extends LSD_Base
 
                     // Remove Useless Keys
                     foreach(array(
-                        'count', 'filter', 'term_group',
-                        'term_id', 'term_taxonomy_id',
+                        'count', 'filter',
+                        'term_group', 'term_taxonomy_id',
                     ) as $key) unset($term[$key]);
 
                     // Metas
@@ -329,6 +380,22 @@ class LSD_IX extends LSD_Base
         }
 
         return $taxonomies;
+    }
+
+    public function get_gallery($post_id)
+    {
+        $gallery = array();
+
+        $value = get_post_meta($post_id, 'lsd_gallery', true);
+        foreach($value as $attachment_id)
+        {
+            $image = wp_get_attachment_url($attachment_id);
+            if(!$image) continue;
+
+            $gallery[] = $image;
+        }
+
+        return $gallery;
     }
 
     public function attach($image)

@@ -5,6 +5,7 @@ defined('ABSPATH') or die();
 // Entity
 $entity = new LSD_Entity_Listing($this->post->ID);
 
+// Category
 $category = $entity->get_data_category();
 
 // Objects
@@ -52,13 +53,15 @@ jQuery(document).ready(function()
 				<div class="lsd-dashboard-editor">
 					<?php wp_editor((isset($this->post->post_content) ? $this->post->post_content : ''), 'lsd_dashboard_content', array('textarea_name'=>'lsd[content]')); ?>
 				</div>
-                
+
+                <?php if($this->is_enabled('address')): ?>
                 <div class="lsd-dashboard-right-box lsd-dashboard-address">
-                    <h4><?php _e('Location', 'listdom'); ?></h4>
+                    <h4><?php _e('Address / Map', 'listdom'); ?></h4>
                     <div>
                         <?php $postType->metabox_address($this->post); ?>
                     </div>
                 </div>
+                <?php endif; ?>
 
                 <div class="lsd-dashboard-right-box lsd-dashboard-details">
                     <h4><?php _e('Details', 'listdom'); ?></h4>
@@ -67,12 +70,14 @@ jQuery(document).ready(function()
                     </div>
                 </div>
 
+                <?php if($this->is_enabled('attributes')): ?>
                 <div class="lsd-dashboard-right-box lsd-dashboard-attributes">
                     <h4><?php _e('Attributes', 'listdom'); ?></h4>
                     <div>
                         <?php $attributes->metabox_attributes($this->post); ?>
                     </div>
                 </div>
+                <?php endif; ?>
 
                 <?php if(!get_current_user_id()): ?>
                 <div class="lsd-dashboard-right-box lsd-dashboard-message">
@@ -124,17 +129,21 @@ jQuery(document).ready(function()
                     </div>
                 </div>
 
+                <?php if($this->is_enabled('locations')): ?>
                 <div class="lsd-dashboard-box lsd-dashboard-locations">
                     <h4><?php _e('Locations', 'listdom'); ?></h4>
                     <ul>
                         <?php
                             wp_terms_checklist($this->post->ID, array(
                                 'taxonomy' => LSD_Base::TAX_LOCATION,
+                                'checked_ontop' => false,
                             ));
                         ?>
                     </ul>
                 </div>
+                <?php endif; ?>
 
+                <?php if($this->is_enabled('tags')): ?>
                 <div class="lsd-dashboard-box lsd-dashboard-tags">
                     <h4><?php _e('Tags', 'listdom'); ?></h4>
                     <?php
@@ -145,7 +154,9 @@ jQuery(document).ready(function()
                     ?>
                     <textarea name="tags" id="lsd_dashboard_tags" rows="3" placeholder="<?php esc_attr_e('Tag1,Tag2,Tag3', 'listdom'); ?>"><?php echo trim($tags, ', '); ?></textarea>
                 </div>
+                <?php endif; ?>
 
+                <?php if($this->is_enabled('features')): ?>
                 <div class="lsd-dashboard-box lsd-dashboard-features">
                     <h4><?php _e('Features', 'listdom'); ?></h4>
                     <ul>
@@ -156,7 +167,9 @@ jQuery(document).ready(function()
                         ?>
                     </ul>
                 </div>
+                <?php endif; ?>
 
+                <?php if($this->is_enabled('labels')): ?>
                 <div class="lsd-dashboard-box lsd-dashboard-labels">
                     <h4><?php _e('Labels', 'listdom'); ?></h4>
                     <ul>
@@ -167,8 +180,9 @@ jQuery(document).ready(function()
                         ?>
                     </ul>
                 </div>
+                <?php endif; ?>
 
-                <?php if(current_user_can('upload_files')): ?>
+                <?php if($this->is_enabled('image') and current_user_can('upload_files')): ?>
                 <div class="lsd-dashboard-box lsd-dashboard-featured-image">
                     <h4><?php _e('Featured Image', 'listdom'); ?></h4>
                     <div>

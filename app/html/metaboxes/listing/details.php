@@ -20,10 +20,13 @@ if(!is_array($gallery)) $gallery = array();
 // Approval
 $guest_email = get_post_meta($post->ID, 'lsd_guest_email', true);
 $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
+
+// If Called by Dashboard
+$dashboard = LSD_Payload::get('dashboard');
 ?>
 <div class="lsd-metabox">
 
-    <?php if(current_user_can('edit_others_posts') and in_array($post->post_status, array('pending')) and trim($guest_email)): ?>
+    <?php if(current_user_can('edit_others_posts') and isset($post->post_status) and in_array($post->post_status, array('pending')) and trim($guest_email)): ?>
     <div class="lsd-approval lsd-mt-4 lsd-mb-4">
         <div class="lsd-form-row">
             <div class="lsd-col-2"></div>
@@ -42,6 +45,7 @@ $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
     </div>
     <?php endif; ?>
 
+    <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('price'))): ?>
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-mb-0">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
@@ -84,6 +88,9 @@ $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
             </div>
         </div>
     </div>
+    <?php endif; ?>
+
+    <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('availability'))): ?>
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
@@ -107,6 +114,9 @@ $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
         </div>
         <?php endforeach; ?>
     </div>
+    <?php endif; ?>
+
+    <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('contact'))): ?>
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
@@ -142,6 +152,9 @@ $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
 			<p class="description"><?php _e("If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!", 'listdom'); ?></p>
 		</div>
     </div>
+    <?php endif; ?>
+
+    <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('remark'))): ?>
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
@@ -157,8 +170,9 @@ $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
             </div>
         </div>
     </div>
+    <?php endif; ?>
 
-    <?php if(current_user_can('upload_files')): ?>
+    <?php if((!$dashboard or ($dashboard and $dashboard->is_enabled('gallery'))) and current_user_can('upload_files')): ?>
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-gallery-container">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
@@ -169,9 +183,7 @@ $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
 			</div>
         </div>
         <div class="lsd-form-row">
-			
             <div class="lsd-col-3">
-                
             </div>
             <div class="lsd-col-9">
                 <ul id="lsd_listing_gallery" class="lsd-listing-gallery lsd-sortable">

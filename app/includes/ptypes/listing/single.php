@@ -144,6 +144,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
 			$gallery = $this->gallery();
 			if(trim($gallery)) $gallery = '<div class="lsd-single-gallery-box">'.$gallery.'</div>';
+
             $rendered = str_replace('{gallery}', $gallery, $rendered);
         }
 		
@@ -152,8 +153,6 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(strpos($this->pattern, '{address}') !== false)
         {
 			$address = $this->address();
-			if(trim($address)) $address = $address;
-			
             $rendered = str_replace('{address}', $address, $rendered);
         }
 
@@ -171,11 +170,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
             $owner = $this->owner();
             if(trim($owner)) $owner = '<div class="lsd-single-page-section lsd-single-page-owner">
-										<h2 class="lsd-single-page-section-title">' . __('Author Info', 'listdom') . '</h2>
-										<div class="lsd-single-owner-box">
-											'.$owner.'
-										</div>
-									</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Author Info', 'listdom') . '</h2>
+                <div class="lsd-single-owner-box">
+                    '.$owner.'
+                </div>
+            </div>';
 
             $rendered = str_replace('{owner}', $owner, $rendered);
         }
@@ -185,11 +184,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
             $attributes = $this->attributes();
             if(trim($attributes)) $attributes = ' <div class="lsd-single-page-section lsd-single-page-attributes">
-													<h2 class="lsd-single-page-section-title">' . __('Listing Details', 'listdom') . '</h2>
-													<div class="lsd-single-attributes-box">
-														'.$attributes.'
-													</div>
-												</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Listing Details', 'listdom') . '</h2>
+                <div class="lsd-single-attributes-box">
+                    '.$attributes.'
+                </div>
+            </div>';
 
             $rendered = str_replace('{attributes}', $attributes, $rendered);
         }
@@ -199,11 +198,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
             $availability = $this->availability();
             if(trim($availability)) $availability = '<div class="lsd-single-page-section lsd-single-page-section-availability">
-												<h2 class="lsd-single-page-section-title">' . __('Availability Time', 'listdom') . '</h2>
-												<div class="lsd-single-availability-box">
-													'.$availability.'
-												</div>
-											</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Availability Time', 'listdom') . '</h2>
+                <div class="lsd-single-availability-box">
+                    '.$availability.'
+                </div>
+            </div>';
 
             $rendered = str_replace('{availability}', $availability, $rendered);
         }
@@ -212,7 +211,6 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(strpos($this->pattern, '{categories}') !== false)
         {
             $categories = $this->categories();
-            if(trim($categories)) $categories = $categories;
 
             $rendered = str_replace('{categories}', $categories, $rendered);
         }
@@ -222,11 +220,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
 			$content = $this->content($this->filtered_content);
 			if(trim($content)) $content = '	<div class="lsd-single-page-section lsd-single-page-section-content">
-												<h2 class="lsd-single-page-section-title">' . __('Description', 'listdom') . '</h2>
-												<div class="lsd-single-content-wrapper">
-													'.$content.'
-												</div>
-											</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Description', 'listdom') . '</h2>
+                <div class="lsd-single-content-wrapper">
+                    '.$content.'
+                </div>
+            </div>';
 			
             $rendered = str_replace('{content}', $content, $rendered);
         }
@@ -236,11 +234,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
 			$remark = $this->remark();
 			if(trim($remark)) $remark = '<div class="lsd-single-page-section lsd-single-page-section-remark">
-												<h2 class="lsd-single-page-section-title">' . __('Author Remark', 'listdom') . '</h2>
-												<div class="lsd-single-content-wrapper">
-													'.$remark.'
-												</div>
-											</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Author Remark', 'listdom') . '</h2>
+                <div class="lsd-single-content-wrapper">
+                    '.$remark.'
+                </div>
+            </div>';
 			
             $rendered = str_replace('{remark}', $remark, $rendered);
         }
@@ -250,11 +248,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
             $features = $this->features();
             if(trim($features)) $features = '<div class="lsd-single-page-section lsd-single-page-section-features">
-												<h2 class="lsd-single-page-section-title">' . __('Listing Features', 'listdom') . '</h2>
-												<div class="lsd-single-features-wrapper">
-													'.$features.'
-												</div>
-											</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Listing Features', 'listdom') . '</h2>
+                <div class="lsd-single-features-wrapper">
+                    '.$features.'
+                </div>
+            </div>';
 
             $rendered = str_replace('{features}', $features, $rendered);
         }
@@ -264,11 +262,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
             $map = $this->map();
             if(trim($map)) $map = '<div class="lsd-single-page-section lsd-single-page-section-map">
-									<h2 class="lsd-single-page-section-title">' . __('Map View', 'listdom') . '</h2>
-									<div class="lsd-listing-googlemap">
-										'.$map.'
-									</div>
-								</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Map View', 'listdom') . '</h2>
+                <div class="lsd-listing-googlemap">
+                    '.$map.'
+                </div>
+            </div>';
 
             $rendered = str_replace('{map}', $map, $rendered);
         }
@@ -277,7 +275,6 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(strpos($this->pattern, '{title}') !== false)
         {
 			$title = $this->title();
-			if(trim($title)) $title = $title;
 			
             $rendered = str_replace('{title}', $title, $rendered);
         }
@@ -293,11 +290,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
 			$share = $this->share();
 			if(trim($share)) $share = '<div class="lsd-single-page-section lsd-single-page-section-share">
-										<h2 class="lsd-single-page-section-title">' . __('Share Listing', 'listdom') . '</h2>
-										<div class="lsd-single-share-box">
-											'.$share.'
-										</div>
-									</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Share Listing', 'listdom') . '</h2>
+                <div class="lsd-single-share-box">
+                    '.$share.'
+                </div>
+            </div>';
 			
             $rendered = str_replace('{share}', $share, $rendered);
         }
@@ -316,11 +313,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
             $contact_info = $this->contact_info();
             if(trim($contact_info)) $contact_info = '<div class="lsd-single-page-section lsd-single-page-section-contact">
-												<h2 class="lsd-single-page-section-title">' . __('Listing Contact', 'listdom') . '</h2>
-												<div class="lsd-single-contact-box">
-													'.$contact_info.'
-												</div>
-											</div>';
+                <h2 class="lsd-single-page-section-title">' . __('Listing Contact', 'listdom') . '</h2>
+                <div class="lsd-single-contact-box">
+                    '.$contact_info.'
+                </div>
+            </div>';
 
             $rendered = str_replace('{contact}', $contact_info, $rendered);
         }
@@ -490,6 +487,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
                 'scale'=>(isset($this->details_page_options['elements']['map']['control_scale']) ? $this->details_page_options['elements']['map']['control_scale'] : '0'),
                 'fullscreen'=>(isset($this->details_page_options['elements']['map']['control_fullscreen']) ? $this->details_page_options['elements']['map']['control_fullscreen'] : '1'),
             ),
+            'args' => $this->details_page_options['elements']['map']
         ));
 
         // Don't show anything when there is no Map!

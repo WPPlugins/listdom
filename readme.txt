@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.3
-Stable tag: 1.3.0
+Tested up to: 5.3.1
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,10 +119,8 @@ Here you can have a look on some of listdom features!
 
 *   Powerful and Complete REST API
 *   Mobile Application!
-*   Advanced Notification System
 *   Claim Listing
 *   Rate and Reviews
-*   Import / Export
 *   Bookmark Listings
 *   And many more ...
 
@@ -174,8 +172,15 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 
 == Changelog ==
 
+= 1.3.1 =
+* [ADDON] Released CSV addon!
+* [PRO] Added dashboard module controls so the modules can be disabled / enabled.
+* [PRO] Added ability to export and import listing gallery.
+* Fixed an issue in target page of search form when the shortcode loads in archive instead of singular page.
+* Fixed some PHP notices.
+
 = 1.3.0 =
-* [ADDON] Released Advanced Markers addon!
+* [ADDON] Released Advanced Map addon!
 * [PRO] Added advanced import and export system.
 * Fixed an issue in map search feature.
 

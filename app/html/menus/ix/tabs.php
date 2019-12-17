@@ -3,12 +3,12 @@
 defined('ABSPATH') or die();
 ?>
 <h2 class="nav-tab-wrapper">
-    <a class="nav-tab <?php echo $this->tab == '' ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url(admin_url('admin.php?page=listdom-ix')); ?>"><?php _e('Listdom Format', 'listdom'); ?></a>
+    <a class="nav-tab <?php echo $this->tab == 'json' ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url(admin_url('admin.php?page=listdom-ix')); ?>"><?php _e('JSON', 'listdom'); ?></a>
 
     <?php
         /**
          * For showing new tabs in IX menu by third party plugins
          */
-        do_action('lsd_admin_ix_tabs');
+        do_action('lsd_admin_ix_tabs', $this->tab);
     ?>
 </h2>

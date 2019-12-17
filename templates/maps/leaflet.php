@@ -59,7 +59,8 @@ jQuery(document).ready(function()
         atts: "'.http_build_query(array('atts'=>$atts), '', '&').'",
         mapsearch: '.($mapsearch ? 'true' : 'false').',
         gplaces: false,
-        access_token: "'.$access_token.'"
+        access_token: "'.$access_token.'",
+        tileserver: '.apply_filters('lsd_leaflet_tileserver', '""').',
     });
 });
 </script>');

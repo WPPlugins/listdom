@@ -29,7 +29,7 @@ $attributes = $taxonomy->get_terms();
             $options_str = get_term_meta($attribute->term_id, 'lsd_values', true);
             foreach(explode(',', trim($options_str, ', ')) as $option) $options[$option] = $option;
         ?>
-        <div class="lsd-form-row lsd-category-specific <?php echo trim($categories_class); ?>">
+        <div class="lsd-form-row lsd-category-specific <?php echo trim($categories_class); ?>" id="lsd_attribute_<?php echo $attribute->term_id; ?>">
             <?php if($type != 'separator'): ?>
             <div class="lsd-col-3 lsd-text-right">
                 <?php echo LSD_Form::label(array('for'=>'lsd_listing_atributes'.$attribute->term_id, 'title'=>$attribute->name)); ?>

@@ -3,10 +3,29 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v1.3.1 <span>December 17th, 2019</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('CSV', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('[PRO] Added dashboard module controls so the modules can be disabled / enabled.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('[PRO] Added ability to export and import listing gallery.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed an issue in target page of search form when the shortcode loads in archive instead of singular page.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed some PHP notices.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>v1.3.0 <span>December 2nd, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Advanced Markers', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Advanced Map', 'listdom').'</strong>'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php _e('[PRO] Added advanced import and export system.', 'listdom'); ?></span>

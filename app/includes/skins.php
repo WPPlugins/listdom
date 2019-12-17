@@ -370,6 +370,9 @@ class LSD_Skins extends LSD_Base
 
                 $where .= " AND ".$sql_function1."($sql_function2('Polygon((".$polygon_str."))'), lsddata.`point`) = 1";
             }
+
+            // Apply Filters
+            $where = apply_filters('lsd_where_query', $where, $this, $wp_query);
         }
 
         return $where;
@@ -378,6 +381,9 @@ class LSD_Skins extends LSD_Base
     public function search($params = array())
     {
         $args = wp_parse_args($params, $this->args);
+
+        // Apply Filter
+        $args = apply_filters('lsd_before_search', $args, $this);
 
         // The Query
         $query = new WP_Query($args);
@@ -529,7 +535,7 @@ class LSD_Skins extends LSD_Base
     public function get_search_module()
     {
         global $post;
-        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.(($post and isset($post->ID)) ? $post->ID : '').'" shortcode="'.$this->id.'"]');
+        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.((is_singular() and $post and isset($post->ID)) ? $post->ID : '').'" shortcode="'.$this->id.'"]');
     }
 
     public function get_sortbar()

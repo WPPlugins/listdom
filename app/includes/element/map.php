@@ -45,6 +45,7 @@ class LSD_Element_Map extends LSD_Element
             'gplaces'=>(isset($args['gplaces']) ? $args['gplaces'] : 0),
             'onclick'=>'infowindow', // Force to infowindow since we're on the details page already
             'mapcontrols'=>(isset($args['mapcontrols']) ? $args['mapcontrols'] : array()),
+            'args'=>(isset($args['args']) ? $args['args'] : array()),
         ));
     }
 
@@ -53,6 +54,11 @@ class LSD_Element_Map extends LSD_Element
         // Positions Array
         $positions = $this->get_map_control_positions();
         $map_control_options = array_merge(array('0'=>__('Disabled', 'listdom')), $positions);
+
+        // Third Party Fields
+        ob_start();
+        do_action('lsd_element_form_options', $this->key, $data);
+        $additional = ob_get_clean();
 
         return '<div class="lsd-form-row">
             <div class="lsd-col-10 lsd-handler">
@@ -162,6 +168,7 @@ class LSD_Element_Map extends LSD_Element
                     )).'
                 </div>
             </div>
+            '.$additional.'
         </div>';
     }
 }

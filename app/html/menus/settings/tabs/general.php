@@ -206,6 +206,38 @@ $settings = LSD_Options::settings();
                     <p class="description"><?php _e("Enable listing submission for guest users!", 'listdom'); ?></p>
                 </div>
             </div>
+
+            <?php foreach(array(
+                array('label' => __('Address / Map', 'listdom'), 'key' => 'address'),
+                array('label' => __('Price Options', 'listdom'), 'key' => 'price'),
+                array('label' => __('Work Hours', 'listdom'), 'key' => 'availability'),
+                array('label' => __('Contact Details', 'listdom'), 'key' => 'contact'),
+                array('label' => __('Remark', 'listdom'), 'key' => 'remark'),
+                array('label' => __('Gallery', 'listdom'), 'key' => 'gallery'),
+                array('label' => __('Attributes', 'listdom'), 'key' => 'attributes'),
+                array('label' => __('Locations', 'listdom'), 'key' => 'locations'),
+                array('label' => __('Tags', 'listdom'), 'key' => 'tags'),
+                array('label' => __('Features', 'listdom'), 'key' => 'features'),
+                array('label' => __('Labels', 'listdom'), 'key' => 'labels'),
+                array('label' => __('Featured Image', 'listdom'), 'key' => 'image'),
+            ) as $module): ?>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => $module['label'],
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <div class="lsd-radio-toggle">
+                        <input type="radio" name="lsd[submission_module][<?php echo $module['key']; ?>]" value="1" id="lsd_settings_submission_module_<?php echo $module['key']; ?>_1" <?php echo ((isset($settings['submission_module']) and isset($settings['submission_module'][$module['key']]) and $settings['submission_module'][$module['key']] == 1) ? 'checked="checked"' : ''); ?>>
+                        <label for="lsd_settings_submission_module_<?php echo $module['key']; ?>_1"><?php _e('Enabled', 'listdom'); ?></label>
+                        <input type="radio" name="lsd[submission_module][<?php echo $module['key']; ?>]" value="2" id="lsd_settings_submission_module_<?php echo $module['key']; ?>_2" <?php echo ((isset($settings['submission_module']) and isset($settings['submission_module'][$module['key']]) and $settings['submission_module'][$module['key']] == 2) ? 'checked="checked"' : ''); ?>>
+                        <label for="lsd_settings_submission_module_<?php echo $module['key']; ?>_2"><?php _e('Editor + Admin', 'listdom'); ?></label>
+                        <input type="radio" name="lsd[submission_module][<?php echo $module['key']; ?>]" value="0" id="lsd_settings_submission_module_<?php echo $module['key']; ?>_0" <?php echo ((isset($settings['submission_module']) and isset($settings['submission_module'][$module['key']]) and !$settings['submission_module'][$module['key']]) ? 'checked="checked"' : ''); ?>>
+                        <label for="lsd_settings_submission_module_<?php echo $module['key']; ?>_0"><?php _e('Disabled', 'listdom'); ?></label>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+
         </div>
         <div class="lsd-settings-form-group">
             <h3><?php _e('Display Options', 'listdom'); ?></h3>

@@ -37,7 +37,7 @@ class LSD_Menus_IX extends LSD_Menus
     public function output()
     {
         // Get the current tab
-        $this->tab = isset($_GET['tab']) ? sanitize_text_field($_GET['tab']) : '';
+        $this->tab = isset($_GET['tab']) ? sanitize_text_field($_GET['tab']) : 'json';
         
         // Generate output
         $this->include_html_file('menus/ix/tpl.php');
@@ -67,6 +67,11 @@ class LSD_Menus_IX extends LSD_Menus
 
                 $ix->json();
                 break;
+
+            default:
+
+                do_action('lsd_ix_export_request');
+                break;
         }
 
         // End the Execution
@@ -92,7 +97,7 @@ class LSD_Menus_IX extends LSD_Menus
         $extension = end($ex);
 
         // Invalid Extension
-        if(!in_array($extension, array('json', 'xml', 'csv'))) $this->response(array('success'=>0, 'message'=>__('Invalid file extension! Only JSON, CSV and XML files are allowed.', 'listdom'), 'code'=>'INVALID_EXTENSION'));
+        if(!in_array($extension, array('json'))) $this->response(array('success'=>0, 'message'=>__('Invalid file extension! Only JSON files are allowed.', 'listdom'), 'code'=>'INVALID_EXTENSION'));
 
         // Upload File
         $file = time().'.'.$extension;
@@ -109,7 +114,7 @@ class LSD_Menus_IX extends LSD_Menus
         else
         {
             $success = 0;
-            $message = __('An error occurred during upload the file!', 'listdom');
+            $message = __('An error occurred during uploading the file!', 'listdom');
         }
 
         $this->response(array('success'=>$success, 'message'=>$message, 'data'=>$data));

@@ -34,6 +34,11 @@ class LSD_Element_Owner extends LSD_Element
 
     public function form($data = array())
     {
+        // Third Party Fields
+        ob_start();
+        do_action('lsd_element_form_options', $this->key, $data);
+        $additional = ob_get_clean();
+
         return '<div class="lsd-form-row">
             <div class="lsd-col-10 lsd-handler">
                 <input type="hidden" name="lsd[elements]['.$this->key.']" />
@@ -98,6 +103,7 @@ class LSD_Element_Owner extends LSD_Element
                     )).'
                 </div>
             </div>
+            '.$additional.'
         </div>';
     }
 

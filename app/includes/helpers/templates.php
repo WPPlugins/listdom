@@ -25,5 +25,6 @@ function lsd_template($tpl, $override = true)
         }
     }
 
-    return $path;
+    // Apply Filter
+    return apply_filters('lsd_template', $path, $tpl, $override);
 }

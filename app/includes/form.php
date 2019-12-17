@@ -64,7 +64,7 @@ class LSD_Form extends LSD_Base
             foreach($args['attributes'] as $key=>$value) $attributes .= $key.'="'.esc_attr($value).'" ';
         }
 
-        return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" '.trim($attributes).'>
+        return '<select name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" '.trim($attributes).'>
             '.$options.'                       
         </select>';
     }
@@ -84,7 +84,7 @@ class LSD_Form extends LSD_Base
     public static function textarea($args = array())
     {
         if(!count($args)) return false;
-        return '<textarea name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'">'.(isset($args['value']) ? $args['value'] : '').'</textarea>';
+        return '<textarea name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" rows="'.(isset($args['rows']) ? esc_attr($args['rows']) : '').'">'.(isset($args['value']) ? $args['value'] : '').'</textarea>';
     }
 
     public static function iconpicker($args = array())
@@ -298,6 +298,26 @@ class LSD_Form extends LSD_Base
     {
         if(!count($args)) return false;
         return LSD_Form::input($args, 'file');
+    }
+
+    public static function currency($args)
+    {
+        if(!count($args)) return false;
+
+        $options = '';
+        $currencies = LSD_Base::get_currencies();
+
+        // Show Empty Option
+        if(isset($args['show_empty']) and $args['show_empty'])
+        {
+            $options .= '<option value="" '.((isset($args['value']) and esc_attr($args['value']) == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? $args['empty_label'] : '-----').'</option>';
+        }
+
+        foreach($currencies as $symbol=>$currency) $options .= '<option value="'.esc_attr($currency).'" '.((isset($args['value']) and $args['value'] == $currency) ? 'selected="selected"' : '').'>'.$symbol.'</option>';
+
+        return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'lsd-currency').'">
+            '.$options.'                       
+        </select>';
     }
 
     public static function submit($args = array())

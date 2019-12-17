@@ -26,6 +26,10 @@ class LSD_Payload extends LSD_Base
         self::$vars[$key] = $value;
     }
 
+    /**
+     * @param $key
+     * @return mixed
+     */
     public static function get($key)
     {
         return isset(self::$vars[$key]) ? self::$vars[$key] : NULL;
