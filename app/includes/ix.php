@@ -384,9 +384,10 @@ class LSD_IX extends LSD_Base
 
     public function get_gallery($post_id)
     {
-        $gallery = array();
-
         $value = get_post_meta($post_id, 'lsd_gallery', true);
+        if(!is_array($value)) $value = array();
+
+        $gallery = array();
         foreach($value as $attachment_id)
         {
             $image = wp_get_attachment_url($attachment_id);

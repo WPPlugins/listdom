@@ -184,15 +184,11 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $status = 'pending';
         if(current_user_can('publish_posts')) $status = 'publish';
 
-        $method = 'updated';
-
         // Create New Listing
         if($id <= 0)
         {
             $post = array('post_title'=>$post_title, 'post_content'=>$post_content, 'post_type'=>LSD_Base::PTYPE_LISTING, 'post_status'=>$status);
             $id = wp_insert_post($post);
-
-            $method = 'added';
         }
 
         wp_update_post(array('ID'=>$id, 'post_title'=>$post_title, 'post_content'=>$post_content));
@@ -216,6 +212,20 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Featured Image
         $featured_image = isset($lsd['featured_image']) ? sanitize_text_field($lsd['featured_image']) : '';
         set_post_thumbnail($id, $featured_image);
+
+        // Gallery
+        if(isset($lsd['_gallery']) and is_array($lsd['_gallery']))
+        {
+            $lsd['gallery'] = $lsd['_gallery'];
+            unset($lsd['_gallery']);
+        }
+
+        // Embeds
+        if(isset($lsd['_embeds']) and is_array($lsd['_embeds']))
+        {
+            $lsd['embeds'] = $lsd['_embeds'];
+            unset($lsd['_embeds']);
+        }
 
         // Publish Listing
         if($status == 'publish' and get_post_status($id) != 'published') wp_publish_post($id);

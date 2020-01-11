@@ -3,6 +3,28 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v1.4.0 <span>January 11th, 2020</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Mobile Application', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('Added Listdom Restful API.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('[PRO] Added embed code feature to submit videos, virtual tours etc. for certain listings!.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed category hierarchy issue on attributes menu.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed a conflict between Listdom and Elementor.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed some PHP notices.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>v1.3.1 <span>December 17th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>

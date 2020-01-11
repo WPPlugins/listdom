@@ -27,6 +27,20 @@ class LSD_Options extends LSD_Base
         );
 	}
 
+    public static function api()
+    {
+        $defaults = self::defaults('api');
+        $current = get_option('lsd_api', array());
+
+        // Add if not exists
+        if(!is_array($current) or (is_array($current) and !isset($current['tokens']))) update_option('lsd_api', $defaults);
+
+        return self::parse_args(
+            $current,
+            $defaults
+        );
+    }
+
     public static function styles()
     {
         return self::parse_args(
@@ -130,6 +144,7 @@ class LSD_Options extends LSD_Base
                         'price'=>array('enabled'=>1, 'show_title'=>0),
                         'tags'=>array('enabled'=>1, 'show_title'=>1),
                         'content'=>array('enabled'=>1, 'show_title'=>0),
+                        'embed'=>array('enabled'=>0, 'show_title'=>0),
                         'attributes'=>array('enabled'=>1, 'show_title'=>1, 'show_icons'=>0),
                         'features'=>array('enabled'=>1, 'show_title'=>1, 'show_icons'=>0),
                         'contact'=>array('enabled'=>1, 'show_title'=>1),
@@ -147,7 +162,7 @@ class LSD_Options extends LSD_Base
 
             case 'details_page_pattern':
 
-                return '{labels}{image}{gallery}{title}{categories}{price}{tags}{content}{attributes}{features}{contact}{remark}{locations}{address}{map}{availability}{owner}{share}';
+                return '{labels}{image}{gallery}{title}{categories}{price}{tags}{content}{embed}{attributes}{features}{contact}{remark}{locations}{address}{map}{availability}{owner}{share}';
                 break;
 
             case 'mapcontrols':
@@ -208,6 +223,15 @@ class LSD_Options extends LSD_Base
                 return array();
                 break;
 
+            case 'api':
+
+                return array(
+                    'tokens' => array(
+                        array('name' => __('Default API', 'listdom'), 'key' => LSD_Base::str_random(40)),
+                    )
+                );
+                break;
+
             default:
 
                 return array(
@@ -252,6 +276,7 @@ class LSD_Options extends LSD_Base
                         'features' => 1,
                         'labels' => 1,
                         'image' => 1,
+                        'embed' => 1,
                     ),
                 );
         }

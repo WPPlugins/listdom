@@ -216,6 +216,20 @@ class LSD_PTypes_Listing extends LSD_PTypes
         // Get Listdom Data
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
 
+        // Gallery
+        if(isset($lsd['_gallery']) and is_array($lsd['_gallery']))
+        {
+            $lsd['gallery'] = $lsd['_gallery'];
+            unset($lsd['_gallery']);
+        }
+
+        // Embeds
+        if(isset($lsd['_embeds']) and is_array($lsd['_embeds']))
+        {
+            $lsd['embeds'] = $lsd['_embeds'];
+            unset($lsd['_embeds']);
+        }
+
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 

@@ -99,13 +99,14 @@ $settings = LSD_Options::settings();
 				<?php LSD_Form::nonce('lsd_settings_form'); ?>
 				<?php echo LSD_Form::submit(array(
 					'label' => __('Save', 'listdom'),
-					'id' => 'lsd_settings_save_button'
+					'id' => 'lsd_settings_save_button',
+                    'class' => 'button button-hero button-primary',
 				)); ?>
 			</div>
         </div>
     </form>
 </div>
-<script type="text/javascript">
+<script>
 jQuery('#lsd_settings_form').on('submit', function(event)
 {
     event.preventDefault();

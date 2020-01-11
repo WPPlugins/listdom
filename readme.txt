@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.3.1
-Stable tag: 1.3.1
+Tested up to: 5.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -171,6 +171,14 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.4.0 =
+* [ADDON] Released Mobile Application addon!
+* Added Listdom Restful API.
+* [PRO] Added embed code feature to submit videos, virtual tours etc. for certain listings!.
+* Fixed category hierarchy issue on attributes menu.
+* Fixed a conflict between Listdom and Elementor.
+* Fixed some PHP notices.
 
 = 1.3.1 =
 * [ADDON] Released CSV addon!

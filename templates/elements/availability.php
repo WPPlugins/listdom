@@ -15,12 +15,12 @@ $day = $this->day ? $this->day : current_time('N');
 </div>
 <?php /** Weekly **/ else: ?>
 <div class="lsd-ava-week">
-    <?php foreach(LSD_Main::get_weekdays() as $weekday): $daycode = $weekday['code'] ?>
+    <?php foreach(LSD_Main::get_weekdays() as $weekday): $daycode = $weekday['code']; ?>
     <div class="lsd-ava-weekday<?php if(isset($availability[$daycode]) and isset($availability[$daycode]['off']) and $availability[$daycode]['off']) echo ' lsd-ava-offday'; ?>">
 		<div class="lsd-ava-weekday-wrapper">
 			<div class="lsd-row">
 				<div class="lsd-col-4 lsd-ava-weekday-column">
-					<?php _e($weekday['day'], 'listdom'); ?>
+					<?php echo $weekday['label']; ?>
 				</div>
 				<div class="lsd-col-8">
 					<div class="lsd-ava-hours-column">

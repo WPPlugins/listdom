@@ -13,13 +13,14 @@ defined('ABSPATH') or die();
 				<?php LSD_Form::nonce('lsd_addons_form'); ?>
 				<?php echo LSD_Form::submit(array(
 					'label' => __('Save', 'listdom'),
-					'id' => 'lsd_addons_save_button'
+					'id' => 'lsd_addons_save_button',
+                    'class' => 'button button-hero button-primary',
 				)); ?>
 			</div>
         </div>
     </form>
 </div>
-<script type="text/javascript">
+<script>
 jQuery('#lsd_addons_form').on('submit', function(event)
 {
     event.preventDefault();

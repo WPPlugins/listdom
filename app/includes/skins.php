@@ -426,7 +426,10 @@ class LSD_Skins extends LSD_Base
         $args['order'] = isset($search['order']) ? sanitize_text_field($search['order']) : $this->order;
 
         // Limit
-        $args['posts_per_page'] = ($limitType == 'map' and isset($this->skin_options['maplimit'])) ? sanitize_text_field($this->skin_options['maplimit']) : sanitize_text_field($this->skin_options['limit']);
+        $limit = ((isset($search['limit']) and trim($search['limit'])) ? $search['limit'] : (($limitType == 'map' and isset($this->skin_options['maplimit'])) ? sanitize_text_field($this->skin_options['maplimit']) : (isset($this->skin_options['limit']) ? sanitize_text_field($this->skin_options['limit']) : 12)));
+
+        $args['posts_per_page'] = $limit;
+        $this->limit = $limit;
 
         // Page
         $args['paged'] = isset($search['page']) ? sanitize_text_field($search['page']) : 1;

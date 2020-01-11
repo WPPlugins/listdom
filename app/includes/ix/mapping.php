@@ -221,7 +221,9 @@ class LSD_IX_Mapping extends LSD_IX
                 $fh = fopen($file, 'r');
                 while(($row = fgetcsv($fh)) !== false)
                 {
-                    $fields = $row;
+                    $fields = array();
+                    foreach($row as $k => $v) $fields[$k] = utf8_encode($this->unbom($v));
+
                     break;
                 }
 
@@ -246,13 +248,25 @@ class LSD_IX_Mapping extends LSD_IX
             // Not Mapped
             if(is_null($field) and is_null($default)) continue;
 
-            $value = ($field and isset($raw[$field]) and trim($raw[$field]) != '') ? $raw[$field] : $default;
+            // Value
+            $value = (!is_null($field) and isset($raw[$field]) and trim($raw[$field]) != '') ? $raw[$field] : $default;
+
+            // Normalize the Value
+            $value = !preg_match('!!u', $value) ? utf8_encode($value) : $value;
 
             // Add to Mapped Data
             $mapped[$key] = $value;
         }
 
         return $mapped;
+    }
+
+    function unbom($text)
+    {
+        $bom = pack('H*','EFBBBF');
+
+        $text = str_replace("\xEF\xBB\xBF",'', $text);
+        return preg_replace("/^$bom/", '', $text);
     }
 }
 

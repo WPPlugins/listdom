@@ -57,13 +57,14 @@ $networks = LSD_Options::socials();
 				<?php LSD_Form::nonce('lsd_socials_form'); ?>
 				<?php echo LSD_Form::submit(array(
 					'label' => __('Save', 'listdom'),
-					'id' => 'lsd_socials_save_button'
+					'id' => 'lsd_socials_save_button',
+                    'class' => 'button button-hero button-primary',
 				)); ?>
 			</div>
         </div>
     </form>
 </div>
-<script type="text/javascript">
+<script>
 jQuery('#lsd_socials_form').on('submit', function(event)
 {
     event.preventDefault();

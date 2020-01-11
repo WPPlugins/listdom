@@ -48,8 +48,6 @@ $ids = $this->listings;
 						<?php echo $listing->get_price(); ?>
 					</div>
                 </div>
-				
-				
             </div>
         </div>
     </div>

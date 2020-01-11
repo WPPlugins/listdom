@@ -196,6 +196,8 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         update_term_meta($term_id, 'lsd_icon', $icon);
         update_term_meta($term_id, 'lsd_color', $color);
         update_term_meta($term_id, 'lsd_image', $image);
+
+        return true;
     }
 
     public function get_terms()

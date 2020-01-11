@@ -94,13 +94,13 @@ class LSD_Main extends LSD_Base
          * Don't change it to translate-able strings
          */
         $raw = array(
-            array('day'=>'Sunday', 'code'=>7),
-            array('day'=>'Monday', 'code'=>1),
-             array('day'=>'Tuesday', 'code'=>2),
-             array('day'=>'Wednesday', 'code'=>3),
-             array('day'=>'Thursday', 'code'=>4),
-             array('day'=>'Friday', 'code'=>5),
-             array('day'=>'Saturday', 'code'=>6),
+            array('day'=>'Sunday', 'code'=>7, 'label'=>__('Sunday', 'listdom')),
+            array('day'=>'Monday', 'code'=>1, 'label'=>__('Monday', 'listdom')),
+            array('day'=>'Tuesday', 'code'=>2, 'label'=>__('Tuesday', 'listdom')),
+            array('day'=>'Wednesday', 'code'=>3, 'label'=>__('Wednesday', 'listdom')),
+            array('day'=>'Thursday', 'code'=>4, 'label'=>__('Thursday', 'listdom')),
+            array('day'=>'Friday', 'code'=>5, 'label'=>__('Friday', 'listdom')),
+            array('day'=>'Saturday', 'code'=>6, 'label'=>__('Saturday', 'listdom')),
         );
 
         $labels = array_slice($raw, $week_start);

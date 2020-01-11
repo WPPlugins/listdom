@@ -114,8 +114,15 @@ class LSD_Assets extends LSD_Base
 
     public function fontawesome()
     {
+        // Listdom Settings
+        $settings = LSD_Options::settings();
+
+        // Fontawesome is disabled!
+        if(isset($settings['fontawesome_status']) and !$settings['fontawesome_status']) return false;
+
         // Include the font icons
         wp_enqueue_style('lsd-fontawesome', $this->lsd_asset_url('packages/font-awesome/css/font-awesome.min.css'));
+        return true;
     }
 
     public function owl()
@@ -208,6 +215,8 @@ class LSD_Assets extends LSD_Base
             // Enqueue the JS API
             wp_enqueue_script('lsd-leaflet-draw-js', $base->lsd_asset_url('packages/leaflet/leaflet.draw.js'), $dependencies);
         }
+
+        return true;
     }
 
     public static function googlemaps()
@@ -227,6 +236,8 @@ class LSD_Assets extends LSD_Base
 
         // Enqueue the API
         wp_enqueue_script('lsd-googlemaps', '//maps.googleapis.com/maps/api/js?libraries=places,drawing&callback=listdom_googlemaps_callback'.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key'])) ? '&key='.$settings['googlemaps_api_key'] : ''), $dependencies);
+
+        return true;
     }
 
     public function async_googlemaps($tag, $handle)

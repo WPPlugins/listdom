@@ -17,6 +17,9 @@ $remark = get_post_meta($post->ID, 'lsd_remark', true);
 $gallery = get_post_meta($post->ID, 'lsd_gallery', true);
 if(!is_array($gallery)) $gallery = array();
 
+$embeds = get_post_meta($post->ID, 'lsd_embeds', true);
+if(!is_array($embeds)) $embeds = array();
+
 // Approval
 $guest_email = get_post_meta($post->ID, 'lsd_guest_email', true);
 $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
@@ -46,7 +49,7 @@ $dashboard = LSD_Payload::get('dashboard');
     <?php endif; ?>
 
     <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('price'))): ?>
-    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-mb-0">
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-mb-0 lsd-form-group-price">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
             <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Price Options', 'listdom'); ?></h3></div>
@@ -178,8 +181,8 @@ $dashboard = LSD_Payload::get('dashboard');
             <div class="lsd-col-3"></div>
             <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php _e('Gallery', 'listdom'); ?></h3></div>
 			<div class="lsd-col-7 lsd-gallery-buttons">
-				<button class="button lsd-select-gallery-button lsd-color-m-bg <?php echo $this->get_text_class() ?>" data-for="#lsd_listing_gallery" data-name="lsd[gallery][]" type="button"><?php _e('Add Images', 'listdom'); ?></button>
-                <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo $this->get_text_class() ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php _e('Remove All Images', 'listdom'); ?></button>
+				<button class="button lsd-select-gallery-button lsd-color-m-bg <?php echo $this->get_text_class(); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php _e('Add Images', 'listdom'); ?></button>
+                <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo $this->get_text_class(); ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php _e('Remove All Images', 'listdom'); ?></button>
 			</div>
         </div>
         <div class="lsd-form-row">
@@ -189,13 +192,57 @@ $dashboard = LSD_Payload::get('dashboard');
                 <ul id="lsd_listing_gallery" class="lsd-listing-gallery lsd-sortable">
                     <?php foreach($gallery as $id): $image = wp_get_attachment_image_src($id, array(160, 160)); if(!$image) continue; ?>
                     <li data-id="<?php echo $id; ?>">
-                        <input type="hidden" name="lsd[gallery][]" value="<?php echo $id; ?>">
+                        <input type="hidden" name="lsd[_gallery][]" value="<?php echo $id; ?>">
                         <img src="<?php echo $image[0]; ?>" />
                         <div class="lsd-gallery-actions"><i class="fa fa-trash lsd-remove-gallery-single-button"></i> <i class="fa fa-arrows lsd-handler"></i></div>
                     </li>
                     <?php endforeach; ?>
                 </ul>
             </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if($this->isPro() and (!$dashboard or ($dashboard and $dashboard->is_enabled('embed')))): ?>
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-embed-container">
+        <div class="lsd-form-row">
+            <div class="lsd-col-3"></div>
+            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php _e('Embed', 'listdom'); ?></h3></div>
+            <div class="lsd-col-7 lsd-embeds-buttons">
+                <button class="button lsd-add-embed-button lsd-color-m-bg <?php echo $this->get_text_class(); ?>" data-template="#lsd_listing_embeds_template" data-for="#lsd_listing_embeds" type="button"><?php _e('Add', 'listdom'); ?></button>
+                <button class="button lsd-remove-embed-button lsd-color-m-bg <?php echo $this->get_text_class(); ?> <?php echo count($embeds) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_embeds" type="button"><?php _e('Remove All Embed Codes', 'listdom'); ?></button>
+            </div>
+        </div>
+        <div class="lsd-form-row">
+            <div class="lsd-col-3">
+            </div>
+            <div class="lsd-col-9">
+                <ul id="lsd_listing_embeds" class="lsd-listing-embeds lsd-sortable">
+                    <?php $i = 0; foreach($embeds as $embed): ?>
+                    <li data-id="<?php echo $i; ?>" id="lsd_listing_embeds_<?php echo $i; ?>">
+                        <div class="lsd-row">
+                            <div class="lsd-embeds-fields lsd-col-11">
+                                <input type="text" name="lsd[_embeds][<?php echo $i; ?>][name]" value="<?php echo (isset($embed['name']) ? $embed['name'] : ''); ?>" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
+                                <textarea name="lsd[_embeds][<?php echo $i; ?>][code]" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"><?php echo (isset($embed['code']) ? esc_html($embed['code']) : ''); ?></textarea>
+                            </div>
+                            <div class="lsd-embeds-actions lsd-col-1"><i class="fa fa-trash lsd-remove-embed-single-button"></i> <i class="fa fa-arrows lsd-handler"></i></div>
+                        </div>
+                    </li>
+                    <?php $i++; endforeach; ?>
+                </ul>
+                <input type="hidden" id="lsd_listing_embeds_index" value="<?php echo $i; ?>">
+            </div>
+        </div>
+        <div id="lsd_listing_embeds_template" class="lsd-util-hide">
+            <li data-id=":i:" id="lsd_listing_embeds_:i:">
+                <div class="lsd-row">
+                    <div class="lsd-embeds-fields lsd-col-11">
+                        <input type="text" name="lsd[_embeds][:i:][name]" value="" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
+                        <textarea name="lsd[_embeds][:i:][code]" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"></textarea>
+                    </div>
+                    <div class="lsd-embeds-actions lsd-col-1"><i class="fa fa-trash lsd-remove-embed-single-button"></i> <i class="fa fa-arrows lsd-handler"></i></div>
+                </div>
+            </li>
         </div>
     </div>
     <?php endif; ?>

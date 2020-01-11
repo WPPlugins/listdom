@@ -120,6 +120,16 @@ class LSD_Base
         return $data;
     }
 
+    public function get_user_meta($user_id)
+    {
+        $raw_data = get_user_meta($user_id, '', true);
+
+        $data = array();
+        foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : NULL;
+
+        return $data;
+    }
+
     public function get_map_control_positions()
     {
         // Positions
@@ -412,6 +422,57 @@ class LSD_Base
         return $url;
     }
 
+    public static function str_random($length)
+    {
+        $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $count = strlen($characters);
+
+        $string = '';
+        for($i = 0; $i < $length; $i++) $string .= $characters[rand(0, $count - 1)];
+
+        return $string;
+    }
+
+    public function tax_checkboxes($args)
+    {
+        $taxonomy = isset($args['taxonomy']) ? $args['taxonomy'] : LSD_Base::TAX_CATEGORY;
+        $parent = isset($args['parent']) ? $args['parent'] : 0;
+        $current = isset($args['current']) ? $args['current'] : array();
+        $name = isset($args['name']) ? $args['name'] : 'lsd_tax';
+
+        $terms = get_terms(array(
+            'taxonomy' => $taxonomy,
+            'hide_empty' => false,
+            'parent' => $parent,
+            'orderby' => 'name',
+            'order' => 'ASC',
+        ));
+
+        $output = '';
+        foreach($terms as $term)
+        {
+            $output .= '<li>';
+            $output .= '<input type="checkbox" name="'.$name.'['.$term->term_id.']" id="lsd_categories_'.$term->term_id.'" value="1" '.((isset($current[$term->term_id]) and $current[$term->term_id]) ? 'checked="checked"' : '').'><label for="lsd_categories_'.$term->term_id.'">'.$term->name.'</label>';
+
+            $children = get_term_children($term->term_id, $taxonomy);
+            if(is_array($children) and count($children))
+            {
+                $output .= '<ul class="lsd-children">';
+                $output .= $this->tax_checkboxes(array(
+                    'taxonomy' => $taxonomy,
+                    'parent' => $term->term_id,
+                    'current' => $current,
+                    'name' => $name,
+                ));
+                $output .= '</ul>';
+            }
+
+            $output .= '</li>';
+        }
+
+        return $output;
+    }
+
     public static function minimize($number)
     {
         if($number < 1000) return round($number);
@@ -420,6 +481,17 @@ class LSD_Base
         elseif($number >= 1000000) return round($number/1000000, 2).'M';
 
         return round($number);
+    }
+
+    public static function indexify($array)
+    {
+        $trimmed = array();
+        foreach($array as $key => $value)
+        {
+            if(is_numeric($key)) $trimmed[$key] = $value;
+        }
+
+        return $trimmed;
     }
 
     public function render_price($price, $currency, $minimized = false)

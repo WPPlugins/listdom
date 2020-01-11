@@ -102,7 +102,7 @@ jQuery(document).ready(function()
                     <input type="hidden" name="id" value="<?php echo $this->post->ID; ?>" id="lsd_dashboard_id">
                     <input type="hidden" name="action" value="lsd_dashboard_listing_save">
                     <?php wp_nonce_field('lsd_dashboard'); ?>
-                    <button type="submit" class="lsd-color-m-bg <?php echo $this->get_text_class() ?>">
+                    <button type="submit" class="lsd-color-m-bg <?php echo $this->get_text_class(); ?>">
 						<?php _e('Save', 'listdom'); ?>
 					</button>
 

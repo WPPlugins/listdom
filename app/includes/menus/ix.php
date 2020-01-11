@@ -142,6 +142,7 @@ class LSD_Menus_IX extends LSD_Menus
         // No File
         if(trim($file) == '') $this->response(array('success'=>0, 'code'=>'FILE_MISSED'));
 
+        // Full File Path
         $path = $this->get_upload_path().$file;
 
         // File Not Found
@@ -149,6 +150,9 @@ class LSD_Menus_IX extends LSD_Menus
 
         // Import
         do_action('lsd_import', $path);
+
+        // Delete the File
+        LSD_File::delete($path);
 
         // Print the response
         $this->response(array('success'=>1, 'message'=>__('Listings imported successfully!', 'listdom')));

@@ -101,7 +101,7 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                     <div class="lsd-col-12">
                         <ul class="lsd-elements lsd-sortable">
                             <?php foreach($details_page['elements'] as $key=>$element): ?>
-                                <li id="lsd_element_<?php echo $key; ?>" class="<?php echo (!$element['enabled'] ? 'lsd-element-disabled' : ''); ?> <?php echo (($key == 'attributes' and $this->isLite()) ? 'lsd-element-need-pro' : ''); ?>">
+                                <li id="lsd_element_<?php echo $key; ?>" class="<?php echo (!$element['enabled'] ? 'lsd-element-disabled' : ''); ?> <?php echo ((in_array($key, array('attributes', 'embed')) and $this->isLite()) ? 'lsd-element-need-pro' : ''); ?>">
                                     <?php
                                         $elm = LSD_Element::instance($key);
                                         if(is_object($elm)) echo $elm->form($element);
@@ -119,13 +119,14 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
 				<?php LSD_Form::nonce('lsd_settings_form'); ?>
 				<?php echo LSD_Form::submit(array(
 					'label' => __('Save', 'listdom'),
-					'id' => 'lsd_settings_save_button'
+					'id' => 'lsd_settings_save_button',
+                    'class' => 'button button-hero button-primary'
 				)); ?>
 			</div>
         </div>
     </form>
 </div>
-<script type="text/javascript">
+<script>
 jQuery('#lsd_settings_form').on('submit', function(event)
 {
     event.preventDefault();

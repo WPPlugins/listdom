@@ -13,6 +13,7 @@ $share = (isset($elements['share']) and isset($elements['share']['enabled']) and
 $categories = (isset($elements['categories']) and isset($elements['categories']['enabled']) and $elements['categories']['enabled']) ? $this->categories() : '';
 $image = (isset($elements['image']) and isset($elements['image']['enabled']) and $elements['image']['enabled']) ? $this->image() : '';
 $gallery = (isset($elements['gallery']) and isset($elements['gallery']['enabled']) and $elements['gallery']['enabled']) ? $this->gallery() : '';
+$embeds = (isset($elements['embed']) and isset($elements['embed']['enabled']) and $elements['embed']['enabled']) ? $this->embeds() : '';
 $labels = (isset($elements['labels']) and isset($elements['labels']['enabled']) and $elements['labels']['enabled']) ? $this->labels() : '';
 $content = (isset($elements['content']) and isset($elements['content']['enabled']) and $elements['content']['enabled']) ? $this->content($this->filtered_content) : '';
 $remark = (isset($elements['remark']) and isset($elements['remark']['enabled']) and $elements['remark']['enabled']) ? $this->remark() : '';
@@ -66,7 +67,15 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 			</div>
 		</div>
 		<?php endif; ?>
-		
+
+        <?php if($embeds): ?>
+        <div class="lsd-single-page-section lsd-single-page-embeds"> 
+            <div class="lsd-single-embeds-box">
+                <?php echo $embeds; ?>
+            </div>
+        </div>
+        <?php endif; ?>
+
 		<?php if($attributes): ?>
 		<div class="lsd-single-page-section lsd-single-page-attributes">
 			<h2 class="lsd-single-page-section-title"><?php _e('Listing Details', 'listdom') ?></h2>

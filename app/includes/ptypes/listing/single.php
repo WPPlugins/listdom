@@ -147,7 +147,15 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
             $rendered = str_replace('{gallery}', $gallery, $rendered);
         }
-		
+
+        // Listing Embeds
+        if(strpos($this->pattern, '{embed}') !== false)
+        {
+            $embeds = $this->embeds();
+            if(trim($embeds)) $embeds = '<div class="lsd-single-embeds-box">'.$embeds.'</div>';
+
+            $rendered = str_replace('{embed}', $embeds, $rendered);
+        }
 		
         // Listing Address
         if(strpos($this->pattern, '{address}') !== false)
@@ -529,6 +537,20 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $output = '';
         if($this->details_page_options['elements']['gallery']['show_title']) $output .= '<div class="lsd-single-label">'.__('Listing Gallery', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-gallery">'.$gallery.'</div>';
+
+        return $output;
+    }
+
+    public function embeds()
+    {
+        $embeds = $this->entity->get_embeds();
+
+        // Don't show anything when there is no Embeds!
+        if(!trim($embeds)) return '';
+
+        $output = '';
+        if($this->details_page_options['elements']['embed']['show_title']) $output .= '<div class="lsd-single-label">'.__('Embed Codes', 'listdom').'</div>';
+        $output .= '<div class="lsd-single-element lsd-single-embed">'.$embeds.'</div>';
 
         return $output;
     }

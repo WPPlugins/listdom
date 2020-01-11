@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '1.3.1';
+	public $version = '1.4.0';
     
     /**
 	 * The single instance of the class.
@@ -228,6 +228,10 @@ final class Listdom
             $Lite = new LSD_Lite();
             $Lite->init();
         }
+
+        // REST API
+        $API = new LSD_API();
+        $API->init();
     }
 
     /**

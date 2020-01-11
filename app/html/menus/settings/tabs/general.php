@@ -207,20 +207,7 @@ $settings = LSD_Options::settings();
                 </div>
             </div>
 
-            <?php foreach(array(
-                array('label' => __('Address / Map', 'listdom'), 'key' => 'address'),
-                array('label' => __('Price Options', 'listdom'), 'key' => 'price'),
-                array('label' => __('Work Hours', 'listdom'), 'key' => 'availability'),
-                array('label' => __('Contact Details', 'listdom'), 'key' => 'contact'),
-                array('label' => __('Remark', 'listdom'), 'key' => 'remark'),
-                array('label' => __('Gallery', 'listdom'), 'key' => 'gallery'),
-                array('label' => __('Attributes', 'listdom'), 'key' => 'attributes'),
-                array('label' => __('Locations', 'listdom'), 'key' => 'locations'),
-                array('label' => __('Tags', 'listdom'), 'key' => 'tags'),
-                array('label' => __('Features', 'listdom'), 'key' => 'features'),
-                array('label' => __('Labels', 'listdom'), 'key' => 'labels'),
-                array('label' => __('Featured Image', 'listdom'), 'key' => 'image'),
-            ) as $module): ?>
+            <?php $dashboard = new LSD_Dashboard(); foreach($dashboard->modules() as $module): ?>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => $module['label'],
@@ -305,6 +292,20 @@ $settings = LSD_Options::settings();
                     <p class="description"><?php _e("Use your theme / desired font if you don't like the default font.", 'listdom'); ?></p>
                 </div>
             </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => __('Fontawesome Status', 'listdom'),
+                    'for' => 'lsd_settings_fontawesome_status',
+                )); ?></div>
+                <div class="lsd-col-10">
+                    <?php echo LSD_Form::switcher(array(
+                        'id' => 'lsd_settings_fontawesome_status',
+                        'value' => (isset($settings['fontawesome_status']) ? $settings['fontawesome_status'] : 1),
+                        'name' => 'lsd[fontawesome_status]',
+                    )); ?>
+                    <p class="description"><?php _e("Disable Listdom icon file (Font-awesome) if it's loaded by another third party!", 'listdom'); ?></p>
+                </div>
+            </div>
         </div>
         <div class="lsd-settings-form-group">
             <h3><?php _e('Google recaptcha', 'listdom'); ?></h3>
@@ -375,13 +376,14 @@ $settings = LSD_Options::settings();
 				<?php LSD_Form::nonce('lsd_settings_form'); ?>
 				<?php echo LSD_Form::submit(array(
 					'label' => __('Save', 'listdom'),
-					'id' => 'lsd_settings_save_button'
+					'id' => 'lsd_settings_save_button',
+                    'class' => 'button button-hero button-primary',
 				)); ?>
 			</div>
         </div>
     </form>
 </div>
-<script type="text/javascript">
+<script>
 jQuery('#lsd_settings_form').on('submit', function(event)
 {
     event.preventDefault();

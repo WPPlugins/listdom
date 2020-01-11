@@ -34,7 +34,10 @@ class LSD_Element_Image extends LSD_Element
             $post_id = $post->ID;
         }
 
-        return get_the_post_thumbnail($post_id, $size);
+        // Generate output
+        ob_start();
+        include lsd_template('elements/featured-image.php');
+        return ob_get_clean();
     }
 
     public function cover($size = array(350, 220), $post_id = NULL)

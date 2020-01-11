@@ -108,6 +108,9 @@ class LSD_Entity_Listing extends LSD_Entity
         // Gallery
         update_post_meta($this->post->ID, 'lsd_gallery', (isset($data['gallery']) ? array_map('sanitize_text_field', $data['gallery']) : array()));
 
+        // Embeds
+        update_post_meta($this->post->ID, 'lsd_embeds', ((isset($data['embeds']) and is_array($data['embeds'])) ? $this->indexify($data['embeds']) : array()));
+
         // Guest Data
         if(isset($data['guest_email']))
         {
@@ -191,6 +194,12 @@ class LSD_Entity_Listing extends LSD_Entity
     {
         $element = new LSD_Element_Gallery();
         return $element->get($params, $this->post->ID);
+    }
+
+    public function get_embeds($params = array())
+    {
+        $element = new LSD_Element_Embed();
+        return $element->get($this->post->ID);
     }
 
     public function get_address($icon = true)
