@@ -6,9 +6,8 @@ $ids = $this->listings;
 ?>
 <div class="lsd-skin-<?php echo $this->id; ?>-slider lsd-owl-carousel">
     <?php foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
-    <div class="lsd-listing">
+    <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
 		<div class="lsd-listing-image">
-		
 		
             <?php echo $listing->get_cover_image(array(1100, 550)); ?>
 
@@ -18,8 +17,8 @@ $ids = $this->listings;
                     <?php echo $listing->get_labels(); ?>
                 </div>
                 
-				<h3 class="lsd-listing-title">
-					<a href="<?php echo get_the_permalink($id); ?>"><?php echo get_the_title($id); ?></a>
+				<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
+					<a href="<?php echo get_the_permalink($id); ?>" <?php echo lsd_schema()->url(); ?>><?php echo get_the_title($id); ?></a>
 				</h3>
 
 				<div class="lsd-listing-locations">

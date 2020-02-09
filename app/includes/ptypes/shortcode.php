@@ -85,7 +85,7 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         elseif($column_name == 'skin')
         {
             $display = get_post_meta($post_id, 'lsd_display', true);
-            echo (is_array($display) and isset($display['skin'])) ? $display['skin'] : '-----';
+            echo (is_array($display) and isset($display['skin'])) ? '<strong>'.$display['skin'].'</strong>' : '-----';
         }
     }
 

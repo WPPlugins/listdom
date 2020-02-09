@@ -18,7 +18,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
     /**
      * @var LSD_Entity_Listing
      */
-    protected $entity;
+    public $entity;
     protected $style;
     protected $filtered_content;
 
@@ -349,19 +349,23 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function wrapper($content)
     {
-        return '<div class="lsd-single-page-wrapper lsd-font-m lsd-single-'.$this->style.'">'.$content.'</div>';
+		$schema = lsd_schema()->scope()->type(NULL, $this->entity->get_data_category());
+        return '<div class="lsd-single-page-wrapper lsd-font-m lsd-single-'.$this->style.'" '.$schema.'>'.$content.'</div>';
     }
 
     public function address()
     {
         $address = $this->entity->get_address(false);
-
+		
         // Don't show anything when there is no Address!
         if(!trim($address)) return '';
 
+        // Schema
+        $schema = lsd_schema()->address();
+
         $output = '';
         if($this->details_page_options['elements']['address']['show_title']) $output .= '<div class="lsd-single-label">'.__('Address', 'listdom').'</div>';
-        $output .= '<div class="lsd-single-element lsd-single-address">'.$address.'</div>';
+        $output .= '<div class="lsd-single-element lsd-single-address" '.$schema.'>'.$address.'</div>';
 
         return $output;
     }
@@ -444,9 +448,12 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Don't show anything when there is no content!
         if(!trim($content)) return '';
 
+        // Schema
+        $schema = lsd_schema()->description();
+
         $output = '';
         if($this->details_page_options['elements']['content']['show_title']) $output .= '<div class="lsd-single-label">'.__('Description', 'listdom').'</div>';
-        $output .= '<div class="lsd-single-element lsd-single-content">'.$content.'</div>';
+        $output .= '<div class="lsd-single-element lsd-single-content" '.$schema.'>'.$content.'</div>';
 
         return $output;
     }
@@ -520,7 +527,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
         $output = '';
         if($this->details_page_options['elements']['image']['show_title']) $output .= '<div class="lsd-single-label">'.__('Listing Image', 'listdom').'</div>';
-        $output .= '<div class="lsd-single-element lsd-single-featured-image">'.$featured_image.'</div>';
+        $output .= '<div class="lsd-single-element lsd-single-featured-image" '.lsd_schema()->scope()->type('http://schema.org/ImageObject').'>'.$featured_image.'</div>';
 
         return $output;
     }
@@ -572,13 +579,16 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
     public function price()
     {
         $price = $this->entity->get_price();
-
+		
         // Don't show anything when nothing found!
         if(!trim($price)) return '';
 
+        // Schema
+        $schema = lsd_schema()->priceRange();
+
         $output = '';
         if($this->details_page_options['elements']['price']['show_title']) $output .= '<div class="lsd-single-label">'.__('Price', 'listdom').'</div>';
-        $output .= '<div class="lsd-single-element lsd-single-price lsd-color-m-bg ' . $this->get_text_class() . '">'.$price.'</div>';
+        $output .= '<div class="lsd-single-element lsd-single-price lsd-color-m-bg ' . $this->get_text_class() . '" '.$schema.'>'.$price.'</div>';
 
         return $output;
     }
@@ -618,9 +628,18 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Don't show anything when there is no title!
         if(!trim($title)) return '';
 
+        // Schema
+        $schema = lsd_schema()->name();
+
         $output = '';
         if($this->details_page_options['elements']['title']['show_title']) $output .= '<div class="lsd-single-label">'.__('Title', 'listdom').'</div>';
-        $output .= '<h1 class="lsd-single-element lsd-single-title">'.$title.'</h1>';
+        $output .= '<h1 class="lsd-single-element lsd-single-title" '.$schema.'>'.$title.'</h1>';
+
+        // Claim
+        $output .= $this->entity->get_claim();
+
+        // Favorite
+        $output .= $this->entity->get_favorite_button('button');
 
         return $output;
     }

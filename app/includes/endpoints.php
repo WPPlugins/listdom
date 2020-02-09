@@ -21,9 +21,6 @@ class LSD_Endpoints extends LSD_Base
     
     public function init()
     {
-        $Claim = new LSD_Endpoints_Claim();
-        $Claim->init();
-
         add_action('init', array($this, 'register'), 20);
     }
 
@@ -64,7 +61,7 @@ class LSD_Endpoints extends LSD_Base
 
     private static function get()
     {
-        return apply_filters('lsd_listing_endpoints', array('claim'));
+        return apply_filters('lsd_listing_endpoints', array());
     }
 
     public static function output($endpoint)

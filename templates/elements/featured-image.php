@@ -2,4 +2,4 @@
 // no direct access
 defined('ABSPATH') or die();
 
-echo get_the_post_thumbnail($post_id, $size);
+echo get_the_post_thumbnail($post_id, $size, (string) lsd_schema()->prop('contentUrl'));

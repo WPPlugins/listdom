@@ -36,7 +36,7 @@ class LSD_API_Routes extends LSD_API
         register_rest_route($this->namespace, 'register', array(
             'methods'  => 'POST',
             'callback' => array($register, 'perform'),
-            'permission_callback' => array($register, 'permission'),
+            'permission_callback' => array($register, 'guest'),
         ));
 
         // Login Controller
@@ -45,7 +45,22 @@ class LSD_API_Routes extends LSD_API
         register_rest_route($this->namespace, 'login', array(
             'methods'  => 'POST',
             'callback' => array($login, 'perform'),
-            'permission_callback' => array($login, 'permission'),
+            'permission_callback' => array($login, 'guest'),
+        ));
+
+        // Password Controller
+        $password = new LSD_API_Controllers_Password();
+
+        register_rest_route($this->namespace, 'forgot', array(
+            'methods'  => 'POST',
+            'callback' => array($password, 'forgot'),
+            'permission_callback' => array($password, 'guest'),
+        ));
+
+        register_rest_route($this->namespace, 'password', array(
+            'methods'  => 'POST',
+            'callback' => array($password, 'update'),
+            'permission_callback' => array($password, 'permission'),
         ));
 
         // Logout Controller
@@ -81,14 +96,14 @@ class LSD_API_Routes extends LSD_API
         register_rest_route($this->namespace, 'taxonomies', array(
             'methods'  => 'GET',
             'callback' => array($taxonomies, 'get'),
-            'permission_callback' => array($taxonomies, 'permission'),
+            'permission_callback' => array($taxonomies, 'guest'),
         ));
 
         // Get Terms
         register_rest_route($this->namespace, 'taxonomies/(?P<taxonomy>[a-zA-Z0-9-]+)', array(
             'methods'  => 'GET',
             'callback' => array($taxonomies, 'terms'),
-            'permission_callback' => array($taxonomies, 'permission'),
+            'permission_callback' => array($taxonomies, 'guest'),
         ));
 
         // Images Controller
@@ -105,7 +120,7 @@ class LSD_API_Routes extends LSD_API
         register_rest_route($this->namespace, 'images/(?P<id>\d+)', array(
             'methods'  => 'GET',
             'callback' => array($images, 'get'),
-            'permission_callback' => array($taxonomies, 'permission'),
+            'permission_callback' => array($taxonomies, 'guest'),
             'args' => array(
                 'id' => array(
                     'validate_callback' => array($validation, 'numeric')
@@ -120,14 +135,14 @@ class LSD_API_Routes extends LSD_API
         register_rest_route($this->namespace, 'search-modules', array(
             'methods'  => 'GET',
             'callback' => array($sm, 'perform'),
-            'permission_callback' => array($sm, 'permission'),
+            'permission_callback' => array($sm, 'guest'),
         ));
 
         // Get Search Module
         register_rest_route($this->namespace, 'search-modules/(?P<id>\d+)', array(
             'methods'  => 'GET',
             'callback' => array($sm, 'get'),
-            'permission_callback' => array($sm, 'permission'),
+            'permission_callback' => array($sm, 'guest'),
             'args' => array(
                 'id' => array(
                     'validate_callback' => array($validation, 'numeric')
@@ -180,7 +195,53 @@ class LSD_API_Routes extends LSD_API
         register_rest_route($this->namespace, 'listings/(?P<id>\d+)', array(
             'methods'  => 'GET',
             'callback' => array($listings, 'get'),
-            'permission_callback' => array($listings, 'permission'),
+            'permission_callback' => array($listings, 'guest'),
+            'args' => array(
+                'id' => array(
+                    'validate_callback' => array($validation, 'numeric')
+                ),
+            )
+        ));
+
+        // Contact Listing
+        register_rest_route($this->namespace, 'listings/(?P<id>\d+)/contact', array(
+            'methods'  => 'POST',
+            'callback' => array($listings, 'contact'),
+            'permission_callback' => array($listings, 'guest'),
+            'args' => array(
+                'id' => array(
+                    'validate_callback' => array($validation, 'numeric')
+                ),
+            )
+        ));
+
+        // Listing Fields
+        register_rest_route($this->namespace, 'listings/fields', array(
+            'methods'  => 'GET',
+            'callback' => array($listings, 'fields'),
+            'permission_callback' => array($listings, 'guest'),
+        ));
+
+        // Map Controller
+        $map = new LSD_API_Controllers_Map();
+
+        // Listing Map
+        register_rest_route($this->namespace, 'listings/(?P<id>\d+)/map', array(
+            'methods'  => 'GET',
+            'callback' => array($map, 'map'),
+            'permission_callback' => array($map, 'guest'),
+            'args' => array(
+                'id' => array(
+                    'validate_callback' => array($validation, 'numeric')
+                ),
+            )
+        ));
+
+        // Upsert Map
+        register_rest_route($this->namespace, 'listings/(?P<id>\d+)/map-upsert', array(
+            'methods'  => 'GET',
+            'callback' => array($map, 'upsert'),
+            'permission_callback' => array($map, 'permission'),
             'args' => array(
                 'id' => array(
                     'validate_callback' => array($validation, 'numeric')
@@ -198,11 +259,11 @@ class LSD_API_Routes extends LSD_API
             'permission_callback' => array($search, 'permission'),
         ));
 
-        // Current User Listings
-        register_rest_route($this->namespace, 'search/(?P<page>\d+)', array(
+        // Search Listings
+        register_rest_route($this->namespace, 'search', array(
             'methods'  => 'GET',
             'callback' => array($search, 'search'),
-            'permission_callback' => array($search, 'permission'),
+            'permission_callback' => array($search, 'guest'),
         ));
     }
 }

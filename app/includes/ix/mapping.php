@@ -219,7 +219,7 @@ class LSD_IX_Mapping extends LSD_IX
             case 'csv':
 
                 $fh = fopen($file, 'r');
-                while(($row = fgetcsv($fh)) !== false)
+                while(($row = fgetcsv($fh, 0, $this->delimiter($file))) !== false)
                 {
                     $fields = array();
                     foreach($row as $k => $v) $fields[$k] = utf8_encode($this->unbom($v));
@@ -261,12 +261,28 @@ class LSD_IX_Mapping extends LSD_IX
         return $mapped;
     }
 
-    function unbom($text)
+    public function unbom($text)
     {
         $bom = pack('H*','EFBBBF');
 
         $text = str_replace("\xEF\xBB\xBF",'', $text);
         return preg_replace("/^$bom/", '', $text);
+    }
+
+    public function delimiter($csv)
+    {
+        $delimiters = array(";" => 0, "," => 0, "\t" => 0, "|" => 0);
+
+        $handle = fopen($csv, 'r');
+        $firstLine = fgets($handle);
+        fclose($handle);
+
+        foreach($delimiters as $delimiter => &$count)
+        {
+            $count = count(str_getcsv($firstLine, $delimiter));
+        }
+
+        return array_search(max($delimiters), $delimiters);
     }
 }
 

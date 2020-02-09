@@ -32,6 +32,30 @@ class LSD_Form extends LSD_Base
         return self::input($args, 'text');
     }
 
+    public static function number($args = array())
+    {
+        if(!count($args)) return false;
+        return self::input($args, 'number');
+    }
+
+    public static function url($args = array())
+    {
+        if(!count($args)) return false;
+        return self::input($args, 'url');
+    }
+
+    public static function tel($args = array())
+    {
+        if(!count($args)) return false;
+        return self::input($args, 'tel');
+    }
+
+    public static function email($args = array())
+    {
+        if(!count($args)) return false;
+        return self::input($args, 'email');
+    }
+
     public static function separator($args = array())
     {
         if(!count($args)) return false;

@@ -5,7 +5,7 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
 Tested up to: 5.3.2
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -171,6 +171,15 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.5.0 =
+* [ADDON] Released Favorites addon!
+* [ADDON] Released Rank addon!
+* [PRO] Added schema (Structured Data) feature to boost SEO.
+* Improved Listdom Restful API.
+* Fixed some issues in permission of Restful API.
+* Fixed an issue in search of text fields.
+* Fixed some issues.
 
 = 1.4.0 =
 * [ADDON] Released Mobile Application addon!

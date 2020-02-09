@@ -26,3 +26,8 @@ function lsd_leaflet($listings = array(), $args = array())
     include lsd_template('maps/leaflet.php');
     return ob_get_clean();
 }
+
+function lsd_schema()
+{
+    return new LSD_Schema();
+}

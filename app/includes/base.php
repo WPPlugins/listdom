@@ -100,6 +100,11 @@ class LSD_Base
         return $this->get_listdom_path().'/assets/'.trim($asset, '/ ');
     }
 
+    public function current_ip()
+    {
+        return (isset($_SERVER["REMOTE_ADDR"]) ? $_SERVER["REMOTE_ADDR"] : '');
+    }
+
     public function get_post_meta($post_id)
     {
         $raw_data = get_post_meta($post_id, '', true);
@@ -144,7 +149,7 @@ class LSD_Base
     public function get_available_sort_options()
     {
         // Sort Options
-        return array(
+        $options = array(
             'post_date' => array(
                 'status' => 1,
                 'name' => __('List Date', 'listdom'),
@@ -176,6 +181,8 @@ class LSD_Base
                 'order' => 'ASC',
             )
         );
+
+        return apply_filters('lsd_sort_options', $options);
     }
 
     public static function alert($message, $type = 'info')
@@ -492,6 +499,34 @@ class LSD_Base
         }
 
         return $trimmed;
+    }
+
+    public function WPUpload($file)
+    {
+        // Include the function
+        if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
+
+        $uploaded = wp_handle_upload($file, array('test_form' => false));
+        if($uploaded and !isset($uploaded['error']))
+        {
+            $attachment = array(
+                'post_mime_type' => $uploaded['type'],
+                'post_title' => '',
+                'post_content' => '',
+                'post_status' => 'inherit'
+            );
+
+            // Add as Attachment
+            $attachment_id = wp_insert_attachment($attachment, $uploaded['file']);
+
+            // Update Metadata
+            require_once ABSPATH.'wp-admin/includes/image.php';
+            wp_update_attachment_metadata($attachment_id, wp_generate_attachment_metadata($attachment_id, $uploaded['file']));
+
+            return $attachment_id;
+        }
+
+        return 0;
     }
 
     public function render_price($price, $currency, $minimized = false)

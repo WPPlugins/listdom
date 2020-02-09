@@ -52,13 +52,21 @@ class LSD_API_Controller extends LSD_API
     public function permission(WP_REST_Request $request)
     {
         // Validate API Token
-        if(!$this->validate->APIToken($request)) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
+        if(!$this->validate->APIToken($request, $request->get_header('lsd-token'))) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
 
         // Validate User Token
-        if(!$this->validate->UserToken($request)) return new WP_Error('invalid_user_token', __('Invalid User Token!', 'listdom'));
+        if(!$this->validate->UserToken($request, $request->get_header('lsd-user'))) return new WP_Error('invalid_user_token', __('Invalid User Token!', 'listdom'));
 
         return true;
 	}
+
+    public function guest(WP_REST_Request $request)
+    {
+        // Validate API Token
+        if(!$this->validate->APIToken($request, $request->get_header('lsd-token'))) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
+
+        return true;
+    }
 
     public function response(Array $response)
     {
@@ -70,6 +78,14 @@ class LSD_API_Controller extends LSD_API
 
         return $wp;
 	}
+
+    public function iframe($body)
+    {
+        // Generate output
+        ob_start();
+        include lsd_template('iframe.php');
+        return ob_get_clean();
+    }
 }
 
 endif;

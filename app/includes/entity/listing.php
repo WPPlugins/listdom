@@ -13,6 +13,7 @@ if(!class_exists('LSD_Entity_Listing')):
 class LSD_Entity_Listing extends LSD_Entity
 {
     public $post;
+    public $schema;
 
     /**
 	 * Constructor method
@@ -359,6 +360,16 @@ class LSD_Entity_Listing extends LSD_Entity
         if(!$visits) $visits = apply_filters('lsd_listing_visits_start', 0);
 
         return $visits;
+    }
+
+    public function get_favorite_button($type = 'heart')
+    {
+        return apply_filters('lsd_favorite_button', '', $type, $this);
+    }
+
+    public function get_claim()
+    {
+        return apply_filters('lsd_claim_button', '', $this);
     }
 }
 

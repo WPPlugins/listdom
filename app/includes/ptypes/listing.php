@@ -99,7 +99,6 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         $columns['address'] = __('Address', 'listdom');
         $columns['category'] = __('Category', 'listdom');
-        $columns['type'] = __('Type', 'listdom');
         $columns['author'] = $author;
         $columns['date'] = $date;
 
@@ -111,15 +110,11 @@ class LSD_PTypes_Listing extends LSD_PTypes
         if($column_name == 'category')
         {
             $terms = wp_get_object_terms($post_id, LSD_Base::TAX_CATEGORY);
-            echo (isset($terms[0]) and isset($terms[0]->name)) ? $terms[0]->name : '';
+            echo (isset($terms[0]) and isset($terms[0]->name)) ? '<strong>'.$terms[0]->name.'</strong>' : '';
         }
         elseif($column_name == 'address')
         {
             echo get_post_meta($post_id, 'lsd_address', true);
-        }
-        elseif($column_name == 'type')
-        {
-            echo ucfirst(get_post_meta($post_id, 'lsd_object_type', true));
         }
     }
 

@@ -10,7 +10,7 @@ $ids = $this->listings;
         <div class="lsd-row">
     <?php endif; ?>
     <div class="lsd-col-<?php echo (12 / $this->columns); ?>">
-        <div class="lsd-listing">
+        <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
             <div class="lsd-listing-image <?php echo $listing->image_class_wrapper(); ?>">
                 
 				<?php echo $listing->get_cover_image(); ?>
@@ -23,12 +23,15 @@ $ids = $this->listings;
 				
             </div>
             <div class="lsd-listing-body">
-                <h3 class="lsd-listing-title">
-                    <a href="<?php echo get_the_permalink($id); ?>"><?php echo $listing->get_title(); ?></a>
+			
+				<?php echo $listing->get_favorite_button(); ?>
+			
+                <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
+                    <a href="<?php echo get_the_permalink($id); ?>" <?php echo lsd_schema()->url(); ?>><?php echo $listing->get_title(); ?></a>
                 </h3>
 
                 <?php if($address = $listing->get_address(false)): ?>
-                <div class="lsd-listing-address">
+                <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
                     <?php echo $address; ?>
                 </div>
                 <?php endif; ?>
@@ -44,7 +47,7 @@ $ids = $this->listings;
 						</div>
 					<?php endif; ?>
 				
-					<div class="lsd-listing-price">
+					<div class="lsd-listing-price" <?php echo lsd_schema()->priceRange(); ?>>
 						<?php echo $listing->get_price(); ?>
 					</div>
                 </div>

@@ -16,6 +16,7 @@ class LSD_Compatibility extends LSD_Base
     public $tx_title_status = NULL;
     public $tx_html_id = '';
     public $tx_html_class = array();
+    public $body_classes = array();
 
     /**
 	 * Constructor method
@@ -40,6 +41,9 @@ class LSD_Compatibility extends LSD_Base
             add_filter($TX.'_html_id', array($this, 'tx_html_id'));
             add_filter($TX.'_html_class', array($this, 'tx_html_class'));
         }
+
+        // Body Class
+        add_filter( 'body_class', array($this, 'body_class'));
 
         // Init the Theme Compatibility
         add_action('init', array($this, 'theme_compatibility'));
@@ -117,6 +121,18 @@ class LSD_Compatibility extends LSD_Base
     {
         if(is_array($this->tx_html_class) and count($this->tx_html_class)) return $class.' '.implode(' ', $this->tx_html_class);
         else return $class;
+    }
+
+    public function body_class($classes)
+    {
+        // WP Template
+        $template = get_template();
+
+        // Listdom Classes
+        $listdom = array_merge($this->body_classes, array('lsd-theme-'.strtolower($template)));
+
+        // Merge Classes
+        return array_merge($classes, $listdom);
     }
 }
 

@@ -294,7 +294,7 @@ $settings = LSD_Options::settings();
             </div>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => __('Fontawesome Status', 'listdom'),
+                    'title' => __('Font Awesome Status', 'listdom'),
                     'for' => 'lsd_settings_fontawesome_status',
                 )); ?></div>
                 <div class="lsd-col-10">

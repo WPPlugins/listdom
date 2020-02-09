@@ -163,7 +163,7 @@ jQuery(document).ready(function($)
     marker.on('dragend', function()
     {
         $('#lsd_object_type_latitude').val(marker.getLatLng().lat);
-        $('#lsd_object_type_longitude').val(marker.getLatLng().lng);
+        $('#lsd_object_type_longitude').val(marker.getLatLng().lng).trigger('change');
     });
 
     // Address Changed Manually
@@ -284,6 +284,6 @@ function lsd_set_boundaries(overlay, type)
 
     jQuery('#lsd_shape_type').val(type);
     jQuery('#lsd_shape_paths').val(paths.toString());
-    jQuery('#lsd_shape_radius').val(radius);
+    jQuery('#lsd_shape_radius').val(radius).trigger('change');
 }
 </script>

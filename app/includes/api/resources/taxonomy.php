@@ -41,9 +41,18 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
             'slug' => $term->slug,
         );
 
-        if(isset($metas['lsd_color'])) $data['color'] = $metas['lsd_color'];
+        // Colors
+        if(isset($metas['lsd_color']))
+        {
+            $data['color'] = array(
+                'bg' => $metas['lsd_color'],
+                'text' => $resource->get_text_color($metas['lsd_color'])
+            );
+        }
+
         if(isset($metas['lsd_icon'])) $data['icon'] = $metas['lsd_icon'];
         if(isset($metas['lsd_image'])) $data['image'] = LSD_API_Resources_Image::get($metas['lsd_image']);
+        if(isset($metas['lsd_schema'])) $data['schema'] = $metas['lsd_schema'];
 
         if(isset($metas['lsd_field_type'])) $data['field_type'] = $metas['lsd_field_type'];
         if(isset($metas['lsd_index'])) $data['index'] = $metas['lsd_index'];
@@ -102,7 +111,15 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
             'description' => $term->description,
         );
 
-        if(isset($metas['lsd_color'])) $data['color'] = $metas['lsd_color'];
+        // Colors
+        if(isset($metas['lsd_color']))
+        {
+            $data['color'] = array(
+                'bg' => $metas['lsd_color'],
+                'text' => $resource->get_text_color($metas['lsd_color'])
+            );
+        }
+
         if(isset($metas['lsd_icon'])) $data['icon'] = $metas['lsd_icon'];
         if(isset($metas['lsd_image'])) $data['image'] = LSD_API_Resources_Image::get($metas['lsd_image']);
 

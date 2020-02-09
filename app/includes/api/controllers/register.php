@@ -32,7 +32,7 @@ class LSD_API_Controllers_Register extends LSD_API_Controller
         if(trim($email) == '' or trim($password) == '') return new WP_Error('email_password_required', __('Email and Password are required!', 'listdom'));
 
         // Invalid Email
-        if(filter_var($email, FILTER_VALIDATE_EMAIL)) return new WP_Error('invalid_email', __('Email is not valid!', 'listdom'));
+        if(!filter_var($email, FILTER_VALIDATE_EMAIL)) return new WP_Error('invalid_email', __('Email is not valid!', 'listdom'));
 
         // Password is too Short
         if(strlen($password) < 6) return new WP_Error('short_password', __('Password should be at-least 6 characters!', 'listdom'));
@@ -58,14 +58,6 @@ class LSD_API_Controllers_Register extends LSD_API_Controller
             'status' => 200
         ));
 	}
-
-    public function permission(WP_REST_Request $request)
-    {
-        // Validate API Token
-        if(!$this->validate->APIToken($request)) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
-
-        return true;
-    }
 }
 
 endif;

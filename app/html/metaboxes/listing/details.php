@@ -247,4 +247,9 @@ $dashboard = LSD_Payload::get('dashboard');
     </div>
     <?php endif; ?>
 
+    <?php
+        // Third Party Plugins!
+        do_action('lsd_listing_details_metabox', $post, $dashboard);
+    ?>
+
 </div>

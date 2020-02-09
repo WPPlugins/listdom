@@ -241,6 +241,105 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
             'status' => 200
         ));
     }
+
+    public function contact(WP_REST_Request $request)
+    {
+        $id = $request->get_param('id');
+
+        // Listing
+        $listing = get_post($id);
+
+        // Not Found!
+        if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
+            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'status' => 404,
+        ));
+
+        $name = $request->get_param('name');
+        $email = $request->get_param('email');
+        $phone = $request->get_param('phone');
+        $message = $request->get_param('message');
+
+        // Required
+        if(!trim($name) or !trim($email) or !trim($phone) or !trim($message)) return $this->response(array(
+            'data' => new WP_Error('400', __("Name, Email, Phone and Message fields are required!", 'listdom')),
+            'status' => 400
+        ));
+
+        // Trigger Notification
+        do_action('lsd_contact_owner', array(
+            'name' => $name,
+            'email' => $email,
+            'phone' => $phone,
+            'message' => $message,
+            'post_id' => $id,
+        ));
+
+        // Response
+        return $this->response(array(
+            'data' => array(
+                'success' => 1
+            ),
+            'status' => 200
+        ));
+    }
+
+    public function map(WP_REST_Request $request)
+    {
+        $id = $request->get_param('id');
+
+        // Listing
+        $listing = get_post($id);
+
+        // Not Found!
+        if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
+            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'status' => 404,
+        ));
+
+        // Details Page options
+        $details_page_options = LSD_Options::details_page();
+
+        $entity = new LSD_Entity_Listing($listing);
+        $map = $entity->get_map(array
+        (
+            'provider'=>(isset($details_page_options['elements']['map']['map_provider']) ? $details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
+            'style'=>(isset($details_page_options['elements']['map']['style']) ? $details_page_options['elements']['map']['style'] : NULL),
+            'gplaces'=>(isset($details_page_options['elements']['map']['gplaces']) ? $details_page_options['elements']['map']['gplaces'] : 0),
+            'mapcontrols'=>array
+            (
+                'zoom'=>(isset($details_page_options['elements']['map']['control_zoom']) ? $details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
+                'maptype'=>(isset($details_page_options['elements']['map']['control_maptype']) ? $details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
+                'streetview'=>(isset($details_page_options['elements']['map']['control_streetview']) ? $details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
+                'scale'=>0,
+                'fullscreen'=>0,
+            ),
+            'args' => $details_page_options['elements']['map']
+        ));
+
+        // Include Map Assets to the page
+        LSD_Assets::map();
+
+        // Append Style
+        $map = '<style>.lsd-map-canvas{height: 100vh !important;}</style>'.$map;
+
+        // Response
+        header('Content-Type: text/html');
+        echo $this->iframe($map);
+        exit;
+    }
+
+    public function fields()
+    {
+        // Response
+        return $this->response(array(
+            'data' => array(
+                'success' => 1,
+                'form' => LSD_API_Resources_Fields::grab(),
+            ),
+            'status' => 200
+        ));
+    }
 }
 
 endif;

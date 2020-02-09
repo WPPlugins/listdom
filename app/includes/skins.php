@@ -155,7 +155,7 @@ class LSD_Skins extends LSD_Base
         $this->args['ignore_sticky_posts'] = true;
 
         // Status
-        $this->args['post_status'] = array('publish');
+        $this->args['post_status'] = $this->query_status();
 
         // Keyword
         $this->args['s'] = $this->query_keyword();
@@ -168,6 +168,9 @@ class LSD_Skins extends LSD_Base
 
         // Author
         $this->args['author'] = $this->query_author();
+
+        // Include / Exclude
+        $this->query_ixclude();
 
         // Pagination Options
         $paged = $this->page;
@@ -186,6 +189,11 @@ class LSD_Skins extends LSD_Base
     public function query_keyword()
     {
         return (isset($this->filter_options['s']) and trim($this->filter_options['s']) != '') ? sanitize_text_field($this->filter_options['s']) : NULL;
+    }
+
+    public function query_status()
+    {
+        return (isset($this->filter_options['status']) ? $this->filter_options['status'] : array('publish'));
     }
 
     public function query_tax()
@@ -291,6 +299,21 @@ class LSD_Skins extends LSD_Base
         return $authors;
     }
 
+    public function query_ixclude()
+    {
+        // Include
+        if(isset($this->filter_options['include']) and is_array($this->filter_options['include']) and count($this->filter_options['include']))
+        {
+            $this->args['post__in'] = $this->filter_options['include'];
+        }
+
+        // Exclude
+        if(isset($this->filter_options['exclude']) and is_array($this->filter_options['exclude']) and count($this->filter_options['exclude']))
+        {
+            $this->args['post__not_in'] = $this->filter_options['exclude'];
+        }
+    }
+
     public function sort()
     {
         // Sort Options
@@ -303,7 +326,15 @@ class LSD_Skins extends LSD_Base
         $this->orderby = (isset($this->sorts['default']) and isset($this->sorts['default']['orderby'])) ? $this->sorts['default']['orderby'] : 'post_date';
         $this->order = (isset($this->sorts['default']) and isset($this->sorts['default']['order'])) ? $this->sorts['default']['order'] : 'DESC';
 
-        $this->args['orderby'] = $this->orderby;
+        // Sort by Meta
+        if(strpos($this->orderby, 'lsd_') !== false)
+        {
+            $this->args['orderby'] = 'meta_value_num';
+            $this->args['meta_key'] = $this->orderby;
+        }
+        else $this->args['orderby'] = $this->orderby;
+
+        // Order
         $this->args['order'] = $this->order;
     }
 

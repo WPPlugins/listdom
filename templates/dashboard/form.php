@@ -85,7 +85,7 @@ jQuery(document).ready(function()
                     
 					<div class="lsd-dashboard-guest-email">
                         <label for="lsd_guest_email"><?php _e('Email', 'listdom'); ?> <span class="lsd-required">*</span></label>
-                        <input type="text" id="lsd_guest_email" name="lsd[guest_email]" required value="<?php echo get_post_meta($this->post->ID, 'lsd_guest_email', true); ?>" placeholder="<?php esc_attr_e('Your Email', 'listdom'); ?>">
+                        <input type="email" id="lsd_guest_email" name="lsd[guest_email]" required value="<?php echo get_post_meta($this->post->ID, 'lsd_guest_email', true); ?>" placeholder="<?php esc_attr_e('Your Email', 'listdom'); ?>">
                     </div>
 					
                     <div class="lsd-dashboard-guest-message">

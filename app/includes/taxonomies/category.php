@@ -132,6 +132,16 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             )); ?>
             <p class="description"><?php _e("The image used for category views/shortcodes.", 'listdom'); ?></p>
         </div>
+        <div class="form-field">
+            <label for="lsd_schema"><?php _e('Schema Type', 'listdom'); ?></label>
+            <?php echo LSD_Form::url(array(
+                'name'=>'lsd_schema',
+                'id'=>'lsd_schema',
+                'value'=>'https://schema.org/LocalBusiness',
+                'placeholder'=>'https://schema.org/LocalBusiness',
+            )); ?>
+            <p class="description"><?php _e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
+        </div>
         <?php
     }
 
@@ -140,6 +150,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         $icon = get_metadata('term', $term->term_id, 'lsd_icon', true);
         $color = get_metadata('term', $term->term_id, 'lsd_color', true);
         $image = get_metadata('term', $term->term_id, 'lsd_image', true);
+        $schema = get_metadata('term', $term->term_id, 'lsd_schema', true);
         ?>
         <tr class="form-field">
             <th scope="row" valign="top">
@@ -181,6 +192,20 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                 <p class="description"><?php _e("The image used for category views/shortcodes.", 'listdom'); ?></p>
             </td>
         </tr>
+        <tr class="form-field">
+            <th scope="row" valign="top">
+                <label for="lsd_schema"><?php _e('Schema Type', 'listdom'); ?></label>
+            </th>
+            <td>
+                <?php echo LSD_Form::url(array(
+                    'name'=>'lsd_schema',
+                    'id'=>'lsd_schema',
+                    'value'=>$schema,
+                    'placeholder'=>'https://schema.org/LocalBusiness',
+                )); ?>
+                <p class="description"><?php _e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
+            </td>
+        </tr>
         <?php
     }
 
@@ -192,10 +217,12 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         $icon = isset($_POST['lsd_icon']) ? sanitize_text_field($_POST['lsd_icon']) : '';
         $color = isset($_POST['lsd_color']) ? sanitize_text_field($_POST['lsd_color']) : '';
         $image = isset($_POST['lsd_image']) ? sanitize_text_field($_POST['lsd_image']) : '';
+        $schema = (isset($_POST['lsd_schema']) and trim($_POST['lsd_schema'])) ? sanitize_text_field($_POST['lsd_schema']) : 'https://schema.org/LocalBusiness';
 
         update_term_meta($term_id, 'lsd_icon', $icon);
         update_term_meta($term_id, 'lsd_color', $color);
         update_term_meta($term_id, 'lsd_image', $image);
+        update_term_meta($term_id, 'lsd_schema', $schema);
 
         return true;
     }

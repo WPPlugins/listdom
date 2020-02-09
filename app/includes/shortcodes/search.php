@@ -261,7 +261,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
-        $name = 'sf-'.$key.'-eq';
+        $name = 'sf-'.$key.'-lk';
 
         $default = isset($filter['default_value']) ? $filter['default_value'] : '';
         $current = $this->current($name, $default);

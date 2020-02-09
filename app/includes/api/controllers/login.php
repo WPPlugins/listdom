@@ -47,14 +47,6 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
             'status' => 200
         ));
 	}
-
-    public function permission(WP_REST_Request $request)
-    {
-        // Validate API Token
-        if(!$this->validate->APIToken($request)) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
-
-        return true;
-    }
 }
 
 endif;

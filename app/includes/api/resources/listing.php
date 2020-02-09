@@ -45,6 +45,8 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
         $gallery = ((isset($metas['lsd_gallery']) and is_array($metas['lsd_gallery'])) ? $metas['lsd_gallery'] : array());
         $embeds = ((isset($metas['lsd_embeds']) and is_array($metas['lsd_embeds'])) ? $metas['lsd_embeds'] : array());
 
+        $status = get_post_status_object($listing->post_status);
+
         return array(
             'id' => $listing->ID,
             'data' => array(
@@ -53,7 +55,10 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
                 'content' => apply_filters('the_content', $listing->post_content),
                 'excerpt' => $listing->post_excerpt,
                 'date' => $listing->post_date,
-                'status' => $listing->post_status,
+                'status' => array(
+                    'key' => $listing->post_status,
+                    'label' => $status->label,
+                ),
                 'address' => (isset($metas['lsd_address']) ? $metas['lsd_address'] : NULL),
                 'price' => $price,
                 'latitude' => (isset($metas['lsd_latitude']) ? $metas['lsd_latitude'] : NULL),
@@ -70,6 +75,7 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
                 'availability' => LSD_API_Resources_Availability::get($listing->ID),
             ),
             'raw' => array(
+                'content' => strip_tags(apply_filters('the_content', $listing->post_content)),
                 'price' => $min_price,
                 'price_max' => $max_price,
                 'price_after' => $text_price,

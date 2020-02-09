@@ -70,7 +70,7 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
 
                         case 'text':
 
-                            $keys = array('sf-'.$f['key'].'-eq');
+                            $keys = array('sf-'.$f['key'].'-lk');
                             break;
 
                         case 'number':

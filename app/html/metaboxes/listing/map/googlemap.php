@@ -47,7 +47,7 @@ jQuery(document).ready(function($)
         marker.addListener('dragend', function(event)
         {
             $('#lsd_object_type_latitude').val(event.latLng.lat());
-            $('#lsd_object_type_longitude').val(event.latLng.lng());
+            $('#lsd_object_type_longitude').val(event.latLng.lng()).trigger('change');
         });
 
         // Drawing Tools
@@ -324,7 +324,7 @@ function lsd_set_boundaries(overlay, type)
 
     jQuery('#lsd_shape_type').val(type);
     jQuery('#lsd_shape_paths').val(paths.toString());
-    jQuery('#lsd_shape_radius').val(radius);
+    jQuery('#lsd_shape_radius').val(radius).trigger('change');
 }
 
 function lsd_set_listeners(overlay, type)
