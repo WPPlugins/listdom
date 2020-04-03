@@ -31,6 +31,8 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         $this->more_options = false;
         $this->helper = new LSD_Search_Helper();
 	}

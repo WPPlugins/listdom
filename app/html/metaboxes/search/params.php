@@ -43,7 +43,7 @@ $th_separator = isset($data['th_separator']) ? $data['th_separator'] : 1;
                 </select>
             </div>
 
-            <?php if($type == 'taxonomy'): ?>
+            <?php if($type == 'taxonomy' or strpos($key, 'att') !== false): ?>
             <div class="lsd-search-field-param">
                 <label for="lsd_fields_<?php echo $i; ?>_filters_<?php echo $key; ?>_hide_empty"><?php _e('Hide Empty Terms', 'listdom'); ?></label>
                 <select class="widefat" name="lsd[fields][<?php echo $i; ?>][filters][<?php echo $key; ?>][hide_empty]" title="<?php esc_attr_e('Only display those terms that have listings', 'listdom'); ?>">

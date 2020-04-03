@@ -32,12 +32,14 @@ class LSD_Schema extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         // Pro
         $this->pro = $this->isPro();
 
         // Schema
         $this->schema = array();
-	}
+    }
 
     public function __toString()
     {
@@ -128,6 +130,41 @@ class LSD_Schema extends LSD_Base
 	public function description()
     {
         return $this->prop('description');
+    }
+	
+	public function jobTitle()
+    {
+        return $this->prop('jobTitle');
+    }
+	
+	public function faxNumber()
+    {
+        return $this->prop('faxNumber');
+    }
+	
+	public function openingHours()
+    {
+        return $this->prop('openingHours');
+    }
+	
+	public function category()
+    {
+        return $this->prop('category');
+    }
+	
+	public function subjectOf()
+    {
+        return $this->prop('subjectOf');
+    }
+	
+	public function commentText()
+    {
+        return $this->prop('commentText');
+    }
+	
+	public function associatedMedia()
+    {
+        return $this->prop('associatedMedia');
     }
 }
 

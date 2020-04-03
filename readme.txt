@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.3.2
-Stable tag: 1.5.0
+Tested up to: 5.4
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,13 @@ Here you can have a look on some of listdom features!
 *   Multi-Site Compatibility
 *   SEO Plugins Compatibility
 *   Block Editor Compatibility
+*   WPML Compatible
+*   Claim Feature [ADDON]
+*   Topup Listings [ADDON]
+*   Bookmarks Listings [ADDON]
+*   CSV Importer [ADDON]
+*   Android / iOS Mobile Application [ADDON]
+*   Rank Addon [ADDON]
 
 **Display Features**
 
@@ -117,11 +124,12 @@ Here you can have a look on some of listdom features!
 
 **Upcoming Features!**
 
-*   Powerful and Complete REST API
-*   Mobile Application!
-*   Claim Listing
+*   Local Logic Integration
+*   Paid Member Subscriptions Integration
 *   Rate and Reviews
-*   Bookmark Listings
+*   Sell Labels
+*   Sell Listing Packages
+*   Currency Management
 *   And many more ...
 
 Do you have a right to left website?! Do not worry! Listdom is RTL ready!
@@ -171,6 +179,13 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.6.0 =
+* [ADDON] Released Claim addon!
+* [ADDON] Released Topup addon!
+* Added an ability to show all values of a certain attribute in the search builder.
+* Improved security of listdom.
+* Fixed an issue regarding showing all attributes in API.
 
 = 1.5.0 =
 * [ADDON] Released Favorites addon!

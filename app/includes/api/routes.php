@@ -265,6 +265,16 @@ class LSD_API_Routes extends LSD_API
             'callback' => array($search, 'search'),
             'permission_callback' => array($search, 'guest'),
         ));
+
+        // Addons Controller
+        $addons = new LSD_API_Controllers_Addons();
+
+        // Search Listings
+        register_rest_route($this->namespace, 'addons', array(
+            'methods'  => 'GET',
+            'callback' => array($addons, 'get'),
+            'permission_callback' => array($addons, 'guest'),
+        ));
     }
 }
 

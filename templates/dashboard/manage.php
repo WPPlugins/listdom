@@ -53,6 +53,11 @@ jQuery(document).ready(function()
 
                         </div>
                         <div class="lsd-col-6 lsd-dashboard-listing-actions">
+							
+							<span class="lsd-dashboard-actions">
+								<?php do_action('lsd_dashboard_actions', $listing); ?>
+							</span>
+							
                             <a class="lsd-dashboard-view" href="<?php echo get_post_permalink($listing->ID); ?>" target="_blank" title="<?php esc_attr_e('View', 'listdom'); ?>">
 								<i class="fa fa-eye"></i>
 							</a>

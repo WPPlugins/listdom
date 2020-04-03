@@ -17,6 +17,7 @@ class LSD_Options extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public static function settings()
@@ -92,12 +93,12 @@ class LSD_Options extends LSD_Base
         {
             case 'styles';
 
-                return array('CSS' => '');
+                $defaults = array('CSS' => '');
                 break;
 
             case 'socials';
 
-                return array(
+                $defaults = array(
                     'facebook'=>array(
                         'key'=>'facebook',
                         'profile'=>1,
@@ -128,7 +129,7 @@ class LSD_Options extends LSD_Base
 
             case 'details_page';
 
-                return array(
+                $defaults = array(
                     'general'=>array(
                         'style'=>'style1',
                         'theme_template'=>'',
@@ -162,12 +163,12 @@ class LSD_Options extends LSD_Base
 
             case 'details_page_pattern':
 
-                return '{labels}{image}{gallery}{title}{categories}{price}{tags}{content}{embed}{attributes}{features}{contact}{remark}{locations}{address}{map}{availability}{owner}{share}';
+                $defaults = '{labels}{image}{gallery}{title}{categories}{price}{tags}{content}{embed}{attributes}{features}{contact}{remark}{locations}{address}{map}{availability}{owner}{share}';
                 break;
 
             case 'mapcontrols':
 
-                return array(
+                $defaults = array(
                     'zoom'=>'RIGHT_BOTTOM',
                     'maptype'=>'TOP_LEFT',
                     'streetview'=>'RIGHT_BOTTOM',
@@ -181,7 +182,7 @@ class LSD_Options extends LSD_Base
 
             case 'sorts':
 
-                return array(
+                $defaults = array(
                     'default'=>array(
                         'orderby' => 'post_date',
                         'order' => 'DESC'
@@ -220,12 +221,12 @@ class LSD_Options extends LSD_Base
 
             case 'addons':
 
-                return array();
+                $defaults = array();
                 break;
 
             case 'api':
 
-                return array(
+                $defaults = array(
                     'tokens' => array(
                         array('name' => __('Default API', 'listdom'), 'key' => LSD_Base::str_random(40)),
                     )
@@ -234,7 +235,7 @@ class LSD_Options extends LSD_Base
 
             default:
 
-                return array(
+                $defaults = array(
                     'map_provider' => 'googlemap',
                     'map_backend_zl' => 6,
                     'map_backend_lt' => '37.0625',
@@ -280,6 +281,9 @@ class LSD_Options extends LSD_Base
                     ),
                 );
         }
+
+        // Default Values
+        return apply_filters('lsd_default_options', $defaults, $option);
     }
 
     public static function slug()

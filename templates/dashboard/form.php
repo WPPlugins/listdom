@@ -134,10 +134,13 @@ jQuery(document).ready(function()
                     <h4><?php _e('Locations', 'listdom'); ?></h4>
                     <ul>
                         <?php
-                            wp_terms_checklist($this->post->ID, array(
+                            $checklist = wp_terms_checklist($this->post->ID, array(
                                 'taxonomy' => LSD_Base::TAX_LOCATION,
                                 'checked_ontop' => false,
+                                'echo' => false,
                             ));
+
+                            echo str_replace("disabled='disabled'", "", str_replace('disabled="disabled"', "", $checklist));
                         ?>
                     </ul>
                 </div>
@@ -161,9 +164,12 @@ jQuery(document).ready(function()
                     <h4><?php _e('Features', 'listdom'); ?></h4>
                     <ul>
                         <?php
-                            wp_terms_checklist($this->post->ID, array(
+                            $checklist = wp_terms_checklist($this->post->ID, array(
                                 'taxonomy' => LSD_Base::TAX_FEATURE,
+                                'echo' => false,
                             ));
+
+                            echo str_replace("disabled='disabled'", "", str_replace('disabled="disabled"', "", $checklist));
                         ?>
                     </ul>
                 </div>
@@ -174,9 +180,12 @@ jQuery(document).ready(function()
                     <h4><?php _e('Labels', 'listdom'); ?></h4>
                     <ul>
                         <?php
-                            wp_terms_checklist($this->post->ID, array(
+                            $checklist = wp_terms_checklist($this->post->ID, array(
                                 'taxonomy' => LSD_Base::TAX_LABEL,
+                                'echo' => false,
                             ));
+
+                            echo str_replace("disabled='disabled'", "", str_replace('disabled="disabled"', "", $checklist));
                         ?>
                     </ul>
                 </div>

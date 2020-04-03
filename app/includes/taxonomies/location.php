@@ -17,6 +17,7 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
     
     public function init()
@@ -89,7 +90,7 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
         $image = get_metadata('term', $term->term_id, 'lsd_image', true);
         ?>
         <tr class="form-field">
-            <th scope="row" valign="top">
+            <th scope="row">
                 <label for="lsd_image"><?php _e('Image', 'listdom'); ?></label>
             </th>
             <td>

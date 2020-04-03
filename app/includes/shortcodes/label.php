@@ -23,6 +23,7 @@ class LSD_Shortcodes_Label extends LSD_Shortcodes_Taxonomy
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public function init()

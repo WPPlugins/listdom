@@ -86,9 +86,9 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		<?php endif; ?>
 		
 		<?php if($remark): ?>
-		<div class="lsd-single-page-section lsd-single-page-section-remark">
+		<div class="lsd-single-page-section lsd-single-page-section-remark" <?php echo lsd_schema()->scope()->type('http://schema.org/UserComments', NULL); ?> >
 			<h2 class="lsd-single-page-section-title"><?php _e('Author Remark', 'listdom') ?></h2>
-			<div class="lsd-single-content-wrapper">
+			<div class="lsd-single-content-wrapper" <?php echo lsd_schema()->commentText(); ?> >
 				<?php echo $remark; ?>
 			</div>
 		</div>
@@ -138,6 +138,8 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 			</div>
 		</div>
 		<?php endif; ?>
+
+        {locallogic}
 		
 		<?php if($availability): ?>
 		<div class="lsd-single-page-section lsd-single-page-section-right lsd-single-page-section-availability">

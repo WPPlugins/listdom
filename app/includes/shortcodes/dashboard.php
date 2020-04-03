@@ -27,6 +27,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public function init()

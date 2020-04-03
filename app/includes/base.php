@@ -355,6 +355,11 @@ class LSD_Base
         return 'https://totalery.com/upgrade/listdom.php';
     }
 
+    public static function addons()
+    {
+        return apply_filters('lsd_addons', array());
+    }
+
     public static function getShortcodes($minified = false)
     {
         $query = array('post_type'=>LSD_Base::PTYPE_SHORTCODE, 'posts_per_page'=>'-1');
@@ -446,6 +451,7 @@ class LSD_Base
         $parent = isset($args['parent']) ? $args['parent'] : 0;
         $current = isset($args['current']) ? $args['current'] : array();
         $name = isset($args['name']) ? $args['name'] : 'lsd_tax';
+        $id_prefix = isset($args['id_prefix']) ? $args['id_prefix'] : '';
 
         $terms = get_terms(array(
             'taxonomy' => $taxonomy,
@@ -459,7 +465,7 @@ class LSD_Base
         foreach($terms as $term)
         {
             $output .= '<li>';
-            $output .= '<input type="checkbox" name="'.$name.'['.$term->term_id.']" id="lsd_categories_'.$term->term_id.'" value="1" '.((isset($current[$term->term_id]) and $current[$term->term_id]) ? 'checked="checked"' : '').'><label for="lsd_categories_'.$term->term_id.'">'.$term->name.'</label>';
+            $output .= '<input type="checkbox" name="'.$name.'['.$term->term_id.']" id="lsd_categories_'.$id_prefix.$term->term_id.'" value="1" '.((isset($current[$term->term_id]) and $current[$term->term_id]) ? 'checked="checked"' : '').'><label for="lsd_categories_'.$id_prefix.$term->term_id.'">'.$term->name.'</label>';
 
             $children = get_term_children($term->term_id, $taxonomy);
             if(is_array($children) and count($children))
@@ -470,6 +476,7 @@ class LSD_Base
                     'parent' => $term->term_id,
                     'current' => $current,
                     'name' => $name,
+                    'id_prefix' => $id_prefix,
                 ));
                 $output .= '</ul>';
             }
@@ -499,34 +506,6 @@ class LSD_Base
         }
 
         return $trimmed;
-    }
-
-    public function WPUpload($file)
-    {
-        // Include the function
-        if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
-
-        $uploaded = wp_handle_upload($file, array('test_form' => false));
-        if($uploaded and !isset($uploaded['error']))
-        {
-            $attachment = array(
-                'post_mime_type' => $uploaded['type'],
-                'post_title' => '',
-                'post_content' => '',
-                'post_status' => 'inherit'
-            );
-
-            // Add as Attachment
-            $attachment_id = wp_insert_attachment($attachment, $uploaded['file']);
-
-            // Update Metadata
-            require_once ABSPATH.'wp-admin/includes/image.php';
-            wp_update_attachment_metadata($attachment_id, wp_generate_attachment_metadata($attachment_id, $uploaded['file']));
-
-            return $attachment_id;
-        }
-
-        return 0;
     }
 
     public function render_price($price, $currency, $minimized = false)
@@ -673,7 +652,7 @@ class LSD_Base
             'MZN'=>'MZN',
             'MMK'=>'MMK',
             'NAD'=>'NAD',
-            'NPR'=>'NPR',
+            'NRs.'=>'NPR',
             'ANG'=>'ANG',
             'TWD'=>'TWD',
             'NIO'=>'NIO',

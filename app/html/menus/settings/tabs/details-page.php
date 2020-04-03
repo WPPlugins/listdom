@@ -100,12 +100,9 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                 <div class="lsd-form-row">
                     <div class="lsd-col-12">
                         <ul class="lsd-elements lsd-sortable">
-                            <?php foreach($details_page['elements'] as $key=>$element): ?>
+                            <?php foreach($details_page['elements'] as $key=>$element): $elm = LSD_Element::instance($key); if(!is_object($elm)) continue; ?>
                                 <li id="lsd_element_<?php echo $key; ?>" class="<?php echo (!$element['enabled'] ? 'lsd-element-disabled' : ''); ?> <?php echo ((in_array($key, array('attributes', 'embed')) and $this->isLite()) ? 'lsd-element-need-pro' : ''); ?>">
-                                    <?php
-                                        $elm = LSD_Element::instance($key);
-                                        if(is_object($elm)) echo $elm->form($element);
-                                    ?>
+                                    <?php echo $elm->form($element); ?>
                                 </li>
                             <?php endforeach; ?>
                         </ul>

@@ -17,6 +17,7 @@ class LSD_Form extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public static function label($args = array())
@@ -289,6 +290,22 @@ class LSD_Form extends LSD_Base
 
         $options = array();
         foreach($pages as $page) $options[$page->ID] = $page->post_title;
+
+        $args['options'] = $options;
+
+        // Dropdown Field
+        return self::select($args);
+    }
+
+    public static function wc($args = array())
+    {
+        if(!count($args)) return false;
+
+        // Get Products
+        $products = wc_get_products(array());
+
+        $options = array();
+        foreach($products as $product) $options[$product->get_id()] = $product->get_title();
 
         $args['options'] = $options;
 

@@ -17,6 +17,7 @@ class LSD_RewriteRules extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public static function todo()

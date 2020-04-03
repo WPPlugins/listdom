@@ -17,6 +17,7 @@ class LSD_Search_Helper extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public function get_type_by_key($key)
@@ -53,12 +54,21 @@ class LSD_Search_Helper extends LSD_Base
         elseif(strpos($key, 'att') !== false)
         {
             $ex = explode('-', $key);
+            $hide_empty = (isset($filter['hide_empty']) ? $filter['hide_empty'] : 1);
 
-            $order = "`meta_value`";
-            if($numeric) $order = "CAST(`meta_value` as unsigned)";
+            if($hide_empty)
+            {
+                $order = "`meta_value`";
+                if($numeric) $order = "CAST(`meta_value` as unsigned)";
 
-            $db = new LSD_db();
-            $results = $db->select("SELECT `meta_value` FROM `#__postmeta` WHERE `meta_key`='lsd_attribute_".$ex[1]."' AND `meta_value`!='' GROUP BY `meta_value` ORDER BY ".$order." ASC", 'loadColumn');
+                $db = new LSD_db();
+                $results = $db->select("SELECT `meta_value` FROM `#__postmeta` WHERE `meta_key`='lsd_attribute_".$ex[1]."' AND `meta_value`!='' GROUP BY `meta_value` ORDER BY ".$order." ASC", 'loadColumn');
+            }
+            else
+            {
+                $values_str = get_term_meta($ex[1], 'lsd_values', true);
+                $results = explode(',', trim($values_str, ', '));
+            }
 
             $terms = array();
             foreach($results as $result) $terms[$result] = $result;

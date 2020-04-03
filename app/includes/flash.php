@@ -17,6 +17,7 @@ class LSD_Flash extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public static function add($message, $class = 'info')

@@ -17,6 +17,7 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
     
     public function init()
@@ -82,15 +83,26 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
             )); ?>
             <p class="description"><?php _e("The icon will show on the website frontend next to the feature.", 'listdom'); ?></p>
         </div>
+        <div class="form-field">
+            <label for="lsd_itemprop"><?php _e('Schema Property', 'listdom'); ?></label>
+            <?php echo LSD_Form::text(array(
+                'name'=>'lsd_itemprop',
+                'id'=>'lsd_itemprop',
+                'value'=>'',
+                'placeholder'=>'additionalProperty',
+            )); ?>
+            <p class="description"><?php _e("Schema Item Property (https://schema.org/)", 'listdom'); ?></p>
+        </div>
         <?php
     }
 
     public function edit_form($term)
     {
         $icon = get_metadata('term', $term->term_id, 'lsd_icon', true);
+        $itemprop = get_metadata('term', $term->term_id, 'lsd_itemprop', true);
         ?>
         <tr class="form-field">
-            <th scope="row" valign="top">
+            <th scope="row">
                 <label for="lsd_icon"><?php _e('Icon', 'listdom'); ?></label>
             </th>
             <td>
@@ -102,6 +114,20 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
                 <p class="description"><?php _e("The icon will show on the website frontend next to the feature.", 'listdom'); ?></p>
             </td>
         </tr>
+        <tr class="form-field">
+            <th scope="row">
+                <label for="lsd_itemprop"><?php _e('Schema Property', 'listdom'); ?></label>
+            </th>
+            <td>
+                <?php echo LSD_Form::text(array(
+                    'name'=>'lsd_itemprop',
+                    'id'=>'lsd_itemprop',
+                    'value'=>$itemprop,
+                    'placeholder'=>'additionalProperty',
+                )); ?>
+                <p class="description"><?php _e("Schema Item Property (https://schema.org/)", 'listdom'); ?></p>
+            </td>
+        </tr>
         <?php
     }
 
@@ -111,7 +137,10 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
         if(!isset($_POST['lsd_icon'])) return false;
 
         $icon = isset($_POST['lsd_icon']) ? sanitize_text_field($_POST['lsd_icon']) : '';
+        $itemprop = (isset($_POST['lsd_itemprop']) and trim($_POST['lsd_itemprop'])) ? sanitize_text_field($_POST['lsd_itemprop']) : '';
+
         update_term_meta($term_id, 'lsd_icon', $icon);
+        update_term_meta($term_id, 'lsd_itemprop', $itemprop);
     }
 
     public function filter_columns($columns)

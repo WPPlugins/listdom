@@ -3,6 +3,25 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v1.6.0 <span>March 23rd, 2020</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Claim', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Topup', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-updated"><?php _e('Added an ability to show all values of a certain attribute in the search builder.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-updated"><?php _e('Improved security of listdom.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed an issue regarding showing all attributes in API.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>v1.5.0 <span>Fabruary 8th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>

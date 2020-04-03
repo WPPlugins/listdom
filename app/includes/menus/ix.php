@@ -17,6 +17,8 @@ class LSD_Menus_IX extends LSD_Menus
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         // Initialize the menu
         $this->init();
 	}

@@ -43,7 +43,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                     'content' => array(
                         'key' => 'content',
                         'method' => 'editor',
-                        'label' => __('Content', 'listdom'),
+                        'label' => __('Description', 'listdom'),
                         'required' => false,
                     )
                 )
@@ -322,7 +322,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                 ),
                 'fields' => array(
                     'gallery' => array(
-                        'key' => '_gallery[]',
+                        'key' => 'gallery[]',
                         'method' => 'file',
                         'label' => __('Gallery', 'listdom'),
                         'required' => false,
@@ -341,14 +341,14 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                 ),
                 'fields' => array(
                     'embeds_name' => array(
-                        'key' => '_embeds[][name]',
+                        'key' => 'embeds[][name]',
                         'method' => 'text-input',
                         'label' => __('Title', 'listdom'),
                         'placeholder' => __('Title', 'listdom'),
                         'required' => false,
                     ),
                     'embeds_code' => array(
-                        'key' => '_embeds[][code]',
+                        'key' => 'embeds[][code]',
                         'method' => 'textarea',
                         'label' => __('Code', 'listdom'),
                         'placeholder' => __('Code', 'listdom'),

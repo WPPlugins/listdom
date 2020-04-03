@@ -17,6 +17,7 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
     
     public function init()
@@ -86,7 +87,7 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
         $color = get_metadata('term', $term->term_id, 'lsd_color', true);
         ?>
         <tr class="form-field">
-            <th scope="row" valign="top">
+            <th scope="row">
                 <label for="lsd_color"><?php _e('Color', 'listdom'); ?></label>
             </th>
             <td>

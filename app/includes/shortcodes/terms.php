@@ -19,6 +19,7 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public function init()

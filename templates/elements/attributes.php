@@ -46,8 +46,8 @@ foreach($terms as $term)
         </div>
     <?php else: ?>
         <?php if($i == 0): ?><div class="lsd-row"><?php endif; ?>
-        <div class="lsd-col-6">
-            <span class="lsd-attr-key"><?php if($show_icons): ?><span class="lsd-attr-icon"><?php echo $att->icon(); ?></span><?php endif; ?><?php echo $attribute->name; ?>: </span>
+        <div class="lsd-col-6" <?php echo $att->schema(); ?>>
+            <span class="lsd-attr-key"><?php if(isset($show_icons) and $show_icons): ?><span class="lsd-attr-icon"><?php echo $att->icon(); ?></span><?php endif; ?><?php echo $attribute->name; ?>: </span>
             <span class="lsd-attr-value"><?php echo $att->render((isset($post_attributes[$key]) ? $post_attributes[$key] : '')); ?></span>
         </div>
         <?php if($i == 1): ?></div><?php endif; ?>

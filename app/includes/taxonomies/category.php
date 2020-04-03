@@ -17,6 +17,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
     
     public function init()
@@ -153,7 +154,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         $schema = get_metadata('term', $term->term_id, 'lsd_schema', true);
         ?>
         <tr class="form-field">
-            <th scope="row" valign="top">
+            <th scope="row">
                 <label for="lsd_icon"><?php _e('Icon', 'listdom'); ?></label>
             </th>
             <td>
@@ -166,7 +167,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             </td>
         </tr>
         <tr class="form-field">
-            <th scope="row" valign="top">
+            <th scope="row">
                 <label for="lsd_color"><?php _e('Marker Color', 'listdom'); ?></label>
             </th>
             <td>
@@ -180,7 +181,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             </td>
         </tr>
         <tr class="form-field">
-            <th scope="row" valign="top">
+            <th scope="row">
                 <label for="lsd_image"><?php _e('Image', 'listdom'); ?></label>
             </th>
             <td>
@@ -193,7 +194,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             </td>
         </tr>
         <tr class="form-field">
-            <th scope="row" valign="top">
+            <th scope="row">
                 <label for="lsd_schema"><?php _e('Schema Type', 'listdom'); ?></label>
             </th>
             <td>
@@ -227,7 +228,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         return true;
     }
 
-    public function get_terms()
+    public static function get_terms()
     {
         return get_terms(array(
             'taxonomy' => LSD_Base::TAX_CATEGORY,

@@ -19,6 +19,8 @@ class LSD_Addons_BE extends LSD_Addons
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         // Listdom Settings
         $this->settings = LSD_Options::settings();
 	}

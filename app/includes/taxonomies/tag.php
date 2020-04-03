@@ -17,6 +17,7 @@ class LSD_Taxonomies_Tag extends LSD_Taxonomies
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
     
     public function init()

@@ -17,6 +17,7 @@ class LSD_Map_Provider extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public static function get($provider = NULL)

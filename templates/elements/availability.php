@@ -27,7 +27,7 @@ $day = $this->day ? $this->day : current_time('N');
 						<?php if(isset($availability[$daycode]) and isset($availability[$daycode]['off']) and $availability[$daycode]['off']): ?>
 							<?php _e('Off', 'listdom'); ?>
 						<?php elseif(isset($availability[$daycode]) and isset($availability[$daycode]['hours'])): ?>
-							<?php echo $availability[$daycode]['hours']; ?>
+							<span <?php echo lsd_schema()->openingHours(); ?>><?php echo $availability[$daycode]['hours']; ?></span>
 						<?php endif; ?>
 					</div>
 				</div>

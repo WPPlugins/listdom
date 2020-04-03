@@ -26,6 +26,8 @@ class LSD_Element extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         // Listdom Settings
         $this->settings = LSD_Options::settings();
 	}
@@ -82,7 +84,7 @@ class LSD_Element extends LSD_Base
         $element = 'LSD_Element_'.ucfirst($key);
 
         // Element Not Found!
-        if(!class_exists($element)) return false;
+        if(!class_exists($element)) return apply_filters('lsd_addon_elements', false, $key);
 
         return new $element();
     }

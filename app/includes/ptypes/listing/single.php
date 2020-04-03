@@ -13,13 +13,13 @@ if(!class_exists('LSD_PTypes_Listing_Single')):
 class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 {
     protected $pattern;
-    protected $details_page_options;
+    public $details_page_options;
 
     /**
      * @var LSD_Entity_Listing
      */
     public $entity;
-    protected $style;
+    public $style;
     protected $filtered_content;
 
     /**
@@ -99,6 +99,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $this->filtered_content = $content;
 
         $this->entity = new LSD_Entity_Listing($post);
+
+        // Filtered Content
+        if($filtered = apply_filters('lsd_listing_single_content', false, $this)) return $filtered;
 
         // Update Total Visits of a Listing
         $this->entity->update_visits();
@@ -241,9 +244,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(strpos($this->pattern, '{remark}') !== false)
         {
 			$remark = $this->remark();
-			if(trim($remark)) $remark = '<div class="lsd-single-page-section lsd-single-page-section-remark">
+			if(trim($remark)) $remark = '<div class="lsd-single-page-section lsd-single-page-section-remark" '.lsd_schema()->scope()->type('http://schema.org/UserComments', NULL).'>
                 <h2 class="lsd-single-page-section-title">' . __('Author Remark', 'listdom') . '</h2>
-                <div class="lsd-single-content-wrapper">
+                <div class="lsd-single-content-wrapper" '.lsd_schema()->commentText().' >
                     '.$remark.'
                 </div>
             </div>';
@@ -330,9 +333,6 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
             $rendered = str_replace('{contact}', $contact_info, $rendered);
         }
 
-        // Remove remained placeholders
-        $rendered = preg_replace('/\{.*\}/', '', $rendered);
-
         // Wrap the content
         return $this->wrapper($rendered);
     }
@@ -350,7 +350,12 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
     public function wrapper($content)
     {
 		$schema = lsd_schema()->scope()->type(NULL, $this->entity->get_data_category());
-        return '<div class="lsd-single-page-wrapper lsd-font-m lsd-single-'.$this->style.'" '.$schema.'>'.$content.'</div>';
+        $rendered = '<div class="lsd-single-page-wrapper lsd-font-m lsd-single-'.$this->style.'" '.$schema.'>'.$content.'</div>';
+
+        // Remove remained placeholders
+        $rendered = preg_replace('/{.*}/', '', apply_filters('lsd_listing_single_content', $rendered, $this));
+
+        return $rendered;
     }
 
     public function address()

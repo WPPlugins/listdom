@@ -20,6 +20,8 @@ class LSD_PTypes_Notification extends LSD_PTypes
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         $this->PT = LSD_Base::PTYPE_NOTIFICATION;
 
         // Listdom Settings

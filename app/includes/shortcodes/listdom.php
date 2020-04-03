@@ -17,6 +17,7 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public function init()

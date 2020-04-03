@@ -17,6 +17,7 @@ class LSD_Notifications extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public function init()
@@ -64,11 +65,14 @@ class LSD_Notifications extends LSD_Base
                 'admin_link' => __('Link to the listing manage page in WordPress backend', 'listdom'),
             ),
             'general' => array(
+                'date' => __('Current date while sending', 'listdom'),
+                'time' => __('Current time while sending', 'listdom'),
+                'datetime' => __('Current date & time while sending', 'listdom'),
+                'admin_email' => __('Email of website Admin', 'listdom'),
                 'site_name' => __('Subject of the website', 'listdom'),
                 'site_url' => __('Home URL of the website', 'listdom'),
                 'site_description' => __('Description of the website', 'listdom'),
                 'site_link' => __('Link to the website. Subject of website will use as link title', 'listdom'),
-                'admin_email' => __('Email of website Admin', 'listdom'),
             ),
         );
 

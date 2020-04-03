@@ -25,6 +25,8 @@ class LSD_API extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         // DB Library
         $this->db = new LSD_db();
 	}

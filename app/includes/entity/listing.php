@@ -21,11 +21,11 @@ class LSD_Entity_Listing extends LSD_Entity
 	 */
 	public function __construct($post = NULL)
     {
-        // Get the Post
-        $this->post = get_post($post);
-
         // Call Parent Constructor
         parent::__construct();
+
+        // Get the Post
+        $this->post = get_post($post);
 	}
 
 	public function save(Array $data = array(), $trigger_actions = true)

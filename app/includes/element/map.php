@@ -46,6 +46,7 @@ class LSD_Element_Map extends LSD_Element
             'onclick'=>'infowindow', // Force to infowindow since we're on the details page already
             'mapcontrols'=>(isset($args['mapcontrols']) ? $args['mapcontrols'] : array()),
             'args'=>(isset($args['args']) ? $args['args'] : array()),
+            'direction'=>apply_filters('lsd_map_direction', 0),
         ));
     }
 

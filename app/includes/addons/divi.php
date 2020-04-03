@@ -17,6 +17,7 @@ class LSD_Addons_Divi extends LSD_Addons
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
     
     public function init()

@@ -17,6 +17,7 @@ $canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : NULL;
 $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
 $mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
 $gplaces = (isset($args['gplaces']) and $args['gplaces']) ? true : false;
+$direction = (isset($args['direction']) and $args['direction']) ? true : false;
 
 // Map Controles
 $mapcontrols = isset($args['mapcontrols']) ? $args['mapcontrols'] : array();
@@ -63,7 +64,18 @@ jQuery(document).ready(function()
             stroke_weight: '.$settings['map_shape_stroke_weight'].',
             atts: "'.http_build_query(array('atts'=>$atts), '', '&').'",
             mapsearch: '.($mapsearch ? 'true' : 'false').',
-            gplaces: '.($gplaces ? 'true' : 'false').'
+            gplaces: '.($gplaces ? 'true' : 'false').',
+            direction:
+            {
+                status: '.($direction ? 'true' : 'false').',
+                destination:
+                {
+                    latitude: "'.((isset($objects[0]) and isset($objects[0]['latitude'])) ? $objects[0]['latitude'] : 0).'",
+                    longitude: "'.((isset($objects[0]) and isset($objects[0]['longitude'])) ? $objects[0]['longitude'] : 0).'",
+                },
+                start_marker: "'.apply_filters('lsd_direction_start_icon', $assets->lsd_asset_url('img/markers/green.png')).'",
+                end_marker: "'.apply_filters('lsd_direction_end_icon', $assets->lsd_asset_url('img/markers/red.png')).'"
+            }
         });
     });
 });
@@ -71,4 +83,28 @@ jQuery(document).ready(function()
 ?>
 <div class="lsd-listing-googlemap">
     <div id="lsd_map<?php echo $id; ?>" class="<?php echo (isset($args['canvas_class']) ? $args['canvas_class'] : 'lsd-map-canvas'); ?>" <?php if($canvas_height) echo 'style="height: '.$canvas_height.'px;"'; ?>></div>
+
+    <?php if($direction): ?>
+    <div class="lsd-direction">
+        <form method="post" action="#" id="lsd_direction_form<?php echo $id; ?>">
+			<div class="lsd-row">
+				<div class="lsd-col-9 lsd-direction-address-wrapper">
+					<input class="lsd-direction-address" type="text" placeholder="<?php esc_attr_e('Address from ...', 'listdom') ?>" id="lsd_direction_address<?php echo $id; ?>">
+					<span class="lsd-direction-reset lsd-util-hide" id="lsd_direction_reset<?php echo $id; ?>">X</span>
+					<div class="lsd-direction-position-wrapper">
+						<input type="hidden" id="lsd_direction_latitude<?php echo $id; ?>">
+						<input type="hidden" id="lsd_direction_longitude<?php echo $id; ?>">
+						<span class="lsd-direction-gps" id="lsd_direction_gps<?php echo $id; ?>" title="<?php esc_attr_e('Your current location', 'listdom') ?>"><i class="fa fa-location-arrow"></i></span>
+					</div>
+				</div>
+				<div class="lsd-col-3">
+					<div class="lsd-direction-button-wrapper">
+						<input type="submit" value="<?php _e('Get Directions', 'listdom'); ?>">
+					</div>
+				</div>
+			</div>
+        </form>
+    </div>
+    <?php endif; ?>
+
 </div>

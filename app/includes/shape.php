@@ -17,6 +17,7 @@ class LSD_Shape extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public static function get(Array $args = array())

@@ -31,8 +31,8 @@ $shape = LSD_Shape::get(array(
 ));
 ?>
 <style>
-html, body{background: #fff !important;}
-#lsd_address_map{height: 100vh !important;}
+html, body{background: #fff !important; padding:10px}
+#lsd_address_map{height: 300px !important;}
 .lsd-object-type-map{margin-bottom: 0 !important;}
 </style>
 <div class="lsd-dashboard lsd-dashboard-form">
@@ -47,13 +47,15 @@ html, body{background: #fff !important;}
                     </div>
                 </div>
                 <div class="lsd-form-row">
-                    <div class="lsd-col-6 lsd-pr-2">
+                    <div class="lsd-col-12">
                         <input class="lsd-update-listener" type="text" id="lsd_object_type_latitude" placeholder="<?php esc_attr_e('Map Center Latitude', 'listdom'); ?>" value="<?php echo esc_attr($latitude); ?>" />
                     </div>
-                    <div class="lsd-col-6 lsd-pl-2">
+                </div>
+				<div class="lsd-form-row">
+					<div class="lsd-col-12">
                         <input class="lsd-update-listener" type="text" id="lsd_object_type_longitude" placeholder="<?php esc_attr_e('Map Center Longitude', 'listdom'); ?>" value="<?php echo esc_attr($longitude); ?>" />
                     </div>
-                </div>
+				</div>
             </div>
             <div class="lsd-tabs lsd-object-type-tabs">
                 <ul class="nav-tab-wrapper">
@@ -103,8 +105,7 @@ $mp->form($shape);
             shape_paths: $('#lsd_shape_paths').val(),
             shape_radius: $('#lsd_shape_radius').val(),
         });
-
-        window.postMessage(message);
+		window.ReactNativeWebView.postMessage(message);
     });
 
     // Trigger on load

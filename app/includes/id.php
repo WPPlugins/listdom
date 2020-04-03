@@ -98,6 +98,16 @@ class LSD_id
 
         return $id;
     }
+
+    public static function code($length = 10)
+    {
+        $keys = array_merge(range(0, 9), range('A', 'Z'), range('a', 'z'));
+
+        $key = '';
+        for($i = 0; $i < $length; $i++) $key .= $keys[array_rand($keys)];
+
+        return $key;
+    }
 }
 
 endif;

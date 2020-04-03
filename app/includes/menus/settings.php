@@ -17,6 +17,8 @@ class LSD_Menus_Settings extends LSD_Menus
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         // Initialize the menu
         $this->init();
 	}
@@ -53,6 +55,9 @@ class LSD_Menus_Settings extends LSD_Menus
 
         // Verify that the nonce is valid.
         if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
 
         // Get Listdom options
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
@@ -93,6 +98,9 @@ class LSD_Menus_Settings extends LSD_Menus
         // Verify that the nonce is valid.
         if(!wp_verify_nonce($wpnonce, 'lsd_socials_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
 
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+
         // Get Listdom options
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
 
@@ -115,6 +123,9 @@ class LSD_Menus_Settings extends LSD_Menus
 
         // Verify that the nonce is valid.
         if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
 
         // Get Listdom options
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
@@ -145,6 +156,9 @@ class LSD_Menus_Settings extends LSD_Menus
 
         // Verify that the nonce is valid.
         if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
 
         // Get Listdom options
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
@@ -188,6 +202,9 @@ class LSD_Menus_Settings extends LSD_Menus
         // Verify that the nonce is valid.
         if(!wp_verify_nonce($wpnonce, 'lsd_addons_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
 
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+
         // Get Listdom options
         $lsd = isset($_POST['addons']) ? $_POST['addons'] : array();
 
@@ -211,6 +228,9 @@ class LSD_Menus_Settings extends LSD_Menus
         // Verify that the nonce is valid.
         if(!wp_verify_nonce($wpnonce, 'lsd_api_add_token')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
 
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+
         // Get API Options
         $api = LSD_Options::api();
 
@@ -233,6 +253,9 @@ class LSD_Menus_Settings extends LSD_Menus
 
         // Verify that the nonce is valid.
         if(!wp_verify_nonce($wpnonce, 'lsd_api_remove_token')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
 
         // Index
         $i = isset($_POST['i']) ? $_POST['i'] : NULL;
@@ -262,6 +285,9 @@ class LSD_Menus_Settings extends LSD_Menus
 
         // Verify that the nonce is valid.
         if(!wp_verify_nonce($wpnonce, 'lsd_api_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
 
         // Get API options
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();

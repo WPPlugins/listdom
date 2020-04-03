@@ -23,6 +23,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public function to($to)
@@ -85,15 +86,25 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
 
     public function render($listing_id = NULL)
     {
+        // Site Options
         $site_name = get_bloginfo('name');
         $site_url = get_home_url();
         $site_description = get_bloginfo('description');
         $admin_email = get_bloginfo('admin_email');
 
+        // Date Options
+        $date_format = get_option('date_format');
+        $time_format = get_option('time_format');
+
+        $date = current_time($date_format);
+        $time = current_time($time_format);
+        $datetime = trim($date.' '.$time);
+
         $status = new stdClass();
         $publish_date = '';
         $listing_title = '';
 
+        // Listing Option
         if($listing_id)
         {
             $listing = get_post($listing_id);
@@ -110,6 +121,11 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
             $this->{$item} = str_replace('#site_description#', $site_description, $this->{$item});
             $this->{$item} = str_replace('#site_link#', '<a href="'.$site_url.'">'.$site_name.'</a>', $this->{$item});
             $this->{$item} = str_replace('#admin_email#', $admin_email, $this->{$item});
+
+            // Date & Time Placeholders
+            $this->{$item} = str_replace('#date#', $date, $this->{$item});
+            $this->{$item} = str_replace('#time#', $time, $this->{$item});
+            $this->{$item} = str_replace('#datetime#', $datetime, $this->{$item});
 
             // Listing Placeholders
             if($listing_id)

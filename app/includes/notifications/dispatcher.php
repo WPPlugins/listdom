@@ -17,6 +17,7 @@ class LSD_Notifications_Dispatcher extends LSD_Notifications
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
 
     public function init()

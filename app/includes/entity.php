@@ -19,6 +19,8 @@ class LSD_Entity extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         // Listdom Settings
         $this->settings = LSD_Options::settings();
 	}

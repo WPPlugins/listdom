@@ -14,6 +14,7 @@ class LSD_db extends LSD_Base
      */
     public function __construct()
     {
+        parent::__construct();
     }
     
     /**

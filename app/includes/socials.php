@@ -22,6 +22,8 @@ class LSD_Socials extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         $this->path = $this->get_listdom_path().'/app/includes/socials/';
 	}
     

@@ -21,9 +21,11 @@ class LSD_Entity_Attribute extends LSD_Base
      */
 	public function __construct($term_id)
     {
+        parent::__construct();
+
         $this->term_id = $term_id;
         $this->type = get_term_meta($this->term_id, 'lsd_field_type', true);
-	}
+    }
     
     public function render($data, $args = array())
     {
@@ -44,16 +46,12 @@ class LSD_Entity_Attribute extends LSD_Base
                 return '<a href="'.$data.'">'.$data.'</a>';
                 break;
 
-            case 'dropdown':
-
-                return $data;
-                break;
-
             case 'separator':
 
                 return '<div class="lsd-separator">'.$data.'</div>';
                 break;
 
+            case 'dropdown':
             default:
 
                 return $data;
@@ -65,6 +63,14 @@ class LSD_Entity_Attribute extends LSD_Base
     {
         $icon = get_term_meta($this->term_id, 'lsd_icon', true);
         return '<i class="'.$icon.'" aria-hidden="true"></i>';
+    }
+
+    public function schema()
+    {
+        $itemprop = get_term_meta($this->term_id, 'lsd_itemprop', true);
+        if(!trim($itemprop)) return NULL;
+
+        return lsd_schema()->prop($itemprop);
     }
 }
 

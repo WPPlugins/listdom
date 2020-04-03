@@ -50,6 +50,8 @@ class LSD_Skins extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         $this->settings = LSD_Options::settings();
 	}
     

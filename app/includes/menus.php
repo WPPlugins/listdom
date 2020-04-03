@@ -22,6 +22,7 @@ class LSD_Menus extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
 	}
     
     public function init()

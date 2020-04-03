@@ -22,6 +22,8 @@ class LSD_Search_Builder extends LSD_Base
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         $this->helper = new LSD_Search_Helper();
 	}
 

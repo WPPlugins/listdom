@@ -21,6 +21,8 @@ class LSD_PTypes_Listing extends LSD_PTypes
 	 */
 	public function __construct()
     {
+        parent::__construct();
+
         $this->PT = LSD_Base::PTYPE_LISTING;
 
         // Listdom Settings
