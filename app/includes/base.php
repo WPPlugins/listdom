@@ -22,6 +22,8 @@ class LSD_Base
     const TAX_FEATURE = 'listdom-feature';
     const TAX_ATTRIBUTE = 'listdom-attribute';
     const TAX_LABEL = 'listdom-label';
+    const STATUS_EXPIRED = 'expired';
+    const STATUS_WAITING_FOR_PAYMENT = 'waiting_for_payment';
     const EP_LISTING = 701;
     const DB_VERSION = 1;
 
@@ -506,6 +508,54 @@ class LSD_Base
         }
 
         return $trimmed;
+    }
+
+    public static function getPostStatusLabel($status)
+    {
+        $obj = get_post_status_object($status);
+        return $obj->label;
+    }
+
+    public static function date_format()
+    {
+        return get_option('date_format');
+    }
+
+    public static function time_format()
+    {
+        return get_option('time_format');
+    }
+
+    public static function datetime_format()
+    {
+        return LSD_Base::date_format().' '.LSD_Base::time_format();
+    }
+
+    public static function date($time, $format = NULL)
+    {
+        if(!is_numeric($time)) $time = strtotime($time);
+        if(is_null($format)) $format = LSD_Base::date_format();
+
+        if(function_exists('wp_date')) return wp_date($format, $time);
+        else return date($format, $time);
+    }
+
+    public static function time($time, $format = NULL)
+    {
+        if(!is_numeric($time)) $time = strtotime($time);
+        if(is_null($format)) $format = LSD_Base::time_format();
+
+        if(function_exists('wp_date')) return wp_date($format, $time);
+        else return date($format, $time);
+    }
+
+    public static function datetime($time, $format = NULL)
+    {
+        if(!is_numeric($time)) $time = strtotime($time);
+        if(is_null($format)) $format = LSD_Base::datetime_format();
+
+        if(function_exists('wp_date')) return wp_date($format, $time);
+        else return date($format, $time);
     }
 
     public function render_price($price, $currency, $minimized = false)

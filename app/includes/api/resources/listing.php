@@ -73,6 +73,8 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
                 'phone' => (isset($metas['lsd_phone']) ? $metas['lsd_phone'] : NULL),
                 'remark' => (isset($metas['lsd_remark']) ? $metas['lsd_remark'] : NULL),
                 'availability' => LSD_API_Resources_Availability::get($listing->ID),
+                'favorite' => apply_filters('lsd_is_favorite', 0, $listing->ID),
+                'claimed' => apply_filters('lsd_is_claimed', 0, $listing->ID),
             ),
             'raw' => array(
                 'content' => strip_tags(apply_filters('the_content', $listing->post_content)),

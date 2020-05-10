@@ -217,7 +217,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         if($method == 'dropdown')
         {
-            $output .= $this->helper->hierarchical_dropdown($filter, array(
+            $output .= $this->helper->dropdown($filter, array(
                 'id' => $id,
                 'name' => $name,
                 'current' => $current,
@@ -249,6 +249,14 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         {
             $terms = $this->helper->get_terms($filter);
             foreach($terms as $key=>$term) $output .= '<label><input type="radio" class="'.$key.'" name="'.$name.'" value="'.$key.'" '.($current == $key ? 'checked="checked"' : '').'>'.$term.'</label>';
+        }
+        elseif($method == 'hierarchical' and $this->isPro())
+        {
+            $output .= $this->helper->hierarchical($filter, array(
+                'id' => $id,
+                'name' => $name,
+                'current' => $current,
+            ));
         }
 
         $output .= '</div>';

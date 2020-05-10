@@ -3,6 +3,34 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v1.6.1 <span>May 10th, 2020</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Labelize', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Subscriptions', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.__('Paid Member Subscriptions Integration', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('[PRO] Added hierarchical dropdown method for taxonomies in search builder.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php _e('Added some new endpoints to the API.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-updated"><?php _e('Improved security of listdom and addons.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed an issue in search builder regarding default values.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php _e('Fixed some issues.', 'listdom'); ?></span>
+        </li>
+    </ul>
+
     <h2>v1.6.0 <span>March 23rd, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>

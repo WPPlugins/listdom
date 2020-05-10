@@ -239,6 +239,17 @@ class LSD_Taxonomies extends LSD_Base
             return $term ? $term->name : NULL;
         }
     }
+
+    public static function parents($term, $current = array())
+    {
+        if($term->parent)
+        {
+            $current[] = $term->parent;
+            $current = LSD_Taxonomies::parents(get_term($term->parent), $current);
+        }
+
+        return $current;
+    }
 }
 
 endif;

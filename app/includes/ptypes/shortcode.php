@@ -32,7 +32,7 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         add_action('manage_'.$this->PT.'_posts_custom_column', array($this, 'filter_columns_content'), 10, 2);
 
         add_action('add_meta_boxes', array($this, 'register_meta_boxes'), 10, 2);
-        add_action('save_post', array($this, 'save'), 10);
+        add_action('save_post', array($this, 'save'), 10, 2);
     }
     
     public function register_post_type()
@@ -60,6 +60,17 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
             'show_in_menu'=>false,
             'show_in_rest'=>false,
             'supports'=>array('title'),
+            'capabilities'=>array
+            (
+                'edit_post'=>'manage_options',
+                'read_post'=>'manage_options',
+                'delete_post'=>'manage_options',
+                'edit_posts'=>'manage_options',
+                'edit_others_posts'=>'manage_options',
+                'delete_posts'=>'manage_options',
+                'publish_posts'=>'manage_options',
+                'read_private_posts'=>'manage_options'
+            ),
         );
 
         register_post_type($this->PT, apply_filters('lsd_ptype_shortcode_args', $args));
@@ -144,8 +155,11 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         include $this->include_html_file('metaboxes/shortcode/filter-options.php', array('return_path'=>true));
     }
 
-    public function save($post_id)
+    public function save($post_id, $post)
     {
+        // It's not a shortcode
+        if($post->post_type !== $this->PT) return;
+
         // Nonce is not set!
         if(!isset($_POST['_lsdnonce'])) return;
 

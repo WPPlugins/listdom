@@ -78,9 +78,11 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                         ),
                         'value'=>(isset($details_page['general']['displ']) ? $details_page['general']['displ'] : 0),
                     )); ?></div>
-                    <p class="description lsd-col-12">
-                        <?php echo __("You're able to disable / enable elements per listing or select a certain layout for each listing. You can select who can access to the display options here!", 'listdom'); ?>
-                    </p>
+                    <div class="lsd-col-12">
+                        <p class="description">
+                            <?php echo __("You're able to disable / enable elements per listing or select a certain layout for each listing. You can select who can access to the display options here!", 'listdom'); ?>
+                        </p>
+                    </div>
                     <?php endif; ?>
                 </div>
                 <div class="lsd-form-row">

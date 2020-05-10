@@ -41,6 +41,19 @@ class LSD_API_Controller extends LSD_API
         delete_user_meta($user_id, 'lsd_token');
 	}
 
+    public function getLoginKey($user_id)
+    {
+        $token = $this->str_random(40);
+        update_user_meta($user_id, 'lsd_login', $token);
+
+        return $token;
+    }
+
+    public function revokeLoginKey($user_id)
+    {
+        delete_user_meta($user_id, 'lsd_login');
+    }
+
     public function perform(WP_REST_Request $request)
     {
         $response = new WP_REST_Response(array('success' => 1));
@@ -64,6 +77,9 @@ class LSD_API_Controller extends LSD_API
     {
         // Validate API Token
         if(!$this->validate->APIToken($request, $request->get_header('lsd-token'))) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
+
+        // Set Current User if Token Provided
+        $this->validate->UserToken($request, $request->get_header('lsd-user'));
 
         return true;
     }

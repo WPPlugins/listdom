@@ -38,10 +38,14 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         add_filter('manage_'.$this->PT.'_posts_columns', array($this, 'filter_columns'));
         add_action('manage_'.$this->PT.'_posts_custom_column', array($this, 'filter_columns_content'), 10, 2);
+
+        // Search Options
         add_action('restrict_manage_posts', array($this, 'add_filters'));
+        add_filter('posts_join', array($this, 'filters_join'));
+        add_filter('posts_where', array($this, 'filters_where'));
 
         add_action('add_meta_boxes', array($this, 'register_metaboxes'), 10, 2);
-        add_action('save_post', array($this, 'save'), 10);
+        add_action('save_post', array($this, 'save'), 10, 2);
         add_filter('post_type_link', array($this, 'filter_link'), 10, 2);
 
         $single = new LSD_PTypes_Listing_Single();
@@ -79,7 +83,8 @@ class LSD_PTypes_Listing extends LSD_PTypes
             'show_in_menu'=>true,
             'show_in_rest'=>false,
             'supports'=>$supports,
-            'rewrite'=>array(
+            'rewrite'=>array
+            (
                 'slug'=>LSD_Options::slug(),
                 'ep_mask'=>LSD_Base::EP_LISTING
             ),
@@ -118,6 +123,77 @@ class LSD_PTypes_Listing extends LSD_PTypes
         {
             echo get_post_meta($post_id, 'lsd_address', true);
         }
+    }
+    
+    public function register_metaboxes()
+    {
+        add_meta_box('lsd_metabox_address', __('Location', 'listdom'), array($this, 'metabox_address'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_details', __('Details', 'listdom'), array($this, 'metabox_details'), $this->PT, 'normal', 'high');
+
+        // Register Metaboxes
+        do_action('lsd_register_metaboxes');
+    }
+
+    public function metabox_address($post)
+    {
+        // Generate output
+        include $this->include_html_file('metaboxes/listing/address.php', array('return_path'=>true));
+    }
+
+    public function metabox_details($post)
+    {
+        // Generate output
+        include $this->include_html_file('metaboxes/listing/details.php', array('return_path'=>true));
+    }
+
+    public function save($post_id, $post)
+    {
+        // It's not a listing
+        if($post->post_type !== $this->PT) return;
+
+        // Nonce is not set!
+        if(!isset($_POST['_lsdnonce'])) return;
+
+        // Nonce is not valid!
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_listing_cpt')) return;
+
+        // We don't need to do anything on post auto save
+        if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
+
+        // Get Listdom Data
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+
+        // Gallery
+        if(isset($lsd['_gallery']) and is_array($lsd['_gallery']))
+        {
+            $lsd['gallery'] = $lsd['_gallery'];
+            unset($lsd['_gallery']);
+        }
+
+        // Embeds
+        if(isset($lsd['_embeds']) and is_array($lsd['_embeds']))
+        {
+            $lsd['embeds'] = $lsd['_embeds'];
+            unset($lsd['_embeds']);
+        }
+
+        // Sanitization
+        array_walk_recursive($lsd, 'sanitize_text_field');
+
+        // Save the Data
+        $entity = new LSD_Entity_Listing($post_id);
+        $entity->save($lsd, true);
+    }
+
+    public function filter_link($url, $post)
+    {
+        if(LSD_Base::PTYPE_LISTING == get_post_type($post))
+        {
+            $link = get_post_meta($post->ID, 'lsd_link', true);
+            return (trim($link) and filter_var($link, FILTER_VALIDATE_URL)) ? $link : $url;
+        }
+
+        return $url;
     }
 
     public function add_filters($post_type)
@@ -177,73 +253,27 @@ class LSD_PTypes_Listing extends LSD_PTypes
             'hide_empty'=>false,
         ));
     }
-    
-    public function register_metaboxes()
+
+    public function filters_join($join)
     {
-        add_meta_box('lsd_metabox_address', __('Location', 'listdom'), array($this, 'metabox_address'), $this->PT, 'normal', 'high');
-        add_meta_box('lsd_metabox_details', __('Details', 'listdom'), array($this, 'metabox_details'), $this->PT, 'normal', 'high');
-
-        // Register Metaboxes
-        do_action('lsd_register_metaboxes');
-    }
-
-    public function metabox_address($post)
-    {
-        // Generate output
-        include $this->include_html_file('metaboxes/listing/address.php', array('return_path'=>true));
-    }
-
-    public function metabox_details($post)
-    {
-        // Generate output
-        include $this->include_html_file('metaboxes/listing/details.php', array('return_path'=>true));
-    }
-
-    public function save($post_id)
-    {
-        // Nonce is not set!
-        if(!isset($_POST['_lsdnonce'])) return;
-
-        // Nonce is not valid!
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_listing_cpt')) return;
-
-        // We don't need to do anything on post auto save
-        if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
-
-        // Get Listdom Data
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
-
-        // Gallery
-        if(isset($lsd['_gallery']) and is_array($lsd['_gallery']))
+        global $pagenow, $wpdb;
+        if(is_admin() && $pagenow == 'edit.php' && !empty($_GET['post_type']) && $_GET['post_type'] == $this->PT && !empty($_GET['s']) && filter_var($_GET['s'], FILTER_VALIDATE_EMAIL))
         {
-            $lsd['gallery'] = $lsd['_gallery'];
-            unset($lsd['_gallery']);
+            $join .= 'LEFT JOIN '.$wpdb->postmeta.' ON '.$wpdb->posts.'.ID = '.$wpdb->postmeta.'.post_id ';
         }
 
-        // Embeds
-        if(isset($lsd['_embeds']) and is_array($lsd['_embeds']))
-        {
-            $lsd['embeds'] = $lsd['_embeds'];
-            unset($lsd['_embeds']);
-        }
-
-        // Sanitization
-        array_walk_recursive($lsd, 'sanitize_text_field');
-
-        // Save the Data
-        $entity = new LSD_Entity_Listing($post_id);
-        $entity->save($lsd, true);
+        return $join;
     }
 
-    public function filter_link($url, $post)
+    public function filters_where($where)
     {
-        if(LSD_Base::PTYPE_LISTING == get_post_type($post))
+        global $pagenow, $wpdb;
+        if(is_admin() && $pagenow == 'edit.php' && !empty($_GET['post_type']) && $_GET['post_type'] == $this->PT && !empty($_GET['s']) && filter_var($_GET['s'], FILTER_VALIDATE_EMAIL))
         {
-            $link = get_post_meta($post->ID, 'lsd_link', true);
-            return (trim($link) and filter_var($link, FILTER_VALIDATE_URL)) ? $link : $url;
+            $where = preg_replace("/\(\s*" . $wpdb->posts . ".post_title\s+LIKE\s*('[^']+')\s*\)/", "(" . $wpdb->posts . ".`post_title` LIKE $1) OR (".$wpdb->postmeta.".`meta_key`='lsd_guest_email' AND ".$wpdb->postmeta.".`meta_value` LIKE $1)", $where);
         }
 
-        return $url;
+        return $where;
     }
 }
 

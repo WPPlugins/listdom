@@ -169,6 +169,12 @@ class LSD_Search_Builder extends LSD_Base
             ),
         );
 
+        // Pro Methods
+        if($this->isPro())
+        {
+            $methods['taxonomy']['hierarchical'] = __('Hierarchical Dropdowns', 'listdom');
+        }
+
         return isset($methods[$type]) ? $methods[$type] : array();
 	}
 

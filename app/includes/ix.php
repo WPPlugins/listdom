@@ -125,7 +125,7 @@ class LSD_IX extends LSD_Base
             'post_content' => (isset($listing['post_content']) ? $listing['post_content'] : ''),
             'post_type' => LSD_Base::PTYPE_LISTING,
             'post_status' => (isset($listing['post_status']) ? $listing['post_status'] : 'publish'),
-            'post_date' => (isset($listing['post_date']) ? $listing['post_date'] : NULL),
+            'post_date' => (isset($listing['post_date']) ? date('Y-m-d', strtotime($listing['post_date'])) : NULL),
             'post_password' => (isset($listing['post_password']) ? $listing['post_password'] : ''),
         );
 

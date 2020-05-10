@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.4
-Stable tag: 1.6.0
+Tested up to: 5.4.1
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,11 +124,7 @@ Here you can have a look on some of listdom features!
 
 **Upcoming Features!**
 
-*   Local Logic Integration
-*   Paid Member Subscriptions Integration
 *   Rate and Reviews
-*   Sell Labels
-*   Sell Listing Packages
 *   Currency Management
 *   And many more ...
 
@@ -179,6 +175,16 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.6.1 =
+* [ADDON] Released Labelize addon!
+* [ADDON] Released Subscriptions addon!
+* [ADDON] Released Paid Member Subscriptions Integration addon!
+* [PRO] Added hierarchical dropdown method for taxonomies in search builder.
+* Added some new endpoints to the API.
+* Improved security of listdom and addons.
+* Fixed an issue in search builder regarding default values.
+* Fixed some issues.
 
 = 1.6.0 =
 * [ADDON] Released Claim addon!

@@ -109,7 +109,7 @@ class LSD_Form extends LSD_Base
     public static function textarea($args = array())
     {
         if(!count($args)) return false;
-        return '<textarea name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" rows="'.(isset($args['rows']) ? esc_attr($args['rows']) : '').'">'.(isset($args['value']) ? $args['value'] : '').'</textarea>';
+        return '<textarea name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" rows="'.(isset($args['rows']) ? esc_attr($args['rows']) : '').'">'.(isset($args['value']) ? stripslashes($args['value']) : '').'</textarea>';
     }
 
     public static function iconpicker($args = array())
@@ -359,6 +359,37 @@ class LSD_Form extends LSD_Base
         return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'lsd-currency').'">
             '.$options.'                       
         </select>';
+    }
+
+    public static function packages($args)
+    {
+        if(!count($args)) return false;
+        if(!class_exists('LSDADDSUB_Base')) return false;
+
+        $options = '';
+        $query = array('post_type'=>LSDADDSUB_Base::PTYPE_PACKAGE, 'posts_per_page'=>'-1');
+        $packages = get_posts($query);
+
+        // Show Empty Option
+        if(isset($args['show_empty']) and $args['show_empty'])
+        {
+            $options .= '<option value="" '.((isset($args['value']) and esc_attr($args['value']) == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? $args['empty_label'] : '-----').'</option>';
+        }
+
+        foreach($packages as $package) $options .= '<option value="'.esc_attr($package->ID).'" '.((isset($args['value']) and $args['value'] == $package->ID) ? 'selected="selected"' : '').'>'.$package->post_title.'</option>';
+
+        return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'lsd-package').'">
+            '.$options.'                       
+        </select>';
+    }
+
+    public static function users($args)
+    {
+        if(!count($args)) return false;
+
+        $args['echo'] = 0;
+
+        return wp_dropdown_users($args);
     }
 
     public static function submit($args = array())

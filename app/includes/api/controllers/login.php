@@ -47,6 +47,54 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
             'status' => 200
         ));
 	}
+
+    public function key(WP_REST_Request $request)
+    {
+        // Response
+        return $this->response(array(
+            'data' => array(
+                'success' => 1,
+                'key' => $this->getLoginKey(get_current_user_id()),
+            ),
+            'status' => 200
+        ));
+	}
+
+    public function redirect(WP_REST_Request $request)
+    {
+        // Login Key
+        $key = $request->get_param('key');
+
+        // Search Users
+        $users = get_users(array
+        (
+            'meta_key' => 'lsd_login',
+            'meta_value' => $key,
+            'number' => 1,
+            'count_total' => false
+        ));
+
+        // User
+        $user = reset($users);
+
+        // Not Found!
+        if(!$user or ($user and !$user->ID)) return $this->response(array(
+            'data' => new WP_Error('404', __('User not found!', 'listdom-claim')),
+            'status' => 404,
+        ));
+
+        // Login
+        wp_set_current_user($user->ID, $user->user_login);
+        wp_set_auth_cookie($user->ID);
+        do_action('wp_login', $user->user_login, $user);
+
+        // Redirection URL
+        $redirect_url = urldecode($request->get_param('redirect_url'));
+        if(!trim($redirect_url)) $redirect_url = get_home_url();
+
+        wp_redirect($redirect_url);
+        exit;
+	}
 }
 
 endif;

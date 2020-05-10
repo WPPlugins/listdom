@@ -54,6 +54,10 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                 'add_or_remove_items'=>__('Add or remove categories', 'listdom'),
                 'choose_from_most_used'=>__('Choose from the most used categories', 'listdom'),
                 'not_found'=>__('No categories found.', 'listdom'),
+                'back_to_items'=>__('← Back to Categories', 'listdom'),
+                'parent_item'=>__('Parent Category', 'listdom'),
+                'parent_item_colon'=>__('Parent Category:', 'listdom'),
+                'no_terms'=>__('No Categories', 'listdom'),
             ),
             'public'=>true,
             'show_ui'=>true,
@@ -133,6 +137,8 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             )); ?>
             <p class="description"><?php _e("The image used for category views/shortcodes.", 'listdom'); ?></p>
         </div>
+        <?php if(!$this->isPro()): echo $this->alert($this->missFeatureMessage(__('SEO Schema', 'listdom')), 'warning'); ?>
+        <?php else: ?>
         <div class="form-field">
             <label for="lsd_schema"><?php _e('Schema Type', 'listdom'); ?></label>
             <?php echo LSD_Form::url(array(
@@ -143,6 +149,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             )); ?>
             <p class="description"><?php _e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
         </div>
+        <?php endif; ?>
         <?php
     }
 
@@ -193,6 +200,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                 <p class="description"><?php _e("The image used for category views/shortcodes.", 'listdom'); ?></p>
             </td>
         </tr>
+        <?php if($this->isPro()): ?>
         <tr class="form-field">
             <th scope="row">
                 <label for="lsd_schema"><?php _e('Schema Type', 'listdom'); ?></label>
@@ -207,6 +215,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                 <p class="description"><?php _e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
             </td>
         </tr>
+        <?php endif; ?>
         <?php
     }
 

@@ -80,10 +80,17 @@ class LSD_Search_Helper extends LSD_Base
 
     public function get_term_id($taxonomy, $name)
     {
-        $term = get_term_by('name', $name, $taxonomy);
+        $names = explode(',', $name);
+        $ids = '';
 
-        if(isset($term->term_id)) return $term->term_id;
-        else return NULL;
+        foreach($names as $name)
+        {
+            $term = get_term_by('name', trim($name), $taxonomy);
+            $ids .= (isset($term->term_id) ? $term->term_id.',' : '');
+        }
+
+        $ids = trim($ids, ', ');
+        return ((strpos($ids, ',') === false) ? (int) $ids : $ids);
     }
 
     public function column($count, $buttons = false)
@@ -117,7 +124,7 @@ class LSD_Search_Helper extends LSD_Base
         return array($field_column, $button_column);
     }
 
-    public function hierarchical_dropdown($filter, $args = array())
+    public function dropdown($filter, $args = array())
     {
         $key = isset($filter['key']) ? $filter['key'] : '';
         $title = isset($filter['title']) ? $filter['title'] : '';
@@ -129,13 +136,13 @@ class LSD_Search_Helper extends LSD_Base
 
         $output = '<select class="'.$key.'" name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'">';
         $output .= '<option value="">'.__($placeholder, 'listdom').'</option>';
-        $output .= $this->hierarchical_dropdown_options($filter, 0, $current, 0);
+        $output .= $this->dropdown_options($filter, 0, $current, 0);
         $output .= '</select>';
 
         return $output;
     }
 
-    public function hierarchical_dropdown_options($filter, $parent = 0, $current = NULL, $level = 0)
+    public function dropdown_options($filter, $parent = 0, $current = NULL, $level = 0)
     {
         $key = isset($filter['key']) ? $filter['key'] : NULL;
 
@@ -153,15 +160,64 @@ class LSD_Search_Helper extends LSD_Base
         $output = '';
         foreach($terms as $term)
         {
-            $output .= '<option value="'.$term->term_id.'" '.($current == $term->term_id ? 'selected="selected"' : '').'>'.$prefix.(trim($prefix) ? ' ' : '').$term->name.'</option>';
+            $output .= '<option class="level-'.$level.'" value="'.$term->term_id.'" '.($current == $term->term_id ? 'selected="selected"' : '').'>'.$prefix.(trim($prefix) ? ' ' : '').$term->name.'</option>';
 
             $children = get_term_children($term->term_id, $key);
             if(is_array($children) and count($children))
             {
-                $output .= $this->hierarchical_dropdown_options($filter, $term->term_id, $current, $level+1);
+                $output .= $this->dropdown_options($filter, $term->term_id, $current, $level+1);
             }
         }
 
+        return $output;
+    }
+
+    public function hierarchical($filter, $args = array())
+    {
+        $key = isset($filter['key']) ? $filter['key'] : '';
+        $title = isset($filter['title']) ? $filter['title'] : '';
+        $ph = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
+        $placeholders = explode(',', $ph);
+
+        $id = isset($args['id']) ? $args['id'] : NULL;
+        $name = isset($args['name']) ? $args['name'] : 'sf-'.$key;
+        $current = isset($args['current']) ? $args['current'] : NULL;
+        $current_parents = ($current ? LSD_Taxonomies::parents(get_term($current)) : array());
+
+        $terms = get_terms(array(
+            'taxonomy' => $key,
+            'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : NULL),
+            'orderby' => 'name',
+            'order' => 'ASC',
+        ));
+
+        $hierarchy = array();
+        foreach($terms as $term)
+        {
+            $level = count(LSD_Taxonomies::parents($term))+1;
+
+            if(!isset($hierarchy[$level])) $hierarchy[$level] = array();
+            $hierarchy[$level][] = $term;
+        }
+
+        $max_levels = count($hierarchy);
+        $output = '<div class="lsd-hierarchical-dropdowns" id="'.$id.'_wrapper" data-for="'.$key.'" data-id="'.$id.'" data-max-levels="'.$max_levels.'" data-name="'.$name.'">';
+
+        for($l = 1; $l <= $max_levels; $l++)
+        {
+            $level_terms = (isset($hierarchy[$l]) and is_array($hierarchy[$l])) ? $hierarchy[$l] : array();
+            if(!count($level_terms)) continue;
+
+            $placeholder = isset($placeholders[($l-1)]) ? $placeholders[($l-1)] : $placeholders[0];
+
+            $output .= '<select class="'.$key.'" name="'.$name.'" id="'.$id.'_'.$l.'" placeholder="'.__($placeholder, 'listdom').'" data-level="'.$l.'">';
+            $output .= '<option value="">'.__($placeholder, 'listdom').'</option>';
+
+            foreach($level_terms as $level_term) $output .= '<option class="lsd-option lsd-parent-'.$level_term->parent.'" value="'.$level_term->term_id.'" '.(($current == $level_term->term_id or in_array($level_term->term_id, $current_parents)) ? 'selected="selected"' : '').'>'.$level_term->name.'</option>';
+            $output .= '</select>';
+        }
+
+        $output .= '</div>';
         return $output;
     }
 }

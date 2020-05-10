@@ -53,6 +53,10 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
                 'add_or_remove_items'=>__('Add or remove features', 'listdom'),
                 'choose_from_most_used'=>__('Choose from the most used features', 'listdom'),
                 'not_found'=>__('No features found.', 'listdom'),
+                'back_to_items'=>__('← Back to Features', 'listdom'),
+                'parent_item'=>__('Parent Feature', 'listdom'),
+                'parent_item_colon'=>__('Parent Feature:', 'listdom'),
+                'no_terms'=>__('No Features', 'listdom'),
             ),
             'public'=>true,
             'hierarchical'=>false,
@@ -83,6 +87,8 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
             )); ?>
             <p class="description"><?php _e("The icon will show on the website frontend next to the feature.", 'listdom'); ?></p>
         </div>
+        <?php if(!$this->isPro()): echo $this->alert($this->missFeatureMessage(__('SEO Schema', 'listdom')), 'warning'); ?>
+        <?php else: ?>
         <div class="form-field">
             <label for="lsd_itemprop"><?php _e('Schema Property', 'listdom'); ?></label>
             <?php echo LSD_Form::text(array(
@@ -93,6 +99,7 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
             )); ?>
             <p class="description"><?php _e("Schema Item Property (https://schema.org/)", 'listdom'); ?></p>
         </div>
+        <?php endif; ?>
         <?php
     }
 
@@ -114,6 +121,7 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
                 <p class="description"><?php _e("The icon will show on the website frontend next to the feature.", 'listdom'); ?></p>
             </td>
         </tr>
+        <?php if($this->isPro()): ?>
         <tr class="form-field">
             <th scope="row">
                 <label for="lsd_itemprop"><?php _e('Schema Property', 'listdom'); ?></label>
@@ -128,6 +136,7 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
                 <p class="description"><?php _e("Schema Item Property (https://schema.org/)", 'listdom'); ?></p>
             </td>
         </tr>
+        <?php endif; ?>
         <?php
     }
 

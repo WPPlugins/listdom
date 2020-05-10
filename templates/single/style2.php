@@ -21,141 +21,52 @@ $tags = (isset($elements['tags']) and isset($elements['tags']['enabled']) and $e
 $contact_info = (isset($elements['contact']) and isset($elements['contact']['enabled']) and $elements['contact']['enabled']) ? $this->contact_info() : '';
 $features = (isset($elements['features']) and isset($elements['features']['enabled']) and $elements['features']['enabled']) ? $this->features() : '';
 $attributes = (isset($elements['attributes']) and isset($elements['attributes']['enabled']) and $elements['attributes']['enabled']) ? $this->attributes() : '';
-
 $map = (isset($elements['map']) and isset($elements['map']['enabled']) and $elements['map']['enabled']) ? $this->map() : '';
-
 $owner = (isset($elements['owner']) and isset($elements['owner']['enabled']) and $elements['owner']['enabled']) ? $this->owner() : '';
 $availability = (isset($elements['availability']) and isset($elements['availability']['enabled']) and $elements['availability']['enabled']) ? $this->availability() : '';
 ?>
 <div class="lsd-row">
     <div class="lsd-col-8">
-		<div class="lsd-single-page-section lsd-single-image-gallery">
-			<div class="lsd-single-image-wrapper">
-				<?php 
-					if($image) echo $image; 
-					if($labels) echo $labels;
-				?>
-			</div>
-			<?php if($gallery): ?>
-			<div class="lsd-single-gallery-box">
-				<?php echo $gallery; ?>
-			</div>
-			<?php endif; ?>
-		</div>
 		
-		<div class="lsd-single-page-title">
-			<?php if($title) echo $title;  ?>
+		<div class="lsd-single-image-wrapper">
+			<?php 
+				if($image) echo $image; 
+				if($labels) echo $labels;
+			?>
 		</div>
-		
-		<div class="lsd-single-page-section lsd-single-page-top">
-			<div class="lsd-single-page-top-bottom">
-				<?php if($categories) echo $categories; ?>
-				<?php if($price) echo $price; ?>
-				<?php if($tags): ?>	
-					<div class="lsd-single-tags-wrapper">
-						<?php echo $tags;  ?>
-					</div>
-				<?php endif; ?>
-			</div>
-		</div>
-		
-		<?php if($content): ?>
-		<div class="lsd-single-page-section lsd-single-page-section-content">
-			<h2 class="lsd-single-page-section-title"><?php _e('Description', 'listdom') ?></h2>
-			<div class="lsd-single-content-wrapper">
-				<?php echo $content;  ?>
-			</div>
-		</div>
-		<?php endif; ?>
 
-        <?php if($embeds): ?>
-        <div class="lsd-single-page-section lsd-single-page-embeds"> 
-            <div class="lsd-single-embeds-box">
-                <?php echo $embeds; ?>
-            </div>
-        </div>
-        <?php endif; ?>
-
-		<?php if($attributes): ?>
-		<div class="lsd-single-page-section lsd-single-page-attributes">
-			<h2 class="lsd-single-page-section-title"><?php _e('Listing Details', 'listdom') ?></h2>
-			<div class="lsd-single-attributes-box">
-				<?php echo $attributes; ?>
-			</div>
-		</div>
-		<?php endif; ?>
+		<?php if($gallery) echo $gallery; ?>
+		<?php if($title) echo $title;  ?>
 		
-		<?php if($remark): ?>
-		<div class="lsd-single-page-section lsd-single-page-section-remark" <?php echo lsd_schema()->scope()->type('http://schema.org/UserComments', NULL); ?> >
-			<h2 class="lsd-single-page-section-title"><?php _e('Author Remark', 'listdom') ?></h2>
-			<div class="lsd-single-content-wrapper" <?php echo lsd_schema()->commentText(); ?> >
-				<?php echo $remark; ?>
-			</div>
-		</div>
-		<?php endif; ?>
-		
-		<div class="lsd-single-page-section lsd-single-page-section-map">
+		<?php if($categories) echo $categories; ?>
+		<?php if($price) echo $price; ?>
+		<?php if($tags) echo $tags;  ?>
 			
-			<div class="lsd-single-page-section-map-top">
-				<?php if($locations) echo $locations; ?>
-				<?php if($address) echo $address; ?>
-				<?php if($map): ?>
-				<h2 class="lsd-single-page-section-title"><?php _e('Map View', 'listdom') ?></h2>
-				<?php endif; ?>
-			</div>
-			<?php if($map): ?>
-			<div class="lsd-listing-googlemap">
-				<?php echo $map; ?>
-			</div>
-			<?php endif; ?>
+		<?php if($content) echo $content; ?>
+        <?php if($embeds) echo $embeds; ?>
+		<?php if($attributes) echo $attributes; ?>
+		<?php if($remark) echo $remark; ?>
+			
+		<div class="lsd-single-page-section-map-top">
+			<?php if($locations) echo $locations; ?>
+			<?php if($address) echo $address; ?>
 		</div>
-		
-		<?php if($share): ?>
-		<div class="lsd-single-page-section lsd-single-page-section-share">
-			<h2 class="lsd-single-page-section-title"><?php _e('Share Listing', 'listdom') ?></h2>
-			<div class="lsd-single-share-box">
-				<?php echo $share; ?>
-			</div>
-		</div>
-		<?php endif; ?>
+
+		<?php if($map) echo $map; ?>
+		<?php if($share) echo $share; ?>
+
+        {discussion}
 		
     </div>
-    <div class="lsd-col-4">
+    <div class="lsd-col-4 lsd-single-page-section-right-col">
 		
-		<?php if($owner): ?>
-		<div class="lsd-single-page-section lsd-single-page-section-right">
-			<h2 class="lsd-single-page-section-title"><?php _e('Author Info', 'listdom') ?></h2>
-			
-			<div class="lsd-single-owner-box"><?php echo $owner; ?></div>
-		</div>
-		<?php endif; ?>
-		
-		<?php if($features): ?>
-		<div class="lsd-single-page-section lsd-single-page-section-right lsd-single-page-section-features">
-			<h2 class="lsd-single-page-section-title"><?php _e('Features', 'listdom') ?></h2>
-			<div class="lsd-single-features-wrapper">
-				<?php echo $features;  ?>
-			</div>
-		</div>
-		<?php endif; ?>
+		<?php if($owner) echo $owner; ?>
+		<?php if($features) echo $features;  ?>
 
         {locallogic}
 		
-		<?php if($availability): ?>
-		<div class="lsd-single-page-section lsd-single-page-section-right lsd-single-page-section-availability">
-			<h2 class="lsd-single-page-section-title"><?php _e('Availability Time', 'listdom') ?></h2>
-		
-			<div class="lsd-single-availability-box"><?php echo $availability; ?></div>
-		</div>
-		<?php endif; ?>
-		
-		<?php if($contact_info): ?>
-		<div class="lsd-single-page-section lsd-single-page-section-right">
-			<h2 class="lsd-single-page-section-title"><?php _e('Listing Contact', 'listdom') ?></h2>
-			
-			<div class="lsd-single-contact-box"><?php echo $contact_info; ?></div>
-		</div>
-		<?php endif; ?>
+		<?php if($availability) echo $availability; ?>
+		<?php if($contact_info) echo $contact_info; ?>
 		
     </div>
 </div>

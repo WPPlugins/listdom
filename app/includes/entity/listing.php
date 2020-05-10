@@ -308,6 +308,21 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
+    public function get_favorite_button($type = 'heart')
+    {
+        return apply_filters('lsd_favorite_button', '', $type, $this);
+    }
+
+    public function get_claim()
+    {
+        return apply_filters('lsd_claim_button', '', $this);
+    }
+
+    public function get_discussion()
+    {
+        return apply_filters('lsd_element_discussion', '', $this);
+    }
+
     public function get_shape_fill_color()
     {
         return isset($this->settings['map_shape_fill_color']) ? $this->settings['map_shape_fill_color'] : '#1e90ff';
@@ -360,16 +375,6 @@ class LSD_Entity_Listing extends LSD_Entity
         if(!$visits) $visits = apply_filters('lsd_listing_visits_start', 0);
 
         return $visits;
-    }
-
-    public function get_favorite_button($type = 'heart')
-    {
-        return apply_filters('lsd_favorite_button', '', $type, $this);
-    }
-
-    public function get_claim()
-    {
-        return apply_filters('lsd_claim_button', '', $this);
     }
 }
 

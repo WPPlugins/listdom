@@ -37,7 +37,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
         return $this->response(array(
             'data' => array(
                 'success' => 1,
-                'listings' => LSD_API_Resources_Listing::get($id),
+                'listing' => LSD_API_Resources_Listing::get($id),
             ),
             'status' => 200
         ));

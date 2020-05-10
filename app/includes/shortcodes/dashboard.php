@@ -12,15 +12,15 @@ if(!class_exists('LSD_Shortcodes_Dashboard')):
  */
 class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 {
-    protected $atts = array();
-    protected $page;
-    protected $url;
-    protected $mode;
-    protected $alert;
-    protected $settings;
-    protected $guest_status;
-    protected $listings;
-    protected $post;
+    public $atts = array();
+    public $page;
+    public $url;
+    public $mode;
+    public $alert;
+    public $settings;
+    public $guest_status;
+    public $listings;
+    public $post;
 
     /**
 	 * Constructor method
@@ -84,7 +84,11 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         LSD_Payload::set('dashboard', $this);
 
         // Dashboard
-        return ($this->mode == 'manage' ? $this->manage() : $this->form());
+        if($this->mode == 'manage') return $this->manage();
+        // Form
+        elseif($this->mode == 'form') return $this->form();
+        // Other Modes
+        else return apply_filters('lsd_dashboard_modes', $this->alert(__('Not found!', 'listdom'), 'error'), $this);
 	}
 
     public function manage()
@@ -98,7 +102,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $query = array(
             'post_type' => LSD_Base::PTYPE_LISTING,
             'posts_per_page' => '-1',
-            'post_status' => 'any',
+            'post_status' => array('publish', 'pending', 'draft', 'trash', 'waiting_for_payment', 'expired'),
         );
 
         // Filter by Author
@@ -148,6 +152,56 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         return ob_get_clean();
     }
 
+    public function is_enabled($module)
+    {
+        // Option not Found!
+        if(!isset($this->settings['submission_module'])) return true;
+
+        // Module not Found!
+        if(isset($this->settings['submission_module']) and !isset($this->settings['submission_module'][$module])) return true;
+
+        // Module is disabled
+        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and !$this->settings['submission_module'][$module]) return false;
+
+        // Module is enabled only for admin and editor
+        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and $this->settings['submission_module'][$module] == 2 and !current_user_can('edit_others_pages')) return false;
+
+        return true;
+    }
+
+    public function menus()
+    {
+        // Default Menus
+        $menus = array(
+            'manage' => array('label' => __('Dashboard', 'listdom'), 'id' => 'lsd_dashboard_menus_manage', 'url' => $this->url, 'icon' => 'fa fa-dashboard'),
+        );
+
+        // Add Listing Menu
+        if(current_user_can('edit_posts') or $this->guest_status) $menus['form'] = array('label' => __('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'fa fa-plus-square-o');
+
+        // Logout Menu
+        if(get_current_user_id()) $menus['logout'] = array('label' => __('Logout', 'listdom'), 'id' => 'lsd_dashboard_menus_logout', 'url' => wp_logout_url(), 'icon' => 'fa fa-sign-out');
+
+        // Apply Filters
+        $menus = apply_filters('lsd_dashboard_menus', $menus, $this);
+
+        // Current Page
+        $current = isset($_GET['mode']) ? sanitize_text_field($_GET['mode']) : 'manage';
+
+        $output = '<ul class="lsd-dashboard-menus">';
+        foreach($menus as $key => $menu)
+        {
+            $target = isset($menu['target']) ? $menu['target'] : '_self';
+            $icon = isset($menu['icon']) ? $menu['icon'] : 'fa fa-dashboard';
+            $id = isset($menu['id']) ? $menu['id'] : 'lsd_dashboard_menus_'.$key;
+
+            $output .= '<li id="'.$id.'" '.($current == $key ? 'class="lsd-active"' : '').'><i class="'.$icon.'"></i><a href="'.$menu['url'].'" target="'.$target.'">'.$menu['label'].'</a></li>';
+        }
+
+        $output .= '</ul>';
+        return $output;
+    }
+
 	protected function get_form_link($listing_id = NULL)
     {
         $url = $this->add_qs_var('mode', 'form', $this->url);
@@ -169,6 +223,10 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $g_recaptcha_response = isset($_POST['g-recaptcha-response']) ? sanitize_text_field($_POST['g-recaptcha-response']) : NULL;
         if(!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(array('success' => 0, 'message' => __("Google recaptcha is invalid.", 'listdom')));
 
+        // Additional Validations
+        $valid = apply_filters('lsd_dashboard_validate_request', true);
+        if($valid !== true) $this->response(array('success' => 0, 'message' => $valid));
+
         $id = isset($_POST['id']) ? sanitize_text_field($_POST['id']) : 0;
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
         $tax = (isset($_POST['tax_input']) and is_array($_POST['tax_input'])) ? $_POST['tax_input'] : array();
@@ -182,7 +240,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         if(!get_current_user_id() and !trim($guest_email)) $this->response(array('success' => 0, 'message' => __('Please insert your email!', 'listdom')));
 
         // Post Status
-        $status = 'pending';
+        $status = apply_filters('lsd_dashboard_listing_status', 'pending', $lsd);
         if(current_user_can('publish_posts')) $status = 'publish';
 
         // Create New Listing
@@ -241,6 +299,9 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $message = '';
         if($status == 'pending') $message = __('The listing submitted. It will publish as soon as possible.', 'listdom');
         elseif($status == 'publish') $message = sprintf(__('The listing published. %s', 'listdom'), '<a href="'.get_permalink($id).'" target="_blank">'.__('View Listing', 'listdom').'</a>');
+
+        // Trigger Event
+        do_action('lsd_dashboard_save', $id, $lsd);
 
         // Response
         $this->response(array('success' => 1, 'message' => $message, 'data' => array('id' => $id)));
@@ -330,23 +391,6 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Response
         $this->response(array('success' => 1));
-    }
-
-    public function is_enabled($module)
-    {
-        // Option not Found!
-        if(!isset($this->settings['submission_module'])) return true;
-
-        // Module not Found!
-        if(isset($this->settings['submission_module']) and !isset($this->settings['submission_module'][$module])) return true;
-
-        // Module is disabled
-        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and !$this->settings['submission_module'][$module]) return false;
-
-        // Module is enabled only for admin and editor
-        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and $this->settings['submission_module'][$module] == 2 and !current_user_can('edit_others_pages')) return false;
-
-        return true;
     }
 }
 
