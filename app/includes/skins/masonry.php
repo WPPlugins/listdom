@@ -36,7 +36,7 @@ class LSD_Skins_Masonry extends LSD_Skins
 
     public function filters()
     {
-        $output = '<div class="lsd-masonry-filters"><a href="#" class="lsd-selected" data-filter="*">'.__('All', 'listdom').'<div class="lsd-border lsd-color-m-bg"></div></a>';
+        $output = '<div class="lsd-masonry-filters"><a href="#" class="lsd-selected" data-filter="*">'.esc_html__('All', 'listdom').'<div class="lsd-border lsd-color-m-bg"></div></a>';
         $terms = get_terms($this->filter_by, array
         (
             'hide_empty' => true,
@@ -48,7 +48,7 @@ class LSD_Skins_Masonry extends LSD_Skins
             // Current term doesn't have listing in current results
             if(!$this->has_listing($term)) continue;
 
-            $output .= '<a href="#" data-filter=".lsd-t'.$term->term_id.'">'.$term->name.'<div class="lsd-border lsd-color-m-bg"></div></a>';
+            $output .= '<a href="#" data-filter=".lsd-t'.esc_attr($term->term_id).'">'.esc_html($term->name).'<div class="lsd-border lsd-color-m-bg"></div></a>';
         }
 
         $output .= '</div>';
@@ -63,7 +63,7 @@ class LSD_Skins_Masonry extends LSD_Skins
             'hide_empty' => true,
         ));
 
-        foreach($terms as $term) $output .= ' lsd-t'.$term->term_id;
+        foreach($terms as $term) $output .= ' lsd-t'.esc_attr($term->term_id);
         return trim($output);
     }
 

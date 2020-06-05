@@ -1,6 +1,8 @@
 <?php
 // no direct access
 defined('ABSPATH') or die();
+
+/** @var array $row  **/
 ?>
 <div class="lsd-search-row-params">
     <?php echo LSD_Form::switcher(array(
@@ -8,5 +10,5 @@ defined('ABSPATH') or die();
         'name' => 'lsd[fields]['.$i.'][buttons]',
         'value' => (isset($row['buttons']) ? $row['buttons'] : 0),
     )); ?>
-    <label for="lsd_fields_<?php echo $i; ?>_buttons"><?php _e('Search Buttons', 'listdom'); ?></label>
+    <label for="lsd_fields_<?php echo esc_attr($i); ?>_buttons"><?php esc_html_e('Search Buttons', 'listdom'); ?></label>
 </div>

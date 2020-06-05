@@ -37,7 +37,7 @@ class LSD_API_Controllers_Images extends LSD_API_Controller
     public function upload(WP_REST_Request $request)
     {
         if(!current_user_can('upload_files')) return $this->response(array(
-            'data' => new WP_Error(401, __("You're not authorized to upload images!", 'listdom')),
+            'data' => new WP_Error(401, esc_html__("You're not authorized to upload images!", 'listdom')),
             'status' => 401
         ));
 
@@ -53,7 +53,7 @@ class LSD_API_Controllers_Images extends LSD_API_Controller
 
         // Image Not Found
         if(!$tmp) return $this->response(array(
-            'data' => new WP_Error(400, __('Image is required!', 'listdom')),
+            'data' => new WP_Error(400, esc_html__('Image is required!', 'listdom')),
             'status' => 400
         ));
 
@@ -62,7 +62,7 @@ class LSD_API_Controllers_Images extends LSD_API_Controller
 
         // Invalid Extension
         if(!in_array($extension, array('png', 'jpg', 'jpeg', 'gif'))) return $this->response(array(
-            'data' => new WP_Error(400, __('Invalid image extension! PNG, JPG and GIF images are allowed.', 'listdom')),
+            'data' => new WP_Error(400, esc_html__('Invalid image extension! PNG, JPG and GIF images are allowed.', 'listdom')),
             'status' => 400
         ));
 
@@ -90,6 +90,9 @@ class LSD_API_Controllers_Images extends LSD_API_Controller
 
         // Update Metadata
         wp_update_attachment_metadata($id, wp_generate_attachment_metadata($id, $file));
+
+        // Trigger Action
+        do_action('lsd_api_image_uploaded', $id, $request);
 
         // Response
         return $this->response(array(

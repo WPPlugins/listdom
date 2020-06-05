@@ -34,19 +34,19 @@ class LSD_API_Resources_Availability extends LSD_API_Resource
 
             if(isset($availability[$daycode]) and isset($availability[$daycode]['off']) and $availability[$daycode]['off'])
             {
-                $hours = __('Off', 'listdom');
+                $hours = esc_html__('Off', 'listdom');
                 $off = 1;
             }
             elseif(isset($availability[$daycode]) and isset($availability[$daycode]['hours'])) $hours = $availability[$daycode]['hours'];
 
             $rendered[$daycode] = array(
-                'day' => __($weekday['day'], 'listdom'),
+                'day' => esc_html__($weekday['day'], 'listdom'),
                 'hours' => $hours,
                 'off' => $off,
             );
         }
 
-        return $rendered;
+        return apply_filters('lsd_api_resource_availability', $rendered, $id);
 	}
 
     public static function collection($ids)

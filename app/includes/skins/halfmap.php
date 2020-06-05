@@ -16,6 +16,7 @@ class LSD_Skins_Halfmap extends LSD_Skins
     public $default_style = 'style1';
     public $map_position;
     public $map_height;
+    public $map_limit;
 
     /**
      * Constructor method
@@ -41,6 +42,9 @@ class LSD_Skins_Halfmap extends LSD_Skins
 
         // Map height
         $this->map_height = (isset($this->skin_options['map_height']) and trim($this->skin_options['map_height'])) ? (int) $this->skin_options['map_height'] : 500;
+
+        // Map Limit
+        $this->map_limit = (isset($this->skin_options['maplimit']) and trim($this->skin_options['maplimit'])) ? (int) $this->skin_options['maplimit'] : 300;
     }
 
     public function filter()
@@ -70,7 +74,7 @@ class LSD_Skins_Halfmap extends LSD_Skins
         // Generate the output
         $output = $this->listings_html();
 
-        $response = array('success'=>1, 'html'=>$output, 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings);
+        $response = array('success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings);
         $this->response($response);
     }
 }

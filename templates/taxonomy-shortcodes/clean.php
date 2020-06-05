@@ -2,11 +2,13 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Shortcodes_Taxonomy $this */
+
 $grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 2);
 ?>
 <div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-clean lsd-font-m">
     <?php if(!count($this->terms)): ?>
-        <?php echo $this->alert(__('No item found!', 'listdom'), 'warning'); ?>
+        <?php echo LSD_Base::alert(esc_html__('No item found!', 'listdom'), 'warning'); ?>
     <?php else: ?>
 
         <?php $i = 1; foreach($this->terms as $term): $have_icon = false; ?>
@@ -17,13 +19,13 @@ $grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 2);
             <a href="<?php echo esc_url(get_term_link($term->term_id)); ?>">
 
                 <?php if(!isset($this->atts['show_icon']) or (isset($this->atts['show_icon']) and $this->atts['show_icon'])): $icon = get_term_meta($term->term_id, 'lsd_icon', true); ?>
-                    <?php if(trim($icon)): $have_icon = true; ?><div class="lsd-icon"><i class="<?php echo $icon; ?> fa-fw"></i></div><?php endif; ?>
+                    <?php if(trim($icon)): $have_icon = true; ?><div class="lsd-icon"><i class="<?php echo esc_attr($icon); ?> fa-fw"></i></div><?php endif; ?>
                 <?php endif; ?>
 
                 <div class="lsd-title<?php if(!$have_icon) echo ' lsd-title-full'; ?>">
-                    <?php echo $term->name; ?>
+                    <?php echo esc_html($term->name); ?>
                     <?php if(isset($this->atts['show_count']) and $this->atts['show_count']): ?>
-                        <span class="lsd-count">(<?php echo $term->count; ?>)</span>
+                        <span class="lsd-count">(<?php echo esc_html($term->count); ?>)</span>
                     <?php endif; ?>
                 </div>
 

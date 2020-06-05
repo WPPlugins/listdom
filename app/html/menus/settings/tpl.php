@@ -3,9 +3,9 @@
 defined('ABSPATH') or die();
 ?>
 <div class="wrap about-wrap lsd-wrap">
-    <h1><?php _e('Settings', 'listdom'); ?></h1>
+    <h1><?php esc_html_e('Settings', 'listdom'); ?></h1>
     <div class="about-text">
-		<?php echo sprintf(__("Easily configure %s to change its functionality and look.", 'listdom'), '<strong>Listdom</strong>'); ?>
+		<?php echo sprintf(esc_html__("Easily configure %s to change its functionality and look.", 'listdom'), '<strong>Listdom</strong>'); ?>
     </div>
     
     <!-- Settings Tabs -->

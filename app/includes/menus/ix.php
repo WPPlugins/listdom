@@ -85,21 +85,21 @@ class LSD_Menus_IX extends LSD_Menus
         $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'message'=>__('Security nonce missed!', 'listdom'), 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success'=>0, 'message'=>esc_html__('Security nonce missed!', 'listdom'), 'code'=>'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_ix_listdom_upload')) $this->response(array('success'=>0, 'message'=>__('Security nonce is invalid!', 'listdom'), 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_ix_listdom_upload')) $this->response(array('success'=>0, 'message'=>esc_html__('Security nonce is invalid!', 'listdom'), 'code'=>'NONCE_IS_INVALID'));
 
         $uploaded_file = isset($_FILES['file']) ? $_FILES['file'] : NULL;
 
         // No file
-        if(!$uploaded_file) $this->response(array('success'=>0, 'message'=>__('Please upload a file first!', 'listdom'), 'code'=>'NO_FILE'));
+        if(!$uploaded_file) $this->response(array('success'=>0, 'message'=>esc_html__('Please upload a file first!', 'listdom'), 'code'=>'NO_FILE'));
 
-        $ex = explode('.', $uploaded_file['name']);
+        $ex = explode('.', sanitize_file_name($uploaded_file['name']));
         $extension = end($ex);
 
         // Invalid Extension
-        if(!in_array($extension, array('json'))) $this->response(array('success'=>0, 'message'=>__('Invalid file extension! Only JSON files are allowed.', 'listdom'), 'code'=>'INVALID_EXTENSION'));
+        if(!in_array($extension, array('json'))) $this->response(array('success'=>0, 'message'=>esc_html__('Invalid file extension! Only JSON files are allowed.', 'listdom'), 'code'=>'INVALID_EXTENSION'));
 
         // Upload File
         $file = time().'.'.$extension;
@@ -109,14 +109,14 @@ class LSD_Menus_IX extends LSD_Menus
         if(move_uploaded_file($uploaded_file['tmp_name'], $destination))
         {
             $success = 1;
-            $message = __('The file is uploaded! You can import the file now.', 'listdom');
+            $message = esc_html__('The file is uploaded! You can import the file now.', 'listdom');
 
             $data = array('file' => $file);
         }
         else
         {
             $success = 0;
-            $message = __('An error occurred during uploading the file!', 'listdom');
+            $message = esc_html__('An error occurred during uploading the file!', 'listdom');
         }
 
         $this->response(array('success'=>$success, 'message'=>$message, 'data'=>$data));
@@ -157,7 +157,7 @@ class LSD_Menus_IX extends LSD_Menus
         LSD_File::delete($path);
 
         // Print the response
-        $this->response(array('success'=>1, 'message'=>__('Listings imported successfully!', 'listdom')));
+        $this->response(array('success'=>1, 'message'=>esc_html__('Listings imported successfully!', 'listdom')));
     }
 }
 

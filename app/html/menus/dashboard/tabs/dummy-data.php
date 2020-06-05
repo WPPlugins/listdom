@@ -10,7 +10,7 @@ defined('ABSPATH') or die();
             <div class="lsd-col-12">
                 <?php LSD_Form::nonce('lsd_dummy_data_form'); ?>
                 <?php echo LSD_Form::submit(array(
-                    'label' => __('Import Dummy Data', 'listdom'),
+                    'label' => esc_html__('Import Dummy Data', 'listdom'),
                     'id' => 'lsd_dummy_data_save_button',
                     'class' => 'button button-primary button-hero'
                 )); ?>
@@ -19,13 +19,13 @@ defined('ABSPATH') or die();
         <div class="lsd-util-hide" id="lsd_success_message">
             <div class="lsd-form-row lsd-mt-3">
                 <div class="lsd-col-12">
-                    <?php echo LSD_Base::alert(__('Dummy Data imported completely.', 'listdom'), 'success'); ?>
+                    <?php echo LSD_Base::alert(esc_html__('Dummy Data imported completely.', 'listdom'), 'success'); ?>
                 </div>
             </div>
         </div>
     </form>
 </div>
-<script type="text/javascript">
+<script>
 jQuery('#lsd_dummy_data_form').on('submit', function(event)
 {
     event.preventDefault();

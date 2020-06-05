@@ -2,12 +2,14 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Skins_Table $this */
+
 // Get HTML of Listings
 $listings_html = $this->listings_html();
 
 // Add List Skin JS codes to footer
 $assets = new LSD_Assets();
-$assets->footer('<script type="text/javascript">
+$assets->footer('<script>
 jQuery(document).ready(function()
 {
     jQuery("#lsd_skin'.$this->id.'").listdomTableSkin(
@@ -24,11 +26,11 @@ jQuery(document).ready(function()
 ?>
 <div class="lsd-table-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>">
 
-    <?php if($this->sm_shortcode and $this->sm_position == 'top') echo $this->get_search_module(); ?>
+    <?php if($this->sm_shortcode and $this->sm_position == 'top') echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <?php echo $this->get_sortbar(); ?>
+    <?php echo LSD_Kses::element($this->get_sortbar()); ?>
 
-    <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo $this->get_search_module(); ?>
+    <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
 
     <div class="lsd-table-view-listings-wrapper">
         <div class="lsd-listing-wrapper">
@@ -36,29 +38,29 @@ jQuery(document).ready(function()
 				<thead>
 					<tr class="lsd-listing-head">
 						<th>
-							<?php _e('Tile', 'listdom'); ?> 
+							<?php esc_html_e('Tile', 'listdom'); ?> 
 						</th>
 						<th>
-							<?php _e('Address', 'listdom'); ?> 
+							<?php esc_html_e('Address', 'listdom'); ?> 
 						</th>
 						<th>
-							<?php _e('Price', 'listdom'); ?> 
+							<?php esc_html_e('Price', 'listdom'); ?> 
 						</th>
 						<th>
-							<?php _e('Availability', 'listdom'); ?> 
+							<?php esc_html_e('Availability', 'listdom'); ?> 
 						</th>
 						<th>
-							<?php _e('Contact', 'listdom'); ?> 
+							<?php esc_html_e('Contact', 'listdom'); ?> 
 						</th>
 					</tr>
 				</thead>
 				<tbody>
-					<?php echo $listings_html; ?>
+					<?php echo LSD_Kses::page($listings_html); ?>
 				</tbody>
 			</table>
         </div>
     </div>
 
-    <?php echo $this->get_loadmore_button(); ?>
+    <?php echo LSD_Kses::element($this->get_loadmore_button()); ?>
 
 </div>

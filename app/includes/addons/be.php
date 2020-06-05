@@ -57,7 +57,7 @@ class LSD_Addons_BE extends LSD_Addons
         $categories = array_merge(array
             (array(
                 'slug' => 'lsd.be.category',
-                'title' => __('Listdom', 'listdom'),
+                'title' => esc_html__('Listdom', 'listdom'),
                 'icon' => 'list-view'
             )),
             $categories

@@ -62,7 +62,7 @@ class LSD_Search_Helper extends LSD_Base
                 if($numeric) $order = "CAST(`meta_value` as unsigned)";
 
                 $db = new LSD_db();
-                $results = $db->select("SELECT `meta_value` FROM `#__postmeta` WHERE `meta_key`='lsd_attribute_".$ex[1]."' AND `meta_value`!='' GROUP BY `meta_value` ORDER BY ".$order." ASC", 'loadColumn');
+                $results = $db->select("SELECT `meta_value` FROM `#__postmeta` WHERE `meta_key`='lsd_attribute_".esc_sql($ex[1])."' AND `meta_value`!='' GROUP BY `meta_value` ORDER BY ".$order." ASC", 'loadColumn');
             }
             else
             {
@@ -134,8 +134,8 @@ class LSD_Search_Helper extends LSD_Base
         $name = isset($args['name']) ? $args['name'] : 'sf-'.$key;
         $current = isset($args['current']) ? $args['current'] : NULL;
 
-        $output = '<select class="'.$key.'" name="'.$name.'" id="'.$id.'" placeholder="'.__($placeholder, 'listdom').'">';
-        $output .= '<option value="">'.__($placeholder, 'listdom').'</option>';
+        $output = '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'">';
+        $output .= '<option value="">'.esc_html__($placeholder, 'listdom').'</option>';
         $output .= $this->dropdown_options($filter, 0, $current, 0);
         $output .= '</select>';
 
@@ -160,7 +160,7 @@ class LSD_Search_Helper extends LSD_Base
         $output = '';
         foreach($terms as $term)
         {
-            $output .= '<option class="level-'.$level.'" value="'.$term->term_id.'" '.($current == $term->term_id ? 'selected="selected"' : '').'>'.$prefix.(trim($prefix) ? ' ' : '').$term->name.'</option>';
+            $output .= '<option class="level-'.esc_attr($level).'" value="'.esc_attr($term->term_id).'" '.($current == $term->term_id ? 'selected="selected"' : '').'>'.esc_html(($prefix.(trim($prefix) ? ' ' : '').$term->name)).'</option>';
 
             $children = get_term_children($term->term_id, $key);
             if(is_array($children) and count($children))
@@ -201,7 +201,7 @@ class LSD_Search_Helper extends LSD_Base
         }
 
         $max_levels = count($hierarchy);
-        $output = '<div class="lsd-hierarchical-dropdowns" id="'.$id.'_wrapper" data-for="'.$key.'" data-id="'.$id.'" data-max-levels="'.$max_levels.'" data-name="'.$name.'">';
+        $output = '<div class="lsd-hierarchical-dropdowns" id="'.esc_attr($id).'_wrapper" data-for="'.esc_attr($key).'" data-id="'.esc_attr($id).'" data-max-levels="'.esc_attr($max_levels).'" data-name="'.esc_attr($name).'">';
 
         for($l = 1; $l <= $max_levels; $l++)
         {
@@ -210,10 +210,10 @@ class LSD_Search_Helper extends LSD_Base
 
             $placeholder = isset($placeholders[($l-1)]) ? $placeholders[($l-1)] : $placeholders[0];
 
-            $output .= '<select class="'.$key.'" name="'.$name.'" id="'.$id.'_'.$l.'" placeholder="'.__($placeholder, 'listdom').'" data-level="'.$l.'">';
-            $output .= '<option value="">'.__($placeholder, 'listdom').'</option>';
+            $output .= '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'" id="'.esc_attr($id.'_'.$l).'" placeholder="'.esc_html__($placeholder, 'listdom').'" data-level="'.esc_attr($l).'">';
+            $output .= '<option value="">'.esc_html__($placeholder, 'listdom').'</option>';
 
-            foreach($level_terms as $level_term) $output .= '<option class="lsd-option lsd-parent-'.$level_term->parent.'" value="'.$level_term->term_id.'" '.(($current == $level_term->term_id or in_array($level_term->term_id, $current_parents)) ? 'selected="selected"' : '').'>'.$level_term->name.'</option>';
+            foreach($level_terms as $level_term) $output .= '<option class="lsd-option lsd-parent-'.esc_attr($level_term->parent).'" value="'.esc_attr($level_term->term_id).'" '.(($current == $level_term->term_id or in_array($level_term->term_id, $current_parents)) ? 'selected="selected"' : '').'>'.esc_html($level_term->name).'</option>';
             $output .= '</select>';
         }
 

@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '1.6.1';
+	public $version = '1.6.2';
     
     /**
 	 * The single instance of the class.
@@ -52,7 +52,7 @@ final class Listdom
 	 */
 	public function __clone()
     {
-		_doing_it_wrong(__FUNCTION__, __('Cheating huh?', 'listdom'), '1.0.0');
+		_doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
 	}
 
 	/**
@@ -61,7 +61,7 @@ final class Listdom
 	 */
 	public function __wakeup()
     {
-		_doing_it_wrong(__FUNCTION__, __('Cheating huh?', 'listdom'), '1.0.0');
+		_doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
 	}
     
     /**
@@ -132,6 +132,10 @@ final class Listdom
 
         // Plugin Activation / Deactivation / Uninstall
         LSD_Plugin_Hooks::instance();
+
+        // Listdom Kses
+        $Kses = new LSD_Kses();
+        $Kses->init();
         
         // Listdom Menus
         $Menus = new LSD_Menus();

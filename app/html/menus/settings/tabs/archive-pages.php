@@ -7,10 +7,10 @@ $settings = LSD_Options::settings();
 <div class="lsd-settings-wrap">
     <form id="lsd_settings_form">
         <div class="lsd-settings-form-group">
-            <h3><?php _e('Archive Pages', 'listdom'); ?></h3>
+            <h3><?php esc_html_e('Archive Pages', 'listdom'); ?></h3>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => __('Location', 'listdom'),
+                    'title' => esc_html__('Location', 'listdom'),
                     'for' => 'lsd_settings_location_archive',
                 )); ?></div>
                 <div class="lsd-col-5">
@@ -19,15 +19,15 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[location_archive]',
                         'only_archive_skins' => '1',
                         'show_empty' => '1',
-                        'empty_label' => __('Current Theme Style', 'listdom'),
+                        'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => (isset($settings['location_archive']) ? $settings['location_archive'] : '')
                     )); ?>
-                    <p class="description"><?php _e("If your theme don't support Listdom location template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your theme don't support Listdom location template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => __('Category', 'listdom'),
+                    'title' => esc_html__('Category', 'listdom'),
                     'for' => 'lsd_settings_category_archive',
                 )); ?></div>
                 <div class="lsd-col-5">
@@ -36,15 +36,15 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[category_archive]',
                         'only_archive_skins' => '1',
                         'show_empty' => '1',
-                        'empty_label' => __('Current Theme Style', 'listdom'),
+                        'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => (isset($settings['category_archive']) ? $settings['category_archive'] : '')
                     )); ?>
-                    <p class="description"><?php _e("If your theme don't support Listdom category template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your theme don't support Listdom category template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => __('Tag', 'listdom'),
+                    'title' => esc_html__('Tag', 'listdom'),
                     'for' => 'lsd_settings_tag_archive',
                 )); ?></div>
                 <div class="lsd-col-5">
@@ -53,15 +53,15 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[tag_archive]',
                         'only_archive_skins' => '1',
                         'show_empty' => '1',
-                        'empty_label' => __('Current Theme Style', 'listdom'),
+                        'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => (isset($settings['tag_archive']) ? $settings['tag_archive'] : '')
                     )); ?>
-                    <p class="description"><?php _e("If your theme don't support Listdom tag template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your theme don't support Listdom tag template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => __('Feature', 'listdom'),
+                    'title' => esc_html__('Feature', 'listdom'),
                     'for' => 'lsd_settings_feature_archive',
                 )); ?></div>
                 <div class="lsd-col-5">
@@ -70,15 +70,15 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[feature_archive]',
                         'only_archive_skins' => '1',
                         'show_empty' => '1',
-                        'empty_label' => __('Current Theme Style', 'listdom'),
+                        'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => (isset($settings['feature_archive']) ? $settings['feature_archive'] : '')
                     )); ?>
-                    <p class="description"><?php _e("If your theme don't support Listdom feature template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your theme don't support Listdom feature template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => __('Label', 'listdom'),
+                    'title' => esc_html__('Label', 'listdom'),
                     'for' => 'lsd_settings_label_archive',
                 )); ?></div>
                 <div class="lsd-col-5">
@@ -87,10 +87,10 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[label_archive]',
                         'only_archive_skins' => '1',
                         'show_empty' => '1',
-                        'empty_label' => __('Current Theme Style', 'listdom'),
+                        'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => (isset($settings['label_archive']) ? $settings['label_archive'] : '')
                     )); ?>
-                    <p class="description"><?php _e("If your theme don't support Listdom tag template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your theme don't support Listdom tag template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
         </div>
@@ -99,7 +99,7 @@ $settings = LSD_Options::settings();
 			<div class="lsd-col-12">
 				<?php LSD_Form::nonce('lsd_settings_form'); ?>
 				<?php echo LSD_Form::submit(array(
-					'label' => __('Save', 'listdom'),
+					'label' => esc_html__('Save', 'listdom'),
 					'id' => 'lsd_settings_save_button',
                     'class' => 'button button-hero button-primary',
 				)); ?>

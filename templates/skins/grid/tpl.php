@@ -2,12 +2,14 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Skins_Grid $this */
+
 // Get HTML of Listings
 $listings_html = $this->listings_html();
 
 // Add List Skin JS codes to footer
 $assets = new LSD_Assets();
-$assets->footer('<script type="text/javascript">
+$assets->footer('<script>
 jQuery(document).ready(function()
 {
     jQuery("#lsd_skin'.$this->id.'").listdomGridSkin(
@@ -24,7 +26,7 @@ jQuery(document).ready(function()
 ?>
 <div class="lsd-grid-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>">
 
-    <?php if($this->sm_shortcode and $this->sm_position == 'top') echo $this->get_search_module(); ?>
+    <?php if($this->sm_shortcode and $this->sm_position == 'top') echo LSD_Kses::form($this->get_search_module()); ?>
 
     <?php
     /**
@@ -49,17 +51,17 @@ jQuery(document).ready(function()
     }
     ?>
 
-    <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo $this->get_search_module(); ?>
+    <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <?php echo $this->get_sortbar(); ?>
+    <?php echo LSD_Kses::element($this->get_sortbar()); ?>
 
     <div class="lsd-grid-view-listings-wrapper lsd-viewstyle-grid">
         <div class="lsd-listing-wrapper">
-            <?php echo $listings_html; ?>
+            <?php echo LSD_Kses::page($listings_html); ?>
         </div>
     </div>
 
-    <?php echo $this->get_loadmore_button(); ?>
+    <?php echo LSD_Kses::element($this->get_loadmore_button()); ?>
 
     <?php
     /**

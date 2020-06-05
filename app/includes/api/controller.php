@@ -65,10 +65,10 @@ class LSD_API_Controller extends LSD_API
     public function permission(WP_REST_Request $request)
     {
         // Validate API Token
-        if(!$this->validate->APIToken($request, $request->get_header('lsd-token'))) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
+        if(!$this->validate->APIToken($request, $request->get_header('lsd-token'))) return new WP_Error('invalid_api_token', esc_html__('Invalid API Token!', 'listdom'));
 
         // Validate User Token
-        if(!$this->validate->UserToken($request, $request->get_header('lsd-user'))) return new WP_Error('invalid_user_token', __('Invalid User Token!', 'listdom'));
+        if(!$this->validate->UserToken($request, $request->get_header('lsd-user'))) return new WP_Error('invalid_user_token', esc_html__('Invalid User Token!', 'listdom'));
 
         return true;
 	}
@@ -76,7 +76,7 @@ class LSD_API_Controller extends LSD_API
     public function guest(WP_REST_Request $request)
     {
         // Validate API Token
-        if(!$this->validate->APIToken($request, $request->get_header('lsd-token'))) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
+        if(!$this->validate->APIToken($request, $request->get_header('lsd-token'))) return new WP_Error('invalid_api_token', esc_html__('Invalid API Token!', 'listdom'));
 
         // Set Current User if Token Provided
         $this->validate->UserToken($request, $request->get_header('lsd-user'));

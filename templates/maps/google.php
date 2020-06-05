@@ -37,7 +37,7 @@ else
 }
 
 // Add Google Maps JS codes to footer
-$assets->footer('<script type="text/javascript">
+$assets->footer('<script>
 jQuery(document).ready(function()
 {
     listdom_add_googlemaps_callbacks(function()
@@ -82,24 +82,24 @@ jQuery(document).ready(function()
 </script>');
 ?>
 <div class="lsd-listing-googlemap">
-    <div id="lsd_map<?php echo $id; ?>" class="<?php echo (isset($args['canvas_class']) ? $args['canvas_class'] : 'lsd-map-canvas'); ?>" <?php if($canvas_height) echo 'style="height: '.$canvas_height.'px;"'; ?>></div>
+    <div id="lsd_map<?php echo esc_attr($id); ?>" class="<?php echo (isset($args['canvas_class']) ? esc_attr($args['canvas_class']) : 'lsd-map-canvas'); ?>" <?php if($canvas_height) echo 'style="height: '.esc_attr($canvas_height).'px;"'; ?>></div>
 
     <?php if($direction): ?>
     <div class="lsd-direction">
-        <form method="post" action="#" id="lsd_direction_form<?php echo $id; ?>">
+        <form method="post" action="#" id="lsd_direction_form<?php echo esc_attr($id); ?>">
 			<div class="lsd-row">
 				<div class="lsd-col-9 lsd-direction-address-wrapper">
-					<input class="lsd-direction-address" type="text" placeholder="<?php esc_attr_e('Address from ...', 'listdom') ?>" id="lsd_direction_address<?php echo $id; ?>">
-					<span class="lsd-direction-reset lsd-util-hide" id="lsd_direction_reset<?php echo $id; ?>">X</span>
+					<input class="lsd-direction-address" type="text" placeholder="<?php esc_attr_e('Address from ...', 'listdom') ?>" id="lsd_direction_address<?php echo esc_attr($id); ?>">
+					<span class="lsd-direction-reset lsd-util-hide" id="lsd_direction_reset<?php echo esc_attr($id); ?>">X</span>
 					<div class="lsd-direction-position-wrapper">
-						<input type="hidden" id="lsd_direction_latitude<?php echo $id; ?>">
-						<input type="hidden" id="lsd_direction_longitude<?php echo $id; ?>">
-						<span class="lsd-direction-gps" id="lsd_direction_gps<?php echo $id; ?>" title="<?php esc_attr_e('Your current location', 'listdom') ?>"><i class="fa fa-location-arrow"></i></span>
+						<input type="hidden" id="lsd_direction_latitude<?php echo esc_attr($id); ?>">
+						<input type="hidden" id="lsd_direction_longitude<?php echo esc_attr($id); ?>">
+						<span class="lsd-direction-gps" id="lsd_direction_gps<?php echo esc_attr($id); ?>" title="<?php esc_attr_e('Your current location', 'listdom') ?>"><i class="fa fa-location-arrow"></i></span>
 					</div>
 				</div>
 				<div class="lsd-col-3">
 					<div class="lsd-direction-button-wrapper">
-						<input type="submit" value="<?php _e('Get Directions', 'listdom'); ?>">
+						<input type="submit" value="<?php esc_html_e('Get Directions', 'listdom'); ?>">
 					</div>
 				</div>
 			</div>

@@ -37,26 +37,26 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
     public function register()
     {
         $args = array(
-            'label'=>__('Locations', 'listdom'),
+            'label'=>esc_html__('Locations', 'listdom'),
             'labels'=>array(
-                'name'=>__('Locations', 'listdom'),
-                'singular_name'=>__('Location', 'listdom'),
-                'all_items'=>__('All Locations', 'listdom'),
-                'edit_item'=>__('Edit Location', 'listdom'),
-                'view_item'=>__('View Location', 'listdom'),
-                'update_item'=>__('Update Location', 'listdom'),
-                'add_new_item'=>__('Add New Location', 'listdom'),
-                'new_item_name'=>__('New Location Name', 'listdom'),
-                'popular_items'=>__('Popular Locations', 'listdom'),
-                'search_items'=>__('Search Locations', 'listdom'),
-                'separate_items_with_commas'=>__('Separate locations with commas', 'listdom'),
-                'add_or_remove_items'=>__('Add or remove locations', 'listdom'),
-                'choose_from_most_used'=>__('Choose from the most used locations', 'listdom'),
-                'not_found'=>__('No locations found.', 'listdom'),
-                'back_to_items'=>__('← Back to Locations', 'listdom'),
-                'parent_item'=>__('Parent Location', 'listdom'),
-                'parent_item_colon'=>__('Parent Location:', 'listdom'),
-                'no_terms'=>__('No Locations', 'listdom'),
+                'name'=>esc_html__('Locations', 'listdom'),
+                'singular_name'=>esc_html__('Location', 'listdom'),
+                'all_items'=>esc_html__('All Locations', 'listdom'),
+                'edit_item'=>esc_html__('Edit Location', 'listdom'),
+                'view_item'=>esc_html__('View Location', 'listdom'),
+                'update_item'=>esc_html__('Update Location', 'listdom'),
+                'add_new_item'=>esc_html__('Add New Location', 'listdom'),
+                'new_item_name'=>esc_html__('New Location Name', 'listdom'),
+                'popular_items'=>esc_html__('Popular Locations', 'listdom'),
+                'search_items'=>esc_html__('Search Locations', 'listdom'),
+                'separate_items_with_commas'=>esc_html__('Separate locations with commas', 'listdom'),
+                'add_or_remove_items'=>esc_html__('Add or remove locations', 'listdom'),
+                'choose_from_most_used'=>esc_html__('Choose from the most used locations', 'listdom'),
+                'not_found'=>esc_html__('No locations found.', 'listdom'),
+                'back_to_items'=>esc_html__('← Back to Locations', 'listdom'),
+                'parent_item'=>esc_html__('Parent Location', 'listdom'),
+                'parent_item_colon'=>esc_html__('Parent Location:', 'listdom'),
+                'no_terms'=>esc_html__('No Locations', 'listdom'),
             ),
             'public'=>true,
             'show_ui'=>true,
@@ -79,7 +79,7 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
     {
         ?>
         <div class="form-field">
-            <label for="lsd_image"><?php _e('Image', 'listdom'); ?></label>
+            <label for="lsd_image"><?php esc_html_e('Image', 'listdom'); ?></label>
             <?php echo LSD_Form::imagepicker(array(
                 'name'=>'lsd_image',
                 'id'=>'lsd_image',
@@ -95,7 +95,7 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
         ?>
         <tr class="form-field">
             <th scope="row">
-                <label for="lsd_image"><?php _e('Image', 'listdom'); ?></label>
+                <label for="lsd_image"><?php esc_html_e('Image', 'listdom'); ?></label>
             </th>
             <td>
                 <?php echo LSD_Form::imagepicker(array(
@@ -138,7 +138,7 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
         unset($columns['slug']);
         unset($columns['posts']);
 
-        $columns['image'] = __('Image', 'listdom');
+        $columns['image'] = esc_html__('Image', 'listdom');
         $columns['name'] = $name;
         $columns['slug'] = $slug;
         $columns['posts'] = $posts;

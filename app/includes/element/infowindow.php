@@ -23,7 +23,7 @@ class LSD_Element_Infowindow extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Infowindow', 'listdom');
+        $this->label = esc_html__('Infowindow', 'listdom');
 	}
 
 	public function get($post_id = NULL)

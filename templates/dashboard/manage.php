@@ -2,9 +2,11 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Shortcodes_Dashboard $this */
+
 // Add JS codes to footer
 $assets = new LSD_Assets();
-$assets->footer('<script type="text/javascript">
+$assets->footer('<script>
 jQuery(document).ready(function()
 {
     jQuery("#lsd_dashboard").listdomDashboard(
@@ -20,7 +22,7 @@ jQuery(document).ready(function()
 
     <div class="lsd-row">
         <div class="lsd-col-2">
-            <?php echo $this->menus(); ?>
+            <?php echo LSD_Kses::element($this->menus()); ?>
         </div>
         <div class="lsd-col-10">
 
@@ -30,11 +32,11 @@ jQuery(document).ready(function()
                     <?php if(count($this->listings)): ?>
                     <ul>
                         <?php foreach($this->listings as $listing): $status = get_post_status_object(get_post_status($listing->ID)); ?>
-                        <li id="lsd_dashboard_listing_<?php echo $listing->ID; ?>">
+                        <li id="lsd_dashboard_listing_<?php echo esc_attr($listing->ID); ?>">
                             <div class="lsd-row">
                                 <div class="lsd-col-6">
 
-                                    <span class="lsd-dashboard-status" title="<?php echo $status->label; ?>">
+                                    <span class="lsd-dashboard-status" title="<?php echo esc_attr($status->label); ?>">
                                         <?php if($listing->post_status == 'publish'): ?>
                                             <i class="fa fa-check-circle-o"></i>
                                         <?php else: ?>
@@ -43,7 +45,7 @@ jQuery(document).ready(function()
                                     </span>
 
                                     <?php if(current_user_can('edit_posts')): ?>
-                                        <a class="lsd-dashboard-edit-link" href="<?php echo $this->get_form_link($listing->ID); ?>"><?php echo get_the_title($listing->ID); ?></a>
+                                        <a class="lsd-dashboard-edit-link" href="<?php echo esc_url($this->get_form_link($listing->ID)); ?>"><?php echo get_the_title($listing->ID); ?></a>
                                     <?php else: echo get_the_title($listing->ID); ?>
                                     <?php endif; ?>
 
@@ -54,19 +56,19 @@ jQuery(document).ready(function()
                                         <?php do_action('lsd_dashboard_actions', $listing); ?>
                                     </span>
 
-                                    <a class="lsd-dashboard-view" href="<?php echo get_post_permalink($listing->ID); ?>" target="_blank" title="<?php esc_attr_e('View', 'listdom'); ?>">
+                                    <a class="lsd-dashboard-view" href="<?php echo esc_url(get_post_permalink($listing->ID)); ?>" target="_blank" title="<?php esc_attr_e('View', 'listdom'); ?>">
                                         <i class="fa fa-eye"></i>
                                     </a>
 
                                     <?php if(current_user_can('delete_posts')): ?>
-                                        <span class="lsd-dashboard-delete" data-id="<?php echo $listing->ID; ?>" data-confirm="0" title="<?php esc_attr_e('Delete', 'listdom'); ?>"><i class="fa fa-trash"></i></span>
+                                        <span class="lsd-dashboard-delete" data-id="<?php echo esc_attr($listing->ID); ?>" data-confirm="0" title="<?php esc_attr_e('Delete', 'listdom'); ?>"><i class="fa fa-trash"></i></span>
                                     <?php endif; ?>
                                 </div>
                             </div>
                         </li>
                         <?php endforeach; ?>
                     </ul>
-                    <?php else: echo $this->alert(sprintf(__("No listing found! %s your first listing now.", 'listdom'), '<a href="'.$this->get_form_link().'">'.__('Add', 'listdom').'</a>'), 'info'); ?>
+                    <?php else: echo LSD_Base::alert(sprintf(esc_html__("No listing found! %s your first listing now.", 'listdom'), '<a href="'.esc_url($this->get_form_link()).'">'.esc_html__('Add', 'listdom').'</a>'), 'info'); ?>
                     <?php endif; ?>
 
                 </div>

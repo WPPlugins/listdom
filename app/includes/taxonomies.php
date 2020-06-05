@@ -166,38 +166,38 @@ class LSD_Taxonomies extends LSD_Base
 
         if($taxonomy == LSD_Base::TAX_LOCATION)
         {
-            $shortcode_id = $settings['location_archive'];
+            $shortcode_id = (int) $settings['location_archive'];
             $filter = array(LSD_Base::TAX_LOCATION=>array($term_id));
         }
         elseif($taxonomy == LSD_Base::TAX_FEATURE)
         {
-            $shortcode_id = $settings['feature_archive'];
+            $shortcode_id = (int) $settings['feature_archive'];
             $filter = array(LSD_Base::TAX_FEATURE=>array($term_id));
         }
         elseif($taxonomy == LSD_Base::TAX_CATEGORY)
         {
-            $shortcode_id = $settings['category_archive'];
+            $shortcode_id = (int) $settings['category_archive'];
             $filter = array(LSD_Base::TAX_CATEGORY=>array($term_id));
         }
         elseif($taxonomy == LSD_Base::TAX_TAG)
         {
-            $shortcode_id = $settings['tag_archive'];
+            $shortcode_id = (int) $settings['tag_archive'];
             $filter = array(LSD_Base::TAX_TAG=>$q->name);
         }
         else
         {
-            $shortcode_id = $settings['label_archive'];
+            $shortcode_id = (int) $settings['label_archive'];
             $filter = array(LSD_Base::TAX_LABEL=>array($term_id));
         }
 
         $LSD = new LSD_Shortcodes_Listdom();
-        echo $LSD->output(array
+        echo LSD_Kses::page($LSD->output(array
         (
             'id'=>$shortcode_id
         ), array
         (
             'lsd_filter'=>$filter
-        ));
+        )));
     }
 
     public static function id($term, $taxonomy)

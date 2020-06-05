@@ -25,33 +25,33 @@ class LSD_API_Controllers_Taxonomies extends LSD_API_Controller
         $taxonomies = array(
             array(
                 'key' => LSD_Base::TAX_CATEGORY,
-                'singular' => __('Category', 'listdom'),
-                'plural' => __('Categories', 'listdom')
+                'singular' => esc_html__('Category', 'listdom'),
+                'plural' => esc_html__('Categories', 'listdom')
             ),
             array(
                 'key' => LSD_Base::TAX_LOCATION,
-                'singular' => __('Location', 'listdom'),
-                'plural' => __('Locations', 'listdom')
+                'singular' => esc_html__('Location', 'listdom'),
+                'plural' => esc_html__('Locations', 'listdom')
             ),
             array(
                 'key' => LSD_Base::TAX_TAG,
-                'singular' => __('Tag', 'listdom'),
-                'plural' => __('Tags', 'listdom')
+                'singular' => esc_html__('Tag', 'listdom'),
+                'plural' => esc_html__('Tags', 'listdom')
             ),
             array(
                 'key' => LSD_Base::TAX_FEATURE,
-                'singular' => __('Feature', 'listdom'),
-                'plural' => __('Features', 'listdom')
+                'singular' => esc_html__('Feature', 'listdom'),
+                'plural' => esc_html__('Features', 'listdom')
             ),
             array(
                 'key' => LSD_Base::TAX_LABEL,
-                'singular' => __('Label', 'listdom'),
-                'plural' => __('Labels', 'listdom')
+                'singular' => esc_html__('Label', 'listdom'),
+                'plural' => esc_html__('Labels', 'listdom')
             ),
             array(
                 'key' => LSD_Base::TAX_ATTRIBUTE,
-                'singular' => __('Attribute', 'listdom'),
-                'plural' => __('Attributes', 'listdom')
+                'singular' => esc_html__('Attribute', 'listdom'),
+                'plural' => esc_html__('Attributes', 'listdom')
             ),
         );
 

@@ -12,11 +12,11 @@ if(!$email and !$phone) return '';
     <ul>
 
         <?php if($phone): ?>
-        <li><strong><i class="fa fa-phone"></i></strong><span <?php echo lsd_schema()->telephone(); ?>><?php echo $phone; ?></span></li>
+        <li><strong><i class="fa fa-phone"></i></strong><span <?php echo lsd_schema()->telephone(); ?>><?php echo esc_html($phone); ?></span></li>
         <?php endif; ?>
 
         <?php if($email): ?>
-        <li><strong><i class="fa fa-envelope"></i></strong><span <?php echo lsd_schema()->email(); ?>><?php echo $email; ?></span></li>
+        <li><strong><i class="fa fa-envelope"></i></strong><span <?php echo lsd_schema()->email(); ?>><?php echo esc_html($email); ?></span></li>
         <?php endif; ?>
 
     </ul>

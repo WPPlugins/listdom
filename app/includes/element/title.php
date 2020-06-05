@@ -23,7 +23,7 @@ class LSD_Element_Title extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Listing Title', 'listdom');
+        $this->label = esc_html__('Listing Title', 'listdom');
 	}
 
     public function get($post_id)
@@ -46,8 +46,8 @@ class LSD_Element_Title extends LSD_Element
             $i = 1;
             foreach($words as $word)
             {
-                if($i == $count) $t .= '<strong>'.$word.'</strong> ';
-                else $t .= $word.' ';
+                if($i == $count) $t .= '<strong>'.esc_html($word).'</strong> ';
+                else $t .= esc_html($word).' ';
 
                 $i++;
             }

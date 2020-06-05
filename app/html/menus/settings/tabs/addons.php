@@ -12,7 +12,7 @@ defined('ABSPATH') or die();
 			<div class="lsd-col-12">
 				<?php LSD_Form::nonce('lsd_addons_form'); ?>
 				<?php echo LSD_Form::submit(array(
-					'label' => __('Save', 'listdom'),
+					'label' => esc_html__('Save', 'listdom'),
 					'id' => 'lsd_addons_save_button',
                     'class' => 'button button-hero button-primary',
 				)); ?>

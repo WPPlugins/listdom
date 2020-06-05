@@ -37,6 +37,9 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
         // Invalid Credentials
         if(is_wp_error($response)) return $response;
 
+        // Trigger Action
+        do_action('lsd_api_user_loggedin', $response->ID, $request);
+
         // Response
         return $this->response(array(
             'data' => array(
@@ -79,7 +82,7 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
 
         // Not Found!
         if(!$user or ($user and !$user->ID)) return $this->response(array(
-            'data' => new WP_Error('404', __('User not found!', 'listdom-claim')),
+            'data' => new WP_Error('404', esc_html__('User not found!', 'listdom-claim')),
             'status' => 404,
         ));
 

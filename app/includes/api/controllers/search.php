@@ -38,7 +38,7 @@ class LSD_API_Controllers_Search extends LSD_API_Controller
         $skin->start(array(
             'lsd_filter' => array(
                 'authors' => array($user->ID),
-                'status' => array('publish', 'pending', 'draft', 'future', 'private', 'trash', 'expired', 'waiting_for_payment')
+                'status' => array('publish', 'pending', 'draft', 'future', 'private', 'trash', LSD_Base::STATUS_HOLD, LSD_Base::STATUS_EXPIRED)
             )
         ));
 

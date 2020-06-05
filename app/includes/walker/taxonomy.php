@@ -44,14 +44,14 @@ class LSD_Walker_Taxonomy extends Walker_Category_Checklist
             }
 
             $output .= "\n".'<li'.$class.'>'.
-                '<div class="'.$inner_class.'" data-term-id='.$category->term_id.
-                ' tabindex="0" role="checkbox" aria-checked="'.$aria_cheched.'">'.
+                '<div class="'.esc_attr($inner_class).'" data-term-id='.esc_attr($category->term_id).
+                ' tabindex="0" role="checkbox" aria-checked="'.esc_attr($aria_cheched).'">'.
                 esc_html(apply_filters('the_category', $category->name)).'</div>';
         }
         else
         {
             $output .= "\n<li id='{$taxonomy}-{$category->term_id}'$class>".
-                '<label class="selectit"><input value="'.$category->term_id.'" type="checkbox" name="'.$name.'[]" id="in-'.$taxonomy.'-' .$category->term_id.'"'.
+                '<label class="selectit"><input value="'.esc_attr($category->term_id).'" type="checkbox" name="'.esc_attr($name).'[]" id="in-'.esc_attr($taxonomy.'-' .$category->term_id).'"'.
                 checked(in_array($category->term_id, $args['selected_cats']), true, false).
                 disabled(empty($args['disabled']), false, false).' /> '.
                 esc_html(apply_filters('the_category', $category->name)).'</label>';

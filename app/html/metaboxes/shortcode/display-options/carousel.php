@@ -9,26 +9,26 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
-        <p class="description"><?php echo sprintf(__('Using %s skin, you can show a carousel of istings with different styles.', 'listdom'), '<strong>'.__('Carousel', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__('Using %s skin, you can show a carousel of istings with different styles.', 'listdom'), '<strong>'.esc_html__('Carousel', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Style', 'listdom'),
+        'title' => esc_html__('Style', 'listdom'),
         'for' => 'lsd_display_options_skin_carousel_style',
     )); ?></div>
     <div class="lsd-col-6 lsd-style-picker">
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_carousel_style',
             'name' => 'lsd[display][carousel][style]',
-            'options' => array('style1'=>__('Style 1', 'listdom'), 'style2'=>__('Style 2', 'listdom'), 'style3'=>__('Style 3', 'listdom'), 'style4'=>__('Style 4', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom'), 'style4'=>esc_html__('Style 4', 'listdom')),
             'value' => (isset($carousel['style']) ? $carousel['style'] : 'style1')
         )); ?>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Listings Per Row', 'listdom'),
+        'title' => esc_html__('Listings Per Row', 'listdom'),
         'for' => 'lsd_display_options_skin_carousel_columns',
     )); ?></div>
     <div class="lsd-col-6">
@@ -42,7 +42,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Limit', 'listdom'),
+        'title' => esc_html__('Limit', 'listdom'),
         'for' => 'lsd_display_options_skin_carousel_limit',
     )); ?></div>
     <div class="lsd-col-6">
@@ -55,7 +55,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
 </div>
 <div class="lsd-form-row lsd-not-for-style lsd-not-for-style-style2">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Display Labels', 'listdom'),
+        'title' => esc_html__('Display Labels', 'listdom'),
         'for' => 'lsd_display_options_skin_carousel_display_labels',
     )); ?></div>
     <div class="lsd-col-6">
@@ -64,12 +64,12 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
             'name' => 'lsd[display][carousel][display_labels]',
             'value' => (isset($carousel['display_labels']) ? $carousel['display_labels'] : '0')
         )); ?>
-        <p class="description"><?php _e("Display listing labels on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display listing labels on the image or not.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Display Share Buttons', 'listdom'),
+        'title' => esc_html__('Display Share Buttons', 'listdom'),
         'for' => 'lsd_display_options_skin_carousel_display_share_buttons',
     )); ?></div>
     <div class="lsd-col-6">
@@ -78,6 +78,6 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
             'name' => 'lsd[display][carousel][display_share_buttons]',
             'value' => (isset($carousel['display_share_buttons']) ? $carousel['display_share_buttons'] : '0')
         )); ?>
-        <p class="description"><?php _e("Display share buttons on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display share buttons on the image or not.", 'listdom'); ?></p>
     </div>
 </div>

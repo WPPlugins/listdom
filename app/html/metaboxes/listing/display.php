@@ -11,7 +11,7 @@ $elements = isset($displ['elements']) ? $displ['elements'] : $this->details_page
 <div class="lsd-metabox lsd-metabox-display">
     <div class="lsd-form-row">
         <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-            'title'=>__('Style', 'listdom'),
+            'title'=>esc_html__('Style', 'listdom'),
             'for'=>'lsd_displ_style',
         )); ?></div>
         <div class="lsd-col-8"><?php echo LSD_Form::select(array(
@@ -19,14 +19,14 @@ $elements = isset($displ['elements']) ? $displ['elements'] : $this->details_page
             'name'=>'lsd[displ][style]',
             'value'=>$style,
             'options'=>array(
-                'style1'=>__('Style 1', 'listdom'),
-                'style2'=>__('Style 2', 'listdom'),
+                'style1'=>esc_html__('Style 1', 'listdom'),
+                'style2'=>esc_html__('Style 2', 'listdom'),
             ),
         )); ?></div>
     </div>
     <div class="lsd-form-row">
         <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-            'title'=>__('Elements', 'listdom'),
+            'title'=>esc_html__('Elements', 'listdom'),
         )); ?></div>
         <div class="lsd-col-8">
             <ul>

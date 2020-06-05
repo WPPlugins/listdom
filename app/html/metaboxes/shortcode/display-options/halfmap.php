@@ -9,26 +9,26 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
-        <p class="description"><?php echo sprintf(__('Using %s skin, you can show a list + grid view of the listings next to a map.', 'listdom'), '<strong>'.__('Half Map', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__('Using %s skin, you can show a list + grid view of the listings next to a map.', 'listdom'), '<strong>'.esc_html__('Half Map', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Style', 'listdom'),
+        'title' => esc_html__('Style', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_style',
     )); ?></div>
     <div class="lsd-col-6">
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_grid_style',
             'name' => 'lsd[display][halfmap][style]',
-            'options' => array('style1'=>__('Style 1', 'listdom'), 'style2'=>__('Style 2', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom')),
             'value' => (isset($halfmap['style']) ? $halfmap['style'] : 'style1')
         )); ?>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Map Provider', 'listdom'),
+        'title' => esc_html__('Map Provider', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_map_provider',
     )); ?></div>
     <div class="lsd-col-6">
@@ -45,7 +45,7 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
 </div>
 <div class="lsd-form-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Map Style', 'listdom'),
+        'title' => esc_html__('Map Style', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_mapstyle',
     )); ?></div>
     <div class="lsd-col-6">
@@ -58,7 +58,7 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Clustering', 'listdom'),
+        'title' => esc_html__('Clustering', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_clustering',
     )); ?></div>
     <div class="lsd-col-6">
@@ -74,14 +74,14 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
     <div id="lsd_display_options_skin_halfmap_clustering_options" <?php echo ((!isset($halfmap['clustering']) or (isset($halfmap['clustering']) and $halfmap['clustering'])) ? '' : 'style="display: none;"'); ?>>
         <div class="lsd-form-row">
             <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                'title' => __('Bubbles', 'listdom'),
+                'title' => esc_html__('Bubbles', 'listdom'),
                 'for' => 'lsd_display_options_skin_halfmap_clustering_images',
             )); ?></div>
             <div class="lsd-col-6">
                 <?php echo LSD_Form::select(array(
                     'id' => 'lsd_display_options_skin_halfmap_clustering_images',
                     'name' => 'lsd[display][halfmap][clustering_images]',
-                    'options' => array('img/cluster1/m'=>__('Classic Bubbles', 'listdom'), 'img/cluster2/m'=>__('Modern Bubbles', 'listdom')),
+                    'options' => array('img/cluster1/m'=>esc_html__('Classic Bubbles', 'listdom'), 'img/cluster2/m'=>esc_html__('Modern Bubbles', 'listdom')),
                     'value' => (isset($halfmap['clustering_images']) ? $halfmap['clustering_images'] : 'img/cluster1/m')
                 )); ?>
             </div>
@@ -90,22 +90,22 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Marker/Shape On Click', 'listdom'),
+        'title' => esc_html__('Marker/Shape On Click', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_mapobject_onclick',
     )); ?></div>
     <div class="lsd-col-6">
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_halfmap_mapobject_onclick',
             'name' => 'lsd[display][halfmap][mapobject_onclick]',
-            'options' => array('infowindow'=>__('Open Infowindow', 'listdom'), 'redirect'=>__('Redirect to Listing Details Page', 'listdom')),
+            'options' => array('infowindow'=>esc_html__('Open Infowindow', 'listdom'), 'redirect'=>esc_html__('Redirect to Listing Details Page', 'listdom')),
             'value' => (isset($halfmap['mapobject_onclick']) ? $halfmap['mapobject_onclick'] : 'infowindow')
         )); ?>
-        <p class="description"><?php _e("You can select to show an infowindow when someone clicks on Marker or Shape on the map or open the listing details page directly.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on Marker or Shape on the map or open the listing details page directly.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Map Search', 'listdom'),
+        'title' => esc_html__('Map Search', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_mapsearch',
     )); ?></div>
     <div class="lsd-col-6">
@@ -115,15 +115,15 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
                 'name' => 'lsd[display][halfmap][mapsearch]',
                 'value' => (isset($halfmap['mapsearch']) ? $halfmap['mapsearch'] : '1'),
             )); ?>
-            <p class="description"><?php _e("Provide ability to filter listings based on current map position.", 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e("Provide ability to filter listings based on current map position.", 'listdom'); ?></p>
         <?php else: ?>
-            <p class="lsd-alert lsd-warning"><?php echo $this->missFeatureMessage(__('Map Search', 'listdom')); ?></p>
+            <p class="lsd-alert lsd-warning"><?php echo LSD_Base::missFeatureMessage(esc_html__('Map Search', 'listdom')); ?></p>
         <?php endif; ?>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Map Limit', 'listdom'),
+        'title' => esc_html__('Map Limit', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_maplimit',
     )); ?></div>
     <div class="lsd-col-6">
@@ -132,26 +132,26 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
             'name' => 'lsd[display][halfmap][maplimit]',
             'value' => (isset($halfmap['maplimit']) ? $halfmap['maplimit'] : '300')
         )); ?>
-        <p class="description"><?php _e("It's for Map. If you increase the limit to more than 300, then the page may loads pretty slow. We suggest you to use filter options to filter only the listings that you want to show.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("It's for Map. If you increase the limit to more than 300, then the page may loads pretty slow. We suggest you to use filter options to filter only the listings that you want to show.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Map Position', 'listdom'),
+        'title' => esc_html__('Map Position', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_map_position',
     )); ?></div>
     <div class="lsd-col-6">
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_halfmap_map_position',
             'name' => 'lsd[display][halfmap][map_position]',
-            'options' => array('left'=>__('Left', 'listdom'), 'right'=>__('Right', 'listdom')),
+            'options' => array('left'=>esc_html__('Left', 'listdom'), 'right'=>esc_html__('Right', 'listdom')),
             'value' => (isset($halfmap['map_position']) ? $halfmap['map_position'] : 'left')
         )); ?>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Map Height', 'listdom'),
+        'title' => esc_html__('Map Height', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_map_height',
     )); ?></div>
     <div class="lsd-col-6">
@@ -160,7 +160,7 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
             'name' => 'lsd[display][halfmap][map_height]',
             'value' => (isset($halfmap['map_height']) ? $halfmap['map_height'] : '500')
         )); ?>
-        <p class="description"><?php _e("Maps height in pixels. Don't insert any unit like px, etc.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Maps height in pixels. Don't insert any unit like px, etc.", 'listdom'); ?></p>
     </div>
 </div>
 
@@ -171,7 +171,7 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
 
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Listings Per Row', 'listdom'),
+        'title' => esc_html__('Listings Per Row', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_columns',
     )); ?></div>
     <div class="lsd-col-6">
@@ -181,12 +181,12 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
             'options' => array('2'=>2, '3'=>3, '4'=>4),
             'value' => (isset($halfmap['columns']) ? $halfmap['columns'] : '2')
         )); ?>
-        <p class="description"><?php _e("It used for grid view.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("It used for grid view.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Limit', 'listdom'),
+        'title' => esc_html__('Limit', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_limit',
     )); ?></div>
     <div class="lsd-col-6">
@@ -195,12 +195,12 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
             'name' => 'lsd[display][halfmap][limit]',
             'value' => (isset($halfmap['limit']) ? $halfmap['limit'] : '12')
         )); ?>
-        <p class="description"><?php echo sprintf(__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.__('Listings Per Row', 'listdom').'</strong>', '<strong>'.__('Listings Per Row', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Load More', 'listdom'),
+        'title' => esc_html__('Load More', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_load_more',
     )); ?></div>
     <div class="lsd-col-6">
@@ -209,12 +209,12 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
             'name' => 'lsd[display][halfmap][load_more]',
             'value' => (isset($halfmap['load_more']) ? $halfmap['load_more'] : '1')
         )); ?>
-        <p class="description"><?php _e("This is for loading new listings into the page.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("This is for loading new listings into the page.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Display Labels', 'listdom'),
+        'title' => esc_html__('Display Labels', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_display_labels',
     )); ?></div>
     <div class="lsd-col-6">
@@ -223,12 +223,12 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
             'name' => 'lsd[display][halfmap][display_labels]',
             'value' => (isset($halfmap['display_labels']) ? $halfmap['display_labels'] : '0')
         )); ?>
-        <p class="description"><?php _e("Display listing labels on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display listing labels on the image or not.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Display Share Buttons', 'listdom'),
+        'title' => esc_html__('Display Share Buttons', 'listdom'),
         'for' => 'lsd_display_options_skin_halfmap_display_share_buttons',
     )); ?></div>
     <div class="lsd-col-6">
@@ -237,6 +237,6 @@ $halfmap = isset($options['halfmap']) ? $options['halfmap'] : array();
             'name' => 'lsd[display][halfmap][display_share_buttons]',
             'value' => (isset($halfmap['display_share_buttons']) ? $halfmap['display_share_buttons'] : '0')
         )); ?>
-        <p class="description"><?php _e("Display share buttons on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display share buttons on the image or not.", 'listdom'); ?></p>
     </div>
 </div>

@@ -23,7 +23,7 @@ class LSD_Element_Contact extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Contact Information', 'listdom');
+        $this->label = esc_html__('Contact Information', 'listdom');
 	}
 
     public function get($post_id = NULL)

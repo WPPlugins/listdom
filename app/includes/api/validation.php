@@ -45,7 +45,7 @@ class LSD_API_Validation extends LSD_API
         // Check User
         if(trim($token))
         {
-            $user_id = $this->db->select("SELECT `user_id` FROM `#__usermeta` WHERE `meta_key`='lsd_token' AND `meta_value`='".$token."'", 'loadResult');
+            $user_id = $this->db->select("SELECT `user_id` FROM `#__usermeta` WHERE `meta_key`='lsd_token' AND `meta_value`='".esc_sql($token)."'", 'loadResult');
             if(!$user_id) return false;
 
             // Set Current User

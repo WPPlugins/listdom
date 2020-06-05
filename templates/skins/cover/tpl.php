@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Skins_Cover $this */
+
 // Get HTML of Listings
 $listings_html = $this->listings_html();
 ?>
@@ -9,7 +11,7 @@ $listings_html = $this->listings_html();
 
     <div class="lsd-cover-view-listings-wrapper">
         <div class="lsd-listing-wrapper">
-            <?php echo $listings_html; ?>
+            <?php echo LSD_Kses::page($listings_html); ?>
         </div>
     </div>
 

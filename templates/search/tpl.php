@@ -2,13 +2,15 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Shortcodes_Search $this */
+
 $action = isset($this->form['page']) ? get_page_link($this->form['page']) : home_url();
 $shortcode = (isset($this->form['shortcode']) and trim($this->form['shortcode'])) ? $this->form['shortcode'] : '';
 $style = (isset($this->form['style']) and trim($this->form['style'])) ? trim(strtolower($this->form['style'])) : 'default';
 
 // Add JS codes to footer
 $assets = new LSD_Assets();
-$assets->footer('<script type="text/javascript">
+$assets->footer('<script>
 jQuery(document).ready(function()
 {
     jQuery("#lsd_search_'.$this->id.'").listdomSearchForm(
@@ -20,7 +22,7 @@ jQuery(document).ready(function()
 });
 </script>');
 ?>
-<div class="lsd-search lsd-search-style-<?php echo $style; ?> lsd-search-default-style" id="lsd_search_<?php echo $this->id; ?>">
+<div class="lsd-search lsd-search-style-<?php echo esc_attr($style); ?> lsd-search-default-style" id="lsd_search_<?php echo esc_attr($this->id); ?>">
 
     <?php if(is_array($this->filters) and count($this->filters)): ?>
     <form action="<?php echo esc_url($action); ?>" class="lsd-search-form">
@@ -33,7 +35,7 @@ jQuery(document).ready(function()
         ?>
     </form>
     <?php else: ?>
-    <?php echo (current_user_can('administrator') ? $this->alert(sprintf(__("No filter specified for this search form. You can add some using %s.", 'listdom'), '<a href="'.get_edit_post_link($this->id).'">'.__('search builder', 'listdom').'</a>')) : ''); ?>
+    <?php echo (current_user_can('administrator') ? $this->alert(sprintf(esc_html__("No filter specified for this search form. You can add some using %s.", 'listdom'), '<a href="'.get_edit_post_link($this->id).'">'.esc_html__('search builder', 'listdom').'</a>')) : ''); ?>
     <?php endif; ?>
 
 </div>

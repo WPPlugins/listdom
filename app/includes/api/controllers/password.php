@@ -27,18 +27,21 @@ class LSD_API_Controllers_Password extends LSD_API_Controller
 
         // Password is Too Short
         if(strlen($password) < 6) return $this->response(array(
-            'data' => new WP_Error('400', __("Password is too short! It should be at-least 6 characters.", 'listdom')),
+            'data' => new WP_Error('400', esc_html__("Password is too short! It should be at-least 6 characters.", 'listdom')),
             'status' => 400
         ));
 
         // Password do not Match
         if($password != $password_confirmation) return $this->response(array(
-            'data' => new WP_Error('400', __("Password do not match with its confirmation.", 'listdom')),
+            'data' => new WP_Error('400', esc_html__("Password do not match with its confirmation.", 'listdom')),
             'status' => 400
         ));
 
         // Update Password
         wp_set_password($password, get_current_user_id());
+
+        // Trigger Action
+        do_action('lsd_api_user_password_changed', get_current_user_id(), $request);
 
         // Response
         return $this->response(array(
@@ -73,12 +76,12 @@ class LSD_API_Controllers_Password extends LSD_API_Controller
 
         if(empty($username) or !is_string($username))
         {
-            $errors->add('empty_username', __('Enter a username or email address.', 'listdom'));
+            $errors->add('empty_username', esc_html__('Enter a username or email address.', 'listdom'));
         }
         elseif(strpos($username, '@'))
         {
-            $user = get_user_by('email', trim(wp_unslash($username)));
-            if(empty($user)) $errors->add('invalid_email', __('There is no account with that username or email address.', 'listdom'));
+            $user = get_user_by('email', sanitize_email(trim(wp_unslash($username))));
+            if(empty($user)) $errors->add('invalid_email', esc_html__('There is no account with that username or email address.', 'listdom'));
         }
         else
         {
@@ -90,7 +93,7 @@ class LSD_API_Controllers_Password extends LSD_API_Controller
 
         if(!$user)
         {
-            $errors->add('invalidcombo', __('There is no account with that username or email address.', 'listdom'));
+            $errors->add('invalidcombo', esc_html__('There is no account with that username or email address.', 'listdom'));
             return $errors;
         }
 
@@ -103,14 +106,14 @@ class LSD_API_Controllers_Password extends LSD_API_Controller
         if(is_multisite()) $site_name = get_network()->site_name;
         else $site_name = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
 
-        $message  = __('Someone has requested a password reset for the following account:') . "\r\n\r\n";
-        $message .= sprintf(__('Site Name: %s'), $site_name) . "\r\n\r\n";
-        $message .= sprintf(__('Username: %s'), $user_login) . "\r\n\r\n";
-        $message .= __('If this was a mistake, just ignore this email and nothing will happen.') . "\r\n\r\n";
-        $message .= __('To reset your password, visit the following address:') . "\r\n\r\n";
+        $message  = esc_html__('Someone has requested a password reset for the following account:') . "\r\n\r\n";
+        $message .= sprintf(esc_html__('Site Name: %s'), $site_name) . "\r\n\r\n";
+        $message .= sprintf(esc_html__('Username: %s'), $user_login) . "\r\n\r\n";
+        $message .= esc_html__('If this was a mistake, just ignore this email and nothing will happen.') . "\r\n\r\n";
+        $message .= esc_html__('To reset your password, visit the following address:') . "\r\n\r\n";
         $message .= '<' . network_site_url("wp-login.php?action=rp&key=$key&login=" . rawurlencode($user_login), 'login') . ">\r\n";
 
-        $title = sprintf(__('[%s] Password Reset'), $site_name);
+        $title = sprintf(esc_html__('[%s] Password Reset'), $site_name);
         $title = apply_filters('retrieve_password_title', $title, $user_login, $user);
         $message = apply_filters('retrieve_password_message', $message, $key, $user_login, $user);
 

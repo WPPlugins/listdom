@@ -20,7 +20,7 @@ class LSD_Socials_Twitter extends LSD_Socials
         parent::__construct();
 
         $this->key = 'twitter';
-        $this->label = __('Twitter', 'listdom');
+        $this->label = esc_html__('Twitter', 'listdom');
 	}
 
     public function url($post_id)
@@ -33,7 +33,7 @@ class LSD_Socials_Twitter extends LSD_Socials
 
     public function owner($url)
     {
-        return '<a class="lsd-share-twitter" href="'.esc_attr($url).'" target="_blank">
+        return '<a class="lsd-share-twitter" href="'.esc_url($url).'" target="_blank">
             <i class="fa fa-twitter"></i>
         </a>';
     }

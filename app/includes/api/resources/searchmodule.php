@@ -125,7 +125,7 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
             if(isset($row['buttons'])) $fields[$r]['buttons'] = $row['buttons'];
         }
 
-        return array(
+        return apply_filters('lsd_api_resource_searchmodule', array(
             'id' => $search->ID,
             'data' => array(
                 'ID' => $search->ID,
@@ -138,7 +138,7 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
                 ),
                 'fields' => $fields,
             )
-        );
+        ), $id);
 	}
 
     public static function collection($ids)

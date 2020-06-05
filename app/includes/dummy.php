@@ -31,7 +31,7 @@ class LSD_Dummy extends LSD_Base
 
     public function tab($tab)
     {
-        echo '<a class="nav-tab '.($tab == 'dummy-data' ? 'nav-tab-active' : '').'" href="'.esc_url(admin_url('admin.php?page=listdom&tab=dummy-data')).'">'.__('Dummy Data', 'listdom').'</a>';
+        echo '<a class="nav-tab '.($tab == 'dummy-data' ? 'nav-tab-active' : '').'" href="'.esc_url(admin_url('admin.php?page=listdom&tab=dummy-data')).'">'.esc_html__('Dummy Data', 'listdom').'</a>';
     }
 
     public function content($tab)
@@ -49,12 +49,12 @@ class LSD_Dummy extends LSD_Base
 
         // Categories
         foreach(array(
-            array('label' => __('Beauty Salon', 'listdom'), 'color' => '#dd3333', 'icon' => 'fa fa-user'),
-            array('label' => __('Cafe', 'listdom'), 'color' => '#81d742', 'icon' => 'fa fa-coffee'),
-            array('label' => __('Hospital', 'listdom'), 'color' => '#000000', 'icon' => 'fa fa-heartbeat'),
-            array('label' => __('Hotel', 'listdom'), 'color' => '#1d7ed3', 'icon' => 'fa fa-bed'),
-            array('label' => __('Restaurant', 'listdom'), 'color' => '#8224e3', 'icon' => 'fa fa-spoon'),
-            array('label' => __('Super Market', 'listdom'), 'color' => '#dd9933', 'icon' => 'fa fa-shopping-basket'),
+            array('label' => esc_html__('Beauty Salon', 'listdom'), 'color' => '#dd3333', 'icon' => 'fa fa-user'),
+            array('label' => esc_html__('Cafe', 'listdom'), 'color' => '#81d742', 'icon' => 'fa fa-coffee'),
+            array('label' => esc_html__('Hospital', 'listdom'), 'color' => '#000000', 'icon' => 'fa fa-heartbeat'),
+            array('label' => esc_html__('Hotel', 'listdom'), 'color' => '#1d7ed3', 'icon' => 'fa fa-bed'),
+            array('label' => esc_html__('Restaurant', 'listdom'), 'color' => '#8224e3', 'icon' => 'fa fa-spoon'),
+            array('label' => esc_html__('Super Market', 'listdom'), 'color' => '#dd9933', 'icon' => 'fa fa-shopping-basket'),
         ) as $category)
         {
             // Don't add it again if exists
@@ -75,13 +75,13 @@ class LSD_Dummy extends LSD_Base
 
         // Locations
         foreach(array(
-            array('label' => __('Florida', 'listdom')),
-            array('label' => __('London', 'listdom')),
-            array('label' => __('Los Angeles', 'listdom')),
-            array('label' => __('New York', 'listdom')),
-            array('label' => __('Paris', 'listdom')),
-            array('label' => __('Rome', 'listdom')),
-            array('label' => __('Madrid', 'listdom')),
+            array('label' => esc_html__('Florida', 'listdom')),
+            array('label' => esc_html__('London', 'listdom')),
+            array('label' => esc_html__('Los Angeles', 'listdom')),
+            array('label' => esc_html__('New York', 'listdom')),
+            array('label' => esc_html__('Paris', 'listdom')),
+            array('label' => esc_html__('Rome', 'listdom')),
+            array('label' => esc_html__('Madrid', 'listdom')),
         ) as $location)
         {
             // Don't add it again if exists
@@ -96,10 +96,10 @@ class LSD_Dummy extends LSD_Base
 
         // Tags
         foreach(array(
-            array('label' => __('Discount', 'listdom')),
-            array('label' => __('Easy Access', 'listdom')),
-            array('label' => __('Parking Friendly', 'listdom')),
-            array('label' => __('Recommended', 'listdom')),
+            array('label' => esc_html__('Discount', 'listdom')),
+            array('label' => esc_html__('Easy Access', 'listdom')),
+            array('label' => esc_html__('Parking Friendly', 'listdom')),
+            array('label' => esc_html__('Recommended', 'listdom')),
         ) as $tag)
         {
             // Don't add it again if exists
@@ -114,9 +114,9 @@ class LSD_Dummy extends LSD_Base
 
         // Features
         foreach(array(
-            array('label' => __('Free Wifi', 'listdom'), 'icon' => 'fa fa-wifi'),
-            array('label' => __('Live Music', 'listdom'), 'icon' => 'fa fa-music'),
-            array('label' => __('Valet', 'listdom'), 'icon' => 'fa fa-car'),
+            array('label' => esc_html__('Free Wifi', 'listdom'), 'icon' => 'fa fa-wifi'),
+            array('label' => esc_html__('Live Music', 'listdom'), 'icon' => 'fa fa-music'),
+            array('label' => esc_html__('Valet', 'listdom'), 'icon' => 'fa fa-car'),
         ) as $feature)
         {
             // Don't add it again if exists
@@ -134,10 +134,10 @@ class LSD_Dummy extends LSD_Base
 
         // Labels
         foreach(array(
-            array('label' => __('Exclusive', 'listdom'), 'color' => '#1d7ed3'),
-            array('label' => __('Hot Offer', 'listdom'), 'color' => '#dd3333'),
-            array('label' => __('Must See', 'listdom'), 'color' => '#dd9933'),
-            array('label' => __('Recommended', 'listdom'), 'color' => '#000000'),
+            array('label' => esc_html__('Exclusive', 'listdom'), 'color' => '#1d7ed3'),
+            array('label' => esc_html__('Hot Offer', 'listdom'), 'color' => '#dd3333'),
+            array('label' => esc_html__('Must See', 'listdom'), 'color' => '#dd9933'),
+            array('label' => esc_html__('Recommended', 'listdom'), 'color' => '#000000'),
         ) as $label)
         {
             // Don't add it again if exists
@@ -157,9 +157,9 @@ class LSD_Dummy extends LSD_Base
         {
             // Attributes
             foreach(array(
-                array('label' => __('Discount', 'listdom'), 'type' => 'text', 'icon' => 'fa fa-money', 'index' => '1.00', 'values' => ''),
-                array('label' => __('Pets Allowed', 'listdom'), 'type' => 'dropdown', 'icon' => 'fa fa-heart-o', 'index' => '2.00', 'values' => 'Yes,No,Only Cats,Only Dogs'),
-                array('label' => __('Parking Capacity', 'listdom'), 'type' => 'number', 'icon' => 'fa fa-car', 'index' => '3.00', 'values' => ''),
+                array('label' => esc_html__('Discount', 'listdom'), 'type' => 'text', 'icon' => 'fa fa-money', 'index' => '1.00', 'values' => ''),
+                array('label' => esc_html__('Pets Allowed', 'listdom'), 'type' => 'dropdown', 'icon' => 'fa fa-heart-o', 'index' => '2.00', 'values' => 'Yes,No,Only Cats,Only Dogs'),
+                array('label' => esc_html__('Parking Capacity', 'listdom'), 'type' => 'number', 'icon' => 'fa fa-car', 'index' => '3.00', 'values' => ''),
             ) as $attribute)
             {
                 // Don't add it again if exists

@@ -133,34 +133,34 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 			$labels = $this->labels();
 			if(trim($labels)) $labels = '<div class="lsd-single-labels-wrapper">'.$labels.'</div>';
 				
-            $rendered = str_replace('{labels}', $labels, $rendered);
+            $rendered = str_replace('{labels}', LSD_Kses::element($labels), $rendered);
         }
 		
 		// Listing Featured Image
         if(strpos($this->pattern, '{image}') !== false)
         {
-            $rendered = str_replace('{image}', $this->image(), $rendered);
+            $rendered = str_replace('{image}', LSD_Kses::element($this->image()), $rendered);
         }
 		
 		// Listing Gallery
         if(strpos($this->pattern, '{gallery}') !== false)
         {
 			$gallery = $this->gallery();
-            $rendered = str_replace('{gallery}', $gallery, $rendered);
+            $rendered = str_replace('{gallery}', LSD_Kses::element($gallery), $rendered);
         }
 
         // Listing Embeds
         if(strpos($this->pattern, '{embed}') !== false)
         {
             $embeds = $this->embeds();
-            $rendered = str_replace('{embed}', $embeds, $rendered);
+            $rendered = str_replace('{embed}', LSD_Kses::rich($embeds), $rendered);
         }
 		
         // Listing Address
         if(strpos($this->pattern, '{address}') !== false)
         {
 			$address = $this->address();
-            $rendered = str_replace('{address}', $address, $rendered);
+            $rendered = str_replace('{address}', LSD_Kses::element($address), $rendered);
         }
 
         // Listing Locations
@@ -169,97 +169,97 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 			$locations = $this->locations();
 			if(trim($locations)) $locations = '<div class="lsd-single-locations-box">'.$locations.'</div>';
 			
-            $rendered = str_replace('{locations}', $locations, $rendered);
+            $rendered = str_replace('{locations}', LSD_Kses::element($locations), $rendered);
         }
 
         // Listing Owner
         if(strpos($this->pattern, '{owner}') !== false)
         {
             $owner = $this->owner();
-            $rendered = str_replace('{owner}', $owner, $rendered);
+            $rendered = str_replace('{owner}', LSD_Kses::form($owner), $rendered);
         }
 
         // Listing Attributes
         if(strpos($this->pattern, '{attributes}') !== false)
         {
             $attributes = $this->attributes();
-            $rendered = str_replace('{attributes}', $attributes, $rendered);
+            $rendered = str_replace('{attributes}', LSD_Kses::element($attributes), $rendered);
         }
 
         // Listing Availability
         if(strpos($this->pattern, '{availability}') !== false)
         {
             $availability = $this->availability();
-            $rendered = str_replace('{availability}', $availability, $rendered);
+            $rendered = str_replace('{availability}', LSD_Kses::element($availability), $rendered);
         }
 
         // Listing Categories
         if(strpos($this->pattern, '{categories}') !== false)
         {
             $categories = $this->categories();
-            $rendered = str_replace('{categories}', $categories, $rendered);
+            $rendered = str_replace('{categories}', LSD_Kses::element($categories), $rendered);
         }
 
         // Post Content
         if(strpos($this->pattern, '{content}') !== false)
         {
 			$content = $this->content($this->filtered_content);
-            $rendered = str_replace('{content}', $content, $rendered);
+            $rendered = str_replace('{content}', LSD_Kses::element($content), $rendered);
         }
 
         // Remark
         if(strpos($this->pattern, '{remark}') !== false)
         {
 			$remark = $this->remark();
-            $rendered = str_replace('{remark}', $remark, $rendered);
+            $rendered = str_replace('{remark}', LSD_Kses::element($remark), $rendered);
         }
 
         // Listing Features
         if(strpos($this->pattern, '{features}') !== false)
         {
             $features = $this->features();
-            $rendered = str_replace('{features}', $features, $rendered);
+            $rendered = str_replace('{features}', LSD_Kses::element($features), $rendered);
         }
 
         // Listing Map
         if(strpos($this->pattern, '{map}') !== false)
         {
             $map = $this->map();
-            $rendered = str_replace('{map}', $map, $rendered);
+            $rendered = str_replace('{map}', LSD_Kses::form($map), $rendered);
         }
 		
 		// Listing Title
         if(strpos($this->pattern, '{title}') !== false)
         {
 			$title = $this->title();
-            $rendered = str_replace('{title}', $title, $rendered);
+            $rendered = str_replace('{title}', LSD_Kses::element($title), $rendered);
         }
         
         // Listing Price
         if(strpos($this->pattern, '{price}') !== false)
         {
-            $rendered = str_replace('{price}', $this->price(), $rendered);
+            $rendered = str_replace('{price}', LSD_Kses::element($this->price()), $rendered);
         }
 
         // Listing Share
         if(strpos($this->pattern, '{share}') !== false)
         {
 			$share = $this->share();
-            $rendered = str_replace('{share}', $share, $rendered);
+            $rendered = str_replace('{share}', LSD_Kses::element($share), $rendered);
         }
 
         // Listing Tags
         if(strpos($this->pattern, '{tags}') !== false)
         {
             $tags = $this->tags();
-            $rendered = str_replace('{tags}', $tags, $rendered);
+            $rendered = str_replace('{tags}', LSD_Kses::element($tags), $rendered);
         }
 
         // Listing Contact Info
         if(strpos($this->pattern, '{contact}') !== false)
         {
             $contact_info = $this->contact_info();
-            $rendered = str_replace('{contact}', $contact_info, $rendered);
+            $rendered = str_replace('{contact}', LSD_Kses::element($contact_info), $rendered);
         }
 
         // Wrap the content
@@ -298,7 +298,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $schema = lsd_schema()->address();
 
         $output = '';
-        if($this->details_page_options['elements']['address']['show_title']) $output .= '<div class="lsd-single-label">'.__('Address', 'listdom').'</div>';
+        if($this->details_page_options['elements']['address']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Address', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-address" '.$schema.'>'.$address.'</div>';
 
         return $output;
@@ -312,7 +312,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($locations)) return '';
 
         $output = '';
-        if($this->details_page_options['elements']['locations']['show_title']) $output .= '<div class="lsd-single-label-inline">'.__('Locations', 'listdom').'</div>';
+        if($this->details_page_options['elements']['locations']['show_title']) $output .= '<div class="lsd-single-label-inline">'.esc_html__('Locations', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-locations">'.$locations.'</div>';
 
         return $output;
@@ -326,7 +326,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(trim($owner) == '') return '';
 
         $output = '<div class="lsd-single-page-section lsd-single-page-owner">';
-        if($this->details_page_options['elements']['owner']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('Author Info', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['owner']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Author Info', 'listdom').'</h2>';
         $output .= '<div class="lsd-single-owner-box lsd-single-element lsd-single-owner">'.$owner.'</div>';
 		$output .= '</div>';
 		
@@ -342,7 +342,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($attributes)) return '';
 
         $output = '<div class="lsd-single-page-section lsd-single-page-attributes">';
-        if($this->details_page_options['elements']['attributes']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('Listing Details', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['attributes']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Listing Details', 'listdom').'</h2>';
         $output .= '<div class="lsd-single-attributes-box lsd-single-element lsd-single-attributes">'.$attributes.'</div>';
 		$output .= '</div>';
 		
@@ -357,7 +357,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(trim($availability) == '') return '';
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-availability">';
-        if($this->details_page_options['elements']['availability']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('Availability Time', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['availability']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Availability Time', 'listdom').'</h2>';
         $output .= '<div class="lsd-single-availability-box"><div class="lsd-single-element lsd-single-availability">'.$availability.'</div></div>';
 		$output .= '</div>';
 		
@@ -372,7 +372,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($categories)) return '';
 
         $output = '';
-        if($this->details_page_options['elements']['categories']['show_title']) $output .= '<div class="lsd-single-label-inline"><i class="fa fa-folder-o fa-lg" aria-hidden="true"></i> '.__('Category', 'listdom').'</div>';
+        if($this->details_page_options['elements']['categories']['show_title']) $output .= '<div class="lsd-single-label-inline"><i class="fa fa-folder-o fa-lg" aria-hidden="true"></i> '.esc_html__('Category', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-category lsd-listing-category">'.$categories.'</div>';
 
         return $output;
@@ -389,9 +389,10 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $schema = lsd_schema()->description();
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-content">';
-        if($this->details_page_options['elements']['content']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('Description', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['content']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Description', 'listdom').'</h2>';
         $output .= '<div class="lsd-single-content-wrapper lsd-single-element lsd-single-content" '.$schema.'>'.$content.'</div>';
 		$output .= '</div>';
+
         return $output;
     }
 
@@ -405,7 +406,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 		$schema = lsd_schema()->scope()->type('http://schema.org/UserComments', NULL);
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-remark" '.$schema.'>';
-        if($this->details_page_options['elements']['remark']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('Owner Message', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['remark']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Owner Message', 'listdom').'</h2>';
         $output .= '<div class="lsd-single-content-wrapper lsd-single-element lsd-single-remark">'.$remark.'</div>';
 		$output .= '</div>';
 		
@@ -421,7 +422,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($features)) return '';
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-features">';
-        if($this->details_page_options['elements']['features']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('Features', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['features']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Features', 'listdom').'</h2>';
         $output .= '<div class=" lsd-single-features-wrapper lsd-single-element lsd-single-features">'.$features.'</div>';
 		$output .= '</div>';
 		
@@ -453,7 +454,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         LSD_Assets::map();
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-map">';
-        if($this->details_page_options['elements']['map']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('See on the Map', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['map']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('See on the Map', 'listdom').'</h2>';
         $output .= '<div class="lsd-listing-googlemap lsd-single-element lsd-single-map">'.$map.'</div>';
 		$output .= '</div>';
 		
@@ -468,7 +469,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($featured_image)) return '';
 
         $output = '';
-        if($this->details_page_options['elements']['image']['show_title']) $output .= '<div class="lsd-single-label">'.__('Listing Image', 'listdom').'</div>';
+        if($this->details_page_options['elements']['image']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Listing Image', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-featured-image" '.lsd_schema()->scope()->type('http://schema.org/ImageObject').'>'.$featured_image.'</div>';
 
         return $output;
@@ -484,7 +485,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($gallery)) return '';
 
         $output = '<div class="lsd-single-gallery-box">';
-        if($this->details_page_options['elements']['gallery']['show_title']) $output .= '<div class="lsd-single-label">'.__('Listing Gallery', 'listdom').'</div>';
+        if($this->details_page_options['elements']['gallery']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Listing Gallery', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-gallery">'.$gallery.'</div>';
 		$output .= '</div>';
 		
@@ -499,7 +500,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($embeds)) return '';
 
         $output = '<div class="lsd-single-page-section lsd-single-page-embeds"><div class="lsd-single-embeds-box">';
-        if($this->details_page_options['elements']['embed']['show_title']) $output .= '<div class="lsd-single-label">'.__('Embed Codes', 'listdom').'</div>';
+        if($this->details_page_options['elements']['embed']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Embed Codes', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-embed">'.$embeds.'</div>';
 		$output .= '</div></div>';
 		
@@ -514,7 +515,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($labels)) return '';
 
         $output = '';
-        if($this->details_page_options['elements']['labels']['show_title']) $output .= '<div class="lsd-single-label">'.__('Labels', 'listdom').'</div>';
+        if($this->details_page_options['elements']['labels']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Labels', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-labels">'.$labels.'</div>';
 
         return $output;
@@ -531,7 +532,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $schema = lsd_schema()->priceRange();
 
         $output = '';
-        if($this->details_page_options['elements']['price']['show_title']) $output .= '<div class="lsd-single-label">'.__('Price', 'listdom').'</div>';
+        if($this->details_page_options['elements']['price']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Price', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-price lsd-color-m-bg ' . $this->get_text_class() . '" '.$schema.'>'.$price.'</div>';
 
         return $output;
@@ -545,7 +546,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($share)) return '';
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-share">';
-        if($this->details_page_options['elements']['share']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('Share', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['share']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Share', 'listdom').'</h2>';
         $output .= '<div class="lsd-single-share-box lsd-single-element lsd-single-share">'.$share.'</div>';
 		$output .= '</div>';
  
@@ -560,7 +561,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($tags)) return '';
 
         $output = '<div class="lsd-single-tags-wrapper">';
-        if($this->details_page_options['elements']['tags']['show_title']) $output .= '<div class="lsd-single-label-inline"><i class="fa fa-tags fa-lg" aria-hidden="true"></i> <span>'.__('Tags', 'listdom').'</span></div>';
+        if($this->details_page_options['elements']['tags']['show_title']) $output .= '<div class="lsd-single-label-inline"><i class="fa fa-tags fa-lg" aria-hidden="true"></i> <span>'.esc_html__('Tags', 'listdom').'</span></div>';
         $output .= '<div class="lsd-single-element lsd-single-tags">'.$tags.'</div>';
 		$output .= '</div>';
 		
@@ -578,13 +579,13 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $schema = lsd_schema()->name();
 
         $output = '';
-        if($this->details_page_options['elements']['title']['show_title']) $output .= '<div class="lsd-single-label">'.__('Title', 'listdom').'</div>';
+        if($this->details_page_options['elements']['title']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Title', 'listdom').'</div>';
 		
 		// Claim
-        $output .= $this->entity->get_claim();
+        $output .= LSD_Kses::element($this->entity->get_claim_button());
 
         // Favorite
-        $output .= $this->entity->get_favorite_button('button');
+        $output .= LSD_Kses::element($this->entity->get_favorite_button('button'));
 		
         $output .= '<h1 class="lsd-single-element lsd-single-title" '.$schema.'>'.$title.'</h1>';
 
@@ -599,7 +600,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($contact)) return '';
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-contact">';
-        if($this->details_page_options['elements']['contact']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.__('Contact Info', 'listdom').'</h2>';
+        if($this->details_page_options['elements']['contact']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Contact Info', 'listdom').'</h2>';
         $output .= '<div class="lsd-single-element lsd-single-contact-info lsd-single-contact-box">'.$contact.'</div>';
 		$output .= '</div>';
 		

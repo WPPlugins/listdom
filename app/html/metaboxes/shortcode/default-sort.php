@@ -14,18 +14,18 @@ $options = $this->get_available_sort_options();
 <div class="lsd-metabox lsd-metabox-sort-options">
     <div class="lsd-metabox-sort-options-default">
         <div class="lsd-metabox-sort-options-default-order lsd-mb-3 lsd-mt-3">
-            <label for="lsd_sort_options_orderby"><?php _e('Order By', 'listdom'); ?></label>
+            <label for="lsd_sort_options_orderby"><?php esc_html_e('Order By', 'listdom'); ?></label>
             <select name="lsd[sorts][default][orderby]" id="lsd_sort_options_orderby">
                 <?php foreach($options as $key=>$option): ?>
-                <option value="<?php echo esc_attr($key); ?>" <?php echo ($sorts['default']['orderby'] == $key ? 'selected="selected"' : ''); ?>><?php echo $option['name']; ?></option>
+                <option value="<?php echo esc_attr($key); ?>" <?php echo ($sorts['default']['orderby'] == $key ? 'selected="selected"' : ''); ?>><?php echo esc_html($option['name']); ?></option>
                 <?php endforeach; ?>
             </select>
         </div>
         <div class="lsd-metabox-sort-options-default-order lsd-mb-3">
-            <label for="lsd_sort_options_order"><?php _e('Order', 'listdom'); ?></label>
+            <label for="lsd_sort_options_order"><?php esc_html_e('Order', 'listdom'); ?></label>
             <select name="lsd[sorts][default][order]" id="lsd_sort_options_order">
-                <option value="DESC" <?php echo ($sorts['default']['order'] == 'DESC' ? 'selected="selected"' : ''); ?>><?php echo __('Descending', 'listdom'); ?></option>
-                <option value="ASC" <?php echo ($sorts['default']['order'] == 'ASC' ? 'selected="selected"' : ''); ?>><?php echo __('Ascending', 'listdom'); ?></option>
+                <option value="DESC" <?php echo ($sorts['default']['order'] == 'DESC' ? 'selected="selected"' : ''); ?>><?php echo esc_html__('Descending', 'listdom'); ?></option>
+                <option value="ASC" <?php echo ($sorts['default']['order'] == 'ASC' ? 'selected="selected"' : ''); ?>><?php echo esc_html__('Ascending', 'listdom'); ?></option>
             </select>
         </div>
     </div>

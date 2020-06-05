@@ -26,6 +26,7 @@ class LSD_Menus_Settings extends LSD_Menus
     public function init()
     {
         add_action('wp_ajax_lsd_save_settings', array($this, 'save_settings'));
+        add_action('wp_ajax_lsd_save_slugs', array($this, 'save_slugs'));
         add_action('wp_ajax_lsd_save_socials', array($this, 'save_socials'));
         add_action('wp_ajax_lsd_save_styles', array($this, 'save_styles'));
         add_action('wp_ajax_lsd_save_details_page', array($this, 'save_details_page'));
@@ -65,8 +66,41 @@ class LSD_Menus_Settings extends LSD_Menus
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
-        // Validation
-        if(isset($lsd['map_objects_slug'])) $lsd['map_objects_slug'] = strtolower($lsd['map_objects_slug']);
+        // Get current Listdom options
+        $current = get_option('lsd_settings', array());
+        if(is_string($current) and trim($current) == '') $current = array();
+
+        // Merge new options with previous options
+        $final = array_merge($current, $lsd);
+
+        // Save final options
+        update_option('lsd_settings', $final);
+
+        // Generate personalized CSS File
+        LSD_Personalize::generate();
+
+        // Print the response
+        $this->response(array('success'=>1));
+    }
+
+    public function save_slugs()
+    {
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+
+        // Check if nonce is not set
+        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+
+        // Verify that the nonce is valid.
+        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+
+        // Current User is not Permitted
+        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+
+        // Get Listdom options
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+
+        // Sanitization
+        foreach($lsd as $key=>$slug) $lsd[$key] = sanitize_title($slug);
 
         // Get current Listdom options
         $current = get_option('lsd_settings', array());
@@ -80,9 +114,6 @@ class LSD_Menus_Settings extends LSD_Menus
 
         // Add WordPress flush rewrite rules in to do list
         LSD_RewriteRules::todo();
-
-        // Generate personalized CSS File
-        LSD_Personalize::generate();
 
         // Print the response
         $this->response(array('success'=>1));
@@ -235,7 +266,7 @@ class LSD_Menus_Settings extends LSD_Menus
         $api = LSD_Options::api();
 
         // Add New Token
-        $api['tokens'][] = array('name' => __('New Token', 'listdom'), 'key' => LSD_Base::str_random(40));
+        $api['tokens'][] = array('name' => esc_html__('New Token', 'listdom'), 'key' => LSD_Base::str_random(40));
 
         // Save options
         update_option('lsd_api', $api);

@@ -74,7 +74,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
             $data['values'] = $rendered;
         }
 
-        return $data;
+        return apply_filters('lsd_api_resource_taxonomy', $data, $id);
     }
 
     public static function collection($terms)
@@ -123,7 +123,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
         if(isset($metas['lsd_icon'])) $data['icon'] = $metas['lsd_icon'];
         if(isset($metas['lsd_image'])) $data['image'] = LSD_API_Resources_Image::get($metas['lsd_image']);
 
-        return $data;
+        return apply_filters('lsd_api_resource_taxonomy', $data, $id);
     }
 
     public static function listing($id)

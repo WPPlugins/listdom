@@ -47,19 +47,19 @@ class LSD_PTypes_Search extends LSD_PTypes
         $args = array(
             'labels'=>array
             (
-                'name'=>__('Search Forms', 'listdom'),
-                'singular_name'=>__('Search Form', 'listdom'),
-                'add_new'=>__('Add Search', 'listdom'),
-                'add_new_item'=>__('Add New Search Form', 'listdom'),
-                'edit_item'=>__('Edit Search Form', 'listdom'),
-                'new_item'=>__('New Search Form', 'listdom'),
-                'view_item'=>__('View Search Form', 'listdom'),
-                'view_items'=>__('View Search Forms', 'listdom'),
-                'search_items'=>__('Search Search Forms', 'listdom'),
-                'not_found'=>__('No search forms found!', 'listdom'),
-                'not_found_in_trash'=>__('No search forms found in Trash!', 'listdom'),
-                'all_items'=>__('All Search Forms', 'listdom'),
-                'archives'=>__('Search Form Archives', 'listdom'),
+                'name'=>esc_html__('Search Forms', 'listdom'),
+                'singular_name'=>esc_html__('Search Form', 'listdom'),
+                'add_new'=>esc_html__('Add Search', 'listdom'),
+                'add_new_item'=>esc_html__('Add New Search Form', 'listdom'),
+                'edit_item'=>esc_html__('Edit Search Form', 'listdom'),
+                'new_item'=>esc_html__('New Search Form', 'listdom'),
+                'view_item'=>esc_html__('View Search Form', 'listdom'),
+                'view_items'=>esc_html__('View Search Forms', 'listdom'),
+                'search_items'=>esc_html__('Search Search Forms', 'listdom'),
+                'not_found'=>esc_html__('No search forms found!', 'listdom'),
+                'not_found_in_trash'=>esc_html__('No search forms found in Trash!', 'listdom'),
+                'all_items'=>esc_html__('All Search Forms', 'listdom'),
+                'archives'=>esc_html__('Search Form Archives', 'listdom'),
             ),
             'public'=>false,
             'has_archive'=>false,
@@ -89,7 +89,7 @@ class LSD_PTypes_Search extends LSD_PTypes
         $date = $columns['date'];
         unset($columns['date']);
 
-        $columns['shortcode'] = __('Shortcode', 'listdom');
+        $columns['shortcode'] = esc_html__('Shortcode', 'listdom');
         $columns['date'] = $date;
 
         return $columns;
@@ -99,15 +99,15 @@ class LSD_PTypes_Search extends LSD_PTypes
     {
         if($column_name == 'shortcode')
         {
-            echo '[listdom-search id="'.$post_id.'"]';
+            echo '[listdom-search id="'.esc_attr($post_id).'"]';
         }
     }
     
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_form', __('Form', 'listdom'), array($this, 'metabox_form'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_shortcode', __('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_fields', __('Fields', 'listdom'), array($this, 'metabox_fields'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_form', esc_html__('Form', 'listdom'), array($this, 'metabox_form'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_shortcode', esc_html__('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_fields', esc_html__('Fields', 'listdom'), array($this, 'metabox_fields'), $this->PT, 'normal', 'high');
     }
 
     public function metabox_shortcode($post)

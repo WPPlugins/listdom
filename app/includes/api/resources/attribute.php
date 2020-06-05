@@ -52,7 +52,7 @@ class LSD_API_Resources_Attribute extends LSD_API_Resource
             );
         }
 
-        return $attributes;
+        return apply_filters('lsd_api_resource_attribute', $attributes, $id);
     }
 }
 

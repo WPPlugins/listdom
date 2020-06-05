@@ -38,26 +38,26 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
     public function register()
     {
         $args = array(
-            'label'=>__('Categories', 'listdom'),
+            'label'=>esc_html__('Categories', 'listdom'),
             'labels'=>array(
-                'name'=>__('Categories', 'listdom'),
-                'singular_name'=>__('Category', 'listdom'),
-                'all_items'=>__('All Categories', 'listdom'),
-                'edit_item'=>__('Edit Category', 'listdom'),
-                'view_item'=>__('View Category', 'listdom'),
-                'update_item'=>__('Update Category', 'listdom'),
-                'add_new_item'=>__('Add New Category', 'listdom'),
-                'new_item_name'=>__('New Category Name', 'listdom'),
-                'popular_items'=>__('Popular Categories', 'listdom'),
-                'search_items'=>__('Search Categories', 'listdom'),
-                'separate_items_with_commas'=>__('Separate categories with commas', 'listdom'),
-                'add_or_remove_items'=>__('Add or remove categories', 'listdom'),
-                'choose_from_most_used'=>__('Choose from the most used categories', 'listdom'),
-                'not_found'=>__('No categories found.', 'listdom'),
-                'back_to_items'=>__('← Back to Categories', 'listdom'),
-                'parent_item'=>__('Parent Category', 'listdom'),
-                'parent_item_colon'=>__('Parent Category:', 'listdom'),
-                'no_terms'=>__('No Categories', 'listdom'),
+                'name'=>esc_html__('Categories', 'listdom'),
+                'singular_name'=>esc_html__('Category', 'listdom'),
+                'all_items'=>esc_html__('All Categories', 'listdom'),
+                'edit_item'=>esc_html__('Edit Category', 'listdom'),
+                'view_item'=>esc_html__('View Category', 'listdom'),
+                'update_item'=>esc_html__('Update Category', 'listdom'),
+                'add_new_item'=>esc_html__('Add New Category', 'listdom'),
+                'new_item_name'=>esc_html__('New Category Name', 'listdom'),
+                'popular_items'=>esc_html__('Popular Categories', 'listdom'),
+                'search_items'=>esc_html__('Search Categories', 'listdom'),
+                'separate_items_with_commas'=>esc_html__('Separate categories with commas', 'listdom'),
+                'add_or_remove_items'=>esc_html__('Add or remove categories', 'listdom'),
+                'choose_from_most_used'=>esc_html__('Choose from the most used categories', 'listdom'),
+                'not_found'=>esc_html__('No categories found.', 'listdom'),
+                'back_to_items'=>esc_html__('← Back to Categories', 'listdom'),
+                'parent_item'=>esc_html__('Parent Category', 'listdom'),
+                'parent_item_colon'=>esc_html__('Parent Category:', 'listdom'),
+                'no_terms'=>esc_html__('No Categories', 'listdom'),
             ),
             'public'=>true,
             'show_ui'=>true,
@@ -84,7 +84,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         $category = NULL;
         if(isset($terms[0]) and isset($terms[0]->term_id)) $category = $terms[0]->term_id;
 
-        echo '<p>'.__('Please select mandatory category first.', 'listdom').'</p>';
+        echo '<p>'.esc_html__('Please select mandatory category first.', 'listdom').'</p>';
         echo wp_dropdown_categories(array
         (
             'echo' => 0,
@@ -103,51 +103,51 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_category', __('Category', 'listdom').' <span class="required">*</span>', array($this, 'metabox_cateory'), LSD_Base::PTYPE_LISTING, 'side', 'low');
+        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' <span class="required">*</span>', array($this, 'metabox_cateory'), LSD_Base::PTYPE_LISTING, 'side', 'low');
     }
 
     public function add_form()
     {
         ?>
         <div class="form-field">
-            <label for="lsd_icon"><?php _e('Icon', 'listdom'); ?></label>
+            <label for="lsd_icon"><?php esc_html_e('Icon', 'listdom'); ?></label>
             <?php echo LSD_Form::iconpicker(array(
                 'name'=>'lsd_icon',
                 'id'=>'lsd_icon',
                 'value'=>'',
             )); ?>
-            <p class="description"><?php _e("The icon is needed for listings' markers and some other sections.", 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e("The icon is needed for listings' markers and some other sections.", 'listdom'); ?></p>
         </div>
         <div class="form-field">
-            <label for="lsd_color"><?php _e('Color', 'listdom'); ?></label>
+            <label for="lsd_color"><?php esc_html_e('Color', 'listdom'); ?></label>
             <?php echo LSD_Form::colorpicker(array(
                 'name'=>'lsd_color',
                 'id'=>'lsd_color',
                 'default'=>'#1d7ed3',
                 'value'=>'#1d7ed3',
             )); ?>
-            <p class="description"><?php _e("It's listings' markers color.", 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e("It's listings' markers color.", 'listdom'); ?></p>
         </div>
         <div class="form-field">
-            <label for="lsd_image"><?php _e('Image', 'listdom'); ?></label>
+            <label for="lsd_image"><?php esc_html_e('Image', 'listdom'); ?></label>
             <?php echo LSD_Form::imagepicker(array(
                 'name'=>'lsd_image',
                 'id'=>'lsd_image',
                 'value'=>'',
             )); ?>
-            <p class="description"><?php _e("The image used for category views/shortcodes.", 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e("The image used for category views/shortcodes.", 'listdom'); ?></p>
         </div>
-        <?php if(!$this->isPro()): echo $this->alert($this->missFeatureMessage(__('SEO Schema', 'listdom')), 'warning'); ?>
+        <?php if(!$this->isPro()): echo LSD_Base::alert($this->missFeatureMessage(esc_html__('SEO Schema', 'listdom')), 'warning'); ?>
         <?php else: ?>
         <div class="form-field">
-            <label for="lsd_schema"><?php _e('Schema Type', 'listdom'); ?></label>
+            <label for="lsd_schema"><?php esc_html_e('Schema Type', 'listdom'); ?></label>
             <?php echo LSD_Form::url(array(
                 'name'=>'lsd_schema',
                 'id'=>'lsd_schema',
                 'value'=>'https://schema.org/LocalBusiness',
                 'placeholder'=>'https://schema.org/LocalBusiness',
             )); ?>
-            <p class="description"><?php _e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
         </div>
         <?php endif; ?>
         <?php
@@ -162,7 +162,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         ?>
         <tr class="form-field">
             <th scope="row">
-                <label for="lsd_icon"><?php _e('Icon', 'listdom'); ?></label>
+                <label for="lsd_icon"><?php esc_html_e('Icon', 'listdom'); ?></label>
             </th>
             <td>
                 <?php echo LSD_Form::iconpicker(array(
@@ -170,12 +170,12 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                     'id'=>'lsd_icon',
                     'value'=>$icon,
                 )); ?>
-                <p class="description"><?php _e("The icon is needed for listings' markers and some other sections.", 'listdom'); ?></p>
+                <p class="description"><?php esc_html_e("The icon is needed for listings' markers and some other sections.", 'listdom'); ?></p>
             </td>
         </tr>
         <tr class="form-field">
             <th scope="row">
-                <label for="lsd_color"><?php _e('Marker Color', 'listdom'); ?></label>
+                <label for="lsd_color"><?php esc_html_e('Marker Color', 'listdom'); ?></label>
             </th>
             <td>
                 <?php echo LSD_Form::colorpicker(array(
@@ -184,12 +184,12 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                     'default'=>'#1d7ed3',
                     'value'=>$color,
                 )); ?>
-                <p class="description"><?php _e("It's listings' markers color.", 'listdom'); ?></p>
+                <p class="description"><?php esc_html_e("It's listings' markers color.", 'listdom'); ?></p>
             </td>
         </tr>
         <tr class="form-field">
             <th scope="row">
-                <label for="lsd_image"><?php _e('Image', 'listdom'); ?></label>
+                <label for="lsd_image"><?php esc_html_e('Image', 'listdom'); ?></label>
             </th>
             <td>
                 <?php echo LSD_Form::imagepicker(array(
@@ -197,13 +197,13 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                     'id'=>'lsd_image',
                     'value'=>$image,
                 )); ?>
-                <p class="description"><?php _e("The image used for category views/shortcodes.", 'listdom'); ?></p>
+                <p class="description"><?php esc_html_e("The image used for category views/shortcodes.", 'listdom'); ?></p>
             </td>
         </tr>
         <?php if($this->isPro()): ?>
         <tr class="form-field">
             <th scope="row">
-                <label for="lsd_schema"><?php _e('Schema Type', 'listdom'); ?></label>
+                <label for="lsd_schema"><?php esc_html_e('Schema Type', 'listdom'); ?></label>
             </th>
             <td>
                 <?php echo LSD_Form::url(array(
@@ -212,7 +212,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                     'value'=>$schema,
                     'placeholder'=>'https://schema.org/LocalBusiness',
                 )); ?>
-                <p class="description"><?php _e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
+                <p class="description"><?php esc_html_e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
             </td>
         </tr>
         <?php endif; ?>
@@ -256,8 +256,8 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         unset($columns['slug']);
         unset($columns['posts']);
 
-        $columns['image'] = __('Image', 'listdom');
-        $columns['icon'] = __('Icon', 'listdom');
+        $columns['image'] = esc_html__('Image', 'listdom');
+        $columns['icon'] = esc_html__('Icon', 'listdom');
         $columns['name'] = $name;
         $columns['slug'] = $slug;
         $columns['posts'] = $posts;

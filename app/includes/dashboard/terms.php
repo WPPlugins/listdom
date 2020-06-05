@@ -73,7 +73,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         foreach($terms as $term)
         {
             $output .= '<li>';
-            $output .= '<label class="selectit"><input value="'.$term->term_id.'" type="checkbox" name="'.$name.'[]" id="in-listdom-location-'.$term->term_id.'" '.(in_array($term->term_id, $selecteds) ? 'checked="checked"' : '').'> '.$prefix.(trim($prefix) ? ' ' : '').$term->name.'</label>';
+            $output .= '<label class="selectit"><input value="'.esc_attr($term->term_id).'" type="checkbox" name="'.esc_attr($name).'[]" id="in-listdom-location-'.esc_attr($term->term_id).'" '.(in_array($term->term_id, $selecteds) ? 'checked="checked"' : '').'> '.esc_html(($prefix.(trim($prefix) ? ' ' : '').$term->name)).'</label>';
 
             $children = get_term_children($term->term_id, $args['taxonomy']);
             if(is_array($children) and count($children))
@@ -101,7 +101,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         $class = isset($args['class']) ? $args['class'] : 'postform';
         $selected = isset($args['selected']) ? $args['selected'] : '';
 
-        $output = '<select name="'.$name.'" id="'.$id.'" class="'.$class.'">';
+        $output = '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" class="'.esc_attr($class).'">';
         $output .= self::options($a, 0, $selected, 0);
         $output .= '</select>';
 
@@ -119,7 +119,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         $output = '';
         foreach($terms as $term)
         {
-            $output .= '<option class="level-'.$level.'" value="'.$term->term_id.'" '.($selected == $term->term_id ? 'selected="selected"' : '').'>'.$prefix.(trim($prefix) ? ' ' : '').$term->name.'</option>';
+            $output .= '<option class="level-'.esc_attr($level).'" value="'.esc_attr($term->term_id).'" '.($selected == $term->term_id ? 'selected="selected"' : '').'>'.esc_html(($prefix.(trim($prefix) ? ' ' : '').$term->name)).'</option>';
 
             $children = get_term_children($term->term_id, $args['taxonomy']);
             if(is_array($children) and count($children))

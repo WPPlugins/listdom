@@ -49,7 +49,7 @@ class LSD_API_Controllers_SearchModules extends LSD_API_Controller
 
         // Not Found!
         if(!$search or ($search and isset($search->post_type) and $search->post_type !== LSD_Base::PTYPE_SEARCH)) return $this->response(array(
-            'data' => new WP_Error('404', __('Search module not found!', 'listdom')),
+            'data' => new WP_Error('404', esc_html__('Search module not found!', 'listdom')),
             'status' => 404,
         ));
 

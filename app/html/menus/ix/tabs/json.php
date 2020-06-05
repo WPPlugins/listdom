@@ -4,16 +4,16 @@ defined('ABSPATH') or die();
 ?>
 <div class="lsd-ix-wrap">
 
-    <h3><?php _e('Export', 'listdom'); ?></h3>
+    <h3><?php esc_html_e('Export', 'listdom'); ?></h3>
     <div class="lsd-form-row">
         <div class="lsd-col-12">
             <ul>
-                <li><a href="<?php echo esc_url(wp_nonce_url(admin_url('admin.php?page=listdom-ix&lsd-export=json'), 'lsd_ix_form')); ?>" class="button button-primary"><?php _e('JSON', 'listdom'); ?></a></li>
+                <li><a href="<?php echo esc_url(wp_nonce_url(admin_url('admin.php?page=listdom-ix&lsd-export=json'), 'lsd_ix_form')); ?>" class="button button-primary"><?php esc_html_e('JSON', 'listdom'); ?></a></li>
             </ul>
         </div>
     </div>
 
-    <h3><?php _e('Import', 'listdom'); ?></h3>
+    <h3><?php esc_html_e('Import', 'listdom'); ?></h3>
     <form id="lsd_ix_listdom_import_form" class="lsd-mt-4" enctype="multipart/form-data">
         <div class="lsd-form-row">
             <div class="lsd-col-4">
@@ -27,14 +27,14 @@ defined('ABSPATH') or die();
                     'name' => 'ix[file]',
                 )); ?>
                 <?php LSD_Form::nonce('lsd_ix_listdom_import'); ?>
-                <button type="submit" id="lsd_ix_listdom_import_submit" class="button button-primary" disabled><?php _e('Import', 'listdom'); ?></button>
+                <button type="submit" id="lsd_ix_listdom_import_submit" class="button button-primary" disabled><?php esc_html_e('Import', 'listdom'); ?></button>
             </div>
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-12">
                 <p id="lsd_ix_listdom_import_message">
                 </p>
-                <?php echo $this->alert(__("You should upload only JSON file exported from Listdom!", 'listdom'), 'info'); ?>
+                <?php echo LSD_Base::alert(esc_html__("You should upload only JSON file exported from Listdom!", 'listdom'), 'info'); ?>
             </div>
         </div>
     </form>

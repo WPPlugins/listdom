@@ -2,9 +2,6 @@
 // no direct access
 defined('ABSPATH') or die();
 
-// Include Map Assets to the page
-LSD_Assets::map(true);
-
 $object_type = get_post_meta($this->id, 'lsd_object_type', true);
 if(!trim($object_type)) $object_type = 'marker';
 
@@ -30,18 +27,13 @@ $shape = LSD_Shape::get(array(
     'radius' => $shape_radius,
 ));
 ?>
-<style>
-html, body{background: #fff !important; padding:10px}
-#lsd_address_map{height: 300px !important;}
-.lsd-object-type-map{margin-bottom: 0 !important;}
-</style>
 <div class="lsd-dashboard lsd-dashboard-form">
     <div class="lsd-dashboard-right-box lsd-dashboard-address">
         <div class="lsd-metabox">
 
             <div class="lsd-object-type-address">
                 <div class="lsd-form-row">
-                    <label for="lsd_object_type_address" class="lsd-address-label lsd-col-12"><?php _e('Address', 'listdom'); ?></label>
+                    <label for="lsd_object_type_address" class="lsd-address-label lsd-col-12"><?php esc_html_e('Address', 'listdom'); ?></label>
                     <div class="lsd-col-12">
                         <input class="lsd-update-listener" type="text" id="lsd_object_type_address" placeholder="<?php esc_attr_e('Listing Address', 'listdom'); ?>" value="<?php echo esc_attr($address); ?>" />
                     </div>
@@ -59,8 +51,8 @@ html, body{background: #fff !important; padding:10px}
             </div>
             <div class="lsd-tabs lsd-object-type-tabs">
                 <ul class="nav-tab-wrapper">
-                    <li class="nav-tab <?php echo ($object_type == 'marker' ? 'nav-tab-active' : ''); ?>" id="lsd_metabox_object_type_marker" data-key="marker"><?php _e('Marker', 'listdom'); ?></li>
-                    <li class="nav-tab <?php echo ($object_type == 'shape' ? 'nav-tab-active' : ''); ?>" id="lsd_metabox_object_type_shape" data-key="shape"><?php _e('Shape', 'listdom'); ?></li>
+                    <li class="nav-tab <?php echo ($object_type == 'marker' ? 'nav-tab-active' : ''); ?>" id="lsd_metabox_object_type_marker" data-key="marker"><?php esc_html_e('Marker', 'listdom'); ?></li>
+                    <li class="nav-tab <?php echo ($object_type == 'shape' ? 'nav-tab-active' : ''); ?>" id="lsd_metabox_object_type_shape" data-key="shape"><?php esc_html_e('Shape', 'listdom'); ?></li>
                 </ul>
             </div>
             <div class="lsd-form-row lsd-object-type-map">
@@ -87,28 +79,3 @@ html, body{background: #fff !important; padding:10px}
 <?php
 $mp = new LSD_Map_Provider();
 $mp->form($shape);
-?>
-<script>
-(function($)
-{
-    // Post Message
-    $('.lsd-update-listener').on('change', function(e)
-    {
-        var message = JSON.stringify(
-        {
-            address: $('#lsd_object_type_address').val(),
-            latitude: $('#lsd_object_type_latitude').val(),
-            longitude: $('#lsd_object_type_longitude').val(),
-            object_type: $('#lsd_object_type').val(),
-            zoomlevel: $('#lsd_object_type_zoomlevel').val(),
-            shape_type: $('#lsd_shape_type').val(),
-            shape_paths: $('#lsd_shape_paths').val(),
-            shape_radius: $('#lsd_shape_radius').val(),
-        });
-		window.ReactNativeWebView.postMessage(message);
-    });
-
-    // Trigger on load
-    $('#lsd_object_type_latitude').trigger('change');
-}(jQuery));
-</script>

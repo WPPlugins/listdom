@@ -22,7 +22,7 @@ class LSD_API_Resources_Embed extends LSD_API_Resource
 
     public static function get($embed)
     {
-        return $embed;
+        return apply_filters('lsd_api_resource_embed', $embed);
 	}
 
     public static function collection($embeds)

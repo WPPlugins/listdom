@@ -2,28 +2,32 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Skins_Slider $this */
+
 $ids = $this->listings;
 ?>
-<div class="lsd-skin-<?php echo $this->id; ?>-slider lsd-owl-carousel">
+<div class="lsd-skin-<?php echo esc_attr($this->id); ?>-slider lsd-owl-carousel">
     <?php foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
     <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
 		<div class="lsd-listing-image">
 		
-            <?php echo $listing->get_cover_image(array(1100, 550)); ?>
+            <?php echo LSD_Kses::element($listing->get_cover_image(array(1100, 550))); ?>
 
 			<div class="lsd-listing-detail">
 				
                 <div class="lsd-listing-labels">
-                    <?php echo $listing->get_labels(); ?>
+                    <?php echo LSD_Kses::element($listing->get_labels()); ?>
                 </div>
                 
 				<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-					<a href="<?php echo get_the_permalink($id); ?>" <?php echo lsd_schema()->url(); ?>><?php echo get_the_title($id); ?></a>
+					<a href="<?php echo esc_url(get_the_permalink($id)); ?>" <?php echo lsd_schema()->url(); ?>><?php echo get_the_title($id); ?></a>
 				</h3>
 
 				<div class="lsd-listing-locations">
-					<?php echo $listing->get_locations(); ?>
+					<?php echo LSD_Kses::element($listing->get_locations()); ?>
 				</div>
+				
+				<?php echo LSD_Kses::element($listing->get_rate_stars()); ?>
 			</div>
 						
         </div>

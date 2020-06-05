@@ -23,7 +23,7 @@ $bcc = get_post_meta($post->ID, 'lsd_bcc', true);
         <div class="lsd-col-9">
             <?php echo LSD_Form::label(array(
                 'for' => 'lsd_notification_recipients_original_to',
-                'title' => __('Original Recipient', 'listdom'),
+                'title' => esc_html__('Original Recipient', 'listdom'),
             )); ?>
         </div>
     </div>
@@ -33,7 +33,7 @@ $bcc = get_post_meta($post->ID, 'lsd_bcc', true);
                 <?php echo LSD_Form::textarea(array(
                     'id' => 'lsd_notification_recipients_to',
                     'name' => 'lsd[to]',
-                    'placeholder' => __('Comma separated emails ...', 'listdom'),
+                    'placeholder' => esc_html__('Comma separated emails ...', 'listdom'),
                     'value' => $to,
                 )); ?>
             </div>
@@ -43,12 +43,12 @@ $bcc = get_post_meta($post->ID, 'lsd_bcc', true);
         <div class="lsd-col-12">
             <?php echo LSD_Form::label(array(
                 'for' => 'lsd_notification_recipients_cc',
-                'title' => __('CC Recipients', 'listdom'),
+                'title' => esc_html__('CC Recipients', 'listdom'),
             )); ?>
             <?php echo LSD_Form::textarea(array(
                 'id' => 'lsd_notification_recipients_cc',
                 'name' => 'lsd[cc]',
-                'placeholder' => __('Comma separated emails ...', 'listdom'),
+                'placeholder' => esc_html__('Comma separated emails ...', 'listdom'),
                 'value' => $cc,
             )); ?>
         </div>
@@ -57,12 +57,12 @@ $bcc = get_post_meta($post->ID, 'lsd_bcc', true);
         <div class="lsd-col-12">
             <?php echo LSD_Form::label(array(
                 'for' => 'lsd_notification_recipients_bcc',
-                'title' => __('BCC Recipients', 'listdom'),
+                'title' => esc_html__('BCC Recipients', 'listdom'),
             )); ?>
             <?php echo LSD_Form::textarea(array(
                 'id' => 'lsd_notification_recipients_bcc',
                 'name' => 'lsd[bcc]',
-                'placeholder' => __('Comma separated emails ...', 'listdom'),
+                'placeholder' => esc_html__('Comma separated emails ...', 'listdom'),
                 'value' => $bcc,
             )); ?>
         </div>

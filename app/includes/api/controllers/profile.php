@@ -76,6 +76,9 @@ class LSD_API_Controllers_Profile extends LSD_API_Controller
         update_user_meta($user_id, 'lsd_facebook', $facebook);
         update_user_meta($user_id, 'lsd_pinterest', $pinterest);
 
+        // Trigger Action
+        do_action('lsd_api_user_profile_updated', $user_id, $request);
+
         // Response
         return $this->response(array(
             'data' => array(

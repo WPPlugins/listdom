@@ -73,7 +73,7 @@ class LSD_Ajax extends LSD_Base
         $total = $SKO->getField('found_listings');
         $next_page = $SKO->getField('next_page');
 
-        $this->response(array('objects'=>$objects, 'listings'=>$listings, 'next_page'=>$next_page, 'count'=>count($IDs), 'total'=>$total));
+        $this->response(array('objects'=>$objects, 'listings'=>LSD_Kses::page($listings), 'next_page'=>$next_page, 'count'=>count($IDs), 'total'=>$total));
     }
 }
 

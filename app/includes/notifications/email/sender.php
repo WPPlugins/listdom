@@ -119,7 +119,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
             $this->{$item} = str_replace('#site_name#', $site_name, $this->{$item});
             $this->{$item} = str_replace('#site_url#', $site_url, $this->{$item});
             $this->{$item} = str_replace('#site_description#', $site_description, $this->{$item});
-            $this->{$item} = str_replace('#site_link#', '<a href="'.$site_url.'">'.$site_name.'</a>', $this->{$item});
+            $this->{$item} = str_replace('#site_link#', '<a href="'.esc_url($site_url).'">'.esc_html($site_name).'</a>', $this->{$item});
             $this->{$item} = str_replace('#admin_email#', $admin_email, $this->{$item});
 
             // Date & Time Placeholders
@@ -150,10 +150,10 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         $headers[] = 'Content-Type: text/html; charset=UTF-8';
 
         // CC
-        foreach($this->cc as $cc) $headers[] = 'Cc: '.$cc;
+        foreach($this->cc as $cc) if(is_email($cc)) $headers[] = 'Cc: '.$cc;
 
         // BCC
-        foreach($this->bcc as $bcc) $headers[] = 'Bcc: '.$bcc;
+        foreach($this->bcc as $bcc) if(is_email($bcc)) $headers[] = 'Bcc: '.$bcc;
 
         // Apply Filters
         return apply_filters('lsd_email_headers', $headers);

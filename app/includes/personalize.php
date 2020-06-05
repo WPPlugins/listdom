@@ -46,10 +46,10 @@ class LSD_Personalize extends LSD_Base
         $font = isset($fonts[$settings['dply_main_font']]) ? $fonts[$settings['dply_main_font']] : array('code' => 'Lato');
 
         // Include the Font
-        wp_enqueue_style('lsd-font', 'https://fonts.googleapis.com/css?family='.$font['code']);
+        wp_enqueue_style('google-font-'.sanitize_title($font['code']), 'https://fonts.googleapis.com/css?family='.urlencode($font['code']));
 
         // Include Listdom personalized CSS file
-        wp_enqueue_style('lsd-personalized-style', $this->lsd_asset_url('css/personalized.css'));
+        wp_enqueue_style('lsd-personalized', $this->lsd_asset_url('css/personalized.css'), array('lsd-frontend'), LSD_VERSION);
     }
 }
 

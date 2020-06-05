@@ -18,7 +18,7 @@ $title_status = apply_filters(LSD_Base::TAX_TAG.'_show_title', true);
 get_header('lsd');
 ?>
 
-    <<?php echo $html_tag; ?> id="<?php echo esc_attr(apply_filters(LSD_Base::TAX_TAG.'_html_id', 'content')); ?>" class="<?php echo esc_attr(apply_filters(LSD_Base::TAX_TAG.'_html_class', 'container')); ?>">
+    <<?php echo esc_attr($html_tag); ?> id="<?php echo esc_attr(apply_filters(LSD_Base::TAX_TAG.'_html_id', 'content')); ?>" class="<?php echo esc_attr(apply_filters(LSD_Base::TAX_TAG.'_html_class', 'container')); ?>">
 
         <?php if($title_status): ?>
         <h1><?php echo single_term_title(''); ?></h1>
@@ -26,6 +26,6 @@ get_header('lsd');
 
         <div class="lsd-taxonomy-content"><?php do_action(LSD_Base::TAX_TAG.'_archive_content'); ?></div>
 
-    </<?php echo $html_tag; ?>>
+    </<?php echo esc_attr($html_tag); ?>>
 
 <?php get_footer('lsd');

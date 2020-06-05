@@ -2,12 +2,14 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Skins_Carousel $this */
+
 // Get HTML of Listings
 $listings_html = $this->listings_html();
 
 // Add List Skin JS codes to footer
 $assets = new LSD_Assets();
-$assets->footer('<script type="text/javascript">
+$assets->footer('<script>
 jQuery(document).ready(function()
 {
     jQuery("#lsd_skin'.$this->id.'").listdomCarouselSkin(
@@ -45,7 +47,7 @@ jQuery(document).ready(function()
 
     <div class="lsd-carousel-view-listings-wrapper">
         <div class="lsd-listing-wrapper">
-            <?php echo $listings_html; ?>
+            <?php echo LSD_Kses::page($listings_html); ?>
         </div>
     </div>
 

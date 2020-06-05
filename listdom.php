@@ -3,7 +3,7 @@
  * Plugin Name: Listdom
  * Plugin URI: https://totalery.com/listdom/
  * Description: An advanced but simple tool to list everything on your website and show them in modern responsive skins like list, grid, map and masonry.
- * Version: 1.6.1
+ * Version: 1.6.2
  * Author: Totalery
  * Author URI: https://totalery.com/
  * Requires at least: 4.0.0
@@ -26,7 +26,7 @@ if(version_compare(phpversion(), '5.3.10', '<'))
     {
         ?>
         <div class="notice notice-error is-dismissible">
-            <p><?php echo sprintf(__("%s needs at-least PHP 5.3.10 or higher while your server PHP version is %s. Please contact your host provider and ask them to upgrade PHP of your server or change your host provider completely.", 'listdom'), '<strong>Listdom</strong>', '<strong>'.phpversion().'</strong>'); ?></p>
+            <p><?php echo sprintf(esc_html__("%s needs at-least PHP 5.3.10 or higher while your server PHP version is %s. Please contact your host provider and ask them to upgrade PHP of your server or change your host provider completely.", 'listdom'), '<strong>Listdom</strong>', '<strong>'.phpversion().'</strong>'); ?></p>
         </div>
         <?php
     }
@@ -44,7 +44,7 @@ if(version_compare($wp_version, '4.0.0', '<'))
         global $wp_version;
         ?>
         <div class="notice notice-error is-dismissible">
-            <p><?php echo sprintf(__("%s needs at-least WordPress 4.0.0 or higher while your WordPress version is %s. Please update your WordPress to latest version first.", 'listdom'), '<strong>Listdom</strong>', '<strong>'.$wp_version.'</strong>'); ?></p>
+            <p><?php echo sprintf(esc_html__("%s needs at-least WordPress 4.0.0 or higher while your WordPress version is %s. Please update your WordPress to latest version first.", 'listdom'), '<strong>Listdom</strong>', '<strong>'.esc_html($wp_version).'</strong>'); ?></p>
         </div>
         <?php
     }

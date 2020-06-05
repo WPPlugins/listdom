@@ -12,12 +12,9 @@ if(!is_array($gallery)) $gallery = array();
 // There is no Gallery!
 if(!count($gallery)) return '';
 
-$schema = lsd_schema()->scope()->type('http://schema.org/ImageGallery', NULL);
-
-$imageItemProp = '';
-if($schema) $imageItemProp = 'itemprop="http://schema.org/image"';
+$imageItemProp = 'itemprop="http://schema.org/image"';
 ?>
-<div class="lsd-image-gallery <?php echo $lightbox ? 'lsd-image-lightbox' : ''; ?>" <?php echo $schema; ?> >
+<div class="lsd-image-gallery <?php echo ($lightbox ? 'lsd-image-lightbox' : ''); ?>" <?php echo lsd_schema()->scope()->type('http://schema.org/ImageGallery', NULL); ?>>
     <?php
         foreach($gallery as $id)
         {
@@ -26,8 +23,8 @@ if($schema) $imageItemProp = 'itemprop="http://schema.org/image"';
 
             if(!$thumb or !$full) continue;
 
-            echo '<a href="'.$full[0].'" '.lsd_schema()->associatedMedia().'>
-                <img src="'.$thumb[0].'" width="'.$width.'" height="'.$height.'" '.$imageItemProp.'>
+            echo '<a href="'.esc_url($full[0]).'" '.lsd_schema()->associatedMedia().'>
+                <img src="'.esc_url($thumb[0]).'" width="'.esc_attr($width).'" height="'.esc_attr($height).'" '.$imageItemProp.'>
             </a>';
         }
     ?>

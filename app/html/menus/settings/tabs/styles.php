@@ -5,7 +5,7 @@ defined('ABSPATH') or die();
 $styles = LSD_Options::styles();
 ?>
 <div class="lsd-settings-wrap">
-    <h3><?php _e('Custom Styles', 'listdom'); ?></h3>
+    <h3><?php esc_html_e('Custom Styles', 'listdom'); ?></h3>
     <form id="lsd_settings_form">
         <div class="lsd-form-row">
             <div class="lsd-col-12">
@@ -21,7 +21,7 @@ $styles = LSD_Options::styles();
 			<div class="lsd-col-12">
 				<?php LSD_Form::nonce('lsd_settings_form'); ?>
 				<?php echo LSD_Form::submit(array(
-					'label' => __('Save', 'listdom'),
+					'label' => esc_html__('Save', 'listdom'),
 					'id' => 'lsd_settings_save_button',
                     'class' => 'button button-hero button-primary',
 				)); ?>

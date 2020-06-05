@@ -56,7 +56,7 @@ class LSD_Skins_Grid extends LSD_Skins
         // Generate the output
         $output = $this->listings_html();
 
-        $response = array('success'=>1, 'html'=>$output, 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings);
+        $response = array('success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings);
         $this->response($response);
     }
 }

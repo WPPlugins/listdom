@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Skins_Table $this */
+
 $ids = $this->listings;
 ?>
 
@@ -10,24 +12,24 @@ $ids = $this->listings;
 		
 		<td>
 			<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-				<a href="<?php echo get_the_permalink($id); ?>" <?php echo lsd_schema()->url(); ?>><?php echo $listing->get_title(); ?></a>
+				<a href="<?php echo esc_url(get_the_permalink($id)); ?>" <?php echo lsd_schema()->url(); ?>><?php echo LSD_Kses::element($listing->get_title()); ?></a>
 			</h3>
 		</td>
 		
 		<td class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
-			<?php echo $listing->get_address(false); ?>
+			<?php echo LSD_Kses::element($listing->get_address(false)); ?>
 		</td>
 		
 		<td <?php echo lsd_schema()->priceRange(); ?>>
-			<?php echo $listing->get_price(); ?>
+			<?php echo LSD_Kses::element($listing->get_price()); ?>
 		</td>
 		
 		<td>
-			<?php echo $listing->get_availability(true); ?>
+			<?php echo LSD_Kses::element($listing->get_availability(true)); ?>
 		</td>
 		
 		<td class="lsd-listing-phone" <?php echo lsd_schema()->telephone(); ?>>
-			<?php echo $listing->get_phone(); ?>
+			<?php echo LSD_Kses::element($listing->get_phone()); ?>
 		</td>
 		
 	</tr>

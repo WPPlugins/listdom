@@ -5,7 +5,7 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
 Tested up to: 5.4.1
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,7 @@ Here you can have a look on some of listdom features!
 *   CSV Importer [ADDON]
 *   Android / iOS Mobile Application [ADDON]
 *   Rank Addon [ADDON]
+*   Rate and Reviews [ADDON]
 
 **Display Features**
 
@@ -124,7 +125,7 @@ Here you can have a look on some of listdom features!
 
 **Upcoming Features!**
 
-*   Rate and Reviews
+*   Listing Team
 *   Currency Management
 *   And many more ...
 
@@ -175,6 +176,14 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.6.2 =
+* [ADDON] Released Rate & Review addon!
+* [PRO] Added radius seacrh in search module.
+* Added compatibility with WP 2020 theme.
+* Applied many improvements.
+* Fixed an issue in assigning listing to user after approving by admin.
+* Fixed an issue in showing map element in style 1.
 
 = 1.6.1 =
 * [ADDON] Released Labelize addon!

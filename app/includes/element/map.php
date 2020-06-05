@@ -23,7 +23,7 @@ class LSD_Element_Map extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Map', 'listdom');
+        $this->label = esc_html__('Map', 'listdom');
 	}
 
     public function get($post_id = NULL, $args = array())
@@ -54,42 +54,42 @@ class LSD_Element_Map extends LSD_Element
     {
         // Positions Array
         $positions = $this->get_map_control_positions();
-        $map_control_options = array_merge(array('0'=>__('Disabled', 'listdom')), $positions);
+        $map_control_options = array_merge(array('0'=>esc_html__('Disabled', 'listdom')), $positions);
 
         // Third Party Fields
         ob_start();
         do_action('lsd_element_form_options', $this->key, $data);
-        $additional = ob_get_clean();
+        $additional = LSD_Kses::form(ob_get_clean());
 
         return '<div class="lsd-form-row">
             <div class="lsd-col-10 lsd-handler">
-                <input type="hidden" name="lsd[elements]['.$this->key.']" />
-                <input type="hidden" name="lsd[elements]['.$this->key.'][enabled]" value="'.$data['enabled'].'" />
+                <input type="hidden" name="lsd[elements]['.esc_attr($this->key).']" />
+                <input type="hidden" name="lsd[elements]['.esc_attr($this->key).'][enabled]" value="'.esc_attr($data['enabled']).'" />
                 '.$this->label.'
             </div>
-            <div class="lsd-col-2 lsd-actions lsd-details-page-element-toggle-status" id="lsd_actions_'.$this->key.'" data-key="'.$this->key.'">
-                <span class="lsd-toggle lsd-mr-2" data-for="#lsd_options_'.$this->key.'" data-all=".lsd-element-options">
+            <div class="lsd-col-2 lsd-actions lsd-details-page-element-toggle-status" id="lsd_actions_'.esc_attr($this->key).'" data-key="'.esc_attr($this->key).'">
+                <span class="lsd-toggle lsd-mr-2" data-for="#lsd_options_'.esc_attr($this->key).'" data-all=".lsd-element-options">
                     <i class="fa fa-cog fa-lg"></i>
                 </span>
                 <strong class="lsd-enabled '.($data['enabled'] ? '' : 'lsd-util-hide').'"><i class="fa fa-check"></i></strong>
                 <strong class="lsd-disabled '.($data['enabled'] ? 'lsd-util-hide' : '').'"><i class="fa fa-minus-circle"></i></strong>
             </div>
         </div>
-        <div class="lsd-element-options lsd-util-hide" id="lsd_options_'.$this->key.'">
+        <div class="lsd-element-options lsd-util-hide" id="lsd_options_'.esc_attr($this->key).'">
             <div class="lsd-form-row">
                 <div class="lsd-col-2">
-                    <label for="lsd_elements_'.$this->key.'_show_title">'.__('Show Title', 'listdom').'</label>
-                    <select name="lsd[elements]['.$this->key.'][show_title]" id="lsd_elements_'.$this->key.'_show_title">
-                        <option value="1" '.((isset($data['show_title']) and $data['show_title'] == 1) ? 'selected="selected"' : '').'>'.__('Yes', 'listdom').'</option>
-                        <option value="0" '.((isset($data['show_title']) and $data['show_title'] == 0) ? 'selected="selected"' : '').'>'.__('No', 'listdom').'</option>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_show_title">'.esc_html__('Show Title', 'listdom').'</label>
+                    <select name="lsd[elements]['.esc_attr($this->key).'][show_title]" id="lsd_elements_'.esc_attr($this->key).'_show_title">
+                        <option value="1" '.((isset($data['show_title']) and $data['show_title'] == 1) ? 'selected="selected"' : '').'>'.esc_html__('Yes', 'listdom').'</option>
+                        <option value="0" '.((isset($data['show_title']) and $data['show_title'] == 0) ? 'selected="selected"' : '').'>'.esc_html__('No', 'listdom').'</option>
                     </select>
                 </div>
                 <div class="lsd-col-2">
-                    <label for="lsd_elements_'.$this->key.'_map_provider">'.__('Map Provider', 'listdom').'</label>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_map_provider">'.esc_html__('Map Provider', 'listdom').'</label>
                     '.LSD_Form::providers(array
                     (
-                        'id'=>'lsd_elements_'.$this->key.'_map_provider',
-                        'name'=>'lsd[elements]['.$this->key.'][map_provider]',
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_map_provider',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][map_provider]',
                         'value'=>(isset($data['map_provider']) ? $data['map_provider'] : LSD_Map_Provider::def()),
                         'class' => 'lsd-map-provider-toggle',
                         'attributes' => array(
@@ -98,73 +98,73 @@ class LSD_Element_Map extends LSD_Element
                     )).'
                 </div>
                 <div class="lsd-col-2 lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
-                    <label for="lsd_elements_'.$this->key.'_style">'.__('Style', 'listdom').'</label>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_style">'.esc_html__('Style', 'listdom').'</label>
                     '.LSD_Form::mapstyle(array
                     (
-                        'id'=>'lsd_elements_'.$this->key.'_style',
-                        'name'=>'lsd[elements]['.$this->key.'][style]',
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_style',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][style]',
                         'value'=>(isset($data['style']) ? $data['style'] : ''),
                     )).'
                 </div>
                 <div class="lsd-col-2 lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
-                    <label for="lsd_elements_'.$this->key.'_gplaces">'.__('Google Places', 'listdom').'</label>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_gplaces">'.esc_html__('Google Places', 'listdom').'</label>
                     '.LSD_Form::select(array
                     (
-                        'id'=>'lsd_elements_'.$this->key.'_gplaces',
-                        'name'=>'lsd[elements]['.$this->key.'][gplaces]',
-                        'options'=>array('0'=>__('Disabled', 'listdom'), '1'=>__('Enabled', 'listdom')),
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_gplaces',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][gplaces]',
+                        'options'=>array('0'=>esc_html__('Disabled', 'listdom'), '1'=>esc_html__('Enabled', 'listdom')),
                         'value'=>(isset($data['gplaces']) ? $data['gplaces'] : 0),
                     )).'
                 </div>
             </div>
             <div class="lsd-form-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
                 <div class="lsd-col-2">
-                    <label for="lsd_elements_'.$this->key.'_control_zoom">'.__('Zoom Control', 'listdom').'</label>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_control_zoom">'.esc_html__('Zoom Control', 'listdom').'</label>
                     '.LSD_Form::select(array
                     (
-                        'id'=>'lsd_elements_'.$this->key.'_control_zoom',
-                        'name'=>'lsd[elements]['.$this->key.'][control_zoom]',
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_control_zoom',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][control_zoom]',
                         'options'=>$map_control_options,
                         'value'=>(isset($data['control_zoom']) ? $data['control_zoom'] : 'RIGHT_BOTTOM'),
                     )).'
                 </div>
                 <div class="lsd-col-2">
-                    <label for="lsd_elements_'.$this->key.'_control_maptype">'.__('Map Type', 'listdom').'</label>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_control_maptype">'.esc_html__('Map Type', 'listdom').'</label>
                     '.LSD_Form::select(array
                     (
-                        'id'=>'lsd_elements_'.$this->key.'_control_maptype',
-                        'name'=>'lsd[elements]['.$this->key.'][control_maptype]',
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_control_maptype',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][control_maptype]',
                         'options'=>$map_control_options,
                         'value'=>(isset($data['control_maptype']) ? $data['control_maptype'] : 'TOP_LEFT'),
                     )).'
                 </div>
                 <div class="lsd-col-2">
-                    <label for="lsd_elements_'.$this->key.'_control_streetview">'.__('Street View', 'listdom').'</label>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_control_streetview">'.esc_html__('Street View', 'listdom').'</label>
                     '.LSD_Form::select(array
                     (
-                        'id'=>'lsd_elements_'.$this->key.'_control_streetview',
-                        'name'=>'lsd[elements]['.$this->key.'][control_streetview]',
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_control_streetview',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][control_streetview]',
                         'options'=>$map_control_options,
                         'value'=>(isset($data['control_streetview']) ? $data['control_streetview'] : 'RIGHT_BOTTOM'),
                     )).'
                 </div>
                 <div class="lsd-col-2">
-                    <label for="lsd_elements_'.$this->key.'_control_scale">'.__('Scale Control', 'listdom').'</label>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_control_scale">'.esc_html__('Scale Control', 'listdom').'</label>
                     '.LSD_Form::select(array
                     (
-                        'id'=>'lsd_elements_'.$this->key.'_control_scale',
-                        'name'=>'lsd[elements]['.$this->key.'][control_scale]',
-                        'options'=>array('0'=>__('Disabled', 'listdom'), '1'=>__('Enabled', 'listdom')),
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_control_scale',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][control_scale]',
+                        'options'=>array('0'=>esc_html__('Disabled', 'listdom'), '1'=>esc_html__('Enabled', 'listdom')),
                         'value'=>(isset($data['control_scale']) ? $data['control_scale'] : '0'),
                     )).'
                 </div>
                 <div class="lsd-col-2">
-                    <label for="lsd_elements_'.$this->key.'_control_fullscreen">'.__('Fullscreen', 'listdom').'</label>
+                    <label for="lsd_elements_'.esc_attr($this->key).'_control_fullscreen">'.esc_html__('Fullscreen', 'listdom').'</label>
                     '.LSD_Form::select(array
                     (
-                        'id'=>'lsd_elements_'.$this->key.'_control_fullscreen',
-                        'name'=>'lsd[elements]['.$this->key.'][control_fullscreen]',
-                        'options'=>array('0'=>__('Disabled', 'listdom'), '1'=>__('Enabled', 'listdom')),
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_control_fullscreen',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][control_fullscreen]',
+                        'options'=>array('0'=>esc_html__('Disabled', 'listdom'), '1'=>esc_html__('Enabled', 'listdom')),
                         'value'=>(isset($data['control_fullscreen']) ? $data['control_fullscreen'] : '1'),
                     )).'
                 </div>

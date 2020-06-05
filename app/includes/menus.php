@@ -43,15 +43,15 @@ class LSD_Menus extends LSD_Base
     
     public function register_menus()
     {
-        add_menu_page(__('Listdom', 'listdom'), __('Listdom', 'listdom'), 'manage_options', 'listdom', array($this->dashboard, 'output'), 'dashicons-location', 26);
-        add_submenu_page('listdom', __('Shortcodes', 'listdom'), __('Shortcodes', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE, NULL, 2);
-        add_submenu_page('listdom', __('Search Builder', 'listdom'), __('Search Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH, NULL, 3);
-        add_submenu_page('listdom', __('Notifications', 'listdom'), __('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION, NULL, 4);
-        add_submenu_page('listdom', __('Settings', 'listdom'), __('Settings', 'listdom'), 'manage_options', 'listdom-settings', array($this->settings, 'output'), 5);
-        add_submenu_page('listdom', __('Import / Export', 'listdom'), __('Import / Export', 'listdom'), 'manage_options', 'listdom-ix', array($this->ix, 'output'), 6);
+        add_menu_page(esc_html__('Listdom', 'listdom'), esc_html__('Listdom', 'listdom'), 'manage_options', 'listdom', array($this->dashboard, 'output'), 'dashicons-location', 26);
+        add_submenu_page('listdom', esc_html__('Shortcodes', 'listdom'), esc_html__('Shortcodes', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE, NULL, 2);
+        add_submenu_page('listdom', esc_html__('Search Builder', 'listdom'), esc_html__('Search Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH, NULL, 3);
+        add_submenu_page('listdom', esc_html__('Notifications', 'listdom'), esc_html__('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION, NULL, 4);
+        add_submenu_page('listdom', esc_html__('Settings', 'listdom'), esc_html__('Settings', 'listdom'), 'manage_options', 'listdom-settings', array($this->settings, 'output'), 5);
+        add_submenu_page('listdom', esc_html__('Import / Export', 'listdom'), esc_html__('Import / Export', 'listdom'), 'manage_options', 'listdom-ix', array($this->ix, 'output'), 6);
 
-        add_submenu_page('listdom', __('Documentation', 'listdom'), __('Documentation', 'listdom'), 'manage_options', 'https://totalery.com/listdom/documentation/', NULL, 30);
-        add_submenu_page('listdom', __('Support', 'listdom'), __('Support', 'listdom'), 'manage_options', 'https://totalery.com/support/', NULL, 31);
+        add_submenu_page('listdom', esc_html__('Documentation', 'listdom'), esc_html__('Documentation', 'listdom'), 'manage_options', 'https://totalery.com/listdom/documentation/', NULL, 30);
+        add_submenu_page('listdom', esc_html__('Support', 'listdom'), esc_html__('Support', 'listdom'), 'manage_options', 'https://totalery.com/support/', NULL, 31);
     }
 
     public function mainmenu_selection($parent_file)

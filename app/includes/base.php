@@ -23,7 +23,7 @@ class LSD_Base
     const TAX_ATTRIBUTE = 'listdom-attribute';
     const TAX_LABEL = 'listdom-label';
     const STATUS_EXPIRED = 'expired';
-    const STATUS_WAITING_FOR_PAYMENT = 'waiting_for_payment';
+    const STATUS_HOLD = 'hold';
     const EP_LISTING = 701;
     const DB_VERSION = 1;
 
@@ -37,12 +37,12 @@ class LSD_Base
     public function include_html_file($file = NULL, $args = array())
     {
         // File is empty
-        if(!trim($file)) return __('HTML file is empty!', 'listdom');
+        if(!trim($file)) return esc_html__('HTML file is empty!', 'listdom');
         
         $path = $this->get_listdom_path().'/app/html/'.ltrim($file, '/');
         
         // File is not exists
-        if(!file_exists($path)) return __('HTML file is not exists! Check the file path please.', 'listdom');
+        if(!file_exists($path)) return esc_html__('HTML file is not exists! Check the file path please.', 'listdom');
         
         // Return the File Path
         if(isset($args['return_path']) and $args['return_path']) return $path;
@@ -64,7 +64,7 @@ class LSD_Base
         if(isset($args['return_output']) and $args['return_output']) return $output;
         
         // Print the output
-        echo $output;
+        echo trim($output);
     }
     
     public function get_listdom_path()
@@ -141,10 +141,10 @@ class LSD_Base
     {
         // Positions
         return array(
-            'TOP_LEFT'=>__('Top Left', 'listdom'), 'TOP_CENTER'=>__('Top Center', 'listdom'), 'TOP_RIGHT'=>__('Top Right', 'listdom'),
-            'LEFT_TOP'=>__('Left Top', 'listdom'), 'LEFT_CENTER'=>__('Left Center', 'listdom'), 'LEFT_BOTTOM'=>__('Left Bottom', 'listdom'),
-            'RIGHT_TOP'=>__('Right Top', 'listdom'), 'RIGHT_CENTER'=>__('Right Center', 'listdom'), 'RIGHT_BOTTOM'=>__('Right Bottom', 'listdom'),
-            'BOTTOM_LEFT'=>__('Bottom Left', 'listdom'), 'BOTTOM_CENTER'=>__('Bottom Center', 'listdom'), 'BOTTOM_RIGHT'=>__('Bottom Right', 'listdom')
+            'TOP_LEFT'=>esc_html__('Top Left', 'listdom'), 'TOP_CENTER'=>esc_html__('Top Center', 'listdom'), 'TOP_RIGHT'=>esc_html__('Top Right', 'listdom'),
+            'LEFT_TOP'=>esc_html__('Left Top', 'listdom'), 'LEFT_CENTER'=>esc_html__('Left Center', 'listdom'), 'LEFT_BOTTOM'=>esc_html__('Left Bottom', 'listdom'),
+            'RIGHT_TOP'=>esc_html__('Right Top', 'listdom'), 'RIGHT_CENTER'=>esc_html__('Right Center', 'listdom'), 'RIGHT_BOTTOM'=>esc_html__('Right Bottom', 'listdom'),
+            'BOTTOM_LEFT'=>esc_html__('Bottom Left', 'listdom'), 'BOTTOM_CENTER'=>esc_html__('Bottom Center', 'listdom'), 'BOTTOM_RIGHT'=>esc_html__('Bottom Right', 'listdom')
         );
     }
 
@@ -154,32 +154,32 @@ class LSD_Base
         $options = array(
             'post_date' => array(
                 'status' => 1,
-                'name' => __('List Date', 'listdom'),
+                'name' => esc_html__('List Date', 'listdom'),
                 'order' => 'DESC',
             ),
             'title' => array(
                 'status' => 1,
-                'name' => __('Listing Title', 'listdom'),
+                'name' => esc_html__('Listing Title', 'listdom'),
                 'order' => 'ASC',
             ),
             'modified' => array(
                 'status' => 1,
-                'name' => __('Last Update', 'listdom'),
+                'name' => esc_html__('Last Update', 'listdom'),
                 'order' => 'DESC',
             ),
             'comment_count' => array(
                 'status' => 1,
-                'name' => __('Comments', 'listdom'),
+                'name' => esc_html__('Comments', 'listdom'),
                 'order' => 'DESC',
             ),
             'ID' => array(
                 'status' => 1,
-                'name' => __('Listing ID', 'listdom'),
+                'name' => esc_html__('Listing ID', 'listdom'),
                 'order' => 'DESC',
             ),
             'author' => array(
                 'status' => 1,
-                'name' => __('Author', 'listdom'),
+                'name' => esc_html__('Author', 'listdom'),
                 'order' => 'ASC',
             )
         );
@@ -190,7 +190,7 @@ class LSD_Base
     public static function alert($message, $type = 'info')
     {
         if(!trim($message)) return '';
-        return '<div class="lsd-alert lsd-'.$type.'">'.$message.'</div>';
+        return '<div class="lsd-alert lsd-'.esc_attr($type).'">'.$message.'</div>';
     }
 
     public static function parse_args($a, $b)
@@ -208,7 +208,7 @@ class LSD_Base
         return $result;
     }
 
-    public function get_text_color($bg_color = NULL)
+    public static function get_text_color($bg_color = NULL)
     {
         // Get Main BG color
         if(is_null($bg_color))
@@ -228,7 +228,7 @@ class LSD_Base
         return ($yiq >= 130) ? '#000000' : '#ffffff';
     }
 
-    public function get_text_class($color = 'main')
+    public static function get_text_class($color = 'main')
     {
         $settings = LSD_Options::settings();
 
@@ -277,6 +277,14 @@ class LSD_Base
                     $sf['attributes']['price-bt'] .= sanitize_text_field($value).':';
                 }
                 else $sf['attributes'][$parameter] = is_array($value) ? $value : sanitize_text_field($value);
+            }
+            // Radius
+            elseif(strpos($parameter, 'circle-') !== false)
+            {
+                if(!isset($sf['circle'])) $sf['circle'] = array();
+
+                $parameter = substr($parameter, 7);
+                $sf['circle'][$parameter] = sanitize_text_field($value);
             }
             elseif(in_array($parameter, array('s', 'shortcode')))
             {
@@ -341,15 +349,15 @@ class LSD_Base
 
     public static function upgradeMessage($type = 'long')
     {
-        if($type == 'short') return sprintf(__("Upgrade to %s first!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.__('Pro Version', 'listdom').'</strong></a>');
-        elseif($type == 'tiny') return sprintf(__("%s needed!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.__('Upgrade', 'listdom').'</strong></a>');
-        else return sprintf(__("You're using %s of listdom. You should upgrade to %s now to enjoy all features of listdom!", 'listdom'), '<strong>'.__('Lite Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.__('Pro Version', 'listdom').'</strong></a>');
+        if($type == 'short') return sprintf(esc_html__("Upgrade to %s first!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
+        elseif($type == 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Upgrade', 'listdom').'</strong></a>');
+        else return sprintf(esc_html__("You're using %s of listdom. You should upgrade to %s now to enjoy all features of listdom!", 'listdom'), '<strong>'.esc_html__('Lite Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
     }
 
     public static function missFeatureMessage($feature = NULL, $multiple = false)
     {
-        if($multiple) return sprintf(__('%s are not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.$feature.'</strong>' : __('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.__('Pro Version', 'listdom').'</strong></a>');
-        else return sprintf(__('%s is not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.$feature.'</strong>' : __('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.__('Pro Version', 'listdom').'</strong></a>');
+        if($multiple) return sprintf(esc_html__('%s are not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
+        else return sprintf(esc_html__('%s is not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
     }
 
     public static function getUpgradeURL()
@@ -409,31 +417,21 @@ class LSD_Base
     {
         if(trim($url) == '') $url = $this->current_url();
 
-        $url = preg_replace('/(.*)(\?|&)'.$key.'=[^&]+?(&)(.*)/i', '$1$2$4', $url .'&');
-        $url = substr($url, 0, -1);
-
-        return $url;
+        return remove_query_arg($key, $url);
     }
 
     public function add_qs_var($key, $value, $url = '')
     {
         if(trim($url) == '') $url = $this->current_url();
 
-        $url = preg_replace('/(.*)(\?|&)'.$key.'=[^&]+?(&)(.*)/i', '$1$2$4', $url.'&');
-        $url = substr($url, 0, -1);
-
-        if(strpos($url, '?') === false)
-            return $url.'?'.$key.'='.$value;
-        else
-            return $url.'&'.$key.'='.$value;
+        return add_query_arg($key, $value, $url);
     }
 
     public function add_qs_vars($vars, $url = '')
     {
         if(trim($url) == '') $url = $this->current_url();
 
-        foreach($vars as $key=>$value) $url = $this->add_qs_var($key, $value, $url);
-        return $url;
+        return add_query_arg($vars, $url);
     }
 
     public static function str_random($length)
@@ -467,7 +465,7 @@ class LSD_Base
         foreach($terms as $term)
         {
             $output .= '<li>';
-            $output .= '<input type="checkbox" name="'.$name.'['.$term->term_id.']" id="lsd_categories_'.$id_prefix.$term->term_id.'" value="1" '.((isset($current[$term->term_id]) and $current[$term->term_id]) ? 'checked="checked"' : '').'><label for="lsd_categories_'.$id_prefix.$term->term_id.'">'.$term->name.'</label>';
+            $output .= '<input type="checkbox" name="'.esc_attr($name).'['.esc_attr($term->term_id).']" id="lsd_categories_'.esc_attr($id_prefix.$term->term_id).'" value="1" '.((isset($current[$term->term_id]) and $current[$term->term_id]) ? 'checked="checked"' : '').'><label for="lsd_categories_'.esc_attr($id_prefix.$term->term_id).'">'.esc_html($term->name).'</label>';
 
             $children = get_term_children($term->term_id, $taxonomy);
             if(is_array($children) and count($children))
@@ -516,6 +514,18 @@ class LSD_Base
         return $obj->label;
     }
 
+    public static function stars($stars)
+    {
+        // Rounded Stars
+        $rounded = round($stars);
+
+        $output = '<span class="lsd-stars" title="'.sprintf(esc_html__('%s from 5', 'listdom'), $stars).'">';
+        for($i = 1; $i <= 5; $i++) $output .= '<span><i class="fa '.($rounded >= $i ? 'fa-star' : 'fa-star-o').'"></i></span>';
+        $output .= '</span>';
+
+        return $output;
+    }
+
     public static function date_format()
     {
         return get_option('date_format');
@@ -561,7 +571,7 @@ class LSD_Base
     public function render_price($price, $currency, $minimized = false)
     {
         // return Free if price is 0
-        if($price == '0') return __('Free', 'mec');
+        if($price == '0') return esc_html__('Free', 'mec');
 
         $thousand_separator = ',';
         $decimal_separator = '.';
@@ -1411,29 +1421,29 @@ class LSD_Base
     public static function get_map_styles()
     {
         return array(
-            '' => __('Default', 'listdom'),
-            'apple-maps-esque' => __('Apple Maps Esque', 'listdom'),
-            'blue-essence' => __('Blue Essence', 'listdom'),
-            'blue-water' => __('Blue Water', 'listdom'),
-            'CDO' => __('CDO', 'listdom'),
-            'facebook' => __('Facebook', 'listdom'),
-            'intown-map' => __('Intown Map', 'listdom'),
-            'light-dream' => __('Light Dream', 'listdom'),
-            'midnight' => __('Midnight', 'listdom'),
-            'pale-down' => __('Pale Down', 'listdom'),
-            'shades-of-grey' => __('Shades of Grey', 'listdom'),
-            'subtle-grayscale' => __('Subtle Grayscale', 'listdom'),
-            'ultra-light' => __('Ultra Light', 'listdom'),
+            '' => esc_html__('Default', 'listdom'),
+            'apple-maps-esque' => esc_html__('Apple Maps Esque', 'listdom'),
+            'blue-essence' => esc_html__('Blue Essence', 'listdom'),
+            'blue-water' => esc_html__('Blue Water', 'listdom'),
+            'CDO' => esc_html__('CDO', 'listdom'),
+            'facebook' => esc_html__('Facebook', 'listdom'),
+            'intown-map' => esc_html__('Intown Map', 'listdom'),
+            'light-dream' => esc_html__('Light Dream', 'listdom'),
+            'midnight' => esc_html__('Midnight', 'listdom'),
+            'pale-down' => esc_html__('Pale Down', 'listdom'),
+            'shades-of-grey' => esc_html__('Shades of Grey', 'listdom'),
+            'subtle-grayscale' => esc_html__('Subtle Grayscale', 'listdom'),
+            'ultra-light' => esc_html__('Ultra Light', 'listdom'),
         );
     }
 
     public static function get_fonts()
     {
         return array(
-            'lato' => array('label' => __('Lato', 'listdom'), 'code' => 'Lato', 'family' => 'Lato'),
-            'roboto' => array('label' => __('Roboto', 'listdom'), 'code' => 'Roboto', 'family' => 'Roboto'),
-            'raleway' => array('label' => __('Raleway', 'listdom'), 'code' => 'Raleway', 'family' => 'Raleway'),
-            'open-sans' => array('label' => __('Open Sans', 'listdom'), 'code' => 'Open Sans', 'family' => 'Open Sans'),
+            'lato' => array('label' => esc_html__('Lato', 'listdom'), 'code' => 'Lato', 'family' => 'Lato'),
+            'roboto' => array('label' => esc_html__('Roboto', 'listdom'), 'code' => 'Roboto', 'family' => 'Roboto'),
+            'raleway' => array('label' => esc_html__('Raleway', 'listdom'), 'code' => 'Raleway', 'family' => 'Raleway'),
+            'open-sans' => array('label' => esc_html__('Open Sans', 'listdom'), 'code' => 'Open Sans', 'family' => 'Open Sans'),
         );
     }
 

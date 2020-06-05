@@ -3,6 +3,8 @@
 defined('ABSPATH') or die();
 
 $price_currency = get_post_meta($post->ID, 'lsd_currency', true);
+if(trim($price_currency) == '') $price_currency = (isset($this->settings['default_currency']) ? $this->settings['default_currency'] : '');
+
 $price = get_post_meta($post->ID, 'lsd_price', true);
 $price_max = get_post_meta($post->ID, 'lsd_price_max', true);
 $price_after = get_post_meta($post->ID, 'lsd_price_after', true);
@@ -33,15 +35,15 @@ $dashboard = LSD_Payload::get('dashboard');
     <div class="lsd-approval lsd-mt-4 lsd-mb-4">
         <div class="lsd-form-row">
             <div class="lsd-col-2"></div>
-            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php _e('Submitter Request', 'listdom'); ?></h3></div>
+            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php esc_html_e('Submitter Request', 'listdom'); ?></h3></div>
         </div>
         <div class="lsd-alert lsd-info">
             <div class="lsd-form-row">
-                <div class="lsd-col-2 lsd-text-right"><?php _e('Email', 'listdom'); ?></div>
-                <div class="lsd-col-8"><?php echo $guest_email; ?></div>
+                <div class="lsd-col-2 lsd-text-right"><?php esc_html_e('Email', 'listdom'); ?></div>
+                <div class="lsd-col-8"><?php echo esc_html($guest_email); ?></div>
             </div>
             <div class="lsd-form-row">
-                <div class="lsd-col-2 lsd-text-right"><?php _e('Message', 'listdom'); ?></div>
+                <div class="lsd-col-2 lsd-text-right"><?php esc_html_e('Message', 'listdom'); ?></div>
                 <div class="lsd-col-8"><?php echo nl2br($guest_message); ?></div>
             </div>
         </div>
@@ -52,23 +54,23 @@ $dashboard = LSD_Payload::get('dashboard');
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-mb-0 lsd-form-group-price">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
-            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Price Options', 'listdom'); ?></h3></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Price Options', 'listdom'); ?></h3></div>
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_currency"><?php _e('Currency', 'listdom'); ?></label>
+                <label for="lsd_currency"><?php esc_html_e('Currency', 'listdom'); ?></label>
             </div>
             <div class="lsd-col-9">
                 <select name="lsd[currency]" id="lsd_currency">
                     <?php foreach(LSD_Base::get_currencies() as $symbol=>$currency): ?>
-                    <option value="<?php echo esc_attr($currency); ?>" <?php echo ($price_currency == $currency ? 'selected="selected"' : ''); ?>><?php echo $symbol; ?></option>
+                    <option value="<?php echo esc_attr($currency); ?>" <?php echo ($price_currency == $currency ? 'selected="selected"' : ''); ?>><?php echo esc_html($symbol); ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_price"><?php _e('Price', 'listdom'); ?></label>
+                <label for="lsd_price"><?php esc_html_e('Price', 'listdom'); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="text" name="lsd[price]" id="lsd_price" placeholder="<?php esc_attr_e('Price', 'listdom'); ?>" value="<?php echo esc_attr($price); ?>" />
@@ -76,7 +78,7 @@ $dashboard = LSD_Payload::get('dashboard');
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_price_max"><?php _e('Price (Max)', 'listdom'); ?></label>
+                <label for="lsd_price_max"><?php esc_html_e('Price (Max)', 'listdom'); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="text" name="lsd[price_max]" id="lsd_price_max" placeholder="<?php esc_attr_e('Price (Max)', 'listdom'); ?>" value="<?php echo esc_attr($price_max); ?>" />
@@ -84,7 +86,7 @@ $dashboard = LSD_Payload::get('dashboard');
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_price_after"><?php _e('Price Description', 'listdom'); ?></label>
+                <label for="lsd_price_after"><?php esc_html_e('Price Description', 'listdom'); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="text" name="lsd[price_after]" id="lsd_price_after" placeholder="<?php esc_attr_e('Per night, Per cup, ...', 'listdom'); ?>" value="<?php echo esc_attr($price_after); ?>" />
@@ -97,12 +99,12 @@ $dashboard = LSD_Payload::get('dashboard');
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
-            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Work Hours', 'listdom'); ?></h3></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Work Hours', 'listdom'); ?></h3></div>
         </div>
         <?php foreach(LSD_Main::get_weekdays() as $weekday): $daycode = $weekday['code']; ?>
         <div class="lsd-form-row" id="lsd-ava-<?php echo esc_attr($daycode); ?>">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_ava<?php echo esc_attr($daycode); ?>"><?php _e($weekday['day'], 'listdom'); ?></label>
+                <label for="lsd_ava<?php echo esc_attr($daycode); ?>"><?php esc_html_e($weekday['day'], 'listdom'); ?></label>
             </div>
             <div class="lsd-col-7 lsd-ava-hours">
                 <input type="text" name="lsd[ava][<?php echo esc_attr($daycode); ?>][hours]" id="lsd_ava<?php echo esc_attr($daycode); ?>" placeholder="<?php esc_attr_e('9 - 18, 9 AM to 9 PM', 'listdom'); ?>" value="<?php echo ((isset($ava[$daycode]) and isset($ava[$daycode]['hours'])) ? esc_attr($ava[$daycode]['hours']) : ''); ?>" />
@@ -111,7 +113,7 @@ $dashboard = LSD_Payload::get('dashboard');
                 <label>
                     <input type="hidden" name="lsd[ava][<?php echo esc_attr($daycode); ?>][off]" value="0">
                     <input type="checkbox" name="lsd[ava][<?php echo esc_attr($daycode); ?>][off]" value="1" class="lsd-ava-off" data-daycode="<?php echo esc_attr($daycode); ?>" <?php echo ((isset($ava[$daycode]) and isset($ava[$daycode]['off']) and $ava[$daycode]['off']) ? 'checked="checked"' : ''); ?>>
-                    <?php _e('Off', 'listdom'); ?>
+                    <?php esc_html_e('Off', 'listdom'); ?>
                 </label>
             </div>
         </div>
@@ -123,11 +125,11 @@ $dashboard = LSD_Payload::get('dashboard');
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
-            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Contact Details', 'listdom'); ?></h3></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Contact Details', 'listdom'); ?></h3></div>
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_email"><?php _e('Email', 'listdom'); ?></label>
+                <label for="lsd_email"><?php esc_html_e('Email', 'listdom'); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="email" name="lsd[email]" id="lsd_email" placeholder="<?php esc_attr_e('Email', 'listdom'); ?>" value="<?php echo esc_attr($email); ?>" />
@@ -135,7 +137,7 @@ $dashboard = LSD_Payload::get('dashboard');
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_phone"><?php _e('Phone', 'listdom'); ?></label>
+                <label for="lsd_phone"><?php esc_html_e('Phone', 'listdom'); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="tel" name="lsd[phone]" id="lsd_phone" placeholder="<?php esc_attr_e('Phone', 'listdom'); ?>" value="<?php echo esc_attr($phone); ?>" />
@@ -144,7 +146,7 @@ $dashboard = LSD_Payload::get('dashboard');
     </div>
     <div class="lsd-form-row">
         <div class="lsd-col-3 lsd-text-right">
-            <label for="lsd_link"><?php _e('Listing Link', 'listdom'); ?></label>
+            <label for="lsd_link"><?php esc_html_e('Listing Link', 'listdom'); ?></label>
         </div>
         <div class="lsd-col-9">
             <input type="url" name="lsd[link]" id="lsd_link" placeholder="<?php esc_attr_e('http://anothersite.com/listing-page/', 'listdom'); ?>" value="<?php echo esc_attr($link); ?>" />    
@@ -152,7 +154,7 @@ $dashboard = LSD_Payload::get('dashboard');
 		<div class="lsd-col-3">
 		</div>
 		<div class="lsd-col-9">
-			<p class="description"><?php _e("If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!", 'listdom'); ?></p>
+			<p class="description"><?php esc_html_e("If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!", 'listdom'); ?></p>
 		</div>
     </div>
     <?php endif; ?>
@@ -161,15 +163,15 @@ $dashboard = LSD_Payload::get('dashboard');
     <div class="lsd-form-group lsd-no-border lsd-mt-0">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
-            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php _e('Remark', 'listdom'); ?></h3></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Remark', 'listdom'); ?></h3></div>
         </div>
         <div class="lsd-form-row lsd-remark-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_remark"><?php _e('Owner Message', 'listdom'); ?></label>
+                <label for="lsd_remark"><?php esc_html_e('Owner Message', 'listdom'); ?></label>
             </div>
             <div class="lsd-col-9">
-                <textarea name="lsd[remark]" id="lsd_remark" rows="8" placeholder="<?php esc_attr_e('Owner message to the visitors ...', 'listdom'); ?>"><?php echo esc_html($remark); ?></textarea>
-                <p class="description"><?php _e("It will show to the visitors in a different style so you can use it as remark or an ad remark!", 'listdom'); ?></p>
+                <textarea name="lsd[remark]" id="lsd_remark" rows="8" placeholder="<?php esc_attr_e('Owner message to the visitors ...', 'listdom'); ?>"><?php echo esc_textarea(stripslashes($remark)); ?></textarea>
+                <p class="description"><?php esc_html_e("It will show to the visitors in a different style so you can use it as remark or an ad remark!", 'listdom'); ?></p>
             </div>
         </div>
     </div>
@@ -179,10 +181,10 @@ $dashboard = LSD_Payload::get('dashboard');
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-gallery-container">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
-            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php _e('Gallery', 'listdom'); ?></h3></div>
+            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Gallery', 'listdom'); ?></h3></div>
 			<div class="lsd-col-7 lsd-gallery-buttons">
-				<button class="button lsd-select-gallery-button lsd-color-m-bg <?php echo $this->get_text_class(); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php _e('Add Images', 'listdom'); ?></button>
-                <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo $this->get_text_class(); ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php _e('Remove All Images', 'listdom'); ?></button>
+				<button class="button lsd-select-gallery-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php esc_html_e('Add Images', 'listdom'); ?></button>
+                <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php esc_html_e('Remove All Images', 'listdom'); ?></button>
 			</div>
         </div>
         <div class="lsd-form-row">
@@ -191,9 +193,9 @@ $dashboard = LSD_Payload::get('dashboard');
             <div class="lsd-col-9">
                 <ul id="lsd_listing_gallery" class="lsd-listing-gallery lsd-sortable">
                     <?php foreach($gallery as $id): $image = wp_get_attachment_image_src($id, array(160, 160)); if(!$image) continue; ?>
-                    <li data-id="<?php echo $id; ?>">
-                        <input type="hidden" name="lsd[_gallery][]" value="<?php echo $id; ?>">
-                        <img src="<?php echo $image[0]; ?>" />
+                    <li data-id="<?php echo esc_attr($id); ?>">
+                        <input type="hidden" name="lsd[_gallery][]" value="<?php echo esc_attr($id); ?>">
+                        <img src="<?php echo esc_url($image[0]); ?>" />
                         <div class="lsd-gallery-actions"><i class="fa fa-trash lsd-remove-gallery-single-button"></i> <i class="fa fa-arrows lsd-handler"></i></div>
                     </li>
                     <?php endforeach; ?>
@@ -207,10 +209,10 @@ $dashboard = LSD_Payload::get('dashboard');
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-embed-container">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
-            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php _e('Embed', 'listdom'); ?></h3></div>
+            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Embed', 'listdom'); ?></h3></div>
             <div class="lsd-col-7 lsd-embeds-buttons">
-                <button class="button lsd-add-embed-button lsd-color-m-bg <?php echo $this->get_text_class(); ?>" data-template="#lsd_listing_embeds_template" data-for="#lsd_listing_embeds" type="button"><?php _e('Add', 'listdom'); ?></button>
-                <button class="button lsd-remove-embed-button lsd-color-m-bg <?php echo $this->get_text_class(); ?> <?php echo count($embeds) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_embeds" type="button"><?php _e('Remove All Embed Codes', 'listdom'); ?></button>
+                <button class="button lsd-add-embed-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" data-template="#lsd_listing_embeds_template" data-for="#lsd_listing_embeds" type="button"><?php esc_html_e('Add', 'listdom'); ?></button>
+                <button class="button lsd-remove-embed-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?> <?php echo count($embeds) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_embeds" type="button"><?php esc_html_e('Remove All Embed Codes', 'listdom'); ?></button>
             </div>
         </div>
         <div class="lsd-form-row">
@@ -219,18 +221,18 @@ $dashboard = LSD_Payload::get('dashboard');
             <div class="lsd-col-9">
                 <ul id="lsd_listing_embeds" class="lsd-listing-embeds lsd-sortable">
                     <?php $i = 0; foreach($embeds as $embed): ?>
-                    <li data-id="<?php echo $i; ?>" id="lsd_listing_embeds_<?php echo $i; ?>">
+                    <li data-id="<?php echo esc_attr($i); ?>" id="lsd_listing_embeds_<?php echo esc_attr($i); ?>">
                         <div class="lsd-row">
                             <div class="lsd-embeds-fields lsd-col-11">
-                                <input type="text" name="lsd[_embeds][<?php echo $i; ?>][name]" value="<?php echo (isset($embed['name']) ? $embed['name'] : ''); ?>" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
-                                <textarea name="lsd[_embeds][<?php echo $i; ?>][code]" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"><?php echo (isset($embed['code']) ? esc_html($embed['code']) : ''); ?></textarea>
+                                <input type="text" name="lsd[_embeds][<?php echo esc_attr($i); ?>][name]" value="<?php echo (isset($embed['name']) ? $embed['name'] : ''); ?>" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
+                                <textarea name="lsd[_embeds][<?php echo esc_attr($i); ?>][code]" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"><?php echo (isset($embed['code']) ? esc_textarea(stripslashes($embed['code'])) : ''); ?></textarea>
                             </div>
                             <div class="lsd-embeds-actions lsd-col-1"><i class="fa fa-trash lsd-remove-embed-single-button"></i> <i class="fa fa-arrows lsd-handler"></i></div>
                         </div>
                     </li>
                     <?php $i++; endforeach; ?>
                 </ul>
-                <input type="hidden" id="lsd_listing_embeds_index" value="<?php echo $i; ?>">
+                <input type="hidden" id="lsd_listing_embeds_index" value="<?php echo esc_attr($i); ?>">
             </div>
         </div>
         <div id="lsd_listing_embeds_template" class="lsd-util-hide">

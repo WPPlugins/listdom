@@ -51,17 +51,18 @@ class LSD_Assets extends LSD_Base
         if(!$this->should_include('frontend')) return;
 
         // Include Listdom frontend script file
-        wp_enqueue_script('lsd-frontend-script', $this->lsd_asset_url('js/frontend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'), false, true);
+        wp_enqueue_script('lsd-frontend', $this->lsd_asset_url('js/frontend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'), LSD_VERSION, true);
 
-        wp_localize_script('lsd-frontend-script','lsd', array(
+        // Localize Vars
+        wp_localize_script('lsd-frontend','lsd', array(
             'ajaxurl' => admin_url('admin-ajax.php')
         ));
 
         // Include Listdom frontend CSS file
-        wp_enqueue_style('lsd-frontend-style', $this->lsd_asset_url('css/frontend.css'));
+        wp_enqueue_style('lsd-frontend', $this->lsd_asset_url('css/frontend.css'), array(), LSD_VERSION);
 
         // RTL Style
-        if(is_rtl()) wp_enqueue_style('lsd-frontend-rtl-style', $this->lsd_asset_url('css/frontend-rtl.css'));
+        if(is_rtl()) wp_enqueue_style('lsd-frontend-rtl', $this->lsd_asset_url('css/frontend-rtl.css'), array('lsd-frontend'), LSD_VERSION);
 
         // Include Personalize Assets
         $personalize = new LSD_Personalize();
@@ -83,10 +84,10 @@ class LSD_Assets extends LSD_Base
         if(!$this->should_include('backend')) return;
 
         // Include Listdom backend script file
-        wp_enqueue_script('lsd-admin-script', $this->lsd_asset_url('js/backend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable'), false, true);
+        wp_enqueue_script('lsd-backend', $this->lsd_asset_url('js/backend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable'), LSD_VERSION, true);
 
         // Include Listdom backend CSS file
-        wp_enqueue_style('lsd-admin-style', $this->lsd_asset_url('css/backend.css'));
+        wp_enqueue_style('lsd-backend', $this->lsd_asset_url('css/backend.css'), array(), LSD_VERSION);
 
         // WordPress Media
         $this->media();
@@ -122,32 +123,32 @@ class LSD_Assets extends LSD_Base
         if(isset($settings['fontawesome_status']) and !$settings['fontawesome_status']) return false;
 
         // Include the font icons
-        wp_enqueue_style('lsd-fontawesome', $this->lsd_asset_url('packages/font-awesome/css/font-awesome.min.css'));
+        wp_enqueue_style('fontawesome', $this->lsd_asset_url('packages/font-awesome/css/font-awesome.min.css'));
         return true;
     }
 
     public function owl()
     {
         // Scripts
-        wp_enqueue_script('lsd-owl-js', $this->lsd_asset_url('packages/owl-carousel/owl.carousel.min.js'));
+        wp_enqueue_script('owl', $this->lsd_asset_url('packages/owl-carousel/owl.carousel.min.js'));
     }
 
     public function isotope()
     {
         // Scripts
-        wp_enqueue_script('lsd-isotope-js', $this->lsd_asset_url('packages/isotope/isotope.pkgd.min.js'));
+        wp_enqueue_script('isotope', $this->lsd_asset_url('packages/isotope/isotope.pkgd.min.js'));
     }
 
     public function grecaptcha()
     {
         // Scripts
-        wp_enqueue_script('lsd-grecaptcha', 'https://www.google.com/recaptcha/api.js');
+        wp_enqueue_script('google-recaptcha', 'https://www.google.com/recaptcha/api.js');
     }
 
     public function iconpicker()
     {
         // Include the iconpicker JS file
-        wp_enqueue_script('lsd-iconpicker-js', $this->lsd_asset_url('packages/font-iconpicker/jquery.fonticonpicker.min.js'));
+        wp_enqueue_script('jquery-fonticonpicker', $this->lsd_asset_url('packages/font-iconpicker/jquery.fonticonpicker.min.js'));
     }
 
     public function colorpicker()
@@ -164,16 +165,30 @@ class LSD_Assets extends LSD_Base
         $base = new LSD_Base();
 
         // Include Lightbox JavaScript file
-        wp_enqueue_script('lsd-lightbox-js', $base->lsd_asset_url('packages/simple-lightbox/sl.min.js'));
+        wp_enqueue_script('simple-lightbox', $base->lsd_asset_url('packages/simple-lightbox/sl.min.js'));
 
         // Include Lightbox CSS file
-        wp_enqueue_style('lsd-lightbox-css', $base->lsd_asset_url('packages/simple-lightbox/sl.min.css'));
+        wp_enqueue_style('simple-lightbox', $base->lsd_asset_url('packages/simple-lightbox/sl.min.css'));
     }
 
     public static function media()
     {
         // WordPress Media Thickbox
         wp_enqueue_media();
+    }
+
+    public static function api()
+    {
+        $base = new LSD_Base();
+
+        // Dependencies
+        $dependencies = array();
+
+        if(is_admin()) $dependencies[] = 'lsd-backend';
+        else $dependencies[] = 'lsd-frontend';
+
+        // Enqueue the JS API
+        wp_enqueue_script('lsd-map-upsert', $base->lsd_asset_url('js/map.upsert.min.js'), $dependencies, LSD_VERSION, true);
     }
 
     public static function map($draw = false)
@@ -196,25 +211,25 @@ class LSD_Assets extends LSD_Base
         // Dependencies
         $dependencies = array();
 
-        if(is_admin()) $dependencies[] = 'lsd-admin-script';
-        else $dependencies[] = 'lsd-frontend-script';
+        if(is_admin()) $dependencies[] = 'lsd-backend';
+        else $dependencies[] = 'lsd-frontend';
 
         // Enqueue the CSS
-        wp_enqueue_style('lsd-leaflet-css', $base->lsd_asset_url('packages/leaflet/leaflet.css'));
+        wp_enqueue_style('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.css'));
 
         // Enqueue the JS API
-        wp_enqueue_script('lsd-leaflet-js', $base->lsd_asset_url('packages/leaflet/leaflet.js'), $dependencies);
+        wp_enqueue_script('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.js'), $dependencies);
 
         if($draw)
         {
             // Add Leaflet to Dependencies
-            $dependencies[] = 'lsd-leaflet-js';
+            $dependencies[] = 'leaflet';
 
             // Enqueue the CSS
-            wp_enqueue_style('lsd-leaflet-draw-css', $base->lsd_asset_url('packages/leaflet/leaflet.draw.css'));
+            wp_enqueue_style('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.css'));
 
             // Enqueue the JS API
-            wp_enqueue_script('lsd-leaflet-draw-js', $base->lsd_asset_url('packages/leaflet/leaflet.draw.js'), $dependencies);
+            wp_enqueue_script('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.js'), $dependencies);
         }
 
         return true;
@@ -232,18 +247,18 @@ class LSD_Assets extends LSD_Base
         // Dependencies
         $dependencies = array();
 
-        if(is_admin()) $dependencies[] = 'lsd-admin-script';
-        else $dependencies[] = 'lsd-frontend-script';
+        if(is_admin()) $dependencies[] = 'lsd-backend';
+        else $dependencies[] = 'lsd-frontend';
 
         // Enqueue the API
-        wp_enqueue_script('lsd-googlemaps', '//maps.googleapis.com/maps/api/js?libraries=places,drawing&callback=listdom_googlemaps_callback'.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key'])) ? '&key='.$settings['googlemaps_api_key'] : ''), $dependencies);
+        wp_enqueue_script('googlemaps', '//maps.googleapis.com/maps/api/js?libraries=places,drawing&callback=listdom_googlemaps_callback'.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key'])) ? '&key='.urlencode($settings['googlemaps_api_key']) : ''), $dependencies);
 
         return true;
     }
 
     public function async_googlemaps($tag, $handle)
     {
-        if('lsd-googlemaps' !== $handle and 'lsd-richmarker-script' !== $handle) return $tag;
+        if('googlemaps' !== $handle and 'richmarker-script' !== $handle) return $tag;
 
         return str_replace(' src=', ' async="async" defer="defer" src=', $tag);
     }

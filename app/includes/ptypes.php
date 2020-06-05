@@ -55,34 +55,34 @@ class LSD_PTypes extends LSD_Base
         {
             case LSD_Base::PTYPE_LISTING:
                 ?>
-                <p class="lsd-blank-state-message"><?php _e('Ready to start? Create your first listing here.', 'listdom'); ?></p>
-                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php _e('Create your first listing', 'listdom'); ?></a>
+                <p class="lsd-blank-state-message"><?php esc_html_e('Ready to start? Create your first listing here.', 'listdom'); ?></p>
+                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php esc_html_e('Create your first listing', 'listdom'); ?></a>
                 <?php
                 break;
             
             case LSD_Base::PTYPE_SHORTCODE:
                 ?>
-                <p class="lsd-blank-state-message"><?php _e("You can create different shortcodes by selecting the map skin, style and filtering listings.", 'listdom'); ?></p>
-                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php _e('Create your first shortcode', 'listdom'); ?></a>
+                <p class="lsd-blank-state-message"><?php esc_html_e("You can create different shortcodes by selecting the map skin, style and filtering listings.", 'listdom'); ?></p>
+                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php esc_html_e('Create your first shortcode', 'listdom'); ?></a>
                 <?php
                 break;
 
             case LSD_Base::PTYPE_SEARCH:
                 ?>
-                <p class="lsd-blank-state-message"><?php _e("You can create various search form by inserting different fields, rows etc.!", 'listdom'); ?></p>
-                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php _e('Create your first search form', 'listdom'); ?></a>
+                <p class="lsd-blank-state-message"><?php esc_html_e("You can create various search form by inserting different fields, rows etc.!", 'listdom'); ?></p>
+                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php esc_html_e('Create your first search form', 'listdom'); ?></a>
                 <?php
                 break;
 
             case LSD_Base::PTYPE_NOTIFICATION:
                 ?>
-                <p class="lsd-blank-state-message"><?php _e("You can create various notifications to be sent in different hooks!", 'listdom'); ?></p>
-                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php _e('Create your first notification', 'listdom'); ?></a>
+                <p class="lsd-blank-state-message"><?php esc_html_e("You can create various notifications to be sent in different hooks!", 'listdom'); ?></p>
+                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php esc_html_e('Create your first notification', 'listdom'); ?></a>
                 <?php
                 break;
         }
 
-        echo '<style type="text/css">#posts-filter .wp-list-table, #posts-filter .tablenav.top, .wrap .subsubsub{display: none;}</style></div>';
+        echo '</div>';
     }
 }
 

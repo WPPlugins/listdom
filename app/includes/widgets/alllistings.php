@@ -19,7 +19,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
 	 */
 	public function __construct()
     {
-        parent::__construct('LSD_Widgets_Alllistings', __('(Listdom) All Listings', 'listdom'), array('description'=>__('Show all of your listings in a Map widget. If you like to filter listings, you should use Listdom Shortcode Widget.', 'listdom')));
+        parent::__construct('LSD_Widgets_Alllistings', esc_html__('(Listdom) All Listings', 'listdom'), array('description'=>esc_html__('Show all of your listings in a Map widget. If you like to filter listings, you should use Listdom Shortcode Widget.', 'listdom')));
 
         // Listdom Object
         $this->LSD = new LSD_Widgets();
@@ -43,7 +43,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
 
         // Print the skin output
         $shortcode = new LSD_Shortcodes_Listdom();
-        echo $shortcode->skin('singlemap', array
+        echo LSD_Kses::page($shortcode->skin('singlemap', array
         (
             'lsd_display'=>array(
                 'singlemap'=>array(
@@ -64,7 +64,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
             ),
             'html_class'=>'lsd-widget lsd-alllistings-widget',
             'widget'=>true
-        ));
+        )));
 
         // After Widget
         echo (isset($args['after_widget']) ? $args['after_widget'] : '');
@@ -77,12 +77,12 @@ class LSD_Widgets_Alllistings extends WP_Widget
         echo '<div id="'.$this->get_field_id('lsd_wrapper').'">';
 
         echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('title').'">'.__('Title', 'listdom').'</label>
-            <input class="widefat" type="text" id="'.$this->get_field_id('title').'" name="'.$this->get_field_name('title').'" value="'.(isset($instance['title']) ? $instance['title'] : '').'" />
+            <label for="'.$this->get_field_id('title').'">'.esc_html__('Title', 'listdom').'</label>
+            <input class="widefat" type="text" id="'.$this->get_field_id('title').'" name="'.$this->get_field_name('title').'" value="'.(isset($instance['title']) ? esc_attr($instance['title']) : '').'" />
         </p>';
 
         echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('map_provider').'">'.__('Map Provider', 'listdom').'</label>
+            <label for="'.$this->get_field_id('map_provider').'">'.esc_html__('Map Provider', 'listdom').'</label>
             '.LSD_Form::providers(array(
                 'id' => $this->get_field_id('map_provider'),
                 'name' => $this->get_field_name('map_provider'),
@@ -95,7 +95,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
         </p>';
 
         echo '<p class="lsd-widget-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
-            <label for="'.$this->get_field_id('style').'">'.__('Style', 'listdom').'</label>
+            <label for="'.$this->get_field_id('style').'">'.esc_html__('Style', 'listdom').'</label>
             '.LSD_Form::mapstyle(array(
                 'id' => $this->get_field_id('style'),
                 'name' => $this->get_field_name('style'),
@@ -105,16 +105,16 @@ class LSD_Widgets_Alllistings extends WP_Widget
         </p>';
 
         echo '<p class="lsd-widget-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
-            <label for="'.$this->get_field_id('clustering').'">'.__('Clustering', 'listdom').'</label>
+            <label for="'.$this->get_field_id('clustering').'">'.esc_html__('Clustering', 'listdom').'</label>
             <select class="widefat" id="'.$this->get_field_id('clustering').'" name="'.$this->get_field_name('clustering').'">
-                <option value="1" '.((isset($instance['clustering']) and $instance['clustering'] == '1') ? 'selected="selected"' : '').'>'.__('Enabled', 'listdom').'</option>
-                <option value="0" '.((isset($instance['clustering']) and $instance['clustering'] == '0') ? 'selected="selected"' : '').'>'.__('Disabled', 'listdom').'</option>
+                <option value="1" '.((isset($instance['clustering']) and $instance['clustering'] == '1') ? 'selected="selected"' : '').'>'.esc_html__('Enabled', 'listdom').'</option>
+                <option value="0" '.((isset($instance['clustering']) and $instance['clustering'] == '0') ? 'selected="selected"' : '').'>'.esc_html__('Disabled', 'listdom').'</option>
             </select>
         </p>';
 
         echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('limit').'">'.__('Limit', 'listdom').'</label>
-            <input class="widefat" type="number" id="'.$this->get_field_id('limit').'" name="'.$this->get_field_name('limit').'" value="'.(isset($instance['limit']) ? $instance['limit'] : '').'" />
+            <label for="'.$this->get_field_id('limit').'">'.esc_html__('Limit', 'listdom').'</label>
+            <input class="widefat" type="number" id="'.$this->get_field_id('limit').'" name="'.$this->get_field_name('limit').'" value="'.(isset($instance['limit']) ? esc_attr($instance['limit']) : '').'" />
         </p>';
 
         echo '</div>';
@@ -123,11 +123,11 @@ class LSD_Widgets_Alllistings extends WP_Widget
     public function update($new_instance, $old_instance)
     {
         $instance = array();
-        $instance['title'] = isset($new_instance['title']) ? $new_instance['title'] : '';
-        $instance['map_provider'] = isset($new_instance['map_provider']) ? $new_instance['map_provider'] : 'leaflet';
-        $instance['style'] = isset($new_instance['style']) ? $new_instance['style'] : '';
-        $instance['clustering'] = isset($new_instance['clustering']) ? $new_instance['clustering'] : 1;
-        $instance['limit'] = (isset($new_instance['limit']) and $new_instance['limit'] > 0) ? $new_instance['limit'] : 300;
+        $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';
+        $instance['map_provider'] = isset($new_instance['map_provider']) ? sanitize_text_field($new_instance['map_provider']) : 'leaflet';
+        $instance['style'] = isset($new_instance['style']) ? sanitize_text_field($new_instance['style']) : '';
+        $instance['clustering'] = isset($new_instance['clustering']) ? (int) $new_instance['clustering'] : 1;
+        $instance['limit'] = (isset($new_instance['limit']) and is_numeric($new_instance['limit']) and $new_instance['limit'] > 0) ? $new_instance['limit'] : 300;
 
         return $instance;
     }

@@ -33,7 +33,7 @@ else
 }
 
 // Add Leaflet JS codes to footer
-$assets->footer('<script type="text/javascript">
+$assets->footer('<script>
 jQuery(document).ready(function()
 {
     jQuery("#lsd_map'.$id.'").listdomLeaflet(
@@ -66,5 +66,5 @@ jQuery(document).ready(function()
 </script>');
 ?>
 <div class="lsd-listing-leaflet">
-    <div id="lsd_map<?php echo $id; ?>" class="<?php echo (isset($args['canvas_class']) ? $args['canvas_class'] : 'lsd-map-canvas'); ?>" <?php if($canvas_height) echo 'style="height: '.$canvas_height.'px;"'; ?>></div>
+    <div id="lsd_map<?php echo esc_attr($id); ?>" class="<?php echo (isset($args['canvas_class']) ? $args['canvas_class'] : 'lsd-map-canvas'); ?>" <?php if($canvas_height) echo 'style="height: '.esc_attr($canvas_height).'px;"'; ?>></div>
 </div>

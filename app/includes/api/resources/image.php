@@ -22,10 +22,10 @@ class LSD_API_Resources_Image extends LSD_API_Resource
 
     public static function get($id)
     {
-        return array(
+        return apply_filters('lsd_api_resource_image', array(
             'id' => $id,
             'url' => wp_get_attachment_url($id)
-        );
+        ), $id);
 	}
 
     public static function collection($ids)

@@ -27,6 +27,9 @@ class LSD_API_Controllers_Logout extends LSD_API_Controller
         // Revoke User Token
         $this->revokeUserToken($user_id);
 
+        // Trigger Action
+        do_action('lsd_api_user_loggedout', $user_id, $request);
+
         // Response
         return $this->response(array(
             'data' => array(

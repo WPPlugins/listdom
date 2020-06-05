@@ -191,27 +191,27 @@ class LSD_Options extends LSD_Base
                     'options'=>array(
                         'post_date' => array(
                             'status' => '1',
-                            'name' => __('List Date', 'listdom'),
+                            'name' => esc_html__('List Date', 'listdom'),
                             'order' => 'DESC',
                         ),
                         'title' => array(
                             'status' => '1',
-                            'name' => __('Listing Title', 'listdom'),
+                            'name' => esc_html__('Listing Title', 'listdom'),
                             'order' => 'ASC',
                         ),
                         'modified' => array(
                             'status' => '1',
-                            'name' => __('Last Update', 'listdom'),
+                            'name' => esc_html__('Last Update', 'listdom'),
                             'order' => 'DESC',
                         ),
                         'comment_count' => array(
                             'status' => '1',
-                            'name' => __('Comments', 'listdom'),
+                            'name' => esc_html__('Comments', 'listdom'),
                             'order' => 'DESC',
                         ),
                         'ID' => array(
                             'status' => '1',
-                            'name' => __('Listing ID', 'listdom'),
+                            'name' => esc_html__('Listing ID', 'listdom'),
                             'order' => 'DESC',
                         ),
                     )
@@ -228,7 +228,7 @@ class LSD_Options extends LSD_Base
 
                 $defaults = array(
                     'tokens' => array(
-                        array('name' => __('Default API', 'listdom'), 'key' => LSD_Base::str_random(40)),
+                        array('name' => esc_html__('Default API', 'listdom'), 'key' => LSD_Base::str_random(40)),
                     )
                 );
                 break;
@@ -236,6 +236,7 @@ class LSD_Options extends LSD_Base
             default:
 
                 $defaults = array(
+                    'default_currency' => 'USD',
                     'map_provider' => 'googlemap',
                     'map_backend_zl' => 6,
                     'map_backend_lt' => '37.0625',
@@ -291,7 +292,7 @@ class LSD_Options extends LSD_Base
         $settings = self::settings();
         $slug = isset($settings['listings_slug']) ? $settings['listings_slug'] : 'listings';
 
-        return strtolower($slug);
+        return sanitize_title($slug);
     }
 
     public static function location_slug()
@@ -299,7 +300,7 @@ class LSD_Options extends LSD_Base
         $settings = self::settings();
         $slug = isset($settings['location_slug']) ? $settings['location_slug'] : 'listing-location';
 
-        return strtolower($slug);
+        return sanitize_title($slug);
     }
 
     public static function category_slug()
@@ -307,7 +308,7 @@ class LSD_Options extends LSD_Base
         $settings = self::settings();
         $slug = isset($settings['category_slug']) ? $settings['category_slug'] : 'listing-category';
 
-        return strtolower($slug);
+        return sanitize_title($slug);
     }
 
     public static function tag_slug()
@@ -315,7 +316,7 @@ class LSD_Options extends LSD_Base
         $settings = self::settings();
         $slug = isset($settings['tag_slug']) ? $settings['tag_slug'] : 'listing-tag';
 
-        return strtolower($slug);
+        return sanitize_title($slug);
     }
 
     public static function feature_slug()
@@ -323,7 +324,7 @@ class LSD_Options extends LSD_Base
         $settings = self::settings();
         $slug = isset($settings['feature_slug']) ? $settings['feature_slug'] : 'listing-feature';
 
-        return strtolower($slug);
+        return sanitize_title($slug);
     }
 
     public static function label_slug()
@@ -331,7 +332,7 @@ class LSD_Options extends LSD_Base
         $settings = self::settings();
         $slug = isset($settings['label_slug']) ? $settings['label_slug'] : 'listing-label';
 
-        return strtolower($slug);
+        return sanitize_title($slug);
     }
 
     public static function mapbox_token()

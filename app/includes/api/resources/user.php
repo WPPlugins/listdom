@@ -31,7 +31,7 @@ class LSD_API_Resources_User extends LSD_API_Resource
         // Meta Values
         $metas = $resource->get_user_meta($user->ID);
 
-        return array(
+        return apply_filters('lsd_api_resource_user', array(
             'id' => $user->ID,
             'data' => array(
                 'ID' => $user->ID,
@@ -56,7 +56,7 @@ class LSD_API_Resources_User extends LSD_API_Resource
             ),
             'roles' => $user->roles,
             'capabilities' => $user->allcaps,
-        );
+        ), $user);
 	}
 
     public static function minify($user)

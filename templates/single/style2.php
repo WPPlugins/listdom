@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_PTypes_Listing_Single $this */
+
 // Element Options
 $elements = isset($this->details_page_options['elements']) ? $this->details_page_options['elements'] : array();
 
@@ -30,43 +32,43 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		
 		<div class="lsd-single-image-wrapper">
 			<?php 
-				if($image) echo $image; 
-				if($labels) echo $labels;
+				if($labels) echo LSD_Kses::element($labels);
+				if($image) echo LSD_Kses::element($image);
 			?>
 		</div>
 
-		<?php if($gallery) echo $gallery; ?>
-		<?php if($title) echo $title;  ?>
+		<?php if($gallery) echo LSD_Kses::element($gallery); ?>
+		<?php if($title) echo LSD_Kses::element($title);  ?>
 		
-		<?php if($categories) echo $categories; ?>
-		<?php if($price) echo $price; ?>
-		<?php if($tags) echo $tags;  ?>
+		<?php if($categories) echo LSD_Kses::element($categories); ?>
+		<?php if($price) echo LSD_Kses::element($price); ?>
+		<?php if($tags) echo LSD_Kses::element($tags);  ?>
 			
-		<?php if($content) echo $content; ?>
-        <?php if($embeds) echo $embeds; ?>
-		<?php if($attributes) echo $attributes; ?>
-		<?php if($remark) echo $remark; ?>
+		<?php if($content) echo LSD_Kses::element($content); ?>
+        <?php if($embeds) echo LSD_Kses::rich($embeds); ?>
+		<?php if($attributes) echo LSD_Kses::element($attributes); ?>
+		<?php if($remark) echo LSD_Kses::element($remark); ?>
 			
 		<div class="lsd-single-page-section-map-top">
-			<?php if($locations) echo $locations; ?>
-			<?php if($address) echo $address; ?>
+			<?php if($locations) echo LSD_Kses::element($locations); ?>
+			<?php if($address) echo LSD_Kses::element($address); ?>
 		</div>
 
-		<?php if($map) echo $map; ?>
-		<?php if($share) echo $share; ?>
+		<?php if($map) echo LSD_Kses::form($map); ?>
+		<?php if($share) echo LSD_Kses::element($share); ?>
 
         {discussion}
 		
     </div>
     <div class="lsd-col-4 lsd-single-page-section-right-col">
 		
-		<?php if($owner) echo $owner; ?>
-		<?php if($features) echo $features;  ?>
+		<?php if($owner) echo LSD_Kses::form($owner); ?>
+		<?php if($features) echo LSD_Kses::element($features);  ?>
 
         {locallogic}
 		
-		<?php if($availability) echo $availability; ?>
-		<?php if($contact_info) echo $contact_info; ?>
+		<?php if($availability) echo LSD_Kses::element($availability); ?>
+		<?php if($contact_info) echo LSD_Kses::element($contact_info); ?>
 		
     </div>
 </div>

@@ -38,8 +38,8 @@ class LSD_Notifications extends LSD_Base
     public static function get_notification_hooks()
     {
         $hooks = array(
-            'lsd_contact_owner' => __('Contact Owner', 'listdom'),
-            'lsd_new_listing' => __('New Listing', 'listdom'),
+            'lsd_contact_owner' => esc_html__('Contact Owner', 'listdom'),
+            'lsd_new_listing' => esc_html__('New Listing', 'listdom'),
         );
 
         return apply_filters('lsd_notification_hooks', $hooks);
@@ -49,30 +49,30 @@ class LSD_Notifications extends LSD_Base
     {
         $placeholders = array(
             'lsd_contact_owner' => array(
-                'name' => __('Name field of contact form', 'listdom'),
-                'email' => __('Email field of contact form', 'listdom'),
-                'phone' => __('Phone field of contact form', 'listdom'),
-                'message' => __('Sent message', 'listdom'),
-                'listing_link' => __('Link to the listing', 'listdom'),
+                'name' => esc_html__('Name field of contact form', 'listdom'),
+                'email' => esc_html__('Email field of contact form', 'listdom'),
+                'phone' => esc_html__('Phone field of contact form', 'listdom'),
+                'message' => esc_html__('Sent message', 'listdom'),
+                'listing_link' => esc_html__('Link to the listing', 'listdom'),
             ),
             'lsd_new_listing' => array(
-                'listing_status' => __('Status of new listing', 'listdom'),
-                'listing_date' => __('Listing creation date', 'listdom'),
-                'listing_title' => __('Title to the listing', 'listdom'),
-                'owner_name' => __('Name of listing owner', 'listdom'),
-                'owner_email' => __('Email or listing owner', 'listdom'),
-                'listing_link' => __('Link to the listing', 'listdom'),
-                'admin_link' => __('Link to the listing manage page in WordPress backend', 'listdom'),
+                'listing_status' => esc_html__('Status of new listing', 'listdom'),
+                'listing_date' => esc_html__('Listing creation date', 'listdom'),
+                'listing_title' => esc_html__('Title to the listing', 'listdom'),
+                'owner_name' => esc_html__('Name of listing owner', 'listdom'),
+                'owner_email' => esc_html__('Email or listing owner', 'listdom'),
+                'listing_link' => esc_html__('Link to the listing', 'listdom'),
+                'admin_link' => esc_html__('Link to the listing manage page in WordPress backend', 'listdom'),
             ),
             'general' => array(
-                'date' => __('Current date while sending', 'listdom'),
-                'time' => __('Current time while sending', 'listdom'),
-                'datetime' => __('Current date & time while sending', 'listdom'),
-                'admin_email' => __('Email of website Admin', 'listdom'),
-                'site_name' => __('Subject of the website', 'listdom'),
-                'site_url' => __('Home URL of the website', 'listdom'),
-                'site_description' => __('Description of the website', 'listdom'),
-                'site_link' => __('Link to the website. Subject of website will use as link title', 'listdom'),
+                'date' => esc_html__('Current date while sending', 'listdom'),
+                'time' => esc_html__('Current time while sending', 'listdom'),
+                'datetime' => esc_html__('Current date & time while sending', 'listdom'),
+                'admin_email' => esc_html__('Email of website Admin', 'listdom'),
+                'site_name' => esc_html__('Subject of the website', 'listdom'),
+                'site_url' => esc_html__('Home URL of the website', 'listdom'),
+                'site_description' => esc_html__('Description of the website', 'listdom'),
+                'site_link' => esc_html__('Link to the website. Subject of website will use as link title', 'listdom'),
             ),
         );
 

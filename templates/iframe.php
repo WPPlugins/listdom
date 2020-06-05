@@ -3,14 +3,14 @@
 defined('ABSPATH') or die();
 ?>
 <!DOCTYPE html>
-<html>
+<html <?php language_attributes(); ?>>
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php wp_head(); ?>
 </head>
-<body>
-	<?php echo $body; ?>
+<body <?php body_class('lsd-iframe-page'); ?>>
+	<?php echo LSD_Kses::page($body); ?>
     <?php wp_footer(); ?>
 </body>
 </html>

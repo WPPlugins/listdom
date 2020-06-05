@@ -31,162 +31,162 @@ class LSD_IX_Mapping extends LSD_IX
 
         $fields = array(
             'unique_id' => array(
-                'label' => __('Unique ID', 'listdom'),
+                'label' => esc_html__('Unique ID', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("It's required if you want to update the listings later. If you don't map it then listdom tries to update the existing listing with same title and content!", 'listdom'),
+                'description' => esc_html__("It's required if you want to update the listings later. If you don't map it then listdom tries to update the existing listing with same title and content!", 'listdom'),
                 'default' => false,
             ),
             'post_title' => array(
-                'label' => __('Listing Title', 'listdom'),
+                'label' => esc_html__('Listing Title', 'listdom'),
                 'type' => 'text',
                 'mandatory' => true,
                 'default' => false,
             ),
             'post_content' => array(
-                'label' => __('Listing Content', 'listdom'),
+                'label' => esc_html__('Listing Content', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
                 'default' => false,
             ),
             'post_date' => array(
-                'label' => __('Listing Date', 'listdom'),
+                'label' => esc_html__('Listing Date', 'listdom'),
                 'type' => 'date',
                 'mandatory' => false,
-                'description' => __("A date field should get mapped.", 'listdom'),
+                'description' => esc_html__("A date field should get mapped.", 'listdom'),
                 'default' => array($default, 'date'),
             ),
             'post_author' => array(
-                'label' => __('Listing Owner', 'listdom'),
+                'label' => esc_html__('Listing Owner', 'listdom'),
                 'type' => 'email',
                 'mandatory' => false,
-                'description' => __("An email field should get mapped. If mapped then listdom will create a user if not exists and assign the listing to the user.", 'listdom'),
+                'description' => esc_html__("An email field should get mapped. If mapped then listdom will create a user if not exists and assign the listing to the user.", 'listdom'),
                 'default' => array($default, 'email'),
             ),
             'lsd_price' => array(
-                'label' => __('Price', 'listdom'),
+                'label' => esc_html__('Price', 'listdom'),
                 'type' => 'number',
                 'mandatory' => false,
-                'description' => __("A numeric field should get mapped.", 'listdom'),
+                'description' => esc_html__("A numeric field should get mapped.", 'listdom'),
                 'default' => array($default, 'number'),
             ),
             'lsd_price_max' => array(
-                'label' => __('Price Max', 'listdom'),
+                'label' => esc_html__('Price Max', 'listdom'),
                 'type' => 'number',
                 'mandatory' => false,
-                'description' => __("A numeric field should get mapped.", 'listdom'),
+                'description' => esc_html__("A numeric field should get mapped.", 'listdom'),
                 'default' => array($default, 'number'),
             ),
             'lsd_price_after' => array(
-                'label' => __('Price After', 'listdom'),
+                'label' => esc_html__('Price After', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A text field should get mapped.", 'listdom'),
+                'description' => esc_html__("A text field should get mapped.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             'lsd_currency' => array(
-                'label' => __('Currency', 'listdom'),
+                'label' => esc_html__('Currency', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A text field should get mapped.", 'listdom'),
+                'description' => esc_html__("A text field should get mapped.", 'listdom'),
                 'default' => array($default, 'currency'),
             ),
             'lsd_address' => array(
-                'label' => __('Listing Address', 'listdom'),
+                'label' => esc_html__('Listing Address', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A text field should get mapped.", 'listdom'),
+                'description' => esc_html__("A text field should get mapped.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             'lsd_latitude' => array(
-                'label' => __('Listing Latitude', 'listdom'),
+                'label' => esc_html__('Listing Latitude', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A latitude field should get mapped.", 'listdom'),
+                'description' => esc_html__("A latitude field should get mapped.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             'lsd_longitude' => array(
-                'label' => __('Listing Longitude', 'listdom'),
+                'label' => esc_html__('Listing Longitude', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A longitude field should get mapped.", 'listdom'),
+                'description' => esc_html__("A longitude field should get mapped.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             'lsd_link' => array(
-                'label' => __('Listing Link', 'listdom'),
+                'label' => esc_html__('Listing Link', 'listdom'),
                 'type' => 'url',
                 'mandatory' => false,
-                'description' => __("A URL field should get mapped.", 'listdom'),
+                'description' => esc_html__("A URL field should get mapped.", 'listdom'),
                 'default' => array($default, 'url'),
             ),
             'lsd_email' => array(
-                'label' => __('Listing Email', 'listdom'),
+                'label' => esc_html__('Listing Email', 'listdom'),
                 'type' => 'email',
                 'mandatory' => false,
-                'description' => __("An email field should get mapped.", 'listdom'),
+                'description' => esc_html__("An email field should get mapped.", 'listdom'),
                 'default' => array($default, 'email'),
             ),
             'lsd_phone' => array(
-                'label' => __('Listing Phone', 'listdom'),
+                'label' => esc_html__('Listing Phone', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("An phone field should get mapped.", 'listdom'),
+                'description' => esc_html__("An phone field should get mapped.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             'lsd_remark' => array(
-                'label' => __('Listing Remark', 'listdom'),
+                'label' => esc_html__('Listing Remark', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("An text field should get mapped.", 'listdom'),
+                'description' => esc_html__("An text field should get mapped.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             'lsd_image' => array(
-                'label' => __('Featured Image', 'listdom'),
+                'label' => esc_html__('Featured Image', 'listdom'),
                 'type' => 'url',
                 'mandatory' => false,
-                'description' => __("A URL field should get mapped. It should contain image URL.", 'listdom'),
+                'description' => esc_html__("A URL field should get mapped. It should contain image URL.", 'listdom'),
                 'default' => array($default, 'url'),
             ),
             'lsd_gallery' => array(
-                'label' => __('Listing Gallery', 'listdom'),
+                'label' => esc_html__('Listing Gallery', 'listdom'),
                 'type' => 'url',
                 'mandatory' => false,
-                'description' => __("A URL field should get mapped. It should contain URLs to images.", 'listdom'),
+                'description' => esc_html__("A URL field should get mapped. It should contain URLs to images.", 'listdom'),
                 'default' => array($default, 'url'),
             ),
             LSD_Base::TAX_CATEGORY => array(
-                'label' => __('Listing Category', 'listdom'),
+                'label' => esc_html__('Listing Category', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A text field should get mapped. Listdom will create a category using the text if not exists and assign listing to that category.", 'listdom'),
+                'description' => esc_html__("A text field should get mapped. Listdom will create a category using the text if not exists and assign listing to that category.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             LSD_Base::TAX_LOCATION => array(
-                'label' => __('Listing Locations', 'listdom'),
+                'label' => esc_html__('Listing Locations', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A text field should get mapped. Listdom will create locations using the text if not exists and assign listing to locations.", 'listdom'),
+                'description' => esc_html__("A text field should get mapped. Listdom will create locations using the text if not exists and assign listing to locations.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             LSD_Base::TAX_TAG => array(
-                'label' => __('Listing Tags', 'listdom'),
+                'label' => esc_html__('Listing Tags', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A text field should get mapped. Listdom will create tags using the text if not exists and assign listing to tags.", 'listdom'),
+                'description' => esc_html__("A text field should get mapped. Listdom will create tags using the text if not exists and assign listing to tags.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             LSD_Base::TAX_FEATURE => array(
-                'label' => __('Listing Features', 'listdom'),
+                'label' => esc_html__('Listing Features', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A text field should get mapped. Listdom will create features using the text if not exists and assign listing to features.", 'listdom'),
+                'description' => esc_html__("A text field should get mapped. Listdom will create features using the text if not exists and assign listing to features.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
             LSD_Base::TAX_LABEL => array(
-                'label' => __('Listing Labels', 'listdom'),
+                'label' => esc_html__('Listing Labels', 'listdom'),
                 'type' => 'text',
                 'mandatory' => false,
-                'description' => __("A text field should get mapped. Listdom will create labels using the text if not exists and assign listing to labels.", 'listdom'),
+                'description' => esc_html__("A text field should get mapped. Listdom will create labels using the text if not exists and assign listing to labels.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
         );
@@ -256,6 +256,19 @@ class LSD_IX_Mapping extends LSD_IX
 
             // Add to Mapped Data
             $mapped[$key] = $value;
+        }
+
+        // Latitude & Longitude by Address
+        if((!isset($mapped['lsd_latitude']) or !isset($mapped['lsd_longitude'])) and isset($mapped['lsd_address']) and trim($mapped['lsd_address']))
+        {
+            $main = new LSD_Main();
+            $geopoint = $main->geopoint($mapped['lsd_address']);
+
+            if(isset($geopoint[0]) and $geopoint[0] and isset($geopoint[1]) and $geopoint[1])
+            {
+                $mapped['lsd_latitude'] = $geopoint[0];
+                $mapped['lsd_longitude'] = $geopoint[1];
+            }
         }
 
         return $mapped;

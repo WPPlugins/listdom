@@ -124,6 +124,12 @@ class LSD_Hooks extends LSD_Base
             $atts['lsd_filter']['attributes'] = $sf['attributes'];
         }
 
+        // Radius
+        if(isset($sf['circle']) and is_array($sf['circle']) and count($sf['circle']))
+        {
+            $atts['lsd_filter']['circle'] = $sf['circle'];
+        }
+
         return $atts;
     }
 }

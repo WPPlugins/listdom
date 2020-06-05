@@ -29,24 +29,27 @@ class LSD_API_Controllers_Register extends LSD_API_Controller
         $password = isset($vars['password']) ? base64_decode($vars['password']) : NULL;
 
         // Required Data
-        if(trim($email) == '' or trim($password) == '') return new WP_Error('email_password_required', __('Email and Password are required!', 'listdom'));
+        if(trim($email) == '' or trim($password) == '') return new WP_Error('email_password_required', esc_html__('Email and Password are required!', 'listdom'));
 
         // Invalid Email
-        if(!filter_var($email, FILTER_VALIDATE_EMAIL)) return new WP_Error('invalid_email', __('Email is not valid!', 'listdom'));
+        if(!is_email($email)) return new WP_Error('invalid_email', esc_html__('Email is not valid!', 'listdom'));
 
         // Password is too Short
-        if(strlen($password) < 6) return new WP_Error('short_password', __('Password should be at-least 6 characters!', 'listdom'));
+        if(strlen($password) < 6) return new WP_Error('short_password', esc_html__('Password should be at-least 6 characters!', 'listdom'));
 
         // Registration
         $response = wp_insert_user(array(
             'display_name' => $name,
-            'user_login' => $email,
-            'user_email '=> $email,
+            'user_login' => sanitize_user($email),
+            'user_email '=> sanitize_email($email),
             'user_pass' => $password
         ));
 
         // Invalid Credentials
         if(is_wp_error($response)) return $response;
+
+        // Trigger Action
+        do_action('lsd_api_user_registered', $response, $request);
 
         // Response
         return $this->response(array(

@@ -2,13 +2,13 @@
 // no direct access
 defined('ABSPATH') or die();
 ?>
-<script type="text/javascript">
+<script>
 var bounds;
-var fill_color = '<?php echo $settings['map_shape_fill_color']; ?>';
-var fill_opacity = '<?php echo $settings['map_shape_fill_opacity']; ?>';
-var stroke_color = '<?php echo $settings['map_shape_stroke_color']; ?>';
-var stroke_opacity = '<?php echo $settings['map_shape_stroke_opacity']; ?>';
-var stroke_weight = '<?php echo $settings['map_shape_stroke_weight']; ?>';
+var fill_color = '<?php echo esc_js($settings['map_shape_fill_color']); ?>';
+var fill_opacity = '<?php echo esc_js($settings['map_shape_fill_opacity']); ?>';
+var stroke_color = '<?php echo esc_js($settings['map_shape_stroke_color']); ?>';
+var stroke_opacity = '<?php echo esc_js($settings['map_shape_stroke_opacity']); ?>';
+var stroke_weight = '<?php echo esc_js($settings['map_shape_stroke_weight']); ?>';
 
 jQuery(document).ready(function($)
 {
@@ -160,10 +160,10 @@ jQuery(document).ready(function($)
             strokeWeight: stroke_weight,
             editable: true,
             bounds: {
-                north: <?php echo $shape['north']; ?>,
-                south: <?php echo $shape['south']; ?>,
-                east: <?php echo $shape['east']; ?>,
-                west: <?php echo $shape['west']; ?>
+                north: <?php echo esc_js($shape['north']); ?>,
+                south: <?php echo esc_js($shape['south']); ?>,
+                east: <?php echo esc_js($shape['east']); ?>,
+                west: <?php echo esc_js($shape['west']); ?>
             }
         });
 
@@ -206,7 +206,7 @@ jQuery(document).ready(function($)
             clickable: false,
             editable: true,
             center: <?php echo json_encode($shape['center'], JSON_NUMERIC_CHECK); ?>,
-            radius: <?php echo $shape['radius']; ?>
+            radius: <?php echo esc_js($shape['radius']); ?>
         });
 
         overlay.setMap(map);

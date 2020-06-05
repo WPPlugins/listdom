@@ -1,10 +1,12 @@
 <?php
 // no direct access
 defined('ABSPATH') or die();
+
+/** @var LSD_Skins_Singlemap $this */
 ?>
 <div class="lsd-singlemap-view-wrapper <?php echo esc_attr($this->html_class); ?>">
 
-    <?php if($this->sm_shortcode) echo $this->get_search_module(); ?>
+    <?php if($this->sm_shortcode) echo LSD_Kses::form($this->get_search_module()); ?>
 
     <?php echo lsd_map($this->listings, array
     (

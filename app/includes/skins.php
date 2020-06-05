@@ -174,6 +174,9 @@ class LSD_Skins extends LSD_Base
         // Include / Exclude
         $this->query_ixclude();
 
+        // Radius
+        $this->query_radius();
+
         // Pagination Options
         $paged = $this->page;
         $this->limit = (isset($this->skin_options['limit']) and trim($this->skin_options['limit'])) ? sanitize_text_field($this->skin_options['limit']) : 300;
@@ -316,6 +319,24 @@ class LSD_Skins extends LSD_Base
         }
     }
 
+    public function query_radius()
+    {
+        // Include
+        if(isset($this->filter_options['circle']) and is_array($this->filter_options['circle']) and count($this->filter_options['circle']) and isset($this->filter_options['circle']['center']) and isset($this->filter_options['circle']['radius']))
+        {
+            $main = new LSD_Main();
+            $geopoint = $main->geopoint($this->filter_options['circle']['center']);
+
+            if(isset($geopoint[0]) and $geopoint[0] and isset($geopoint[1]) and $geopoint[1])
+            {
+                $this->args['lsd-circle'] = array(
+                    'center' => array($geopoint[0], $geopoint[1]),
+                    'radius' => ((int) $this->filter_options['circle']['radius'])
+                );
+            }
+        }
+    }
+
     public function sort()
     {
         // Sort Options
@@ -401,7 +422,7 @@ class LSD_Skins extends LSD_Base
                 foreach($polygon as $polygon_point) $polygon_str .= $polygon_point[0].' '.$polygon_point[1].', ';
                 $polygon_str = trim($polygon_str, ', ');
 
-                $where .= " AND ".$sql_function1."($sql_function2('Polygon((".$polygon_str."))'), lsddata.`point`) = 1";
+                $where .= " AND ".$sql_function1."($sql_function2('Polygon((".esc_sql($polygon_str)."))'), lsddata.`point`) = 1";
             }
 
             // Apply Filters
@@ -435,7 +456,7 @@ class LSD_Skins extends LSD_Base
             $this->found_listings = $query->found_posts;
 
             // Next Page
-            $this->next_page = $args['paged']+1;
+            $this->next_page = (isset($args['paged']) ? ($args['paged']+1) : 1);
 
             // Restore original Post Data
             wp_reset_postdata();
@@ -555,16 +576,16 @@ class LSD_Skins extends LSD_Base
     public function get_skins()
     {
         return array(
-            'singlemap'=>__('Single Map', 'listdom'),
-            'list'=>__('List View', 'listdom'),
-            'grid'=>__('Grid View', 'listdom'),
-            'listgrid'=>__('List+Grid View', 'listdom'),
-            'halfmap'=>__('Half Map / Split View', 'listdom'),
-            'table'=>__('Table View', 'listdom'),
-            'masonry'=>__('Masonry View', 'listdom'),
-            'carousel'=>__('Carousel', 'listdom'),
-            'slider'=>__('Slider', 'listdom'),
-            'cover'=>__('Cover View', 'listdom'),
+            'singlemap'=>esc_html__('Single Map', 'listdom'),
+            'list'=>esc_html__('List View', 'listdom'),
+            'grid'=>esc_html__('Grid View', 'listdom'),
+            'listgrid'=>esc_html__('List+Grid View', 'listdom'),
+            'halfmap'=>esc_html__('Half Map / Split View', 'listdom'),
+            'table'=>esc_html__('Table View', 'listdom'),
+            'masonry'=>esc_html__('Masonry View', 'listdom'),
+            'carousel'=>esc_html__('Carousel', 'listdom'),
+            'slider'=>esc_html__('Slider', 'listdom'),
+            'cover'=>esc_html__('Cover View', 'listdom'),
         );
     }
 

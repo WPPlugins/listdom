@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Element_Owner $this */
+
 $owner_id = get_post_field('post_author', $post_id);
 $display_tel = (!isset($this->args['display_tel']) or (isset($this->args['display_tel']) and $this->args['display_tel'])) ? true : false;
 $display_email = (!isset($this->args['display_email']) or (isset($this->args['display_email']) and $this->args['display_email'])) ? true : false;
@@ -10,7 +12,7 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 ?>
 <?php if($this->layout == 'image-name'): $size = isset($this->args['size']) ? $this->args['size'] : 48; ?>
 <div class="lsd-owner-image-name">
-    <div class="lsd-owner-image" title="<?php echo get_the_author_meta('display_name', $owner_id); ?>">
+    <div class="lsd-owner-image" title="<?php echo esc_attr(get_the_author_meta('display_name', $owner_id)); ?>">
         <?php echo get_avatar($owner_id, $size); ?>
     </div>
 </div>
@@ -23,14 +25,14 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 					<?php echo get_avatar($owner_id, 250); ?>
 				</div>
 				<div class="lsd-owner-information-part-1">
-					<h4 class="lsd-owner-name" <?php echo lsd_schema()->name(); ?>><?php echo get_the_author_meta('display_name', $owner_id); ?></h4>
+					<h4 class="lsd-owner-name" <?php echo lsd_schema()->name(); ?>><?php echo esc_html(get_the_author_meta('display_name', $owner_id)); ?></h4>
 
 					<?php if(isset($user['lsd_job_title'][0]) and trim($user['lsd_job_title'][0])): ?>
-					<div class="lsd-owner-job-title" <?php echo lsd_schema()->jobTitle(); ?> ><?php echo $user['lsd_job_title'][0]; ?></div>
+					<div class="lsd-owner-job-title" <?php echo lsd_schema()->jobTitle(); ?> ><?php echo esc_html($user['lsd_job_title'][0]); ?></div>
 					<?php endif; ?>
 
 					<?php if(isset($user['description'][0]) and trim($user['description'][0])): ?>
-					<div class="lsd-owner-biography" <?php echo lsd_schema()->description(); ?> ><?php echo $user['description'][0]; ?></div>
+					<div class="lsd-owner-biography" <?php echo lsd_schema()->description(); ?> ><?php echo esc_html($user['description'][0]); ?></div>
 					<?php endif; ?>
 				</div>
 			
@@ -56,7 +58,7 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 				?>
 				<?php if(trim($socials) != ''): ?>
 				<div class="lsd-owner-social-networks">
-					<ul><?php echo $socials; ?></ul>
+					<ul><?php echo LSD_Kses::element($socials); ?></ul>
 				</div>
 				<?php endif; ?>
 			</div>
@@ -64,26 +66,26 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 			<div class="lsd-owner-information-part-2">
 			
 				<?php if($display_tel and isset($user['lsd_phone'][0]) and trim($user['lsd_phone'][0])): ?>
-				<div class="lsd-owner-phone" title="<?php esc_attr_e('Phone', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="fa fa-phone"></i> <?php echo $user['lsd_phone'][0]; ?></div>
+				<div class="lsd-owner-phone" title="<?php esc_attr_e('Phone', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="fa fa-phone"></i> <?php echo esc_html($user['lsd_phone'][0]); ?></div>
 				<?php endif; ?>
 
                 <?php if($display_email): ?>
-				<div class="lsd-owner-email" title="<?php esc_attr_e('Email', 'listdom'); ?>" <?php echo lsd_schema()->email(); ?> ><i class="fa fa-envelope"></i> <?php echo get_the_author_meta('email', $owner_id); ?></div>
+				<div class="lsd-owner-email" title="<?php esc_attr_e('Email', 'listdom'); ?>" <?php echo lsd_schema()->email(); ?> ><i class="fa fa-envelope"></i> <?php echo esc_html(get_the_author_meta('email', $owner_id)); ?></div>
                 <?php endif; ?>
 
 				<?php if($display_mobile and isset($user['lsd_mobile'][0]) and trim($user['lsd_mobile'][0])): ?>
-				<div class="lsd-owner-mobile" title="<?php esc_attr_e('Mobile', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="fa fa-mobile"></i> <?php echo $user['lsd_mobile'][0]; ?></div>
+				<div class="lsd-owner-mobile" title="<?php esc_attr_e('Mobile', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="fa fa-mobile"></i> <?php echo esc_html($user['lsd_mobile'][0]); ?></div>
 				<?php endif; ?>
 
 				<?php if($display_fax and isset($user['lsd_fax'][0]) and trim($user['lsd_fax'][0])): ?>
-				<div class="lsd-owner-fax" title="<?php esc_attr_e('Fax', 'listdom'); ?>" <?php echo lsd_schema()->faxNumber(); ?> ><i class="fa fa-fax"></i> <?php echo $user['lsd_fax'][0]; ?></div>
+				<div class="lsd-owner-fax" title="<?php esc_attr_e('Fax', 'listdom'); ?>" <?php echo lsd_schema()->faxNumber(); ?> ><i class="fa fa-fax"></i> <?php echo esc_html($user['lsd_fax'][0]); ?></div>
 				<?php endif; ?>
 			</div>
 		</div>
 	</div>
 </div>
 <div class="lsd-owner-contact-form-wrapper">
-	<form class="lsd-owner-contact-form" id="lsd_owner_contact_form_<?php echo $post_id; ?>" data-id="<?php echo $post_id; ?>">
+	<form class="lsd-owner-contact-form" id="lsd_owner_contact_form_<?php echo esc_attr($post_id); ?>" data-id="<?php echo esc_attr($post_id); ?>">
 		
 		<div class="lsd-owner-contact-form-name-email-phone-wrapper">
 			<div class="lsd-owner-contact-form-row lsd-owner-contact-form-row-name">
@@ -108,10 +110,10 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 			
 			<?php echo LSD_Main::grecaptcha_field(); ?>
 			
-			<button class="lsd-form-submit lsd-color-m-bg <?php echo $this->get_text_class(); ?>" type="submit"><?php _e('Send', 'listdom'); ?></button>
+			<button class="lsd-form-submit lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" type="submit"><?php esc_html_e('Send', 'listdom'); ?></button>
 			
 			<?php wp_nonce_field('lsd_contact_'.$post_id); ?>
-			<input type="hidden" name="lsd_post_id" value="<?php echo $post_id; ?>">
+			<input type="hidden" name="lsd_post_id" value="<?php echo esc_attr($post_id); ?>">
 			<input type="hidden" name="action" value="lsd_owner_contact">
 		</div>
 		

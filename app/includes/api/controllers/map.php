@@ -32,7 +32,7 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
 
         // Not Found!
         if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
-            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
         ));
 
@@ -56,15 +56,12 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
             'args' => $details_page_options['elements']['map']
         ));
 
-        // Include Map Assets to the page
+        // Include Map Assets
         LSD_Assets::map();
-
-        // Append Style
-        $map = '<style>.lsd-map-canvas{height: 100vh !important;}</style>'.$map;
 
         // Response
         header('Content-Type: text/html');
-        echo $this->iframe($map);
+        echo trim($this->iframe($map));
         exit;
     }
 
@@ -77,9 +74,15 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
 
         // Not Found!
         if($id and (!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING))) return $this->response(array(
-            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
         ));
+
+        // Include Map Assets
+        LSD_Assets::map(true);
+
+        // Include API Assets
+        LSD_Assets::api();
 
         $this->id = $id;
         $this->settings = LSD_Options::settings();
@@ -91,17 +94,17 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
 
         // Response
         header('Content-Type: text/html');
-        echo $this->iframe($map);
+        echo trim($this->iframe($map));
         exit;
     }
 
     public function permission(WP_REST_Request $request)
     {
         // Validate API Token
-        if(!$this->validate->APIToken($request, $request->get_param('lsd-token'))) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
+        if(!$this->validate->APIToken($request, $request->get_param('lsd-token'))) return new WP_Error('invalid_api_token', esc_html__('Invalid API Token!', 'listdom'));
 
         // Validate User Token
-        if(!$this->validate->UserToken($request, $request->get_param('lsd-user'))) return new WP_Error('invalid_user_token', __('Invalid User Token!', 'listdom'));
+        if(!$this->validate->UserToken($request, $request->get_param('lsd-user'))) return new WP_Error('invalid_user_token', esc_html__('Invalid User Token!', 'listdom'));
 
         return true;
     }
@@ -109,7 +112,10 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
     public function guest(WP_REST_Request $request)
     {
         // Validate API Token
-        if(!$this->validate->APIToken($request, $request->get_param('lsd-token'))) return new WP_Error('invalid_api_token', __('Invalid API Token!', 'listdom'));
+        if(!$this->validate->APIToken($request, $request->get_param('lsd-token'))) return new WP_Error('invalid_api_token', esc_html__('Invalid API Token!', 'listdom'));
+
+        // Set Current User if Token Provided
+        $this->validate->UserToken($request, $request->get_param('lsd-user'));
 
         return true;
     }

@@ -7,24 +7,24 @@ $api = LSD_Options::api();
 <div class="lsd-settings-wrap">
     <form id="lsd_api_form">
         <div class="lsd-settings-form-group">
-            <h3><?php _e('API Tokens', 'listdom'); ?></h3>
+            <h3><?php esc_html_e('API Tokens', 'listdom'); ?></h3>
             <div class="lsd-mt-4 lsd-mb-5">
-                <p class="description"><?php _e("Do not remove a token if an application is using it because it will destroy functionality of the application! You can insert a descriptive name for any token. ", 'listdom'); ?></p>
-                <button type="button" class="button" id="lsd_settings_api_add_token"><?php _e('Add Token', 'listdom'); ?></button>
+                <p class="description"><?php esc_html_e("Do not remove a token if an application is using it because it will destroy functionality of the application! You can insert a descriptive name for any token. ", 'listdom'); ?></p>
+                <button type="button" class="button" id="lsd_settings_api_add_token"><?php esc_html_e('Add Token', 'listdom'); ?></button>
             </div>
             <?php foreach($api['tokens'] as $i => $token): ?>
-            <div class="lsd-form-row" id="lsd_settings_api_tokens_<?php echo $i; ?>">
+            <div class="lsd-form-row" id="lsd_settings_api_tokens_<?php echo esc_attr($i); ?>">
                 <div class="lsd-col-2"><?php echo LSD_Form::text(array(
-                    'id' => 'lsd_settings_api_tokens_'.$i.'_name',
-                    'name' => 'lsd[tokens]['.$i.'][name]',
+                    'id' => 'lsd_settings_api_tokens_'.esc_attr($i).'_name',
+                    'name' => 'lsd[tokens]['.esc_attr($i).'][name]',
                     'value' => $token['name'],
-                    'placeholder' => __('Token Name', 'listdom'),
+                    'placeholder' => esc_html__('Token Name', 'listdom'),
                 )); ?></div>
                 <div class="lsd-col-4">
-                    <input type="text" name="lsd[tokens][<?php echo $i; ?>][key]" id="lsd_settings_api_tokens_<?php echo $i; ?>_key"  value="<?php echo $token['key']; ?>" placeholder="<?php esc_attr_e('Token Key', 'listdom'); ?>" readonly>
+                    <input type="text" name="lsd[tokens][<?php echo esc_attr($i); ?>][key]" id="lsd_settings_api_tokens_<?php echo esc_attr($i); ?>_key"  value="<?php echo esc_attr($token['key']); ?>" placeholder="<?php esc_attr_e('Token Key', 'listdom'); ?>" readonly>
                 </div>
                 <div class="lsd-col-1">
-                    <div class="lsd-api-remove-token lsd-pt-2 lsd-cursor-pointer" data-i="<?php echo $i; ?>" data-confirm="0"><i class="fa fa-trash"></i></div>
+                    <div class="lsd-api-remove-token lsd-pt-2 lsd-cursor-pointer" data-i="<?php echo esc_attr($i); ?>" data-confirm="0"><i class="fa fa-trash"></i></div>
                 </div>
             </div>
             <?php endforeach; ?>
@@ -34,7 +34,7 @@ $api = LSD_Options::api();
 			<div class="lsd-col-12">
 				<?php LSD_Form::nonce('lsd_api_form'); ?>
 				<?php echo LSD_Form::submit(array(
-					'label' => __('Save', 'listdom'),
+					'label' => esc_html__('Save', 'listdom'),
 					'id' => 'lsd_api_save_button',
 					'class' => 'button button-hero button-primary',
 				)); ?>

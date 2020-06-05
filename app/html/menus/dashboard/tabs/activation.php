@@ -8,10 +8,10 @@ $purchase_code = get_option('lsd_purchase_code', '');
 
     <?php if(!LSD_Activation::isValid()): ?>
         <form id="lsd_activation_form">
-            <h3><?php _e('Activation', 'listdom'); ?></h3>
+            <h3><?php esc_html_e('Activation', 'listdom'); ?></h3>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => __('Purchase Code', 'listdom'),
+                    'title' => esc_html__('Purchase Code', 'listdom'),
                     'for' => 'lsd_activation_purchase_code',
                 )); ?></div>
                 <div class="lsd-col-4">
@@ -20,12 +20,12 @@ $purchase_code = get_option('lsd_purchase_code', '');
                         'name' => 'purchase_code',
                         'value' => $purchase_code
                     )); ?>
-                    <p class="description"><?php _e("Purchase code is required for auto update and customer service!", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("Purchase code is required for auto update and customer service!", 'listdom'); ?></p>
                 </div>
                 <div class="lsd-col-1 lsd-text-right">
                     <?php LSD_Form::nonce('lsd_activation_form'); ?>
                     <?php echo LSD_Form::submit(array(
-                        'label' => __('Activate', 'listdom'),
+                        'label' => esc_html__('Activate', 'listdom'),
                         'id' => 'lsd_activation_save_button'
                     )); ?>
                 </div>
@@ -36,12 +36,12 @@ $purchase_code = get_option('lsd_purchase_code', '');
             </div>
         </form>
     <?php else: ?>
-        <h3 class="lsd-mt-4 lsd-mb-4"><?php echo sprintf(__('Purchase Code: %s', 'listdom'), '<code>'.get_option('lsd_purchase_code').'</code>'); ?></h3>
-        <p class="lsd-alert lsd-success"><?php _e("This installation is activated so you will receive automatic updates on your website!", 'listdom'); ?></p>
+        <h3 class="lsd-mt-4 lsd-mb-4"><?php echo sprintf(esc_html__('Purchase Code: %s', 'listdom'), '<code>'.get_option('lsd_purchase_code').'</code>'); ?></h3>
+        <p class="lsd-alert lsd-success"><?php esc_html_e("This installation is activated so you will receive automatic updates on your website!", 'listdom'); ?></p>
     <?php endif; ?>
 
 </div>
-<script type="text/javascript">
+<script>
 jQuery('#lsd_activation_form').on('submit', function(event)
 {
     event.preventDefault();

@@ -23,7 +23,7 @@ class LSD_Element_Remark extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Remark / Owner Message', 'listdom');
+        $this->label = esc_html__('Remark / Owner Message', 'listdom');
 	}
 
     public function get($post_id)

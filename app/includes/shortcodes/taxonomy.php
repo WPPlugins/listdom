@@ -34,7 +34,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
     public function output($atts = array())
     {
         // If taxonomy is invalid
-        if(!trim($this->TX)) return $this->alert(__('Taxonomy is invalid!', 'listdom'), 'warning');
+        if(!trim($this->TX)) return $this->alert(esc_html__('Taxonomy is invalid!', 'listdom'), 'warning');
 
         // Shortcode attributes
         $this->atts = is_array($atts) ? $atts : array();
@@ -46,9 +46,9 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         if(!in_array($style, $this->valid_styles))
         {
             $valid_styles = '';
-            foreach($this->valid_styles as $valid_style) $valid_styles .= '<strong>'.$valid_style.'</strong>, ';
+            foreach($this->valid_styles as $valid_style) $valid_styles .= '<strong>'.esc_html($valid_style).'</strong>, ';
 
-            return $this->alert(sprintf(__('Style is invalid! Valid styles are: %s', 'listdom'), trim($valid_styles, ', ')), 'warning');
+            return $this->alert(sprintf(esc_html__('Style is invalid! Valid styles are: %s', 'listdom'), trim($valid_styles, ', ')), 'warning');
         }
 
         // Terms
@@ -121,7 +121,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         // Generate output
         ob_start();
         include lsd_template('taxonomy-shortcodes/image.php');
-        return ob_get_clean();
+        return LSD_Kses::element(ob_get_clean());
     }
 
     public function simple()
@@ -129,7 +129,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         // Generate output
         ob_start();
         include lsd_template('taxonomy-shortcodes/simple.php');
-        return ob_get_clean();
+        return LSD_Kses::element(ob_get_clean());
     }
 
     public function clean()
@@ -137,7 +137,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         // Generate output
         ob_start();
         include lsd_template('taxonomy-shortcodes/clean.php');
-        return ob_get_clean();
+        return LSD_Kses::element(ob_get_clean());
     }
 }
 

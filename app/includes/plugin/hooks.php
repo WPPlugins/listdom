@@ -45,7 +45,7 @@ class LSD_Plugin_Hooks
 	 */
 	public function __clone()
     {
-		_doing_it_wrong(__FUNCTION__, __('Cheating huh?', 'listdom'), '1.0.0');
+		_doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
 	}
 
 	/**
@@ -54,7 +54,7 @@ class LSD_Plugin_Hooks
 	 */
 	public function __wakeup()
     {
-		_doing_it_wrong(__FUNCTION__, __('Cheating huh?', 'listdom'), '1.0.0');
+		_doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
 	}
     
     /**

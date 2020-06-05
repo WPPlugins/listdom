@@ -67,7 +67,7 @@ class LSD_Schema extends LSD_Base
             if(!$type)
             {
                 // Category Type
-                $t = get_term_meta($category->term_id, 'lsd_schema', true);
+                $t = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_schema', true) : '';
                 if(!trim($t)) $t = 'https://schema.org/LocalBusiness';
 
                 $type = $t;

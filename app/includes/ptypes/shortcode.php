@@ -40,19 +40,19 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         $args = array(
             'labels'=>array
             (
-                'name'=>__('Shortcodes', 'listdom'),
-                'singular_name'=>__('Shortcode', 'listdom'),
-                'add_new'=>__('Add Shortcode', 'listdom'),
-                'add_new_item'=>__('Add New Shortcode', 'listdom'),
-                'edit_item'=>__('Edit Shortcode', 'listdom'),
-                'new_item'=>__('New Shortcode', 'listdom'),
-                'view_item'=>__('View Shortcode', 'listdom'),
-                'view_items'=>__('View Shortcodes', 'listdom'),
-                'search_items'=>__('Search Shortcodes', 'listdom'),
-                'not_found'=>__('No shortcodes found!', 'listdom'),
-                'not_found_in_trash'=>__('No shortcodes found in Trash!', 'listdom'),
-                'all_items'=>__('All Shortcodes', 'listdom'),
-                'archives'=>__('Shortcode Archives', 'listdom'),
+                'name'=>esc_html__('Shortcodes', 'listdom'),
+                'singular_name'=>esc_html__('Shortcode', 'listdom'),
+                'add_new'=>esc_html__('Add Shortcode', 'listdom'),
+                'add_new_item'=>esc_html__('Add New Shortcode', 'listdom'),
+                'edit_item'=>esc_html__('Edit Shortcode', 'listdom'),
+                'new_item'=>esc_html__('New Shortcode', 'listdom'),
+                'view_item'=>esc_html__('View Shortcode', 'listdom'),
+                'view_items'=>esc_html__('View Shortcodes', 'listdom'),
+                'search_items'=>esc_html__('Search Shortcodes', 'listdom'),
+                'not_found'=>esc_html__('No shortcodes found!', 'listdom'),
+                'not_found_in_trash'=>esc_html__('No shortcodes found in Trash!', 'listdom'),
+                'all_items'=>esc_html__('All Shortcodes', 'listdom'),
+                'archives'=>esc_html__('Shortcode Archives', 'listdom'),
             ),
             'public'=>false,
             'has_archive'=>false,
@@ -82,8 +82,8 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         $date = $columns['date'];
         unset($columns['date']);
 
-        $columns['shortcode'] = __('Shortcode', 'listdom');
-        $columns['skin'] = __('Skin', 'listdom');
+        $columns['shortcode'] = esc_html__('Shortcode', 'listdom');
+        $columns['skin'] = esc_html__('Skin', 'listdom');
         $columns['date'] = $date;
 
         return $columns;
@@ -93,24 +93,24 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
     {
         if($column_name == 'shortcode')
         {
-            echo '[listdom id="'.$post_id.'"]';
+            echo '[listdom id="'.esc_attr($post_id).'"]';
         }
         elseif($column_name == 'skin')
         {
             $display = get_post_meta($post_id, 'lsd_display', true);
-            echo (is_array($display) and isset($display['skin'])) ? '<strong>'.$display['skin'].'</strong>' : '-----';
+            echo (is_array($display) and isset($display['skin'])) ? '<strong>'.esc_html($display['skin']).'</strong>' : '-----';
         }
     }
 
     public function register_meta_boxes()
     {
-        add_meta_box('lsd_metabox_shortcode', __('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_search', __('Search', 'listdom'), array($this, 'metabox_search'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_default_sort', __('Default Sort', 'listdom'), array($this, 'metabox_default_sort'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_sort_options', __('Sort Options', 'listdom'), array($this, 'metabox_sort_options'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_map_controls', __('Map Controls', 'listdom'), array($this, 'metabox_map_controls'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_display_options', __('Display Options', 'listdom'), array($this, 'metabox_display_options'), $this->PT, 'normal', 'default');
-        add_meta_box('lsd_metabox_filter_options', __('Filter Options', 'listdom'), array($this, 'metabox_filter_options'), $this->PT, 'normal', 'default');
+        add_meta_box('lsd_metabox_shortcode', esc_html__('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_search', esc_html__('Search', 'listdom'), array($this, 'metabox_search'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_default_sort', esc_html__('Default Sort', 'listdom'), array($this, 'metabox_default_sort'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_sort_options', esc_html__('Sort Options', 'listdom'), array($this, 'metabox_sort_options'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_map_controls', esc_html__('Map Controls', 'listdom'), array($this, 'metabox_map_controls'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_display_options', esc_html__('Display Options', 'listdom'), array($this, 'metabox_display_options'), $this->PT, 'normal', 'default');
+        add_meta_box('lsd_metabox_filter_options', esc_html__('Filter Options', 'listdom'), array($this, 'metabox_filter_options'), $this->PT, 'normal', 'default');
     }
 
     public function metabox_shortcode($post)

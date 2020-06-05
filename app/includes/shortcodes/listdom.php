@@ -27,7 +27,7 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
 
     public function output($atts = array(), $override = array())
     {
-        $shortcode_id = isset($atts['id']) ? $atts['id'] : 0;
+        $shortcode_id = isset($atts['id']) ? (int) $atts['id'] : 0;
 
         $atts = wp_parse_args($override, apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, $atts)));
         $skin = (isset($atts['lsd_display']) and isset($atts['lsd_display']['skin'])) ? $atts['lsd_display']['skin'] : $this->get_default_skin();

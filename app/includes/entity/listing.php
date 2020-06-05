@@ -44,7 +44,7 @@ class LSD_Entity_Listing extends LSD_Entity
         // A valid category is required!
         elseif($trigger_actions)
         {
-            LSD_Flash::add(__("A valid Listing Category is required.", 'listdom'), 'error');
+            LSD_Flash::add(esc_html__("A valid Listing Category is required.", 'listdom'), 'error');
         }
 
         update_post_meta($this->post->ID, 'lsd_object_type', (isset($data['object_type']) ? sanitize_text_field($data['object_type']) : 'marker'));
@@ -60,11 +60,11 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_longitude', $lng);
 
         // Listdom Data ID
-        $data_id = $db->select("SELECT `id` FROM `#__lsd_data` WHERE `id`='".$this->post->ID."'");
+        $data_id = $db->select("SELECT `id` FROM `#__lsd_data` WHERE `id`='".esc_sql($this->post->ID)."'");
 
         // Insert Geo Point on Listdom Table
-        if(!$data_id) $db->q("INSERT INTO `#__lsd_data` (`id`, `latitude`, `longitude`) VALUES ('".$this->post->ID."', '".$lat."', '".$lng."')");
-        else $db->q("UPDATE `#__lsd_data` SET `latitude`='".$lat."', `longitude`='".$lng."' WHERE `id`='".$this->post->ID."'");
+        if(!$data_id) $db->q("INSERT INTO `#__lsd_data` (`id`, `latitude`, `longitude`) VALUES ('".esc_sql($this->post->ID)."', '".$lat."', '".$lng."')");
+        else $db->q("UPDATE `#__lsd_data` SET `latitude`='".$lat."', `longitude`='".$lng."' WHERE `id`='".esc_sql($this->post->ID)."'");
 
         // Update Point Field
         $db->q("UPDATE `#__lsd_data` SET `point`=Point(`latitude`, `longitude`)");
@@ -97,7 +97,7 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_ava', (isset($data['ava']) ? $data['ava'] : array()));
 
         // Contact Details
-        update_post_meta($this->post->ID, 'lsd_email', (isset($data['email']) ? sanitize_text_field($data['email']) : ''));
+        update_post_meta($this->post->ID, 'lsd_email', (isset($data['email']) ? sanitize_email($data['email']) : ''));
         update_post_meta($this->post->ID, 'lsd_phone', (isset($data['phone']) ? sanitize_text_field($data['phone']) : ''));
 
         // Remark
@@ -115,8 +115,29 @@ class LSD_Entity_Listing extends LSD_Entity
         // Guest Data
         if(isset($data['guest_email']))
         {
-            update_post_meta($this->post->ID, 'lsd_guest_email', (isset($data['guest_email']) ? sanitize_text_field($data['guest_email']) : ''));
+            // Guest Email
+            $guest_email = (isset($data['guest_email']) ? sanitize_email($data['guest_email']) : '');
+
+            update_post_meta($this->post->ID, 'lsd_guest_email', $guest_email);
             update_post_meta($this->post->ID, 'lsd_guest_message', (isset($data['guest_message']) ? sanitize_text_field($data['guest_message']) : ''));
+        }
+
+        // Create user and assign listing to new user
+        $guest_email = get_post_meta($this->post->ID, 'lsd_guest_email', true);
+        if(is_email($guest_email) and get_post_status($this->post->ID) === 'publish')
+        {
+            $user_id = NULL;
+            $exists = email_exists($guest_email);
+
+            if($exists) $user_id = $exists;
+            else
+            {
+                $registered = register_new_user($guest_email, $guest_email);
+                if(!is_wp_error($registered)) $user_id = $registered;
+            }
+
+            // Assign Listing to new Owner
+            LSD_Main::assign($this->post->ID, $user_id);
         }
 
         // New Listing Action
@@ -197,7 +218,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($params, $this->post->ID);
     }
 
-    public function get_embeds($params = array())
+    public function get_embeds()
     {
         $element = new LSD_Element_Embed();
         return $element->get($this->post->ID);
@@ -232,7 +253,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $phone = get_post_meta($this->post->ID, 'lsd_phone', true);
         if(trim($phone) == '') return '';
 
-        return '<i class="fa fa-phone-square" aria-hidden="true"></i> '.$phone;
+        return '<i class="fa fa-phone-square" aria-hidden="true"></i> '.esc_html($phone);
     }
 
     public function get_email()
@@ -240,7 +261,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $email = get_post_meta($this->post->ID, 'lsd_email', true);
         if(trim($email) == '') return '';
 
-        return '<i class="fa fa-envelope" aria-hidden="true"></i> '.$email;
+        return '<i class="fa fa-envelope" aria-hidden="true"></i> '.esc_html($email);
     }
 
     public function get_owner($layout = 'details', $args = array())
@@ -267,12 +288,12 @@ class LSD_Entity_Listing extends LSD_Entity
         $icon = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_icon', true) : '';
         $bgcolor = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_color', true) : '';
 
-        $marker = '<div class="lsd-marker-container" style="background-color: '.$bgcolor.'">
-            <i class="'.$icon.' fa-fw"></i>
+        $marker = '<div class="lsd-marker-container" style="background-color: '.esc_attr($bgcolor).'">
+            <i class="'.esc_attr($icon).' fa-fw"></i>
         </div>';
 
         // Apply Filters
-        return apply_filters('lsd_marker', $marker, $this);
+        return LSD_Kses::element(apply_filters('lsd_marker', $marker, $this));
     }
 
     public function get_infowindow()
@@ -313,14 +334,14 @@ class LSD_Entity_Listing extends LSD_Entity
         return apply_filters('lsd_favorite_button', '', $type, $this);
     }
 
-    public function get_claim()
+    public function get_claim_button()
     {
         return apply_filters('lsd_claim_button', '', $this);
     }
 
-    public function get_discussion()
+    public function get_rate_stars($link = true)
     {
-        return apply_filters('lsd_element_discussion', '', $this);
+        return apply_filters('lsd_rate_stars', '', $link, $this);
     }
 
     public function get_shape_fill_color()

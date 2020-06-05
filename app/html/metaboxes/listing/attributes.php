@@ -7,7 +7,7 @@ $attributes = $taxonomy->get_terms();
 ?>
 <div class="lsd-metabox lsd-metabox-attributes">
     <?php if(!count($attributes)): ?>
-        <p class="description"><?php _e("No attribute are available.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("No attribute are available.", 'listdom'); ?></p>
     <?php else: ?>
         <?php foreach($attributes as $attribute): ?>
         <?php
@@ -23,13 +23,13 @@ $attributes = $taxonomy->get_terms();
 
             // Generate category specific class
             $categories_class = $all_categories ? 'lsd-category-specific-all' : '';
-            foreach($categories as $category=>$status) $categories_class .= ' lsd-category-specific-'.$category;
+            foreach($categories as $category=>$status) $categories_class .= ' lsd-category-specific-'.esc_attr($category);
 
             $options = array();
             $options_str = get_term_meta($attribute->term_id, 'lsd_values', true);
             foreach(explode(',', trim($options_str, ', ')) as $option) $options[$option] = $option;
         ?>
-        <div class="lsd-form-row lsd-category-specific <?php echo trim($categories_class); ?>" id="lsd_attribute_<?php echo $attribute->term_id; ?>">
+        <div class="lsd-form-row lsd-category-specific <?php echo esc_attr(trim($categories_class)); ?>" id="lsd_attribute_<?php echo esc_attr($attribute->term_id); ?>">
             <?php if($type != 'separator'): ?>
             <div class="lsd-col-3 lsd-text-right">
                 <?php echo LSD_Form::label(array('for'=>'lsd_listing_atributes'.$attribute->term_id, 'title'=>$attribute->name)); ?>

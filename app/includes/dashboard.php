@@ -30,19 +30,19 @@ class LSD_Dashboard extends LSD_Base
     public function modules()
     {
         $modules = array(
-            array('label' => __('Address / Map', 'listdom'), 'key' => 'address'),
-            array('label' => __('Price Options', 'listdom'), 'key' => 'price'),
-            array('label' => __('Work Hours', 'listdom'), 'key' => 'availability'),
-            array('label' => __('Contact Details', 'listdom'), 'key' => 'contact'),
-            array('label' => __('Remark', 'listdom'), 'key' => 'remark'),
-            array('label' => __('Gallery', 'listdom'), 'key' => 'gallery'),
-            array('label' => __('Attributes', 'listdom'), 'key' => 'attributes'),
-            array('label' => __('Locations', 'listdom'), 'key' => 'locations'),
-            array('label' => __('Tags', 'listdom'), 'key' => 'tags'),
-            array('label' => __('Features', 'listdom'), 'key' => 'features'),
-            array('label' => __('Labels', 'listdom'), 'key' => 'labels'),
-            array('label' => __('Featured Image', 'listdom'), 'key' => 'image'),
-            array('label' => __('Embed Codes', 'listdom'), 'key' => 'embed')
+            array('label' => esc_html__('Address / Map', 'listdom'), 'key' => 'address'),
+            array('label' => esc_html__('Price Options', 'listdom'), 'key' => 'price'),
+            array('label' => esc_html__('Work Hours', 'listdom'), 'key' => 'availability'),
+            array('label' => esc_html__('Contact Details', 'listdom'), 'key' => 'contact'),
+            array('label' => esc_html__('Remark', 'listdom'), 'key' => 'remark'),
+            array('label' => esc_html__('Gallery', 'listdom'), 'key' => 'gallery'),
+            array('label' => esc_html__('Attributes', 'listdom'), 'key' => 'attributes'),
+            array('label' => esc_html__('Locations', 'listdom'), 'key' => 'locations'),
+            array('label' => esc_html__('Tags', 'listdom'), 'key' => 'tags'),
+            array('label' => esc_html__('Features', 'listdom'), 'key' => 'features'),
+            array('label' => esc_html__('Labels', 'listdom'), 'key' => 'labels'),
+            array('label' => esc_html__('Featured Image', 'listdom'), 'key' => 'image'),
+            array('label' => esc_html__('Embed Codes', 'listdom'), 'key' => 'embed')
         );
 
         return apply_filters('lsd_dashboard_modules', $modules);

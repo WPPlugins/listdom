@@ -9,26 +9,26 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
-        <p class="description"><?php echo sprintf(__('Using %s skin, you can show a grid view of the listings with filtering options on top.', 'listdom'), '<strong>'.__('Masonry', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__('Using %s skin, you can show a grid view of the listings with filtering options on top.', 'listdom'), '<strong>'.esc_html__('Masonry', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Style', 'listdom'),
+        'title' => esc_html__('Style', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_style',
     )); ?></div>
     <div class="lsd-col-6">
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_masonry_style',
             'name' => 'lsd[display][masonry][style]',
-            'options' => array('style1'=>__('Style 1', 'listdom'), 'style2'=>__('Style 2', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom')),
             'value' => (isset($masonry['style']) ? $masonry['style'] : 'style1')
         )); ?>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Filter By', 'listdom'),
+        'title' => esc_html__('Filter By', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_filter_by',
     )); ?></div>
     <div class="lsd-col-6">
@@ -36,10 +36,10 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
             'id' => 'lsd_display_options_skin_masonry_filter_by',
             'name' => 'lsd[display][masonry][filter_by]',
             'options' => array(
-                LSD_Base::TAX_CATEGORY=>__('Categories', 'listdom'),
-                LSD_Base::TAX_LOCATION=>__('Locations', 'listdom'),
-                LSD_Base::TAX_FEATURE=>__('Features', 'listdom'),
-                LSD_Base::TAX_LABEL=>__('Labels', 'listdom'),
+                LSD_Base::TAX_CATEGORY=>esc_html__('Categories', 'listdom'),
+                LSD_Base::TAX_LOCATION=>esc_html__('Locations', 'listdom'),
+                LSD_Base::TAX_FEATURE=>esc_html__('Features', 'listdom'),
+                LSD_Base::TAX_LABEL=>esc_html__('Labels', 'listdom'),
             ),
             'value' => (isset($masonry['filter_by']) ? $masonry['filter_by'] : LSD_Base::TAX_CATEGORY)
         )); ?>
@@ -47,7 +47,7 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Listings Per Row', 'listdom'),
+        'title' => esc_html__('Listings Per Row', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_columns',
     )); ?></div>
     <div class="lsd-col-6">
@@ -61,7 +61,7 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Limit', 'listdom'),
+        'title' => esc_html__('Limit', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_limit',
     )); ?></div>
     <div class="lsd-col-6">
@@ -70,12 +70,12 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
             'name' => 'lsd[display][masonry][limit]',
             'value' => (isset($masonry['limit']) ? $masonry['limit'] : '12')
         )); ?>
-        <p class="description"><?php echo sprintf(__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.__('Listings Per Row', 'listdom').'</strong>', '<strong>'.__('Listings Per Row', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Display Labels', 'listdom'),
+        'title' => esc_html__('Display Labels', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_display_labels',
     )); ?></div>
     <div class="lsd-col-6">
@@ -84,12 +84,12 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
             'name' => 'lsd[display][masonry][display_labels]',
             'value' => (isset($masonry['display_labels']) ? $masonry['display_labels'] : '0')
         )); ?>
-        <p class="description"><?php _e("Display listing labels on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display listing labels on the image or not.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => __('Display Share Buttons', 'listdom'),
+        'title' => esc_html__('Display Share Buttons', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_display_share_buttons',
     )); ?></div>
     <div class="lsd-col-6">
@@ -98,6 +98,6 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
             'name' => 'lsd[display][masonry][display_share_buttons]',
             'value' => (isset($masonry['display_share_buttons']) ? $masonry['display_share_buttons'] : '0')
         )); ?>
-        <p class="description"><?php _e("Display share buttons on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display share buttons on the image or not.", 'listdom'); ?></p>
     </div>
 </div>

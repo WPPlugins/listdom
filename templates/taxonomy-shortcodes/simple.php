@@ -2,24 +2,26 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Shortcodes_Taxonomy $this */
+
 $grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 1);
 ?>
-<div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-simple lsd-font-m lsd-columns-<?php echo $this->columns; ?>">
+<div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-simple lsd-font-m lsd-columns-<?php echo esc_attr($this->columns); ?>">
     <?php if(!count($this->terms)): ?>
-        <?php echo $this->alert(__('No item found!', 'listdom'), 'warning'); ?>
+        <?php echo LSD_Base::alert(esc_html__('No item found!', 'listdom'), 'warning'); ?>
     <?php else: ?>
         <?php $i = 1; foreach($this->terms as $term): ?>
 
         <?php if($i == 1): ?><div class="lsd-row"><?php endif; ?>
 
         <div class="lsd-col-<?php echo (12/$grid); ?>">
-            <a href="<?php echo get_term_link($term->term_id); ?>">
+            <a href="<?php echo esc_url(get_term_link($term->term_id)); ?>">
 
-                <span class="lsd-title"><?php echo $term->name; ?></span>
+                <span class="lsd-title"><?php echo esc_html($term->name); ?></span>
 				
 				<?php if(!isset($this->atts['show_count']) or (isset($this->atts['show_count']) and $this->atts['show_count'])): ?>
                     <span class="lsd-count">
-                        (<?php echo $term->count; ?>)
+                        (<?php echo esc_html($term->count); ?>)
                     </span>
                 <?php endif; ?>
 				

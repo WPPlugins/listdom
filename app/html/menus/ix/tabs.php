@@ -3,7 +3,7 @@
 defined('ABSPATH') or die();
 ?>
 <h2 class="nav-tab-wrapper">
-    <a class="nav-tab <?php echo $this->tab == 'json' ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url(admin_url('admin.php?page=listdom-ix')); ?>"><?php _e('JSON', 'listdom'); ?></a>
+    <a class="nav-tab <?php echo ($this->tab == 'json' ? 'nav-tab-active' : ''); ?>" href="<?php echo esc_url(admin_url('admin.php?page=listdom-ix')); ?>"><?php esc_html_e('JSON', 'listdom'); ?></a>
 
     <?php
         /**

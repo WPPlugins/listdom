@@ -20,7 +20,7 @@ class LSD_Widgets_Search extends WP_Widget
 	 */
 	public function __construct()
     {
-        parent::__construct('LSD_Widgets_Search', __('(Listdom) Search', 'listdom'), array('description'=>__('A search form to filter listings!', 'listdom')));
+        parent::__construct('LSD_Widgets_Search', esc_html__('(Listdom) Search', 'listdom'), array('description'=>esc_html__('A search form to filter listings!', 'listdom')));
 
         // Listdom Object
         $this->LSD = new LSD_Widgets();
@@ -54,12 +54,12 @@ class LSD_Widgets_Search extends WP_Widget
         echo '<div id="'.$this->get_field_id('lsd_wrapper').'">';
 
         echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('title').'">'.__('Title', 'listdom').'</label>
-            <input class="widefat" type="text" id="'.$this->get_field_id('title').'" name="'.$this->get_field_name('title').'" value="'.(isset($instance['title']) ? $instance['title'] : '').'" />
+            <label for="'.$this->get_field_id('title').'">'.esc_html__('Title', 'listdom').'</label>
+            <input class="widefat" type="text" id="'.$this->get_field_id('title').'" name="'.$this->get_field_name('title').'" value="'.(isset($instance['title']) ? esc_attr($instance['title']) : '').'" />
         </p>';
 
         echo '<p class="lsd-widget-row">
-            <label for="'.$this->get_field_id('search_id').'">'.__('Search Form', 'listdom').'</label>
+            <label for="'.$this->get_field_id('search_id').'">'.esc_html__('Search Form', 'listdom').'</label>
             '.LSD_Form::searches(array(
                 'id' => $this->get_field_id('search_id'),
                 'name' => $this->get_field_name('search_id'),
@@ -74,8 +74,8 @@ class LSD_Widgets_Search extends WP_Widget
     public function update($new_instance, $old_instance)
     {
         $instance = array();
-        $instance['title'] = isset($new_instance['title']) ? $new_instance['title'] : '';
-        $instance['search_id'] = isset($new_instance['search_id']) ? $new_instance['search_id'] : '';
+        $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';
+        $instance['search_id'] = isset($new_instance['search_id']) ? (int) $new_instance['search_id'] : '';
 
         return $instance;
     }

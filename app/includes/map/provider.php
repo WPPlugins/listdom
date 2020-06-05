@@ -36,15 +36,15 @@ class LSD_Map_Provider extends LSD_Base
         if(LSD_Base::isLite())
         {
             return array(
-                LSD_MP_GOOGLE=>__('Google Maps', 'listdom')
+                LSD_MP_GOOGLE=>esc_html__('Google Maps', 'listdom')
             );
         }
         // Map Providers of Full Version
         else
         {
             return array(
-                LSD_MP_LEAFLET=>__('Leaflet', 'listdom'),
-                LSD_MP_GOOGLE=>__('Google Maps', 'listdom')
+                LSD_MP_LEAFLET=>esc_html__('Leaflet', 'listdom'),
+                LSD_MP_GOOGLE=>esc_html__('Google Maps', 'listdom')
             );
         }
 	}
@@ -59,7 +59,16 @@ class LSD_Map_Provider extends LSD_Base
         else $file = 'metaboxes/listing/map/leaflet.php';
 
         // Generate output
-        include $this->include_html_file($file, array('return_path'=>true));
+        $output = $this->include_html_file($file, array(
+            'return_output' => true,
+            'parameters' => array(
+                'settings' => $settings,
+                'shape' => $shape
+            ),
+        ));
+
+        // Add to Footer
+        LSD_Assets::footer($output);
 	}
 
     public static function valid($provider)

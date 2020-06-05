@@ -49,7 +49,7 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
                 echo '<form action="'.esc_url(home_url()).'" method="get" class="lsd-terms-dropdown">';
 
                 wp_dropdown_categories(array(
-                    'show_option_none' => __('Select Category', 'listdom'),
+                    'show_option_none' => esc_html__('Select Category', 'listdom'),
                     'id' => $id,
                     'name' => $taxonomy,
                     'orderby' => 'name',
@@ -76,7 +76,7 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
                 echo '</ul>';
         }
 
-        return ob_get_clean();
+        return LSD_Kses::form(ob_get_clean());
     }
 }
 

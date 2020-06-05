@@ -134,7 +134,7 @@ class LSD_IX extends LSD_Base
         {
             $db = new LSD_db();
 
-            $exists = $db->select("SELECT `post_id` FROM `#__postmeta` WHERE `meta_value`='".$listing['unique_id']."' AND `meta_key`='lsd_sys_unique_id'", 'loadResult');
+            $exists = $db->select("SELECT `post_id` FROM `#__postmeta` WHERE `meta_value`='".esc_sql($listing['unique_id'])."' AND `meta_key`='lsd_sys_unique_id'", 'loadResult');
             if($exists) $post['ID'] = $exists;
         }
         // Don't Duplicate the Listing by Title and Content
@@ -145,9 +145,9 @@ class LSD_IX extends LSD_Base
         }
 
         // Insert User
-        if(isset($listing['post_author']) and trim($listing['post_author']) and filter_var($listing['post_author'], FILTER_VALIDATE_EMAIL))
+        if(isset($listing['post_author']) and trim($listing['post_author']) and is_email($listing['post_author']))
         {
-            $email = $listing['post_author'];
+            $email = sanitize_email($listing['post_author']);
 
             $exists = email_exists($email);
             if($exists) $post['post_author'] = $exists;
@@ -295,7 +295,7 @@ class LSD_IX extends LSD_Base
 
         if(isset($metas['lsd_guest_email']))
         {
-            $args['guest_email'] = (isset($metas['lsd_guest_email']) ? $metas['lsd_guest_email'] : '');
+            $args['guest_email'] = (isset($metas['lsd_guest_email']) ? sanitize_email($metas['lsd_guest_email']) : '');
             $args['guest_message'] = (isset($metas['lsd_guest_message']) ? $metas['lsd_guest_message'] : '');
         }
 
@@ -308,6 +308,8 @@ class LSD_IX extends LSD_Base
         $attributes = array();
 
         $values = get_post_meta($post_id, 'lsd_attributes', true);
+        if(!is_array($values)) $values = array();
+
         foreach($values as $id => $value)
         {
             $term = (array) get_term($id);

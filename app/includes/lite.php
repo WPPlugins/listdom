@@ -39,7 +39,7 @@ class LSD_Lite extends LSD_Base
 
     public function actionLinks($links)
     {
-        $links[] = '<a href="'.$this->getUpgradeURL().'" target="_blank">'.__('Upgrade', 'listdom').'</a>';
+        $links[] = '<a href="'.esc_url($this->getUpgradeURL()).'" target="_blank">'.esc_html__('Upgrade', 'listdom').'</a>';
         return $links;
     }
 
@@ -48,8 +48,8 @@ class LSD_Lite extends LSD_Base
         if(strpos($file, LSD_BASENAME) !== false)
         {
             $links = array_merge($links, array(
-                'documentation' => '<a href="https://totalery.com/listdom/documentation/" target="_blank"><strong>'.__('Documentation', 'listdom').'</strong></a>',
-                'support' => '<a href="https://totalery.com/support/" target="_blank">'.__('Support', 'listdom').'</a>'
+                'documentation' => '<a href="https://totalery.com/listdom/documentation/" target="_blank"><strong>'.esc_html__('Documentation', 'listdom').'</strong></a>',
+                'support' => '<a href="https://totalery.com/support/" target="_blank">'.esc_html__('Support', 'listdom').'</a>'
             ));
         }
 

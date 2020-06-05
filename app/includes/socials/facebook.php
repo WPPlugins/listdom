@@ -20,7 +20,7 @@ class LSD_Socials_Facebook extends LSD_Socials
         parent::__construct();
 
         $this->key = 'facebook';
-        $this->label = __('Facebook', 'listdom');
+        $this->label = esc_html__('Facebook', 'listdom');
 	}
 
     public function url($post_id)
@@ -33,7 +33,7 @@ class LSD_Socials_Facebook extends LSD_Socials
 
     public function owner($url)
     {
-        return '<a class="lsd-share-facebook" href="'.esc_attr($url).'" target="_blank">
+        return '<a class="lsd-share-facebook" href="'.esc_url($url).'" target="_blank">
             <i class="fa fa-facebook"></i>
         </a>';
     }

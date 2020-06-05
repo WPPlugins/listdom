@@ -38,23 +38,23 @@ class LSD_Entity_Attribute extends LSD_Base
 
             case 'email':
 
-                return '<a href="mailto:'.$data.'">'.$data.'</a>';
+                return '<a href="mailto:'.esc_attr($data).'">'.esc_html($data).'</a>';
                 break;
 
             case 'url':
 
-                return '<a href="'.$data.'">'.$data.'</a>';
+                return '<a href="'.esc_attr($data).'">'.esc_html($data).'</a>';
                 break;
 
             case 'separator':
 
-                return '<div class="lsd-separator">'.$data.'</div>';
+                return '<div class="lsd-separator">'.esc_html($data).'</div>';
                 break;
 
             case 'dropdown':
             default:
 
-                return $data;
+                return esc_html($data);
                 break;
         }
     }
@@ -62,15 +62,15 @@ class LSD_Entity_Attribute extends LSD_Base
     public function icon()
     {
         $icon = get_term_meta($this->term_id, 'lsd_icon', true);
-        return '<i class="'.$icon.'" aria-hidden="true"></i>';
+        return '<i class="'.esc_attr($icon).'" aria-hidden="true"></i>';
     }
 
-    public function schema()
+    public static function schema($term_id)
     {
-        $itemprop = get_term_meta($this->term_id, 'lsd_itemprop', true);
+        $itemprop = get_term_meta($term_id, 'lsd_itemprop', true);
         if(!trim($itemprop)) return NULL;
 
-        return lsd_schema()->prop($itemprop);
+        return lsd_schema()->prop(esc_url($itemprop));
     }
 }
 

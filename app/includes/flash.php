@@ -38,7 +38,7 @@ class LSD_Flash extends LSD_Base
 
         foreach($flash_messages as $class=>$messages)
         {
-            foreach($messages as $message) echo '<div class="notice notice-'.$class.' is-dismissible"><p>'.$message.'</p></div>';
+            foreach($messages as $message) echo '<div class="notice notice-'.esc_attr($class).' is-dismissible"><p>'.$message.'</p></div>';
         }
 
         // Clear flash messages

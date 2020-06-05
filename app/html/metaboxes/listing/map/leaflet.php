@@ -2,14 +2,14 @@
 // no direct access
 defined('ABSPATH') or die();
 ?>
-<script type="text/javascript">
+<script>
 var bounds;
-var fill_color = '<?php echo $settings['map_shape_fill_color']; ?>';
-var fill_opacity = '<?php echo $settings['map_shape_fill_opacity']; ?>';
-var stroke_color = '<?php echo $settings['map_shape_stroke_color']; ?>';
-var stroke_opacity = '<?php echo $settings['map_shape_stroke_opacity']; ?>';
-var stroke_weight = '<?php echo $settings['map_shape_stroke_weight']; ?>';
-var mapbox_token = '<?php echo $settings['mapbox_access_token']; ?>';
+var fill_color = '<?php echo esc_js($settings['map_shape_fill_color']); ?>';
+var fill_opacity = '<?php echo esc_js($settings['map_shape_fill_opacity']); ?>';
+var stroke_color = '<?php echo esc_js($settings['map_shape_stroke_color']); ?>';
+var stroke_opacity = '<?php echo esc_js($settings['map_shape_stroke_opacity']); ?>';
+var stroke_weight = '<?php echo esc_js($settings['map_shape_stroke_weight']); ?>';
+var mapbox_token = '<?php echo esc_js($settings['mapbox_access_token']); ?>';
 
 jQuery(document).ready(function($)
 {
@@ -89,22 +89,22 @@ jQuery(document).ready(function($)
 
     <?php if(isset($shape['type']) and $shape['type'] == 'polyline'): ?>
 
-    <?php foreach($shape['boundaries'] as $point) echo 'latlngs.push(['.$point->lat.', '.$point->lng.']);'; ?>
+    <?php foreach($shape['boundaries'] as $point) echo 'latlngs.push(['.esc_js($point->lat).', '.esc_js($point->lng).']);'; ?>
     overlay = L.polyline(latlngs, displayOptions).addTo(map);
 
     <?php elseif(isset($shape['type']) and $shape['type'] == 'rectangle'): ?>
 
-    latlngs = [[<?php echo $shape['north']; ?>, <?php echo $shape['east']; ?>], [<?php echo $shape['south']; ?>, <?php echo $shape['west']; ?>]];
+    latlngs = [[<?php echo esc_js($shape['north']); ?>, <?php echo esc_js($shape['east']); ?>], [<?php echo esc_js($shape['south']); ?>, <?php echo esc_js($shape['west']); ?>]];
     overlay = L.rectangle(latlngs, displayOptions).addTo(map);
 
     <?php elseif(isset($shape['type']) and $shape['type'] == 'polygon'): ?>
 
-    <?php foreach($shape['boundaries'] as $point) echo 'latlngs.push(['.$point->lat.', '.$point->lng.']);'; ?>
+    <?php foreach($shape['boundaries'] as $point) echo 'latlngs.push(['.esc_js($point->lat).', '.esc_js($point->lng).']);'; ?>
     overlay = L.polygon(latlngs, displayOptions).addTo(map);
 
     <?php elseif(isset($shape['type']) and $shape['type'] == 'circle'): ?>
 
-    overlay = L.circle([<?php echo $shape['center']->lat; ?>, <?php echo $shape['center']->lng; ?>], {radius: <?php echo $shape['radius']; ?>}).addTo(map);
+    overlay = L.circle([<?php echo esc_js($shape['center']->lat); ?>, <?php echo esc_js($shape['center']->lng); ?>], {radius: <?php echo esc_js($shape['radius']); ?>}).addTo(map);
 
     <?php endif; ?>
 

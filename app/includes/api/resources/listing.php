@@ -47,7 +47,7 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
 
         $status = get_post_status_object($listing->post_status);
 
-        return array(
+        return apply_filters('lsd_api_resource_listing', array(
             'id' => $listing->ID,
             'data' => array(
                 'ID' => $listing->ID,
@@ -93,7 +93,7 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
                 'embed' => LSD_API_Resources_Embed::collection($embeds),
             ),
             'user' => LSD_API_Resources_User::minify($listing->post_author),
-        );
+        ), $id);
 	}
 
     public static function collection($ids)
@@ -116,14 +116,14 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
         if($current_page >= $total_pages) $next_page = NULL;
         if($current_page <= 1) $previous_page = NULL;
 
-        return array(
+        return apply_filters('lsd_api_resource_pagination', array(
             'found_listings' => $found,
             'listings_per_page' => $skin->limit,
             'total_pages' => $total_pages,
             'previous_page' => $previous_page,
             'current_page' => $current_page,
             'next_page' => $next_page,
-        );
+        ), $skin);
     }
 }
 

@@ -39,7 +39,7 @@ class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
         // Generate output
         ob_start();
         include lsd_template('taxonomy-shortcodes/cloud.php');
-        return ob_get_clean();
+        return LSD_Kses::element(ob_get_clean());
     }
 
     public function get_terms()

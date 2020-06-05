@@ -23,7 +23,7 @@ class LSD_Element_Tags extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Tags', 'listdom');
+        $this->label = esc_html__('Tags', 'listdom');
 	}
 
     public function get($post_id = NULL)
@@ -38,7 +38,7 @@ class LSD_Element_Tags extends LSD_Element
         if(!count($terms)) return '';
 
         $output = '<ul>';
-        foreach($terms as $term) $output .= '<li><a href="'.get_term_link($term->term_id).'">'.$term->name.'</a></li>';
+        foreach($terms as $term) $output .= '<li><a href="'.esc_url(get_term_link($term->term_id)).'">'.esc_html($term->name).'</a></li>';
         $output .= '</ul>';
 
         return $output;

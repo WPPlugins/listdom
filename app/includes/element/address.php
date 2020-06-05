@@ -23,7 +23,7 @@ class LSD_Element_Address extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Address', 'listdom');
+        $this->label = esc_html__('Address', 'listdom');
 	}
 
 	public function get($post_id = NULL, $icon = true)
@@ -37,7 +37,7 @@ class LSD_Element_Address extends LSD_Element
         $address = get_post_meta($post_id, 'lsd_address', true);
         if(trim($address) == '') return '';
 
-        return ($icon ? '<i class="fa fa-map-marker fa-lg lsd-color-m-txt" aria-hidden="true"></i> ' : '').$address;
+        return ($icon ? '<i class="fa fa-map-marker fa-lg lsd-color-m-txt" aria-hidden="true"></i> ' : '').esc_html($address);
     }
 }
 

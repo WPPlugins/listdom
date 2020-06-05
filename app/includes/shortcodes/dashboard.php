@@ -58,7 +58,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     {
         if($this->isLite())
         {
-            return $this->alert($this->missFeatureMessage(__('Dashboard', 'listdom')), 'error');
+            return $this->alert($this->missFeatureMessage(esc_html__('Dashboard', 'listdom')), 'error');
         }
 
         // Include WordPress Media
@@ -88,21 +88,21 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Form
         elseif($this->mode == 'form') return $this->form();
         // Other Modes
-        else return apply_filters('lsd_dashboard_modes', $this->alert(__('Not found!', 'listdom'), 'error'), $this);
+        else return apply_filters('lsd_dashboard_modes', $this->alert(esc_html__('Not found!', 'listdom'), 'error'), $this);
 	}
 
     public function manage()
     {
         if(!get_current_user_id() and !$this->guest_status)
         {
-            return $this->alert(sprintf(__("Unfortunately you don't have permission to view this page. Please %s first.", 'listdom'), '<a href="'.wp_login_url($this->current_url()).'">'.__('login', 'listdom').'</a>'), 'error');
+            return $this->alert(sprintf(esc_html__("Unfortunately you don't have permission to view this page. Please %s first.", 'listdom'), '<a href="'.wp_login_url($this->current_url()).'">'.esc_html__('login', 'listdom').'</a>'), 'error');
         }
 
         // Get Listings
         $query = array(
             'post_type' => LSD_Base::PTYPE_LISTING,
             'posts_per_page' => '-1',
-            'post_status' => array('publish', 'pending', 'draft', 'trash', 'waiting_for_payment', 'expired'),
+            'post_status' => array('publish', 'pending', 'draft', 'trash', LSD_Base::STATUS_HOLD, LSD_Base::STATUS_EXPIRED),
         );
 
         // Filter by Author
@@ -120,21 +120,21 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     {
         if(!current_user_can('edit_posts') and !$this->guest_status)
         {
-            return $this->alert(__("Unfortunately you don't have permission to create or edit listings.", 'listdom'), 'error');
+            return $this->alert(esc_html__("Unfortunately you don't have permission to create or edit listings.", 'listdom'), 'error');
         }
 
-        $id = isset($_GET['id']) ? sanitize_text_field($_GET['id']) : 0;
+        $id = isset($_GET['id']) ? ((int) sanitize_text_field($_GET['id'])) : 0;
 
         // Selected post is not a listing
         if($id > 0 and get_post_type($id) != LSD_Base::PTYPE_LISTING)
         {
-            return $this->alert(__("Sorry! Selected post is not a listing.", 'listdom'), 'error');
+            return $this->alert(esc_html__("Sorry! Selected post is not a listing.", 'listdom'), 'error');
         }
 
         // Show a warning to current user if modification of post is not possible for him/her
         if($id > 0 and !current_user_can('edit_post', $id))
         {
-            return $this->alert(__("Sorry! You don't have access to modify this listing.", 'listdom'), 'error');
+            return $this->alert(esc_html__("Sorry! You don't have access to modify this listing.", 'listdom'), 'error');
         }
 
         // Get Post Data
@@ -154,33 +154,30 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
     public function is_enabled($module)
     {
-        // Option not Found!
-        if(!isset($this->settings['submission_module'])) return true;
-
-        // Module not Found!
-        if(isset($this->settings['submission_module']) and !isset($this->settings['submission_module'][$module])) return true;
+        $enabled = true;
 
         // Module is disabled
-        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and !$this->settings['submission_module'][$module]) return false;
+        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and !$this->settings['submission_module'][$module]) $enabled = false;
 
         // Module is enabled only for admin and editor
-        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and $this->settings['submission_module'][$module] == 2 and !current_user_can('edit_others_pages')) return false;
+        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and $this->settings['submission_module'][$module] == 2 and !current_user_can('edit_others_pages')) $enabled = false;
 
-        return true;
+        // Apply Filters
+        return apply_filters('lsd_dashboard_modules_status', $enabled, $module);
     }
 
     public function menus()
     {
         // Default Menus
         $menus = array(
-            'manage' => array('label' => __('Dashboard', 'listdom'), 'id' => 'lsd_dashboard_menus_manage', 'url' => $this->url, 'icon' => 'fa fa-dashboard'),
+            'manage' => array('label' => esc_html__('Dashboard', 'listdom'), 'id' => 'lsd_dashboard_menus_manage', 'url' => $this->url, 'icon' => 'fa fa-dashboard'),
         );
 
         // Add Listing Menu
-        if(current_user_can('edit_posts') or $this->guest_status) $menus['form'] = array('label' => __('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'fa fa-plus-square-o');
+        if(current_user_can('edit_posts') or $this->guest_status) $menus['form'] = array('label' => esc_html__('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'fa fa-plus-square-o');
 
         // Logout Menu
-        if(get_current_user_id()) $menus['logout'] = array('label' => __('Logout', 'listdom'), 'id' => 'lsd_dashboard_menus_logout', 'url' => wp_logout_url(), 'icon' => 'fa fa-sign-out');
+        if(get_current_user_id()) $menus['logout'] = array('label' => esc_html__('Logout', 'listdom'), 'id' => 'lsd_dashboard_menus_logout', 'url' => wp_logout_url(), 'icon' => 'fa fa-sign-out');
 
         // Apply Filters
         $menus = apply_filters('lsd_dashboard_menus', $menus, $this);
@@ -195,7 +192,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             $icon = isset($menu['icon']) ? $menu['icon'] : 'fa fa-dashboard';
             $id = isset($menu['id']) ? $menu['id'] : 'lsd_dashboard_menus_'.$key;
 
-            $output .= '<li id="'.$id.'" '.($current == $key ? 'class="lsd-active"' : '').'><i class="'.$icon.'"></i><a href="'.$menu['url'].'" target="'.$target.'">'.$menu['label'].'</a></li>';
+            $output .= '<li id="'.esc_attr($id).'" '.($current == $key ? 'class="lsd-active"' : '').'><i class="'.esc_attr($icon).'"></i><a href="'.esc_url($menu['url']).'" target="'.esc_attr($target).'">'.esc_html($menu['label']).'</a></li>';
         }
 
         $output .= '</ul>';
@@ -215,29 +212,29 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function save()
     {
         // Nonce is not set!
-        if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => __('Security nonce is missing!', 'listdom')));
+        if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
 
         // Nonce is not valid!
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => __('Security nonce is not valid!', 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')));
 
         $g_recaptcha_response = isset($_POST['g-recaptcha-response']) ? sanitize_text_field($_POST['g-recaptcha-response']) : NULL;
-        if(!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(array('success' => 0, 'message' => __("Google recaptcha is invalid.", 'listdom')));
+        if(!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(array('success' => 0, 'message' => esc_html__("Google recaptcha is invalid.", 'listdom')));
 
         // Additional Validations
         $valid = apply_filters('lsd_dashboard_validate_request', true);
         if($valid !== true) $this->response(array('success' => 0, 'message' => $valid));
 
-        $id = isset($_POST['id']) ? sanitize_text_field($_POST['id']) : 0;
+        $id = isset($_POST['id']) ? ((int) sanitize_text_field($_POST['id'])) : 0;
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
         $tax = (isset($_POST['tax_input']) and is_array($_POST['tax_input'])) ? $_POST['tax_input'] : array();
 
         $post_title = isset($lsd['title']) ? sanitize_text_field($lsd['title']) : '';
         $post_content = isset($lsd['content']) ? $lsd['content'] : '';
 
-        if(!trim($post_title)) $this->response(array('success' => 0, 'message' => __('Please fill listing title field!', 'listdom')));
+        if(!trim($post_title)) $this->response(array('success' => 0, 'message' => esc_html__('Please fill listing title field!', 'listdom')));
 
         $guest_email = isset($lsd['guest_email']) ? $lsd['guest_email'] : '';
-        if(!get_current_user_id() and !trim($guest_email)) $this->response(array('success' => 0, 'message' => __('Please insert your email!', 'listdom')));
+        if(!get_current_user_id() and !trim($guest_email)) $this->response(array('success' => 0, 'message' => esc_html__('Please insert your email!', 'listdom')));
 
         // Post Status
         $status = apply_filters('lsd_dashboard_listing_status', 'pending', $lsd);
@@ -297,8 +294,8 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $entity->save($lsd, true);
 
         $message = '';
-        if($status == 'pending') $message = __('The listing submitted. It will publish as soon as possible.', 'listdom');
-        elseif($status == 'publish') $message = sprintf(__('The listing published. %s', 'listdom'), '<a href="'.get_permalink($id).'" target="_blank">'.__('View Listing', 'listdom').'</a>');
+        if($status == 'pending') $message = esc_html__('The listing has been submitted. It will be reviewed as soon as possible.', 'listdom');
+        elseif($status == 'publish') $message = sprintf(esc_html__('The listing has been published. %s', 'listdom'), '<a href="'.get_permalink($id).'" target="_blank">'.esc_html__('View Listing', 'listdom').'</a>');
 
         // Trigger Event
         do_action('lsd_dashboard_save', $id, $lsd);
@@ -310,13 +307,13 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function upload()
     {
         // User is not logged in
-        if(!get_current_user_id()) $this->response(array('success' => 0, 'message' => __('You should be logged in to upload image!', 'listdom')));
+        if(!get_current_user_id()) $this->response(array('success' => 0, 'message' => esc_html__('You should be logged in to upload image!', 'listdom')));
 
         // Nonce is not set!
-        if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => __('Security nonce is missing!', 'listdom')));
+        if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
 
         // Nonce is not valid!
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => __('Security nonce is not valid!', 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')));
 
         // Include the function
         if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
@@ -324,7 +321,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $image = isset($_FILES['file']) ? $_FILES['file'] : NULL;
 
         // No file
-        if(!$image) $this->response(array('success' => 0, 'message' => __('Please upload an image!', 'listdom')));
+        if(!$image) $this->response(array('success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')));
 
         $allowed = array('jpeg', 'jpg', 'png');
 
@@ -332,7 +329,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $extension = end($ex);
 
         // Invalid Extension
-        if(!in_array($extension, $allowed)) $this->response(array('success' => 0, 'message' => __('Only JPG and PNG images are allowed!', 'listdom')));
+        if(!in_array($extension, $allowed)) $this->response(array('success' => 0, 'message' => esc_html__('Only JPG and PNG images are allowed!', 'listdom')));
 
         $uploaded = wp_handle_upload($image, array('test_form' => false));
 
@@ -342,7 +339,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         if($uploaded and !isset($uploaded['error']))
         {
             $success = 1;
-            $message = __('The image is uploaded!', 'listdom');
+            $message = esc_html__('The image is uploaded!', 'listdom');
 
             $attachment = array(
                 'post_mime_type' => $uploaded['type'],
@@ -372,12 +369,12 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function delete()
     {
         // Nonce is not set!
-        if(!isset($_POST['_lsdnonce'])) $this->response(array('success' => 0, 'message' => __('Security nonce is missing!', 'listdom')));
+        if(!isset($_POST['_lsdnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
 
         // Nonce is not valid!
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => __('Security nonce is not valid!', 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')));
 
-        $id = isset($_POST['id']) ? sanitize_text_field($_POST['id']) : 0;
+        $id = isset($_POST['id']) ? ((int) sanitize_text_field($_POST['id'])) : 0;
         $listing = get_post($id);
 
         // Listing not Found!

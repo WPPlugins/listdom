@@ -23,7 +23,7 @@ class LSD_Element_Content extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Listing Content', 'listdom');
+        $this->label = esc_html__('Listing Content', 'listdom');
 	}
 
     public function get($content)
@@ -46,7 +46,7 @@ class LSD_Element_Content extends LSD_Element
         $words = explode(' ', strip_tags($content));
         $excerpt = array_slice($words, 0, $limit);
 
-        return implode(' ', $excerpt).(count($words) > $limit ? ' ...' : '').((count($words) > $limit and $read_more) ? ' <a href="'.get_the_permalink($post_id).'" class="lsd-excerpt-read-more lsd-color-m-txt">['.__('More', 'listdom').']</a>' : '');
+        return implode(' ', $excerpt).(count($words) > $limit ? ' ...' : '').((count($words) > $limit and $read_more) ? ' <a href="'.get_the_permalink($post_id).'" class="lsd-excerpt-read-more lsd-color-m-txt">['.esc_html__('More', 'listdom').']</a>' : '');
     }
 }
 

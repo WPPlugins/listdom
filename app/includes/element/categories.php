@@ -25,7 +25,7 @@ class LSD_Element_Categories extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Categories', 'listdom');
+        $this->label = esc_html__('Categories', 'listdom');
         $this->show_color = $show_color;
 	}
 
@@ -49,12 +49,12 @@ class LSD_Element_Categories extends LSD_Element
         return ob_get_clean();
     }
 
-    public function styles($category_id)
+    public static function styles($category_id)
     {
         $color = get_term_meta($category_id, 'lsd_color', true);
-        $text = $this->get_text_color($color);
+        $text = LSD_Base::get_text_color($color);
 
-        return 'style="background-color: '.$color.'; color: '.$text.';"';
+        return 'style="background-color: '.esc_attr($color).'; color: '.esc_attr($text).';"';
     }
 }
 

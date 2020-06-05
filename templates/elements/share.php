@@ -10,20 +10,18 @@ $SN = new LSD_Socials();
     <div class="lsd-share-icon">
 		<ul class="lsd-share-list lsd-color-m-brd">
 			<li class="lsd-main-icon lsd-color-m-txt"><i class="fa fa-share-alt fa-lg"></i></li>
-						
 			<?php
-			foreach($networks as $network=>$values)
-			{
-				$obj = $SN->get($network, $values);
+                foreach($networks as $network=>$values)
+                {
+                    $obj = $SN->get($network, $values);
 
-				// Social Network is not Enabled
-				if(!$obj or ($obj and !$obj->option('archive_share'))) continue;
+                    // Social Network is not Enabled
+                    if(!$obj or ($obj and !$obj->option('archive_share'))) continue;
 
-				echo '<li class="lsd-share-list-item">'.$obj->url($post_id).'</li>';
-			}
+                    echo '<li class="lsd-share-list-item">'.$obj->url($post_id).'</li>';
+                }
 			?>
 		</ul>
-		
     </div>
 </div>
 <?php else: ?>
@@ -31,15 +29,15 @@ $SN = new LSD_Socials();
     <div class="lsd-share-networks">
         <ul class="lsd-share-list">
             <?php
-            foreach($networks as $network=>$values)
-            {
-                $obj = $SN->get($network, $values);
+                foreach($networks as $network=>$values)
+                {
+                    $obj = $SN->get($network, $values);
 
-                // Social Network is not Enabled
-                if(!$obj or ($obj and !$obj->option('single_share'))) continue;
+                    // Social Network is not Enabled
+                    if(!$obj or ($obj and !$obj->option('single_share'))) continue;
 
-                echo '<li class="lsd-share-list-item">'.$obj->url($post_id).'</li>';
-            }
+                    echo '<li class="lsd-share-list-item">'.$obj->url($post_id).'</li>';
+                }
             ?>
         </ul>
     </div>

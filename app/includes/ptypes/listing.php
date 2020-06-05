@@ -64,19 +64,19 @@ class LSD_PTypes_Listing extends LSD_PTypes
         $args = array(
             'labels'=>array
             (
-                'name'=>__('Listings', 'listdom'),
-                'singular_name'=>__('Listing', 'listdom'),
-                'add_new'=>__('Add Listing', 'listdom'),
-                'add_new_item'=>__('Add New Listing', 'listdom'),
-                'edit_item'=>__('Edit Listing', 'listdom'),
-                'new_item'=>__('New Listing', 'listdom'),
-                'view_item'=>__('View Listing', 'listdom'),
-                'view_items'=>__('View Listings', 'listdom'),
-                'search_items'=>__('Search Listings', 'listdom'),
-                'not_found'=>__('No listings found!', 'listdom'),
-                'not_found_in_trash'=>__('No listings found in Trash!', 'listdom'),
-                'all_items'=>__('All Listings', 'listdom'),
-                'archives'=>__('Listing Archives', 'listdom'),
+                'name'=>esc_html__('Listings', 'listdom'),
+                'singular_name'=>esc_html__('Listing', 'listdom'),
+                'add_new'=>esc_html__('Add Listing', 'listdom'),
+                'add_new_item'=>esc_html__('Add New Listing', 'listdom'),
+                'edit_item'=>esc_html__('Edit Listing', 'listdom'),
+                'new_item'=>esc_html__('New Listing', 'listdom'),
+                'view_item'=>esc_html__('View Listing', 'listdom'),
+                'view_items'=>esc_html__('View Listings', 'listdom'),
+                'search_items'=>esc_html__('Search Listings', 'listdom'),
+                'not_found'=>esc_html__('No listings found!', 'listdom'),
+                'not_found_in_trash'=>esc_html__('No listings found in Trash!', 'listdom'),
+                'all_items'=>esc_html__('All Listings', 'listdom'),
+                'archives'=>esc_html__('Listing Archives', 'listdom'),
             ),
             'public'=>true,
             'show_ui'=>true,
@@ -104,8 +104,8 @@ class LSD_PTypes_Listing extends LSD_PTypes
         unset($columns['date']);
         unset($columns['author']);
 
-        $columns['address'] = __('Address', 'listdom');
-        $columns['category'] = __('Category', 'listdom');
+        $columns['address'] = esc_html__('Address', 'listdom');
+        $columns['category'] = esc_html__('Category', 'listdom');
         $columns['author'] = $author;
         $columns['date'] = $date;
 
@@ -117,18 +117,18 @@ class LSD_PTypes_Listing extends LSD_PTypes
         if($column_name == 'category')
         {
             $terms = wp_get_object_terms($post_id, LSD_Base::TAX_CATEGORY);
-            echo (isset($terms[0]) and isset($terms[0]->name)) ? '<strong>'.$terms[0]->name.'</strong>' : '';
+            echo (isset($terms[0]) and isset($terms[0]->name)) ? '<strong>'.esc_html($terms[0]->name).'</strong>' : '';
         }
         elseif($column_name == 'address')
         {
-            echo get_post_meta($post_id, 'lsd_address', true);
+            echo esc_html(get_post_meta($post_id, 'lsd_address', true));
         }
     }
     
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_address', __('Location', 'listdom'), array($this, 'metabox_address'), $this->PT, 'normal', 'high');
-        add_meta_box('lsd_metabox_details', __('Details', 'listdom'), array($this, 'metabox_details'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_address', esc_html__('Location', 'listdom'), array($this, 'metabox_address'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_details', esc_html__('Details', 'listdom'), array($this, 'metabox_details'), $this->PT, 'normal', 'high');
 
         // Register Metaboxes
         do_action('lsd_register_metaboxes');
@@ -202,7 +202,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         $taxonomy = LSD_Base::TAX_CATEGORY;
         if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
-            'show_option_all'=>__('Show all categories', 'listdom'),
+            'show_option_all'=>esc_html__('Show all categories', 'listdom'),
             'taxonomy'=>$taxonomy,
             'name'=>$taxonomy,
             'value_field'=>'slug',
@@ -216,7 +216,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         $taxonomy = LSD_Base::TAX_LOCATION;
         if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
-            'show_option_all'=>__('Show all locations', 'listdom'),
+            'show_option_all'=>esc_html__('Show all locations', 'listdom'),
             'taxonomy'=>$taxonomy,
             'name'=>$taxonomy,
             'value_field'=>'slug',
@@ -229,7 +229,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         $taxonomy = LSD_Base::TAX_FEATURE;
         if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
-            'show_option_all'=>__('Show all features', 'listdom'),
+            'show_option_all'=>esc_html__('Show all features', 'listdom'),
             'taxonomy'=>$taxonomy,
             'name'=>$taxonomy,
             'value_field'=>'slug',
@@ -242,7 +242,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         $taxonomy = LSD_Base::TAX_LABEL;
         if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
-            'show_option_all'=>__('Show all labels', 'listdom'),
+            'show_option_all'=>esc_html__('Show all labels', 'listdom'),
             'taxonomy'=>$taxonomy,
             'name'=>$taxonomy,
             'value_field'=>'slug',

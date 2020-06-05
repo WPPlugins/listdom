@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Skins_Grid $this */
+
 switch($this->style)
 {
     case 'style2':

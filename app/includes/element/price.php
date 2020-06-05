@@ -23,7 +23,7 @@ class LSD_Element_Price extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Price', 'listdom');
+        $this->label = esc_html__('Price', 'listdom');
 	}
 
 	public function get($post_id = NULL, $minimized = false)

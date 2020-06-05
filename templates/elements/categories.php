@@ -2,7 +2,6 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$style = '';
-if($this->show_color) $style = $this->styles($category->term_id);
+/** @var LSD_Element_Categories $this */
 ?>
-<a href="<?php echo get_term_link($category->term_id); ?>" <?php echo $style; ?> <?php echo lsd_schema()->category(); ?> ><?php echo $category->name; ?></a>
+<a href="<?php echo esc_url(get_term_link($category->term_id)); ?>" <?php if($this->show_color) echo LSD_Element_Categories::styles($category->term_id); ?> <?php echo lsd_schema()->category(); ?> ><?php echo esc_html($category->name); ?></a>

@@ -34,7 +34,7 @@ $shape = LSD_Shape::get(array(
 
     <div class="lsd-object-type-address">
         <div class="lsd-form-row">
-            <label for="lsd_object_type_address" class="lsd-address-label lsd-col-12"><?php _e('Address', 'listdom'); ?></label>
+            <label for="lsd_object_type_address" class="lsd-address-label lsd-col-12"><?php esc_html_e('Address', 'listdom'); ?></label>
             <div class="lsd-col-12">
                 <input type="text" name="lsd[address]" id="lsd_object_type_address" placeholder="<?php esc_attr_e('Listing Address', 'listdom'); ?>" value="<?php echo esc_attr($address); ?>" />
             </div>
@@ -50,12 +50,12 @@ $shape = LSD_Shape::get(array(
     </div>
     <?php
         // Show Warning of Missing Google Maps API Key
-        if(LSD_Map_Provider::def() == LSD_MP_GOOGLE and (!isset($this->settings['googlemaps_api_key']) or (isset($this->settings['googlemaps_api_key']) and !trim($this->settings['googlemaps_api_key'])))) echo $this->alert(sprintf(__('You should insert Google Maps API key in %s menu first!', 'listdom'), '<a href="'.admin_url('admin.php?page=listdom-settings').'" target="_blank"><strong>'.__('settings', 'listdom').'</strong></a>'), 'warning');
+        if(LSD_Map_Provider::def() == LSD_MP_GOOGLE and (!isset($this->settings['googlemaps_api_key']) or (isset($this->settings['googlemaps_api_key']) and !trim($this->settings['googlemaps_api_key'])))) echo LSD_Base::alert(sprintf(esc_html__('You should insert Google Maps API key in %s menu first!', 'listdom'), '<a href="'.admin_url('admin.php?page=listdom-settings').'" target="_blank"><strong>'.esc_html__('settings', 'listdom').'</strong></a>'), 'warning');
     ?>
     <div class="lsd-tabs lsd-object-type-tabs">
         <ul class="nav-tab-wrapper">
-            <li class="nav-tab <?php echo ($object_type == 'marker' ? 'nav-tab-active' : ''); ?>" id="lsd_metabox_object_type_marker" data-key="marker"><?php _e('Marker', 'listdom'); ?></li>
-            <li class="nav-tab <?php echo ($object_type == 'shape' ? 'nav-tab-active' : ''); ?>" id="lsd_metabox_object_type_shape" data-key="shape"><?php _e('Shape', 'listdom'); ?></li>
+            <li class="nav-tab <?php echo ($object_type == 'marker' ? 'nav-tab-active' : ''); ?>" id="lsd_metabox_object_type_marker" data-key="marker"><?php esc_html_e('Marker', 'listdom'); ?></li>
+            <li class="nav-tab <?php echo ($object_type == 'shape' ? 'nav-tab-active' : ''); ?>" id="lsd_metabox_object_type_shape" data-key="shape"><?php esc_html_e('Shape', 'listdom'); ?></li>
         </ul>
     </div>
     <div class="lsd-form-row lsd-object-type-map">
@@ -80,5 +80,5 @@ $shape = LSD_Shape::get(array(
 </div>
 
 <?php
-    $mp = new LSD_Map_Provider();
-    $mp->form($shape);
+$mp = new LSD_Map_Provider();
+$mp->form($shape);

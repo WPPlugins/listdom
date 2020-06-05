@@ -27,7 +27,7 @@ class LSD_Element_Share extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Share', 'listdom');
+        $this->label = esc_html__('Share', 'listdom');
         $this->layout = $layout;
         $this->args = $args;
 	}

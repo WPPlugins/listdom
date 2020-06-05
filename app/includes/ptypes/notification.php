@@ -44,19 +44,19 @@ class LSD_PTypes_Notification extends LSD_PTypes
         $args = array(
             'labels'=>array
             (
-                'name'=>__('Notifications', 'listdom'),
-                'singular_name'=>__('Notification', 'listdom'),
-                'add_new'=>__('Add Notification', 'listdom'),
-                'add_new_item'=>__('Add New Notification', 'listdom'),
-                'edit_item'=>__('Edit Notification', 'listdom'),
-                'new_item'=>__('New Notification', 'listdom'),
-                'view_item'=>__('View Notification', 'listdom'),
-                'view_items'=>__('View Notifications', 'listdom'),
-                'search_items'=>__('Search Notifications', 'listdom'),
-                'not_found'=>__('No notifications found!', 'listdom'),
-                'not_found_in_trash'=>__('No notifications found in Trash!', 'listdom'),
-                'all_items'=>__('All Notifications', 'listdom'),
-                'archives'=>__('Notification Archives', 'listdom'),
+                'name'=>esc_html__('Notifications', 'listdom'),
+                'singular_name'=>esc_html__('Notification', 'listdom'),
+                'add_new'=>esc_html__('Add Notification', 'listdom'),
+                'add_new_item'=>esc_html__('Add New Notification', 'listdom'),
+                'edit_item'=>esc_html__('Edit Notification', 'listdom'),
+                'new_item'=>esc_html__('New Notification', 'listdom'),
+                'view_item'=>esc_html__('View Notification', 'listdom'),
+                'view_items'=>esc_html__('View Notifications', 'listdom'),
+                'search_items'=>esc_html__('Search Notifications', 'listdom'),
+                'not_found'=>esc_html__('No notifications found!', 'listdom'),
+                'not_found_in_trash'=>esc_html__('No notifications found in Trash!', 'listdom'),
+                'all_items'=>esc_html__('All Notifications', 'listdom'),
+                'archives'=>esc_html__('Notification Archives', 'listdom'),
             ),
             'public'=>false,
             'has_archive'=>false,
@@ -85,7 +85,7 @@ class LSD_PTypes_Notification extends LSD_PTypes
         // Remove date column
         unset($columns['date']);
 
-        $columns['hook'] = __('Hook', 'listdom');
+        $columns['hook'] = esc_html__('Hook', 'listdom');
         return $columns;
     }
 
@@ -102,9 +102,9 @@ class LSD_PTypes_Notification extends LSD_PTypes
     
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_placeholders', __('Placeholders', 'listdom'), array($this, 'metabox_placeholders'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_recipients', __('Recipients', 'listdom'), array($this, 'metabox_recipients'), $this->PT, 'side', 'low');
-        add_meta_box('lsd_metabox_content', __('Content', 'listdom'), array($this, 'metabox_content'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_placeholders', esc_html__('Placeholders', 'listdom'), array($this, 'metabox_placeholders'), $this->PT, 'side', 'default');
+        add_meta_box('lsd_metabox_recipients', esc_html__('Recipients', 'listdom'), array($this, 'metabox_recipients'), $this->PT, 'side', 'low');
+        add_meta_box('lsd_metabox_content', esc_html__('Content', 'listdom'), array($this, 'metabox_content'), $this->PT, 'normal', 'high');
     }
 
     public function metabox_placeholders($post)

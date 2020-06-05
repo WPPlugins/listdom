@@ -10,7 +10,7 @@ $content = get_post_meta($post->ID, 'lsd_content', true);
         <div class="lsd-col-1">
             <?php echo LSD_Form::label(array(
                 'for' => 'lsd_notification_content_hook',
-                'title' => __('Hook', 'listdom'),
+                'title' => esc_html__('Hook', 'listdom'),
                 'class' => 'lsd-label',
             )); ?>
         </div>
@@ -33,12 +33,12 @@ $content = get_post_meta($post->ID, 'lsd_content', true);
     <div class="lsd-notification-guide lsd-mt-4 lsd-mb-4">
         <div class="lsd-alert lsd-info">
             <ul>
-                <li><?php _e("Notification title will be used as email subject.", 'listdom'); ?></li>
-                <li><?php _e("Please assign your notification to the correct hook otherwise it won't work as expected!", 'listdom'); ?></li>
-                <li><?php echo sprintf(__('You can use %s of right side to insert dynamic data into the notification content and subject.', 'listdom'), '<strong>'.__("#placeholders#", 'listdom').'</strong>'); ?></li>
-                <li><?php echo __('You can add custom recipients to the email using CC and BCC options.', 'listdom'); ?></li>
-                <li><?php echo __('Shortcodes and HTML codes are allowed in content.', 'listdom'); ?></li>
-                <li><?php echo __('If you want to disable a notification, you can simply unpublish it.', 'listdom'); ?></li>
+                <li><?php esc_html_e("Notification title will be used as email subject.", 'listdom'); ?></li>
+                <li><?php esc_html_e("Please assign your notification to the correct hook otherwise it won't work as expected!", 'listdom'); ?></li>
+                <li><?php echo sprintf(esc_html__('You can use %s of right side to insert dynamic data into the notification content and subject.', 'listdom'), '<strong>'.esc_html__("#placeholders#", 'listdom').'</strong>'); ?></li>
+                <li><?php echo esc_html__('You can add custom recipients to the email using CC and BCC options.', 'listdom'); ?></li>
+                <li><?php echo esc_html__('Shortcodes and HTML codes are allowed in content.', 'listdom'); ?></li>
+                <li><?php echo esc_html__('If you want to disable a notification, you can simply unpublish it.', 'listdom'); ?></li>
             </ul>
         </div>
     </div>

@@ -23,7 +23,7 @@ class LSD_Element_Locations extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Locations', 'listdom');
+        $this->label = esc_html__('Locations', 'listdom');
 	}
 
 	public function get($post_id = NULL)

@@ -23,7 +23,7 @@ class LSD_Element_Image extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Featured Image', 'listdom');
+        $this->label = esc_html__('Featured Image', 'listdom');
 	}
 
     public function get($size, $post_id = NULL)

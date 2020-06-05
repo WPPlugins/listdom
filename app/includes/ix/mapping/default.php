@@ -10,14 +10,13 @@ if(!class_exists('LSD_IX_Mapping_Default')):
  * @class LSD_IX_Mapping_Default
  * @version	1.0.0
  */
-class LSD_IX_Mapping_Default extends LSD_IX
+class LSD_IX_Mapping_Default
 {
     /**
 	 * Constructor method
 	 */
 	public function __construct()
     {
-        parent::__construct();
 	}
 
     public function date($args)

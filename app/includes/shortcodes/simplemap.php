@@ -44,7 +44,7 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
         }
 
         // Return an error if the marker location couldn't found!
-        if(!$lat or !$lng) return $this->alert(__("The marker location couldn't find. Please specify address or lat/lng parameters.", 'listdom'), 'info');
+        if(!$lat or !$lng) return $this->alert(esc_html__("The marker location couldn't find. Please specify address or lat/lng parameters.", 'listdom'), 'info');
 
         $assets = new LSD_Assets();
 
@@ -77,8 +77,8 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
                     'type'=>'marker',
                     'latitude'=>$lat,
                     'longitude'=>$lng,
-                    'marker'=>'<img src="'.$icon.'" />',
-                    'infowindow'=>'<div class="lsd-infowindow-container">'.$title.'</div>',
+                    'marker'=>'<img src="'.esc_url($icon).'" />',
+                    'infowindow'=>'<div class="lsd-infowindow-container">'.esc_html($title).'</div>',
                     'onclick'=>'infowindow',
                     'lsd'=>array
                     (

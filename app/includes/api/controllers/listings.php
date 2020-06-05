@@ -29,7 +29,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Not Found!
         if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
-            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
         ));
 
@@ -53,7 +53,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Listing Title is Required
         if(!trim($post_title)) return $this->response(array(
-            'data' => new WP_Error('400', __("Listing title field is required!", 'listdom')),
+            'data' => new WP_Error('400', esc_html__("Listing title field is required!", 'listdom')),
             'status' => 400
         ));
 
@@ -96,8 +96,11 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
         $entity->save($vars, true);
 
         $message = '';
-        if($status == 'pending') $message = __('The listing submitted. It will publish as soon as possible.', 'listdom');
-        elseif($status == 'publish') $message = __('The listing published.', 'listdom');
+        if($status == 'pending') $message = esc_html__('The listing submitted. It will publish as soon as possible.', 'listdom');
+        elseif($status == 'publish') $message = esc_html__('The listing published.', 'listdom');
+
+        // Trigger Action
+        do_action('lsd_api_listing_created', $id, $request);
 
         // Response
         return $this->response(array(
@@ -116,7 +119,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Current User is not Authorized to Edit this Listing
         if(!current_user_can('edit_post', $id)) return $this->response(array(
-            'data' => new WP_Error('401', __("You're not authorized to edit this listing!", 'listdom')),
+            'data' => new WP_Error('401', esc_html__("You're not authorized to edit this listing!", 'listdom')),
             'status' => 401,
         ));
 
@@ -125,7 +128,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Not Found!
         if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
-            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
         ));
 
@@ -137,7 +140,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Listing Title is Required
         if(!trim($post_title)) return $this->response(array(
-            'data' => new WP_Error('400', __("Listing title field is required!", 'listdom')),
+            'data' => new WP_Error('400', esc_html__("Listing title field is required!", 'listdom')),
             'status' => 400
         ));
 
@@ -170,6 +173,9 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
         $entity = new LSD_Entity_Listing($id);
         $entity->save($vars, true);
 
+        // Trigger Action
+        do_action('lsd_api_listing_updated', $id, $request);
+
         // Response
         return $this->response(array(
             'data' => array(
@@ -186,7 +192,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Current User is not Authorized to Delete this Listing
         if(!current_user_can('delete_post', $id)) return $this->response(array(
-            'data' => new WP_Error('401', __("You're not authorized to trash this listing!", 'listdom')),
+            'data' => new WP_Error('401', esc_html__("You're not authorized to trash this listing!", 'listdom')),
             'status' => 401,
         ));
 
@@ -195,12 +201,15 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Not Found!
         if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
-            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
         ));
 
         // Trash
         wp_delete_post($id, false);
+
+        // Trigger Action
+        do_action('lsd_api_listing_trashed', $id, $request);
 
         // Response
         return $this->response(array(
@@ -217,7 +226,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Current User is not Authorized to Delete this Listing
         if(!current_user_can('delete_post', $id)) return $this->response(array(
-            'data' => new WP_Error('401', __("You're not authorized to delete this listing!", 'listdom')),
+            'data' => new WP_Error('401', esc_html__("You're not authorized to delete this listing!", 'listdom')),
             'status' => 401,
         ));
 
@@ -226,12 +235,15 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Not Found!
         if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
-            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
         ));
 
         // Delete
         wp_delete_post($id, true);
+
+        // Trigger Action
+        do_action('lsd_api_listing_deleted', $id, $request);
 
         // Response
         return $this->response(array(
@@ -251,18 +263,24 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         // Not Found!
         if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
-            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
         ));
 
         $name = $request->get_param('name');
-        $email = $request->get_param('email');
+        $email = sanitize_email($request->get_param('email'));
         $phone = $request->get_param('phone');
         $message = $request->get_param('message');
 
         // Required
         if(!trim($name) or !trim($email) or !trim($phone) or !trim($message)) return $this->response(array(
-            'data' => new WP_Error('400', __("Name, Email, Phone and Message fields are required!", 'listdom')),
+            'data' => new WP_Error('400', esc_html__("Name, Email, Phone and Message fields are required!", 'listdom')),
+            'status' => 400
+        ));
+
+        // Email is not valid
+        if(!is_email($email)) return $this->response(array(
+            'data' => new WP_Error('400', esc_html__("Email is not valid!", 'listdom')),
             'status' => 400
         ));
 
@@ -275,6 +293,9 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
             'post_id' => $id,
         ));
 
+        // Trigger Action
+        do_action('lsd_api_listing_contact', $id, $request);
+
         // Response
         return $this->response(array(
             'data' => array(
@@ -282,51 +303,6 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
             ),
             'status' => 200
         ));
-    }
-
-    public function map(WP_REST_Request $request)
-    {
-        $id = $request->get_param('id');
-
-        // Listing
-        $listing = get_post($id);
-
-        // Not Found!
-        if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
-            'data' => new WP_Error('404', __('Listing not found!', 'listdom')),
-            'status' => 404,
-        ));
-
-        // Details Page options
-        $details_page_options = LSD_Options::details_page();
-
-        $entity = new LSD_Entity_Listing($listing);
-        $map = $entity->get_map(array
-        (
-            'provider'=>(isset($details_page_options['elements']['map']['map_provider']) ? $details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
-            'style'=>(isset($details_page_options['elements']['map']['style']) ? $details_page_options['elements']['map']['style'] : NULL),
-            'gplaces'=>(isset($details_page_options['elements']['map']['gplaces']) ? $details_page_options['elements']['map']['gplaces'] : 0),
-            'mapcontrols'=>array
-            (
-                'zoom'=>(isset($details_page_options['elements']['map']['control_zoom']) ? $details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
-                'maptype'=>(isset($details_page_options['elements']['map']['control_maptype']) ? $details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
-                'streetview'=>(isset($details_page_options['elements']['map']['control_streetview']) ? $details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
-                'scale'=>0,
-                'fullscreen'=>0,
-            ),
-            'args' => $details_page_options['elements']['map']
-        ));
-
-        // Include Map Assets to the page
-        LSD_Assets::map();
-
-        // Append Style
-        $map = '<style>.lsd-map-canvas{height: 100vh !important;}</style>'.$map;
-
-        // Response
-        header('Content-Type: text/html');
-        echo $this->iframe($map);
-        exit;
     }
 
     public function fields()

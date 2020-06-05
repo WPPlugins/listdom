@@ -27,7 +27,7 @@ class LSD_Element_Availability extends LSD_Element
         // Call the parent constructor
         parent::__construct();
 
-        $this->label = __('Availability', 'listdom');
+        $this->label = esc_html__('Availability', 'listdom');
         $this->oneday = $oneday;
         $this->day = $day;
 	}

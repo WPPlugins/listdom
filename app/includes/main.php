@@ -42,7 +42,7 @@ class LSD_Main extends LSD_Base
         $settings = LSD_Options::settings();
 
         $url1 = "https://nominatim.openstreetmap.org/search?format=json&q=".$address;
-        $url2 = "https://maps.googleapis.com/maps/api/geocode/json?address=".$address.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key']) != '') ? '?key='.$settings['googlemaps_api_key'] : '');
+        $url2 = "https://maps.googleapis.com/maps/api/geocode/json?address=".$address.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key']) != '') ? '?key='.esc_url($settings['googlemaps_api_key']) : '');
         $url3 = 'http://www.datasciencetoolkit.org/maps/api/geocode/json?sensor=false&address='.$address;
 
         // Getting Geo Point Using First URL
@@ -95,13 +95,13 @@ class LSD_Main extends LSD_Base
          * Don't change it to translate-able strings
          */
         $raw = array(
-            array('day'=>'Sunday', 'code'=>7, 'label'=>__('Sunday', 'listdom')),
-            array('day'=>'Monday', 'code'=>1, 'label'=>__('Monday', 'listdom')),
-            array('day'=>'Tuesday', 'code'=>2, 'label'=>__('Tuesday', 'listdom')),
-            array('day'=>'Wednesday', 'code'=>3, 'label'=>__('Wednesday', 'listdom')),
-            array('day'=>'Thursday', 'code'=>4, 'label'=>__('Thursday', 'listdom')),
-            array('day'=>'Friday', 'code'=>5, 'label'=>__('Friday', 'listdom')),
-            array('day'=>'Saturday', 'code'=>6, 'label'=>__('Saturday', 'listdom')),
+            array('day'=>'Sunday', 'code'=>7, 'label'=>esc_html__('Sunday', 'listdom')),
+            array('day'=>'Monday', 'code'=>1, 'label'=>esc_html__('Monday', 'listdom')),
+            array('day'=>'Tuesday', 'code'=>2, 'label'=>esc_html__('Tuesday', 'listdom')),
+            array('day'=>'Wednesday', 'code'=>3, 'label'=>esc_html__('Wednesday', 'listdom')),
+            array('day'=>'Thursday', 'code'=>4, 'label'=>esc_html__('Thursday', 'listdom')),
+            array('day'=>'Friday', 'code'=>5, 'label'=>esc_html__('Friday', 'listdom')),
+            array('day'=>'Saturday', 'code'=>6, 'label'=>esc_html__('Saturday', 'listdom')),
         );
 
         $labels = array_slice($raw, $week_start);
@@ -138,7 +138,7 @@ class LSD_Main extends LSD_Base
         $assets = new LSD_Assets();
         $assets->grecaptcha();
 
-        return '<div class="g-recaptcha" data-sitekey="'.$sitekey.'"></div>';
+        return '<div class="g-recaptcha" data-sitekey="'.esc_attr($sitekey).'"></div>';
     }
 
     public static function grecaptcha_check($g_recaptcha_response, $remote_ip = NULL)
@@ -176,6 +176,15 @@ class LSD_Main extends LSD_Base
     public static function download($url, $args = array())
     {
         return wp_remote_retrieve_body(wp_remote_get($url, $args));
+    }
+
+    public static function assign($post_id, $user_id)
+    {
+        // DB Library
+        $db = new LSD_db();
+
+        // Assign Listing
+        $db->q("UPDATE `#__posts` SET `post_author`='$user_id' WHERE `ID`='$post_id'");
     }
 }
 

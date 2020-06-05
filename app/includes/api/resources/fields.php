@@ -31,32 +31,32 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         $form = array(
             'general' => array(
                 'section' => array(
-                    'title' => __('General', 'listdom'),
+                    'title' => esc_html__('General', 'listdom'),
                 ),
                 'fields' => array(
                     'title' => array(
                         'key' => 'title',
                         'method' => 'text-input',
-                        'label' => __('Title', 'listdom'),
+                        'label' => esc_html__('Title', 'listdom'),
                         'required' => true,
                     ),
                     'content' => array(
                         'key' => 'content',
                         'method' => 'editor',
-                        'label' => __('Description', 'listdom'),
+                        'label' => esc_html__('Description', 'listdom'),
                         'required' => false,
                     )
                 )
             ),
             'category' => array(
                 'section' => array(
-                    'title' => __('Category', 'listdom'),
+                    'title' => esc_html__('Category', 'listdom'),
                 ),
                 'fields' => array(
                     'category' => array(
                         'key' => 'listing_category',
                         'method' => 'dropdown',
-                        'label' => __('Category', 'listdom'),
+                        'label' => esc_html__('Category', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_CATEGORY, 0, false)),
                         'required' => true,
                     )
@@ -69,13 +69,13 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['locations'] = array(
                 'section' => array(
-                    'title' => __('Locations', 'listdom'),
+                    'title' => esc_html__('Locations', 'listdom'),
                 ),
                 'fields' => array(
                     'locations' => array(
                         'key' => 'taxonomies['.LSD_Base::TAX_LOCATION.']',
                         'method' => 'checkboxes',
-                        'label' => __('Locations', 'listdom'),
+                        'label' => esc_html__('Locations', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LOCATION, 0, false)),
                         'required' => false,
                     ),
@@ -88,14 +88,14 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['tags'] = array(
                 'section' => array(
-                    'title' => __('Tags', 'listdom'),
+                    'title' => esc_html__('Tags', 'listdom'),
                 ),
                 'fields' => array(
                     'tags' => array(
                         'key' => 'taxonomies['.LSD_Base::TAX_TAG.']',
                         'method' => 'textarea',
-                        'label' => __('Tags', 'listdom'),
-                        'placeholder' => __('Tag1,Tag2,Tag3', 'listdom'),
+                        'label' => esc_html__('Tags', 'listdom'),
+                        'placeholder' => esc_html__('Tag1,Tag2,Tag3', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_TAG, 0, false)),
                         'required' => false,
                     ),
@@ -108,13 +108,13 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['features'] = array(
                 'section' => array(
-                    'title' => __('Features', 'listdom'),
+                    'title' => esc_html__('Features', 'listdom'),
                 ),
                 'fields' => array(
                     'features' => array(
                         'key' => 'taxonomies['.LSD_Base::TAX_FEATURE.']',
                         'method' => 'checkboxes',
-                        'label' => __('Features', 'listdom'),
+                        'label' => esc_html__('Features', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_FEATURE, 0, false)),
                         'required' => false,
                     ),
@@ -127,13 +127,13 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['labels'] = array(
                 'section' => array(
-                    'title' => __('Labels', 'listdom'),
+                    'title' => esc_html__('Labels', 'listdom'),
                 ),
                 'fields' => array(
                     'labels' => array(
                         'key' => 'taxonomies['.LSD_Base::TAX_LABEL.']',
                         'method' => 'checkboxes',
-                        'label' => __('Labels', 'listdom'),
+                        'label' => esc_html__('Labels', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LABEL, 0, false)),
                         'required' => false,
                     ),
@@ -146,15 +146,15 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['image'] = array(
                 'section' => array(
-                    'title' => __('Featured Image', 'listdom'),
+                    'title' => esc_html__('Featured Image', 'listdom'),
                 ),
                 'fields' => array(
                     'featured_image' => array(
                         'key' => 'featured_image',
                         'method' => 'file',
-                        'label' => __('Featured Image', 'listdom'),
+                        'label' => esc_html__('Featured Image', 'listdom'),
                         'required' => false,
-                        'developer' => __('You should upload image and send the attachment ID of image!', 'listdom'),
+                        'developer' => esc_html__('You should upload image and send the attachment ID of image!', 'listdom'),
                     ),
                 )
             );
@@ -165,7 +165,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['address'] = array(
                 'section' => array(
-                    'title' => __('Address / Map', 'listdom'),
+                    'title' => esc_html__('Address / Map', 'listdom'),
                 ),
                 'fields' => array(
                     'address' => array(
@@ -180,7 +180,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                             'shape_radius',
                         ),
                         'method' => 'embed',
-                        'label' => __('Address / Map', 'listdom'),
+                        'label' => esc_html__('Address / Map', 'listdom'),
                         'required' => false,
                         'developer' => 'GET /listings/<id>/map-upsert',
                     ),
@@ -196,32 +196,32 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
 
             $form['price'] = array(
                 'section' => array(
-                    'title' => __('Price Options', 'listdom'),
+                    'title' => esc_html__('Price Options', 'listdom'),
                 ),
                 'fields' => array(
                     'currency' => array(
                         'key' => 'currency',
                         'method' => 'dropdown',
-                        'label' => __('Currency', 'listdom'),
+                        'label' => esc_html__('Currency', 'listdom'),
                         'values' => $currencies,
                         'required' => false,
                     ),
                     'price' => array(
                         'key' => 'price',
                         'method' => 'text-input',
-                        'label' => __('Price', 'listdom'),
+                        'label' => esc_html__('Price', 'listdom'),
                         'required' => false,
                     ),
                     'price_max' => array(
                         'key' => 'price_max',
                         'method' => 'text-input',
-                        'label' => __('Price (Max)', 'listdom'),
+                        'label' => esc_html__('Price (Max)', 'listdom'),
                         'required' => false,
                     ),
                     'price_after' => array(
                         'key' => 'price_after',
                         'method' => 'text-input',
-                        'label' => __('Price Description', 'listdom'),
+                        'label' => esc_html__('Price Description', 'listdom'),
                         'required' => false,
                     ),
                 )
@@ -238,15 +238,15 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                 $ava_fields['ava_'.$daycode.'_hour'] = array(
                     'key' => 'ava['.$daycode.'][hours]',
                     'method' => 'text-input',
-                    'label' => __($weekday['day'], 'listdom'),
-                    'placeholder' => __('9 - 18, 9 AM to 9 PM', 'listdom'),
+                    'label' => esc_html__($weekday['day'], 'listdom'),
+                    'placeholder' => esc_html__('9 - 18, 9 AM to 9 PM', 'listdom'),
                     'required' => false,
                 );
 
                 $ava_fields['ava_'.$daycode.'_off'] = array(
                     'key' => 'ava['.$daycode.'][off]',
                     'method' => 'checkbox',
-                    'label' => __('Off', 'listdom'),
+                    'label' => esc_html__('Off', 'listdom'),
                     'values' => array(0, 1),
                     'required' => false,
                 );
@@ -254,7 +254,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
 
             $form['availability'] = array(
                 'section' => array(
-                    'title' => __('Work Hours', 'listdom'),
+                    'title' => esc_html__('Work Hours', 'listdom'),
                 ),
                 'fields' => $ava_fields
             );
@@ -265,29 +265,29 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['contact'] = array(
                 'section' => array(
-                    'title' => __('Contact Details', 'listdom'),
+                    'title' => esc_html__('Contact Details', 'listdom'),
                 ),
                 'fields' => array(
                     'email' => array(
                         'key' => 'email',
                         'method' => 'email-input',
-                        'label' => __('Email', 'listdom'),
-                        'placeholder' => __('Email', 'listdom'),
+                        'label' => esc_html__('Email', 'listdom'),
+                        'placeholder' => esc_html__('Email', 'listdom'),
                         'required' => false,
                     ),
                     'phone' => array(
                         'key' => 'phone',
                         'method' => 'tel-input',
-                        'label' => __('Phone', 'listdom'),
-                        'placeholder' => __('Phone', 'listdom'),
+                        'label' => esc_html__('Phone', 'listdom'),
+                        'placeholder' => esc_html__('Phone', 'listdom'),
                         'required' => false,
                     ),
                     'link' => array(
                         'key' => 'link',
                         'method' => 'url-input',
-                        'label' => __('Listing Link', 'listdom'),
+                        'label' => esc_html__('Listing Link', 'listdom'),
                         'placeholder' => 'http://anothersite.com/listing-page/',
-                        'guide' => __('If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!', 'listdom'),
+                        'guide' => esc_html__('If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!', 'listdom'),
                         'required' => false,
                     ),
                 )
@@ -299,14 +299,14 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['remark'] = array(
                 'section' => array(
-                    'title' => __('Remark', 'listdom'),
+                    'title' => esc_html__('Remark', 'listdom'),
                 ),
                 'fields' => array(
                     'remark' => array(
                         'key' => 'remark',
                         'method' => 'textarea',
-                        'label' => __('Owner Message', 'listdom'),
-                        'placeholder' => __('Owner message to the visitors ...', 'listdom'),
+                        'label' => esc_html__('Owner Message', 'listdom'),
+                        'placeholder' => esc_html__('Owner message to the visitors ...', 'listdom'),
                         'required' => false,
                     ),
                 )
@@ -318,15 +318,15 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['gallery'] = array(
                 'section' => array(
-                    'title' => __('Gallery', 'listdom'),
+                    'title' => esc_html__('Gallery', 'listdom'),
                 ),
                 'fields' => array(
                     'gallery' => array(
                         'key' => 'gallery[]',
                         'method' => 'file',
-                        'label' => __('Gallery', 'listdom'),
+                        'label' => esc_html__('Gallery', 'listdom'),
                         'required' => false,
-                        'developer' => __('You should upload images and send an array of attachment IDs!', 'listdom'),
+                        'developer' => esc_html__('You should upload images and send an array of attachment IDs!', 'listdom'),
                     ),
                 )
             );
@@ -337,21 +337,21 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['embeds'] = array(
                 'section' => array(
-                    'title' => __('Embed Codes', 'listdom'),
+                    'title' => esc_html__('Embed Codes', 'listdom'),
                 ),
                 'fields' => array(
                     'embeds_name' => array(
                         'key' => 'embeds[][name]',
                         'method' => 'text-input',
-                        'label' => __('Title', 'listdom'),
-                        'placeholder' => __('Title', 'listdom'),
+                        'label' => esc_html__('Title', 'listdom'),
+                        'placeholder' => esc_html__('Title', 'listdom'),
                         'required' => false,
                     ),
                     'embeds_code' => array(
                         'key' => 'embeds[][code]',
                         'method' => 'textarea',
-                        'label' => __('Code', 'listdom'),
-                        'placeholder' => __('Code', 'listdom'),
+                        'label' => esc_html__('Code', 'listdom'),
+                        'placeholder' => esc_html__('Code', 'listdom'),
                         'required' => false,
                     ),
                 )
@@ -395,7 +395,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
 
             $form['attributes'] = array(
                 'section' => array(
-                    'title' => __('Attributes', 'listdom'),
+                    'title' => esc_html__('Attributes', 'listdom'),
                 ),
                 'fields' => $attributes
             );
@@ -409,29 +409,29 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['guest'] = array(
                 'section' => array(
-                    'title' => __('To Reviewer', 'listdom'),
+                    'title' => esc_html__('To Reviewer', 'listdom'),
                     'guest' => true,
                 ),
                 'fields' => array(
                     'guest_email' => array(
                         'key' => 'guest_email',
                         'method' => 'email-input',
-                        'label' => __('Email', 'listdom'),
-                        'placeholder' => __('Your Email', 'listdom'),
+                        'label' => esc_html__('Email', 'listdom'),
+                        'placeholder' => esc_html__('Your Email', 'listdom'),
                         'required' => true,
                     ),
                     'guest_message' => array(
                         'key' => 'guest_message',
                         'method' => 'textarea',
-                        'label' => __('Message', 'listdom'),
-                        'placeholder' => __('Message to Reviewer', 'listdom'),
+                        'label' => esc_html__('Message', 'listdom'),
+                        'placeholder' => esc_html__('Message to Reviewer', 'listdom'),
                         'required' => false,
                     ),
                 )
             );
         }
 
-        return $form;
+        return apply_filters('lsd_api_resource_fields', $form);
 	}
 
     public static function is_enabled($module)

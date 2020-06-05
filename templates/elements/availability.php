@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Element_Availability $this */
+
 $availability = get_post_meta($post_id, 'lsd_ava', true);
 if(!is_array($availability) or (is_array($availability) and !count($availability))) return '';
 
@@ -11,7 +13,7 @@ $day = $this->day ? $this->day : current_time('N');
 <div class="lsd-ava-one-day">
     <?php $today = isset($availability[$day]) ? $availability[$day] : array(); ?>
     <i class="fa fa-calendar" aria-hidden="true"></i>
-    <span class="lsd-ava-hour"><?php echo ((isset($today['off']) and $today['off']) ? __('Off', 'listdom') : $today['hours']); ?></span>
+    <span class="lsd-ava-hour"><?php echo ((isset($today['off']) and $today['off']) ? esc_html__('Off', 'listdom') : esc_html($today['hours'])); ?></span>
 </div>
 <?php /** Weekly **/ else: ?>
 <div class="lsd-ava-week">
@@ -20,14 +22,14 @@ $day = $this->day ? $this->day : current_time('N');
 		<div class="lsd-ava-weekday-wrapper">
 			<div class="lsd-row">
 				<div class="lsd-col-4 lsd-ava-weekday-column">
-					<?php echo $weekday['label']; ?>
+					<?php echo esc_html($weekday['label']); ?>
 				</div>
 				<div class="lsd-col-8">
 					<div class="lsd-ava-hours-column">
 						<?php if(isset($availability[$daycode]) and isset($availability[$daycode]['off']) and $availability[$daycode]['off']): ?>
-							<?php _e('Off', 'listdom'); ?>
+							<?php esc_html_e('Off', 'listdom'); ?>
 						<?php elseif(isset($availability[$daycode]) and isset($availability[$daycode]['hours'])): ?>
-							<span <?php echo lsd_schema()->openingHours(); ?>><?php echo $availability[$daycode]['hours']; ?></span>
+							<span <?php echo lsd_schema()->openingHours(); ?>><?php echo esc_html($availability[$daycode]['hours']); ?></span>
 						<?php endif; ?>
 					</div>
 				</div>
