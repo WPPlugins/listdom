@@ -38,9 +38,9 @@ jQuery(document).ready(function()
 
                                     <span class="lsd-dashboard-status" title="<?php echo esc_attr($status->label); ?>">
                                         <?php if($listing->post_status == 'publish'): ?>
-                                            <i class="fa fa-check-circle-o"></i>
+                                            <i class="lsd-icon fa fa-check-circle-o"></i>
                                         <?php else: ?>
-                                            <i class="fa fa-file-text-o"></i>
+                                            <i class="lsd-icon fa fa-file-text-o"></i>
                                         <?php endif; ?>
                                     </span>
 
@@ -57,11 +57,11 @@ jQuery(document).ready(function()
                                     </span>
 
                                     <a class="lsd-dashboard-view" href="<?php echo esc_url(get_post_permalink($listing->ID)); ?>" target="_blank" title="<?php esc_attr_e('View', 'listdom'); ?>">
-                                        <i class="fa fa-eye"></i>
+                                        <i class="lsd-icon fa fa-eye"></i>
                                     </a>
 
                                     <?php if(current_user_can('delete_posts')): ?>
-                                        <span class="lsd-dashboard-delete" data-id="<?php echo esc_attr($listing->ID); ?>" data-confirm="0" title="<?php esc_attr_e('Delete', 'listdom'); ?>"><i class="fa fa-trash"></i></span>
+                                        <span class="lsd-dashboard-delete" data-id="<?php echo esc_attr($listing->ID); ?>" data-confirm="0" title="<?php esc_attr_e('Delete', 'listdom'); ?>"><i class="lsd-icon fa fa-trash"></i></span>
                                     <?php endif; ?>
                                 </div>
                             </div>

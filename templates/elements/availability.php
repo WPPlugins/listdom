@@ -12,7 +12,7 @@ $day = $this->day ? $this->day : current_time('N');
 <?php /** One Day **/ if($this->oneday): ?>
 <div class="lsd-ava-one-day">
     <?php $today = isset($availability[$day]) ? $availability[$day] : array(); ?>
-    <i class="fa fa-calendar" aria-hidden="true"></i>
+    <i class="lsd-icon fa fa-calendar" aria-hidden="true"></i>
     <span class="lsd-ava-hour"><?php echo ((isset($today['off']) and $today['off']) ? esc_html__('Off', 'listdom') : esc_html($today['hours'])); ?></span>
 </div>
 <?php /** Weekly **/ else: ?>

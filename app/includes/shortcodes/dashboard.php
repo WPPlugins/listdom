@@ -192,7 +192,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             $icon = isset($menu['icon']) ? $menu['icon'] : 'fa fa-dashboard';
             $id = isset($menu['id']) ? $menu['id'] : 'lsd_dashboard_menus_'.$key;
 
-            $output .= '<li id="'.esc_attr($id).'" '.($current == $key ? 'class="lsd-active"' : '').'><i class="'.esc_attr($icon).'"></i><a href="'.esc_url($menu['url']).'" target="'.esc_attr($target).'">'.esc_html($menu['label']).'</a></li>';
+            $output .= '<li id="'.esc_attr($id).'" '.($current == $key ? 'class="lsd-active"' : '').'><i class="lsd-icon '.esc_attr($icon).'"></i><a href="'.esc_url($menu['url']).'" target="'.esc_attr($target).'">'.esc_html($menu['label']).'</a></li>';
         }
 
         $output .= '</ul>';

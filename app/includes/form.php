@@ -406,7 +406,7 @@ class LSD_Form extends LSD_Base
         $output = '<div class="lsd-rate">';
 
         $output .= '<div class="lsd-rate-stars">';
-        for($i = 1; $i <= $stars; $i++) $output .= '<a href="#" data-rating-value="'.esc_attr($i).'" data-rating-text="'.esc_attr($i).'" class="'.($value >= $i ? 'lsd-rate-selected' : '').'"><i class="fa '.($value >= $i ? 'fa-star' : 'fa-star-o').'"></i></a>';
+        for($i = 1; $i <= $stars; $i++) $output .= '<a href="#" data-rating-value="'.esc_attr($i).'" data-rating-text="'.esc_attr($i).'" class="'.($value >= $i ? 'lsd-rate-selected' : '').'"><i class="lsd-icon fa '.($value >= $i ? 'fa-star' : 'fa-star-o').'"></i></a>';
         $output .= '</div>';
 
         $output .= '<input type="hidden" name="'.esc_attr($args['name']).'" value="'.esc_attr($value).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="lsd-rate-input '.(isset($args['class']) ? esc_attr($args['class']) : '').'">';

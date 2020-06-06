@@ -19,7 +19,7 @@ $grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 2);
             <a href="<?php echo esc_url(get_term_link($term->term_id)); ?>">
 
                 <?php if(!isset($this->atts['show_icon']) or (isset($this->atts['show_icon']) and $this->atts['show_icon'])): $icon = get_term_meta($term->term_id, 'lsd_icon', true); ?>
-                    <?php if(trim($icon)): $have_icon = true; ?><div class="lsd-icon"><i class="<?php echo esc_attr($icon); ?> fa-fw"></i></div><?php endif; ?>
+                    <?php if(trim($icon)): $have_icon = true; ?><div class="lsd-icon"><i class="lsd-icon <?php echo esc_attr($icon); ?> fa-fw"></i></div><?php endif; ?>
                 <?php endif; ?>
 
                 <div class="lsd-title<?php if(!$have_icon) echo ' lsd-title-full'; ?>">

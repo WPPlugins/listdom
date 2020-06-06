@@ -96,7 +96,7 @@ jQuery('#lsd_ix_listdom_import_form').on('submit', function(e)
     var $button = jQuery("#lsd_ix_listdom_import_submit");
 
     // Add loading Class to the button
-    $button.addClass('loading').html('<i class="fa fa-spinner fa-pulse fa-fw"></i>').attr('disabled', 'disabled');
+    $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>').attr('disabled', 'disabled');
 
     // Alert
     var $alert = jQuery("#lsd_ix_listdom_import_message");

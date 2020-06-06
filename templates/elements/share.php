@@ -9,7 +9,7 @@ $SN = new LSD_Socials();
 <div class="lsd-share lsd-share-archive">
     <div class="lsd-share-icon">
 		<ul class="lsd-share-list lsd-color-m-brd">
-			<li class="lsd-main-icon lsd-color-m-txt"><i class="fa fa-share-alt fa-lg"></i></li>
+			<li class="lsd-main-icon lsd-color-m-txt"><i class="lsd-icon fa fa-share-alt fa-lg"></i></li>
 			<?php
                 foreach($networks as $network=>$values)
                 {

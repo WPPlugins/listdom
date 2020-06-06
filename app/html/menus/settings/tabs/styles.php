@@ -35,7 +35,7 @@ jQuery('#lsd_settings_form').on('submit', function(event)
     event.preventDefault();
 
     // Add loading Class to the button
-    jQuery("#lsd_settings_save_button").addClass('loading').html('<i class="fa fa-spinner fa-pulse fa-fw"></i>');
+    jQuery("#lsd_settings_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
     var settings = jQuery("#lsd_settings_form").serialize();
     jQuery.ajax(

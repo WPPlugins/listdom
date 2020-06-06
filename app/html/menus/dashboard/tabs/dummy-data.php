@@ -34,7 +34,7 @@ jQuery('#lsd_dummy_data_form').on('submit', function(event)
     jQuery('#lsd_success_message').addClass('lsd-util-hide');
 
     // Add loading Class to the button
-    jQuery("#lsd_dummy_data_save_button").addClass('loading').html('<i class="fa fa-spinner fa-pulse fa-fw"></i>');
+    jQuery("#lsd_dummy_data_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
     var dummy = jQuery("#lsd_dummy_data_form").serialize();
     jQuery.ajax(

@@ -20,7 +20,7 @@ $networks = LSD_Options::socials();
                 <?php foreach($networks as $network=>$values): $obj = $SN->get($network, $values); if(!$obj) continue; ?>
                 <div class="lsd-form-row lsd-social-network">
                     <div class="lsd-col-1 lsd-text-right lsd-cursor-move lsd-pr-4">
-                        <i class="fa fa-arrows"></i>
+                        <i class="lsd-icon fa fa-arrows"></i>
                     </div>
                     <div class="lsd-col-1 lsd-text-left">
                         <strong><?php echo esc_html($obj->label()); ?></strong>
@@ -70,7 +70,7 @@ jQuery('#lsd_socials_form').on('submit', function(event)
     event.preventDefault();
 
     // Add loading Class to the button
-    jQuery("#lsd_socials_save_button").addClass('loading').html('<i class="fa fa-spinner fa-pulse fa-fw"></i>');
+    jQuery("#lsd_socials_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
     var socials = jQuery("#lsd_socials_form").serialize();
     jQuery.ajax(

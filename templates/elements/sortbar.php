@@ -28,7 +28,7 @@ if(!count($enableds)) return '';
 				<li data-orderby="<?php echo esc_attr($key); ?>" data-order="<?php echo ($this->orderby == $key ? ($this->order == 'DESC' ? 'ASC' : 'DESC') : (isset($option['sort']) ? esc_attr($option['sort']) : 'DESC')); ?>" class="<?php echo ($this->orderby == $key ? 'lsd-active' : ''); ?>">
 					<?php echo esc_html($option['name']); ?>
 					<?php if($this->orderby == $key): ?>
-					<i class="fa fa-sort-amount-<?php echo ($this->order == 'DESC' ? 'desc' : 'asc'); ?>" aria-hidden="true"></i>
+					<i class="lsd-icon fa fa-sort-amount-<?php echo ($this->order == 'DESC' ? 'desc' : 'asc'); ?>" aria-hidden="true"></i>
 					<?php endif; ?>
 				</li>
 				<?php endforeach; ?>

@@ -5,13 +5,15 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
 Tested up to: 5.4.1
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Listdom is the king of WordPress directory and listing plugins that allows you to create an advanced classifieds website to showcase the listings in over 80 different skins and styles.
 
 == Description ==
+
+[youtube https://www.youtube.com/watch?v=OGVQGCUOaZ0]
 
 WordPress directory and listing plugin is a powerful free tool to create listing, directory and classifieds websites with modern and simple tools. Listdom has more than 80 different skins and views which are responsive, mobile-friendly, and Free. Also it has so many features which cannot find all of them in one plugin as free and in one package. Using Listdom listing plugin is as simple as WordPress and it is following all standard that this CMS has, On the other hand it is fully compatible with other plugins that follow WordPress rules.
 
@@ -176,6 +178,9 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.6.3 =
+* Fixed some UI issues related to icons.
 
 = 1.6.2 =
 * [ADDON] Released Rate & Review addon!

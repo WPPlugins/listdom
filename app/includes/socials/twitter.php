@@ -27,14 +27,14 @@ class LSD_Socials_Twitter extends LSD_Socials
     {
         $url = get_the_permalink($post_id);
         return '<a class="lsd-share-twitter" href="https://twitter.com/share?url='.esc_attr($url).'" onclick="window.open(this.href, \'\', \'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=500\'); return false;" target="_blank" title="'.esc_attr__('Tweet', 'listdom').'">
-            <i class="fa fa-twitter"></i>
+            <i class="lsd-icon fa fa-twitter"></i>
         </a>';
     }
 
     public function owner($url)
     {
         return '<a class="lsd-share-twitter" href="'.esc_url($url).'" target="_blank">
-            <i class="fa fa-twitter"></i>
+            <i class="lsd-icon fa fa-twitter"></i>
         </a>';
     }
 }

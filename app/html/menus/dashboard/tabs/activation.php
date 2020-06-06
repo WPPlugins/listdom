@@ -54,7 +54,7 @@ jQuery('#lsd_activation_form').on('submit', function(event)
     $alert.removeClass('lsd-error lsd-success lsd-alert').html('');
 
     // Add loading Class to the button
-    $button.addClass('loading').html('<i class="fa fa-spinner fa-pulse fa-fw"></i>');
+    $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
     var activation = jQuery("#lsd_activation_form").serialize();
     jQuery.ajax(

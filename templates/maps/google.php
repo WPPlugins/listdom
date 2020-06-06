@@ -94,7 +94,7 @@ jQuery(document).ready(function()
 					<div class="lsd-direction-position-wrapper">
 						<input type="hidden" id="lsd_direction_latitude<?php echo esc_attr($id); ?>">
 						<input type="hidden" id="lsd_direction_longitude<?php echo esc_attr($id); ?>">
-						<span class="lsd-direction-gps" id="lsd_direction_gps<?php echo esc_attr($id); ?>" title="<?php esc_attr_e('Your current location', 'listdom') ?>"><i class="fa fa-location-arrow"></i></span>
+						<span class="lsd-direction-gps" id="lsd_direction_gps<?php echo esc_attr($id); ?>" title="<?php esc_attr_e('Your current location', 'listdom') ?>"><i class="lsd-icon fa fa-location-arrow"></i></span>
 					</div>
 				</div>
 				<div class="lsd-col-3">

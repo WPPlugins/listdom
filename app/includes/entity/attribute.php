@@ -62,7 +62,7 @@ class LSD_Entity_Attribute extends LSD_Base
     public function icon()
     {
         $icon = get_term_meta($this->term_id, 'lsd_icon', true);
-        return '<i class="'.esc_attr($icon).'" aria-hidden="true"></i>';
+        return '<i class="lsd-icon '.esc_attr($icon).'" aria-hidden="true"></i>';
     }
 
     public static function schema($term_id)

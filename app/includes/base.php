@@ -520,7 +520,7 @@ class LSD_Base
         $rounded = round($stars);
 
         $output = '<span class="lsd-stars" title="'.sprintf(esc_html__('%s from 5', 'listdom'), $stars).'">';
-        for($i = 1; $i <= 5; $i++) $output .= '<span><i class="fa '.($rounded >= $i ? 'fa-star' : 'fa-star-o').'"></i></span>';
+        for($i = 1; $i <= 5; $i++) $output .= '<span><i class="lsd-icon fa '.($rounded >= $i ? 'fa-star' : 'fa-star-o').'"></i></span>';
         $output .= '</span>';
 
         return $output;

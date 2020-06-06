@@ -24,7 +24,7 @@ $api = LSD_Options::api();
                     <input type="text" name="lsd[tokens][<?php echo esc_attr($i); ?>][key]" id="lsd_settings_api_tokens_<?php echo esc_attr($i); ?>_key"  value="<?php echo esc_attr($token['key']); ?>" placeholder="<?php esc_attr_e('Token Key', 'listdom'); ?>" readonly>
                 </div>
                 <div class="lsd-col-1">
-                    <div class="lsd-api-remove-token lsd-pt-2 lsd-cursor-pointer" data-i="<?php echo esc_attr($i); ?>" data-confirm="0"><i class="fa fa-trash"></i></div>
+                    <div class="lsd-api-remove-token lsd-pt-2 lsd-cursor-pointer" data-i="<?php echo esc_attr($i); ?>" data-confirm="0"><i class="lsd-icon fa fa-trash"></i></div>
                 </div>
             </div>
             <?php endforeach; ?>
@@ -49,7 +49,7 @@ jQuery('#lsd_settings_api_add_token').on('click', function()
     var $button = jQuery("#lsd_settings_api_add_token");
 
     // Add loading Class to the button
-    $button.addClass('loading').html('<i class="fa fa-spinner fa-pulse fa-fw"></i>');
+    $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
     jQuery.ajax(
     {
@@ -94,7 +94,7 @@ jQuery('.lsd-api-remove-token').on('click', function()
     }
 
     // Add loading Class to the button
-    $button.removeClass('lsd-need-confirm').addClass('loading').html('<i class="fa fa-spinner fa-pulse fa-fw"></i>');
+    $button.removeClass('lsd-need-confirm').addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
     jQuery.ajax(
     {
@@ -125,7 +125,7 @@ jQuery('#lsd_api_form').on('submit', function(event)
 
     // Add loading Class to the button
     var $button = jQuery("#lsd_api_save_button");
-    $button.addClass('loading').html('<i class="fa fa-spinner fa-pulse fa-fw"></i>');
+    $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
     var settings = jQuery("#lsd_api_form").serialize();
     jQuery.ajax(

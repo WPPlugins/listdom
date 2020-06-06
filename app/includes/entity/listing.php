@@ -253,7 +253,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $phone = get_post_meta($this->post->ID, 'lsd_phone', true);
         if(trim($phone) == '') return '';
 
-        return '<i class="fa fa-phone-square" aria-hidden="true"></i> '.esc_html($phone);
+        return '<i class="lsd-icon fa fa-phone-square" aria-hidden="true"></i> '.esc_html($phone);
     }
 
     public function get_email()
@@ -261,7 +261,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $email = get_post_meta($this->post->ID, 'lsd_email', true);
         if(trim($email) == '') return '';
 
-        return '<i class="fa fa-envelope" aria-hidden="true"></i> '.esc_html($email);
+        return '<i class="lsd-icon fa fa-envelope" aria-hidden="true"></i> '.esc_html($email);
     }
 
     public function get_owner($layout = 'details', $args = array())
@@ -289,7 +289,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $bgcolor = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_color', true) : '';
 
         $marker = '<div class="lsd-marker-container" style="background-color: '.esc_attr($bgcolor).'">
-            <i class="'.esc_attr($icon).' fa-fw"></i>
+            <i class="lsd-icon '.esc_attr($icon).' fa-fw"></i>
         </div>';
 
         // Apply Filters

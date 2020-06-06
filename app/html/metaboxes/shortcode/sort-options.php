@@ -39,13 +39,13 @@ else
         <div class="lsd-metabox-sort-option lsd-mt-4" id="lsd-sort-options-<?php echo esc_attr($key); ?>">
             <div class="lsd-form-row">
                 <div class="lsd-col-1 lsd-cursor-move lsd-text-left">
-                    <i class="fa fa-arrows"></i>
+                    <i class="lsd-icon fa fa-arrows"></i>
                 </div>
                 <div class="lsd-col-9">
                     <strong><?php echo esc_html($base['name']); ?></strong>
                 </div>
                 <div class="lsd-col-1 lsd-cursor-pointer lsd-text-right lsd-sort-option-toggle" data-key="<?php echo esc_attr($key); ?>">
-                    <i class="fa fa-<?php echo ($status ? 'check' : 'minus-circle'); ?>"></i>
+                    <i class="lsd-icon fa fa-<?php echo ($status ? 'check' : 'minus-circle'); ?>"></i>
                 </div>
             </div>
             <div class="lsd-form-row">

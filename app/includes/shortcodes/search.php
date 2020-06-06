@@ -107,7 +107,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $this->more_options = true;
 
             $row .= '<div class="lsd-search-row-more-options">';
-            $row .= '<span class="lsd-search-more-options"> '.esc_html__('More Options', 'listdom').'<i class="fa fa-plus"></i></span>';
+            $row .= '<span class="lsd-search-more-options"> '.esc_html__('More Options', 'listdom').'<i class="lsd-icon fa fa-plus"></i></span>';
             $row .= '</div>';
         }
 

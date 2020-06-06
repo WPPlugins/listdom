@@ -372,7 +372,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($categories)) return '';
 
         $output = '';
-        if($this->details_page_options['elements']['categories']['show_title']) $output .= '<div class="lsd-single-label-inline"><i class="fa fa-folder-o fa-lg" aria-hidden="true"></i> '.esc_html__('Category', 'listdom').'</div>';
+        if($this->details_page_options['elements']['categories']['show_title']) $output .= '<div class="lsd-single-label-inline"><i class="lsd-icon fa fa-folder-o fa-lg" aria-hidden="true"></i> '.esc_html__('Category', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-category lsd-listing-category">'.$categories.'</div>';
 
         return $output;
@@ -561,7 +561,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if(!trim($tags)) return '';
 
         $output = '<div class="lsd-single-tags-wrapper">';
-        if($this->details_page_options['elements']['tags']['show_title']) $output .= '<div class="lsd-single-label-inline"><i class="fa fa-tags fa-lg" aria-hidden="true"></i> <span>'.esc_html__('Tags', 'listdom').'</span></div>';
+        if($this->details_page_options['elements']['tags']['show_title']) $output .= '<div class="lsd-single-label-inline"><i class="lsd-icon fa fa-tags fa-lg" aria-hidden="true"></i> <span>'.esc_html__('Tags', 'listdom').'</span></div>';
         $output .= '<div class="lsd-single-element lsd-single-tags">'.$tags.'</div>';
 		$output .= '</div>';
 		

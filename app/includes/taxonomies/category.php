@@ -276,7 +276,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
             case 'icon':
 
-                $content = '<div class="lsd-preview-color" style="background-color: '.get_metadata('term', $term_id, 'lsd_color', true).'"><div class="lsd-icon-wrapper"><i class="'.get_metadata('term', $term_id, 'lsd_icon', true).' fa-lg"></i></div></div>';
+                $content = '<div class="lsd-preview-color" style="background-color: '.get_metadata('term', $term_id, 'lsd_color', true).'"><div class="lsd-icon-wrapper"><i class="lsd-icon '.get_metadata('term', $term_id, 'lsd_icon', true).' fa-lg"></i></div></div>';
                 break;
 
             default:

@@ -177,7 +177,7 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
         {
             case 'icon':
 
-                $content = '<i class="'.get_metadata('term', $term_id, 'lsd_icon', true).' fa-lg"></i>';
+                $content = '<i class="lsd-icon '.get_metadata('term', $term_id, 'lsd_icon', true).' fa-lg"></i>';
                 break;
 
             default:

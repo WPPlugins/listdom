@@ -66,19 +66,19 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 			<div class="lsd-owner-information-part-2">
 			
 				<?php if($display_tel and isset($user['lsd_phone'][0]) and trim($user['lsd_phone'][0])): ?>
-				<div class="lsd-owner-phone" title="<?php esc_attr_e('Phone', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="fa fa-phone"></i> <?php echo esc_html($user['lsd_phone'][0]); ?></div>
+				<div class="lsd-owner-phone" title="<?php esc_attr_e('Phone', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="lsd-icon fa fa-phone"></i> <?php echo esc_html($user['lsd_phone'][0]); ?></div>
 				<?php endif; ?>
 
                 <?php if($display_email): ?>
-				<div class="lsd-owner-email" title="<?php esc_attr_e('Email', 'listdom'); ?>" <?php echo lsd_schema()->email(); ?> ><i class="fa fa-envelope"></i> <?php echo esc_html(get_the_author_meta('email', $owner_id)); ?></div>
+				<div class="lsd-owner-email" title="<?php esc_attr_e('Email', 'listdom'); ?>" <?php echo lsd_schema()->email(); ?> ><i class="lsd-icon fa fa-envelope"></i> <?php echo esc_html(get_the_author_meta('email', $owner_id)); ?></div>
                 <?php endif; ?>
 
 				<?php if($display_mobile and isset($user['lsd_mobile'][0]) and trim($user['lsd_mobile'][0])): ?>
-				<div class="lsd-owner-mobile" title="<?php esc_attr_e('Mobile', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="fa fa-mobile"></i> <?php echo esc_html($user['lsd_mobile'][0]); ?></div>
+				<div class="lsd-owner-mobile" title="<?php esc_attr_e('Mobile', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="lsd-icon fa fa-mobile"></i> <?php echo esc_html($user['lsd_mobile'][0]); ?></div>
 				<?php endif; ?>
 
 				<?php if($display_fax and isset($user['lsd_fax'][0]) and trim($user['lsd_fax'][0])): ?>
-				<div class="lsd-owner-fax" title="<?php esc_attr_e('Fax', 'listdom'); ?>" <?php echo lsd_schema()->faxNumber(); ?> ><i class="fa fa-fax"></i> <?php echo esc_html($user['lsd_fax'][0]); ?></div>
+				<div class="lsd-owner-fax" title="<?php esc_attr_e('Fax', 'listdom'); ?>" <?php echo lsd_schema()->faxNumber(); ?> ><i class="lsd-icon fa fa-fax"></i> <?php echo esc_html($user['lsd_fax'][0]); ?></div>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -90,15 +90,15 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 		<div class="lsd-owner-contact-form-name-email-phone-wrapper">
 			<div class="lsd-owner-contact-form-row lsd-owner-contact-form-row-name">
 				<input class="lsd-form-control-input" type="text" name="lsd_name" placeholder="<?php esc_attr_e('Your Name', 'listdom') ?>" required>
-				<i class="fa fa-user"></i>
+				<i class="lsd-icon fa fa-user"></i>
 			</div>
 			<div class="lsd-owner-contact-form-row lsd-owner-contact-form-row-email">
 				<input class="lsd-form-control-input" type="email" name="lsd_email" placeholder="<?php esc_attr_e('Your Email', 'listdom') ?>" required>
-				<i class="fa fa-envelope"></i>
+				<i class="lsd-icon fa fa-envelope"></i>
 			</div>
 			<div class="lsd-owner-contact-form-row lsd-owner-contact-form-row-phone">
 				<input class="lsd-form-control-input" type="tel" name="lsd_phone" placeholder="<?php esc_attr_e('Your Phone', 'listdom') ?>" required>
-				<i class="fa fa-phone"></i>
+				<i class="lsd-icon fa fa-phone"></i>
 			</div>
 		</div>
 		
