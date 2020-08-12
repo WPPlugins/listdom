@@ -295,12 +295,18 @@ class LSD_IX extends LSD_Base
 
         if(isset($metas['lsd_guest_email']))
         {
-            $args['guest_email'] = (isset($metas['lsd_guest_email']) ? sanitize_email($metas['lsd_guest_email']) : '');
-            $args['guest_message'] = (isset($metas['lsd_guest_message']) ? $metas['lsd_guest_message'] : '');
+            $data['guest_email'] = (isset($metas['lsd_guest_email']) ? sanitize_email($metas['lsd_guest_email']) : '');
+            $data['guest_message'] = (isset($metas['lsd_guest_message']) ? $metas['lsd_guest_message'] : '');
         }
 
         $entity = new LSD_Entity_Listing($post_id);
         $entity->save($data, false);
+
+        // Save the Unique ID
+        if(isset($listing['unique_id']) and trim($listing['unique_id'])) update_post_meta($post_id, 'lsd_sys_unique_id', $listing['unique_id']);
+
+        // New Listing Imported
+        do_action('lsd_listing_imported', $post_id);
     }
 
     public function get_attributes($post_id)

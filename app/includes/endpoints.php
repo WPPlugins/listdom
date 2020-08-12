@@ -62,7 +62,7 @@ class LSD_Endpoints extends LSD_Base
 
     private static function get()
     {
-        return apply_filters('lsd_listing_endpoints', array());
+        return apply_filters('lsd_listing_endpoints', array('raw'));
     }
 
     public static function output($endpoint)

@@ -39,7 +39,7 @@ else
         <div class="lsd-metabox-sort-option lsd-mt-4" id="lsd-sort-options-<?php echo esc_attr($key); ?>">
             <div class="lsd-form-row">
                 <div class="lsd-col-1 lsd-cursor-move lsd-text-left">
-                    <i class="lsd-icon fa fa-arrows"></i>
+                    <i class="lsd-icon fas fa-arrows-alt"></i>
                 </div>
                 <div class="lsd-col-9">
                     <strong><?php echo esc_html($base['name']); ?></strong>

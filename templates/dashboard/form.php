@@ -74,6 +74,8 @@ jQuery(document).ready(function()
                         </div>
                         <?php endif; ?>
 
+                        <?php do_action('lsd_dashboard_after_attributes', $this->post, $this); ?>
+
                         <?php if(!get_current_user_id()): ?>
                         <div class="lsd-dashboard-right-box lsd-dashboard-message">
                             <h4><?php esc_html_e('To Reviewer', 'listdom'); ?></h4>
@@ -103,6 +105,7 @@ jQuery(document).ready(function()
                             </button>
 
                             <?php do_action('lsd_dashboard_after_submit_button', $this); ?>
+
                             <div class="lsd-dashboard-grecaptcha">
                                 <?php echo LSD_Main::grecaptcha_field(); ?>
                             </div>

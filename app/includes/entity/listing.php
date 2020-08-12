@@ -253,7 +253,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $phone = get_post_meta($this->post->ID, 'lsd_phone', true);
         if(trim($phone) == '') return '';
 
-        return '<i class="lsd-icon fa fa-phone-square" aria-hidden="true"></i> '.esc_html($phone);
+        return '<i class="lsd-icon fas fa-phone-square-alt" aria-hidden="true"></i> '.esc_html($phone);
     }
 
     public function get_email()

@@ -67,6 +67,7 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
             $object['longitude'] = get_post_meta($post_id, 'lsd_longitude', true);
             $object['onclick'] = isset($args['onclick']) ? sanitize_text_field($args['onclick']) : 'infowindow';
             $object['link'] = get_the_permalink($post_id);
+            $object['raw'] = trim(get_the_permalink($post_id), '/ ').'/raw';
 
             // It's required
             $object['lsd'] = array();

@@ -33,7 +33,7 @@ $cover = isset($options['cover']) ? $options['cover'] : array();
     )); ?></div>
     <div class="lsd-col-6">
         <?php echo LSD_Form::listings(array(
-            'id' => 'lsd_display_options_skin_cover_style',
+            'id' => 'lsd_display_options_skin_cover_listing',
             'name' => 'lsd[display][cover][listing]',
             'value' => (isset($cover['listing']) ? $cover['listing'] : NULL),
             'has_post_thumbnail' => true

@@ -196,7 +196,7 @@ $dashboard = LSD_Payload::get('dashboard');
                     <li data-id="<?php echo esc_attr($id); ?>">
                         <input type="hidden" name="lsd[_gallery][]" value="<?php echo esc_attr($id); ?>">
                         <img src="<?php echo esc_url($image[0]); ?>" />
-                        <div class="lsd-gallery-actions"><i class="lsd-icon fa fa-trash lsd-remove-gallery-single-button"></i> <i class="lsd-icon fa fa-arrows lsd-handler"></i></div>
+                        <div class="lsd-gallery-actions"><i class="lsd-icon fas fa-trash-alt lsd-remove-gallery-single-button"></i> <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i></div>
                     </li>
                     <?php endforeach; ?>
                 </ul>
@@ -227,7 +227,7 @@ $dashboard = LSD_Payload::get('dashboard');
                                 <input type="text" name="lsd[_embeds][<?php echo esc_attr($i); ?>][name]" value="<?php echo (isset($embed['name']) ? $embed['name'] : ''); ?>" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
                                 <textarea name="lsd[_embeds][<?php echo esc_attr($i); ?>][code]" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"><?php echo (isset($embed['code']) ? esc_textarea(stripslashes($embed['code'])) : ''); ?></textarea>
                             </div>
-                            <div class="lsd-embeds-actions lsd-col-1"><i class="lsd-icon fa fa-trash lsd-remove-embed-single-button"></i> <i class="lsd-icon fa fa-arrows lsd-handler"></i></div>
+                            <div class="lsd-embeds-actions lsd-col-1"><i class="lsd-icon fas fa-trash-alt lsd-remove-embed-single-button"></i> <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i></div>
                         </div>
                     </li>
                     <?php $i++; endforeach; ?>
@@ -242,7 +242,7 @@ $dashboard = LSD_Payload::get('dashboard');
                         <input type="text" name="lsd[_embeds][:i:][name]" value="" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
                         <textarea name="lsd[_embeds][:i:][code]" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"></textarea>
                     </div>
-                    <div class="lsd-embeds-actions lsd-col-1"><i class="lsd-icon fa fa-trash lsd-remove-embed-single-button"></i> <i class="lsd-icon fa fa-arrows lsd-handler"></i></div>
+                    <div class="lsd-embeds-actions lsd-col-1"><i class="lsd-icon fas fa-trash-alt lsd-remove-embed-single-button"></i> <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i></div>
                 </div>
             </li>
         </div>

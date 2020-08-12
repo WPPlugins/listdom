@@ -9,7 +9,7 @@ defined('ABSPATH') or die();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php wp_head(); ?>
 </head>
-<body <?php body_class('lsd-iframe-page'); ?>>
+<body <?php body_class($class); ?>>
 	<?php echo LSD_Kses::page($body); ?>
     <?php wp_footer(); ?>
 </body>

@@ -64,9 +64,8 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 			</div>
 			
 			<div class="lsd-owner-information-part-2">
-			
 				<?php if($display_tel and isset($user['lsd_phone'][0]) and trim($user['lsd_phone'][0])): ?>
-				<div class="lsd-owner-phone" title="<?php esc_attr_e('Phone', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="lsd-icon fa fa-phone"></i> <?php echo esc_html($user['lsd_phone'][0]); ?></div>
+				<div class="lsd-owner-phone" title="<?php esc_attr_e('Phone', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?> ><i class="lsd-icon fas fa-phone-alt"></i> <?php echo esc_html($user['lsd_phone'][0]); ?></div>
 				<?php endif; ?>
 
                 <?php if($display_email): ?>
@@ -98,7 +97,7 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 			</div>
 			<div class="lsd-owner-contact-form-row lsd-owner-contact-form-row-phone">
 				<input class="lsd-form-control-input" type="tel" name="lsd_phone" placeholder="<?php esc_attr_e('Your Phone', 'listdom') ?>" required>
-				<i class="lsd-icon fa fa-phone"></i>
+				<i class="lsd-icon fas fa-phone-alt"></i>
 			</div>
 		</div>
 		
@@ -106,19 +105,16 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 			<textarea class="lsd-form-control-textarea" name="lsd_message" placeholder="<?php esc_attr_e("I'm interested in ....", 'listdom') ?>" required></textarea>
 		</div>
 		
-		<div class="lsd-owner-contact-form-third-row">
-			
+		<div class="lsd-owner-contact-form-row lsd-owner-contact-form-third-row">
 			<?php echo LSD_Main::grecaptcha_field(); ?>
-			
 			<button class="lsd-form-submit lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" type="submit"><?php esc_html_e('Send', 'listdom'); ?></button>
-			
+
 			<?php wp_nonce_field('lsd_contact_'.$post_id); ?>
 			<input type="hidden" name="lsd_post_id" value="<?php echo esc_attr($post_id); ?>">
 			<input type="hidden" name="action" value="lsd_owner_contact">
 		</div>
-		
-		<div class="lsd-owner-contact-form-alert"></div>
-		
 	</form>
+
+    <div class="lsd-owner-contact-form-alert"></div>
 </div>
 <?php endif;

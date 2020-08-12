@@ -70,6 +70,12 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Is it an endpoint?
         if($ep = LSD_Endpoints::is()) return LSD_Endpoints::output($ep);
 
+        // Get Listing Details Content
+        return $this->get($content);
+    }
+
+    public function get($content)
+    {
         // Single Page Pattern
         $this->pattern = LSD_Options::details_page_pattern();
 

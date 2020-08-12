@@ -33,11 +33,14 @@ class LSD_Hooks extends LSD_Base
     {
         add_action('admin_init', array($this, 'redirect_after_activation'));
         add_action('admin_notices', array('LSD_Flash', 'show'));
+
+        add_action('wp', array($this, 'raw'));
     }
 
     public function filters()
     {
         add_filter('lsd_skins_atts', array($this, 'apply_search'));
+        add_filter('ajax_query_attachments_args', array($this, 'protect_wp_media'));
     }
 
     /**
@@ -131,6 +134,24 @@ class LSD_Hooks extends LSD_Base
         }
 
         return $atts;
+    }
+
+    public function protect_wp_media($query)
+    {
+        $user_id = get_current_user_id();
+        if($user_id and !current_user_can('administrator') and !current_user_can('editor')) $query['author'] = $user_id;
+
+        return $query;
+    }
+
+    public function raw()
+    {
+        $ep = LSD_Endpoints::is();
+        if($ep === 'raw')
+        {
+            echo (new LSD_Endpoints_Raw())->output();
+            exit;
+        }
     }
 }
 

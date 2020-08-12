@@ -38,7 +38,7 @@ jQuery(document).ready(function()
 				<thead>
 					<tr class="lsd-listing-head">
 						<th>
-							<?php esc_html_e('Tile', 'listdom'); ?> 
+							<?php esc_html_e('Title', 'listdom'); ?>
 						</th>
 						<th>
 							<?php esc_html_e('Address', 'listdom'); ?> 

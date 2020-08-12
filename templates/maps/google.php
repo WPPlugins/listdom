@@ -16,6 +16,8 @@ $zoomlevel = isset($args['zoomlevel']) ? $args['zoomlevel'] : 14;
 $canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : NULL;
 $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
 $mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
+$autoGPS = (isset($args['autoGPS']) and $args['autoGPS']) ? true : false;
+$max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : array();
 $gplaces = (isset($args['gplaces']) and $args['gplaces']) ? true : false;
 $direction = (isset($args['direction']) and $args['direction']) ? true : false;
 
@@ -64,6 +66,8 @@ jQuery(document).ready(function()
             stroke_weight: '.$settings['map_shape_stroke_weight'].',
             atts: "'.http_build_query(array('atts'=>$atts), '', '&').'",
             mapsearch: '.($mapsearch ? 'true' : 'false').',
+            autoGPS: '.($autoGPS ? 'true' : 'false').',
+            max_bounds: '.json_encode($max_bounds, JSON_NUMERIC_CHECK).',
             gplaces: '.($gplaces ? 'true' : 'false').',
             direction:
             {

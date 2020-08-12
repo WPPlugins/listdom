@@ -113,7 +113,7 @@ $list = isset($options['list']) ? $options['list'] : array();
             <?php echo LSD_Form::select(array(
                 'id' => 'lsd_display_options_skin_list_mapobject_onclick',
                 'name' => 'lsd[display][list][mapobject_onclick]',
-                'options' => array('infowindow'=>esc_html__('Open Infowindow', 'listdom'), 'redirect'=>esc_html__('Redirect to Listing Details Page', 'listdom')),
+                'options' => array('infowindow'=>esc_html__('Open Infowindow', 'listdom'), 'redirect'=>esc_html__('Redirect to Listing Details Page', 'listdom'), 'lightbox'=>esc_html__('Open Listing Details in Lightbox', 'listdom')),
                 'value' => (isset($list['mapobject_onclick']) ? $list['mapobject_onclick'] : 'infowindow')
             )); ?>
             <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on Marker or Shape on the map or open the listing details page directly.", 'listdom'); ?></p>

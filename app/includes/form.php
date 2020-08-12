@@ -406,10 +406,115 @@ class LSD_Form extends LSD_Base
         $output = '<div class="lsd-rate">';
 
         $output .= '<div class="lsd-rate-stars">';
-        for($i = 1; $i <= $stars; $i++) $output .= '<a href="#" data-rating-value="'.esc_attr($i).'" data-rating-text="'.esc_attr($i).'" class="'.($value >= $i ? 'lsd-rate-selected' : '').'"><i class="lsd-icon fa '.($value >= $i ? 'fa-star' : 'fa-star-o').'"></i></a>';
+        for($i = 1; $i <= $stars; $i++) $output .= '<a href="#" data-rating-value="'.esc_attr($i).'" data-rating-text="'.esc_attr($i).'" class="'.($value >= $i ? 'lsd-rate-selected' : '').'"><i class="lsd-icon '.($value >= $i ? 'fas fa-star' : 'far fa-star').'"></i></a>';
         $output .= '</div>';
 
         $output .= '<input type="hidden" name="'.esc_attr($args['name']).'" value="'.esc_attr($value).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="lsd-rate-input '.(isset($args['class']) ? esc_attr($args['class']) : '').'">';
+        $output .= '</div>';
+
+        return $output;
+    }
+
+    public static function autosuggest($args)
+    {
+        if(!count($args)) return false;
+
+        $placeholder = (isset($args['placeholder']) and trim($args['placeholder'])) ? $args['placeholder'] : '';
+        $description = (isset($args['description']) and trim($args['description'])) ? $args['description'] : '';
+        $name = (isset($args['name']) and trim($args['name'])) ? $args['name'] : 'lsd[team]';
+        $id = (isset($args['id']) and trim($args['id'])) ? $args['id'] : 'lsd_autosuggest_append';
+        $suggestions = (isset($args['suggestions']) and trim($args['suggestions'])) ? $args['suggestions'] : 'lsd_autosuggest_sugestions';
+        $min = (isset($args['min-characters']) and is_numeric($args['min-characters'])) ? (int) $args['min-characters'] : 3;
+        $nonce = wp_create_nonce('lsd_autosuggest');
+
+        $source = (isset($args['source']) and trim($args['source'])) ? $args['source'] : '';
+        $values = (isset($args['values']) and is_array($args['values'])) ? $args['values'] : array();
+
+        $current = '';
+        foreach($values as $value)
+        {
+            if($source === 'users')
+            {
+                $user = get_user_by('id', $value);
+                $current .= '<span class="lsd-autosuggest-items-'.$user->ID.'">'.$user->user_email.' <i class="lsd-icon fa fa-remove" data-value="'.esc_attr($user->ID).'" data-confirm="0"></i><input type="hidden" name="'.$name.'[]" value="'.$user->ID.'"></span>';
+            }
+            else
+            {
+                $post = get_post($value);
+                $current .= '<span class="lsd-autosuggest-items-'.$post->ID.'">'.$post->post_title.' <i class="lsd-icon fa fa-remove" data-value="'.esc_attr($post->ID).'" data-confirm="0"></i><input type="hidden" name="'.$name.'[]" value="'.$post->ID.'"></span>';
+            }
+        }
+
+        // Start Wrapper
+        $output = '<div class="lsd-autosuggest-wrapper">';
+
+        // Input
+        $output .= '<input type="text" class="lsd-autosuggest" data-source="'.esc_attr($source).'" data-name="'.esc_attr($name).'" data-append="#'.esc_attr($id).'" data-suggestions="#'.esc_attr($suggestions).'" data-min-characters="'.esc_attr($min).'" data-nonce="'.esc_attr($nonce).'" placeholder="'.esc_attr($placeholder).'">';
+
+        // Suggestions Placeholder
+        $output .= '<div class="lsd-autosuggest-suggestions" id="'.esc_attr($suggestions).'"></div>';
+
+        // Current Items
+        $output .= '<div class="lsd-autosuggest-current" id="'.esc_attr($id).'">'.$current.'</div>';
+
+        // Show Help
+        if(trim($description)) $output .= '<p class="description">'.esc_html($description).'</p>';
+
+        // Close Wrapper
+        $output .= '</div>';
+
+        return $output;
+    }
+
+    public static function timepicker($args, $method = NULL)
+    {
+        if(!count($args)) return false;
+
+        // Time Picker Method
+        if(is_null($method))
+        {
+            $settings = LSD_Options::settings();
+            $method = isset($settings['timepicker_format']) ? (int) $settings['timepicker_format'] : 24;
+        }
+
+        // Current Value
+        $value = isset($args['value']) ? $args['value'] : array();
+        $hour = isset($value['hour']) ? $value['hour'] : 8;
+        $minute = isset($value['minute']) ? $value['minute'] : 0;
+
+        $output = '<div class="lsd-row lsd-timepicker">';
+
+        // Hour
+        $output .= '<div class="lsd-col-6"><select name="'.esc_attr($args['name']).'[hour]" title="'.esc_attr__('Hour', 'listdom').'">';
+
+        for($h = 0; $h <= 23; $h++)
+        {
+            $label = sprintf("%02d", $h);
+            if($method === 12)
+            {
+                if($h === 0) $label = sprintf(__('%d AM', 'listdom'), 12);
+                elseif($h >= 1 and $h <= 11) $label = sprintf(__('%d AM', 'listdom'), $h);
+                elseif($h === 12) $label = sprintf(__('%d PM', 'listdom'), 12);
+                elseif($h >= 13 and $h <= 23) $label = sprintf(__('%d PM', 'listdom'), ($h - 12));
+            }
+
+            $output .= '<option value="'.esc_attr($h).'" '.($hour == $h ? 'selected="selected"' : '').'>'.$label.'</option>';
+        }
+
+        $output .= '</select></div>';
+
+        // Minute
+        $output .= '<div class="lsd-col-6"><select name="'.esc_attr($args['name']).'[minute]" title="'.esc_attr__('Minute', 'listdom').'" class="lsd-col-6">';
+
+        for($m = 0; $m <= 11; $m++)
+        {
+            $label = sprintf("%02d", ($m * 5));
+            $output .= '<option value="'.esc_attr(($m * 5)).'" '.($minute == ($m * 5) ? 'selected="selected"' : '').'>'.$label.'</option>';
+        }
+
+        $output .= '</select></div>';
+
+        // Close Wrapper
         $output .= '</div>';
 
         return $output;

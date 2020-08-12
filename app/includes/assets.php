@@ -17,6 +17,7 @@ class LSD_Assets extends LSD_Base
      * @var array
      */
     public static $params = array();
+    public $settings = array();
 
     /**
 	 * Constructor method
@@ -24,6 +25,9 @@ class LSD_Assets extends LSD_Base
 	public function __construct()
     {
         parent::__construct();
+
+        // General Settings
+        $this->settings = LSD_Options::settings();
 	}
     
     public function init()
@@ -51,18 +55,19 @@ class LSD_Assets extends LSD_Base
         if(!$this->should_include('frontend')) return;
 
         // Include Listdom frontend script file
-        wp_enqueue_script('lsd-frontend', $this->lsd_asset_url('js/frontend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'), LSD_VERSION, true);
+        wp_enqueue_script('lsd-frontend', $this->lsd_asset_url('js/frontend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'), $this->version(), true);
 
         // Localize Vars
         wp_localize_script('lsd-frontend','lsd', array(
-            'ajaxurl' => admin_url('admin-ajax.php')
+            'ajaxurl' => admin_url('admin-ajax.php'),
+            'timepicker_format' => (isset($this->settings['timepicker_format']) ? (int) $this->settings['timepicker_format'] : 24),
         ));
 
         // Include Listdom frontend CSS file
-        wp_enqueue_style('lsd-frontend', $this->lsd_asset_url('css/frontend.css'), array(), LSD_VERSION);
+        wp_enqueue_style('lsd-frontend', $this->lsd_asset_url('css/frontend.css'), array(), $this->version());
 
         // RTL Style
-        if(is_rtl()) wp_enqueue_style('lsd-frontend-rtl', $this->lsd_asset_url('css/frontend-rtl.css'), array('lsd-frontend'), LSD_VERSION);
+        if(is_rtl()) wp_enqueue_style('lsd-frontend-rtl', $this->lsd_asset_url('css/frontend-rtl.css'), array('lsd-frontend'), $this->version());
 
         // Include Personalize Assets
         $personalize = new LSD_Personalize();
@@ -84,10 +89,16 @@ class LSD_Assets extends LSD_Base
         if(!$this->should_include('backend')) return;
 
         // Include Listdom backend script file
-        wp_enqueue_script('lsd-backend', $this->lsd_asset_url('js/backend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable'), LSD_VERSION, true);
+        wp_enqueue_script('lsd-backend', $this->lsd_asset_url('js/backend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable'), $this->version(), true);
+
+        // Localize Vars
+        wp_localize_script('lsd-backend','lsd', array(
+            'ajaxurl' => admin_url('admin-ajax.php'),
+            'timepicker_format' => (isset($this->settings['timepicker_format']) ? (int) $this->settings['timepicker_format'] : 24),
+        ));
 
         // Include Listdom backend CSS file
-        wp_enqueue_style('lsd-backend', $this->lsd_asset_url('css/backend.css'), array(), LSD_VERSION);
+        wp_enqueue_style('lsd-backend', $this->lsd_asset_url('css/backend.css'), array(), $this->version());
 
         // WordPress Media
         $this->media();
@@ -116,27 +127,24 @@ class LSD_Assets extends LSD_Base
 
     public function fontawesome()
     {
-        // Listdom Settings
-        $settings = LSD_Options::settings();
-
         // Fontawesome is disabled!
-        if(isset($settings['fontawesome_status']) and !$settings['fontawesome_status']) return false;
+        if(isset($this->settings['fontawesome_status']) and !$this->settings['fontawesome_status']) return false;
 
         // Include the font icons
-        wp_enqueue_style('fontawesome', $this->lsd_asset_url('packages/font-awesome/css/font-awesome.min.css'));
+        wp_enqueue_style('fontawesome', $this->lsd_asset_url('packages/font-awesome/css/font-awesome.min.css'), array(), LSD_Assets::version());
         return true;
     }
 
     public function owl()
     {
         // Scripts
-        wp_enqueue_script('owl', $this->lsd_asset_url('packages/owl-carousel/owl.carousel.min.js'));
+        wp_enqueue_script('owl', $this->lsd_asset_url('packages/owl-carousel/owl.carousel.min.js'), array(), LSD_Assets::version());
     }
 
     public function isotope()
     {
         // Scripts
-        wp_enqueue_script('isotope', $this->lsd_asset_url('packages/isotope/isotope.pkgd.min.js'));
+        wp_enqueue_script('isotope', $this->lsd_asset_url('packages/isotope/isotope.pkgd.min.js'), array(), LSD_Assets::version());
     }
 
     public function grecaptcha()
@@ -148,7 +156,7 @@ class LSD_Assets extends LSD_Base
     public function iconpicker()
     {
         // Include the iconpicker JS file
-        wp_enqueue_script('jquery-fonticonpicker', $this->lsd_asset_url('packages/font-iconpicker/jquery.fonticonpicker.min.js'));
+        wp_enqueue_script('jquery-fonticonpicker', $this->lsd_asset_url('packages/font-iconpicker/jquery.fonticonpicker.min.js'), array(), LSD_Assets::version());
     }
 
     public function colorpicker()
@@ -165,16 +173,31 @@ class LSD_Assets extends LSD_Base
         $base = new LSD_Base();
 
         // Include Lightbox JavaScript file
-        wp_enqueue_script('simple-lightbox', $base->lsd_asset_url('packages/simple-lightbox/sl.min.js'));
+        wp_enqueue_script('featherlight', $base->lsd_asset_url('packages/featherlight/fl.min.js'), array(), LSD_Assets::version());
 
         // Include Lightbox CSS file
-        wp_enqueue_style('simple-lightbox', $base->lsd_asset_url('packages/simple-lightbox/sl.min.css'));
+        wp_enqueue_style('featherlight', $base->lsd_asset_url('packages/featherlight/fl.min.css'), array(), LSD_Assets::version());
     }
 
     public static function media()
     {
         // WordPress Media Thickbox
         wp_enqueue_media();
+    }
+
+    public function moment()
+    {
+        // Include Moment JavaScript file
+        wp_enqueue_script('moment', $this->lsd_asset_url('packages/moment/moment.min.js'), array(), LSD_Assets::version());
+    }
+
+    public function daterangepicker()
+    {
+        // Include Date Range Picker JavaScript file
+        wp_enqueue_script('date-range-picker', $this->lsd_asset_url('packages/date-range-picker/drp.min.js'), array('moment', 'lsd-frontend'), LSD_Assets::version());
+
+        // Include Date Range Picker CSS file
+        wp_enqueue_style('date-range-picker', $this->lsd_asset_url('packages/date-range-picker/drp.min.css'), array('lsd-frontend'), LSD_Assets::version());
     }
 
     public static function api()
@@ -188,7 +211,7 @@ class LSD_Assets extends LSD_Base
         else $dependencies[] = 'lsd-frontend';
 
         // Enqueue the JS API
-        wp_enqueue_script('lsd-map-upsert', $base->lsd_asset_url('js/map.upsert.min.js'), $dependencies, LSD_VERSION, true);
+        wp_enqueue_script('lsd-map-upsert', $base->lsd_asset_url('js/map.upsert.min.js'), $dependencies, LSD_Assets::version(), true);
     }
 
     public static function map($draw = false)
@@ -215,10 +238,10 @@ class LSD_Assets extends LSD_Base
         else $dependencies[] = 'lsd-frontend';
 
         // Enqueue the CSS
-        wp_enqueue_style('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.css'));
+        wp_enqueue_style('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.css'), array(), LSD_Assets::version());
 
         // Enqueue the JS API
-        wp_enqueue_script('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.js'), $dependencies);
+        wp_enqueue_script('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.js'), $dependencies, LSD_Assets::version());
 
         if($draw)
         {
@@ -226,10 +249,10 @@ class LSD_Assets extends LSD_Base
             $dependencies[] = 'leaflet';
 
             // Enqueue the CSS
-            wp_enqueue_style('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.css'));
+            wp_enqueue_style('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.css'), array(), LSD_Assets::version());
 
             // Enqueue the JS API
-            wp_enqueue_script('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.js'), $dependencies);
+            wp_enqueue_script('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.js'), $dependencies, LSD_Assets::version());
         }
 
         return true;
@@ -269,7 +292,7 @@ class LSD_Assets extends LSD_Base
         $path = $this->lsd_asset_path('map-styles/'.$style.'.json');
 
         // File Does Not Exists
-        if(!LSD_File::exists($path)) return '';
+        if(!LSD_File::exists($path)) return apply_filters('lsd_mapstyles_json', "''", $style);
 
         // Return the Style
         return LSD_File::read($path);
@@ -332,6 +355,14 @@ class LSD_Assets extends LSD_Base
 
             return apply_filters('lsd_should_include_backend', false);
         }
+    }
+
+    public static function version()
+    {
+        $version = LSD_VERSION;
+        if(defined('WP_DEBUG') and WP_DEBUG) $version .= '.'.time();
+
+        return $version;
     }
 }
 

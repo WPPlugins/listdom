@@ -9,7 +9,7 @@ $api = LSD_Options::api();
         <div class="lsd-settings-form-group">
             <h3><?php esc_html_e('API Tokens', 'listdom'); ?></h3>
             <div class="lsd-mt-4 lsd-mb-5">
-                <p class="description"><?php esc_html_e("Do not remove a token if an application is using it because it will destroy functionality of the application! You can insert a descriptive name for any token. ", 'listdom'); ?></p>
+                <p class="description"><?php esc_html_e("Do not remove a token if an application is using it because it will destroy functionality of the application! You can insert a descriptive name for any token.", 'listdom'); ?></p>
                 <button type="button" class="button" id="lsd_settings_api_add_token"><?php esc_html_e('Add Token', 'listdom'); ?></button>
             </div>
             <?php foreach($api['tokens'] as $i => $token): ?>
@@ -24,7 +24,7 @@ $api = LSD_Options::api();
                     <input type="text" name="lsd[tokens][<?php echo esc_attr($i); ?>][key]" id="lsd_settings_api_tokens_<?php echo esc_attr($i); ?>_key"  value="<?php echo esc_attr($token['key']); ?>" placeholder="<?php esc_attr_e('Token Key', 'listdom'); ?>" readonly>
                 </div>
                 <div class="lsd-col-1">
-                    <div class="lsd-api-remove-token lsd-pt-2 lsd-cursor-pointer" data-i="<?php echo esc_attr($i); ?>" data-confirm="0"><i class="lsd-icon fa fa-trash"></i></div>
+                    <div class="lsd-api-remove-token lsd-pt-2 lsd-cursor-pointer" data-i="<?php echo esc_attr($i); ?>" data-confirm="0"><i class="lsd-icon fas fa-trash-alt"></i></div>
                 </div>
             </div>
             <?php endforeach; ?>

@@ -21,6 +21,23 @@ $settings = LSD_Options::settings();
                     )); ?>
                 </div>
             </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__('Time Picker Format', 'listdom'),
+                    'for' => 'lsd_settings_timepicker_format',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::select(array(
+                        'id' => 'lsd_settings_timepicker_format',
+                        'name' => 'lsd[timepicker_format]',
+                        'options' => array(
+                            24 => esc_html__('24 Hours', 'listdom'),
+                            12 => esc_html__('12 Hours (AM / PM)', 'listdom'),
+                        ),
+                        'value' => (isset($settings['timepicker_format']) ? $settings['timepicker_format'] : 24)
+                    )); ?>
+                </div>
+            </div>
         </div>
         <div class="lsd-settings-form-group">
             <h3><?php esc_html_e('Map Module', 'listdom'); ?></h3>
@@ -386,6 +403,12 @@ $settings = LSD_Options::settings();
                 </div>
             </div>
         </div>
+
+        <?php
+            // Third Party Options
+            do_action('lsd_settings_form_general', $settings);
+        ?>
+
         <div class="lsd-spacer-10"></div>
         <div class="lsd-form-row">
 			<div class="lsd-col-12">

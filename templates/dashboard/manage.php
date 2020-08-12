@@ -38,9 +38,9 @@ jQuery(document).ready(function()
 
                                     <span class="lsd-dashboard-status" title="<?php echo esc_attr($status->label); ?>">
                                         <?php if($listing->post_status == 'publish'): ?>
-                                            <i class="lsd-icon fa fa-check-circle-o"></i>
+                                            <i class="lsd-icon far fa-check-circle"></i>
                                         <?php else: ?>
-                                            <i class="lsd-icon fa fa-file-text-o"></i>
+                                            <i class="lsd-icon far fa-file-alt"></i>
                                         <?php endif; ?>
                                     </span>
 
@@ -61,7 +61,7 @@ jQuery(document).ready(function()
                                     </a>
 
                                     <?php if(current_user_can('delete_posts')): ?>
-                                        <span class="lsd-dashboard-delete" data-id="<?php echo esc_attr($listing->ID); ?>" data-confirm="0" title="<?php esc_attr_e('Delete', 'listdom'); ?>"><i class="lsd-icon fa fa-trash"></i></span>
+                                        <span class="lsd-dashboard-delete" data-id="<?php echo esc_attr($listing->ID); ?>" data-confirm="0" title="<?php esc_attr_e('Delete', 'listdom'); ?>"><i class="lsd-icon fas fa-trash-alt"></i></span>
                                     <?php endif; ?>
                                 </div>
                             </div>

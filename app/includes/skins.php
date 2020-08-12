@@ -43,6 +43,8 @@ class LSD_Skins extends LSD_Base
     public $widget = false;
     public $post_id;
     public $mapsearch = false;
+    public $autoGPS = false;
+    public $maxBounds = array();
     public $map_provider = 'leaflet';
 
     /**
@@ -122,6 +124,8 @@ class LSD_Skins extends LSD_Base
 
         // Map Search Options
         $this->mapsearch = (isset($this->skin_options['mapsearch']) and $this->skin_options['mapsearch']) ? true : false;
+        $this->autoGPS = (isset($this->skin_options['auto_gps']) and $this->skin_options['auto_gps']) ? true : false;
+        $this->maxBounds = apply_filters('lsd_map_max_bounds', ((isset($this->skin_options['max_bounds']) and is_array($this->skin_options['max_bounds'])) ? $this->skin_options['max_bounds'] : array()));
 
         // HTML Class
         $this->html_class = (isset($this->atts['html_class']) and trim($this->atts['html_class'])) ? sanitize_text_field($this->atts['html_class']) : '';

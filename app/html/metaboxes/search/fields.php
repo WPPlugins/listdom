@@ -58,8 +58,8 @@ jQuery(document).ready(function()
                     </div>
 
                     <ul class="lsd-search-row-actions">
-                        <li class="lsd-search-row-actions-sort lsd-row-handler"><i class="lsd-icon fa fa-arrows"></i></li>
-                        <li class="lsd-search-row-actions-delete" data-confirm="0" data-i="<?php echo esc_attr($i); ?>"><i class="lsd-icon fa fa-trash"></i></li>
+                        <li class="lsd-search-row-actions-sort lsd-row-handler"><i class="lsd-icon fas fa-arrows-alt"></i></li>
+                        <li class="lsd-search-row-actions-delete" data-confirm="0" data-i="<?php echo esc_attr($i); ?>"><i class="lsd-icon fas fa-trash-alt"></i></li>
                     </ul>
                     <?php if($row['type'] == 'row') echo LSD_Kses::form($builder->row($row, $i)); ?>
                 </div>

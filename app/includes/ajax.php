@@ -25,6 +25,10 @@ class LSD_Ajax extends LSD_Base
         // Get Map Objects
         add_action('wp_ajax_lsd_map_search', array($this, 'map_search'));
         add_action('wp_ajax_nopriv_lsd_map_search', array($this, 'map_search'));
+
+        // AutoSuggest
+        add_action('wp_ajax_lsd_autosuggest', array($this, 'autosuggest'));
+        add_action('wp_ajax_nopriv_lsd_autosuggest', array($this, 'autosuggest'));
     }
 
     public function map_search()
@@ -74,6 +78,57 @@ class LSD_Ajax extends LSD_Base
         $next_page = $SKO->getField('next_page');
 
         $this->response(array('objects'=>$objects, 'listings'=>LSD_Kses::page($listings), 'next_page'=>$next_page, 'count'=>count($IDs), 'total'=>$total));
+    }
+
+    public function autosuggest()
+    {
+        // Check if security nonce is set
+        if(!isset($_REQUEST['_wpnonce'])) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is required.", 'listdom')));
+
+        // Verify that the nonce is valid
+        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_autosuggest')) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is invalid.", 'listdom')));
+
+        $term = isset($_REQUEST['term']) ? sanitize_text_field($_REQUEST['term']) : '';
+        $source = isset($_REQUEST['source']) ? sanitize_text_field($_REQUEST['source']) : '';
+
+        $found = false;
+        $items = '<ul class="lsd-autosuggest-items">';
+
+        if($source === 'users')
+        {
+            $users = get_users(array(
+                'search' => '*'.$term.'*',
+                'search_columns' => array('user_email', 'display_name'),
+                'number' => 10,
+            ));
+
+            foreach($users as $user)
+            {
+                $found = true;
+                $items .= '<li data-value="'.esc_attr($user->ID).'">'.$user->user_email.'</li>';
+            }
+        }
+        else
+        {
+            $posts = get_posts(array(
+                'post_type' => $source,
+                's' => $term,
+                'numberposts' => 10,
+            ));
+
+            foreach($posts as $post)
+            {
+                $found = true;
+                $items .= '<li data-value="'.esc_attr($post->ID).'">'.$post->post_title.'</li>';
+            }
+        }
+
+        $items .= '</ul>';
+
+        $this->response(array(
+            'success' => ((int) $found),
+            'items' => $items,
+        ));
     }
 }
 

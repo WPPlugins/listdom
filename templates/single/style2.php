@@ -57,6 +57,7 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		<?php if($map) echo LSD_Kses::form($map); ?>
 		<?php if($share) echo LSD_Kses::element($share); ?>
 
+        {booking}
         {discussion}
 		
     </div>
@@ -69,6 +70,8 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		
 		<?php if($availability) echo LSD_Kses::element($availability); ?>
 		<?php if($contact_info) echo LSD_Kses::element($contact_info); ?>
+
+        {team}
 		
     </div>
 </div>

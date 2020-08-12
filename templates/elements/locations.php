@@ -9,7 +9,7 @@ if(!is_array($locations) or (is_array($locations) and !count($locations))) retur
     <?php foreach($locations as $location): ?>
     <li class="lsd-locations-list-item" <?php echo lsd_schema()->scope()->type('http://schema.org/LocationFeatureSpecification', NULL); ?> >
 		<a href="<?php echo esc_url(get_term_link($location->term_id, LSD_Base::TAX_LOCATION)); ?>" <?php echo lsd_schema()->name(); ?> >
-			<i class="lsd-icon fa fa-map-marker"></i>
+			<i class="lsd-icon fas fa-map-marker-alt"></i>
 			<?php echo esc_html($location->name); ?>
 		</a>
 	</li>

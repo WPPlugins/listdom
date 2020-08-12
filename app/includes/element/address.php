@@ -37,7 +37,7 @@ class LSD_Element_Address extends LSD_Element
         $address = get_post_meta($post_id, 'lsd_address', true);
         if(trim($address) == '') return '';
 
-        return ($icon ? '<i class="lsd-icon fa fa-map-marker fa-lg lsd-color-m-txt" aria-hidden="true"></i> ' : '').esc_html($address);
+        return ($icon ? '<i class="lsd-icon fas fa-map-marker-alt fa-lg lsd-color-m-txt" aria-hidden="true"></i> ' : '').esc_html($address);
     }
 }
 

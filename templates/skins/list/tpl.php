@@ -45,7 +45,9 @@ jQuery(document).ready(function()
             'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
             'mapcontrols'=>$this->mapcontrols,
             'atts'=>$this->atts,
-            'mapsearch'=>$this->mapsearch
+            'mapsearch'=>$this->mapsearch,
+            'autoGPS'=>$this->autoGPS,
+            'max_bounds'=>$this->maxBounds,
         ));
         echo '</div>';
     }
@@ -81,6 +83,8 @@ jQuery(document).ready(function()
             'mapcontrols'=>$this->mapcontrols,
             'atts'=>$this->atts,
             'mapsearch'=>$this->mapsearch,
+            'autoGPS'=>$this->autoGPS,
+            'max_bounds'=>$this->maxBounds,
         ));
         echo '</div>';
     }

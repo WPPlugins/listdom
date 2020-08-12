@@ -12,11 +12,12 @@ if(!class_exists('LSD_Notifications_Email_Sender')):
  */
 class LSD_Notifications_Email_Sender extends LSD_Notifications
 {
-    protected $to;
-    protected $cc;
-    protected $bcc;
-    protected $subject;
-    protected $content;
+    public $to;
+    public $cc;
+    public $bcc;
+    public $subject;
+    public $content;
+    public $id = 0;
 
     /**
 	 * Constructor method
@@ -25,6 +26,12 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
     {
         parent::__construct();
 	}
+
+    public function boot($id)
+    {
+        $this->id = $id;
+        return $this;
+    }
 
     public function to($to)
     {
@@ -139,7 +146,8 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
             }
         }
 
-        return $this;
+        // Apply Filters
+        return apply_filters('lsd_notification_after_render', $this, $listing_id);
     }
 
     private function headers()
@@ -169,7 +177,8 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
 
     private function toArray($string)
     {
-        return explode(',', trim($string, ', '));
+        if(is_array($string)) return $string;
+        else return explode(',', trim($string, ', '));
     }
 }
 

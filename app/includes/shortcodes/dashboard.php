@@ -170,14 +170,14 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     {
         // Default Menus
         $menus = array(
-            'manage' => array('label' => esc_html__('Dashboard', 'listdom'), 'id' => 'lsd_dashboard_menus_manage', 'url' => $this->url, 'icon' => 'fa fa-dashboard'),
+            'manage' => array('label' => esc_html__('Dashboard', 'listdom'), 'id' => 'lsd_dashboard_menus_manage', 'url' => $this->url, 'icon' => 'fas fa-tachometer-alt'),
         );
 
         // Add Listing Menu
-        if(current_user_can('edit_posts') or $this->guest_status) $menus['form'] = array('label' => esc_html__('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'fa fa-plus-square-o');
+        if(current_user_can('edit_posts') or $this->guest_status) $menus['form'] = array('label' => esc_html__('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'far fa-plus-square');
 
         // Logout Menu
-        if(get_current_user_id()) $menus['logout'] = array('label' => esc_html__('Logout', 'listdom'), 'id' => 'lsd_dashboard_menus_logout', 'url' => wp_logout_url(), 'icon' => 'fa fa-sign-out');
+        if(get_current_user_id()) $menus['logout'] = array('label' => esc_html__('Logout', 'listdom'), 'id' => 'lsd_dashboard_menus_logout', 'url' => wp_logout_url(), 'icon' => 'fas fa-sign-out-alt');
 
         // Apply Filters
         $menus = apply_filters('lsd_dashboard_menus', $menus, $this);
@@ -189,7 +189,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         foreach($menus as $key => $menu)
         {
             $target = isset($menu['target']) ? $menu['target'] : '_self';
-            $icon = isset($menu['icon']) ? $menu['icon'] : 'fa fa-dashboard';
+            $icon = isset($menu['icon']) ? $menu['icon'] : 'fas fa-tachometer-alt';
             $id = isset($menu['id']) ? $menu['id'] : 'lsd_dashboard_menus_'.$key;
 
             $output .= '<li id="'.esc_attr($id).'" '.($current == $key ? 'class="lsd-active"' : '').'><i class="lsd-icon '.esc_attr($icon).'"></i><a href="'.esc_url($menu['url']).'" target="'.esc_attr($target).'">'.esc_html($menu['label']).'</a></li>';

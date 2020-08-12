@@ -53,7 +53,7 @@ class LSD_Dummy extends LSD_Base
             array('label' => esc_html__('Cafe', 'listdom'), 'color' => '#81d742', 'icon' => 'fa fa-coffee'),
             array('label' => esc_html__('Hospital', 'listdom'), 'color' => '#000000', 'icon' => 'fa fa-heartbeat'),
             array('label' => esc_html__('Hotel', 'listdom'), 'color' => '#1d7ed3', 'icon' => 'fa fa-bed'),
-            array('label' => esc_html__('Restaurant', 'listdom'), 'color' => '#8224e3', 'icon' => 'fa fa-spoon'),
+            array('label' => esc_html__('Restaurant', 'listdom'), 'color' => '#8224e3', 'icon' => 'fas fa-utensil-spoon'),
             array('label' => esc_html__('Super Market', 'listdom'), 'color' => '#dd9933', 'icon' => 'fa fa-shopping-basket'),
         ) as $category)
         {
@@ -114,7 +114,7 @@ class LSD_Dummy extends LSD_Base
 
         // Features
         foreach(array(
-            array('label' => esc_html__('Free Wifi', 'listdom'), 'icon' => 'fa fa-wifi'),
+            array('label' => esc_html__('Free Wifi', 'listdom'), 'icon' => 'fas fa-wifi'),
             array('label' => esc_html__('Live Music', 'listdom'), 'icon' => 'fa fa-music'),
             array('label' => esc_html__('Valet', 'listdom'), 'icon' => 'fa fa-car'),
         ) as $feature)
@@ -157,8 +157,8 @@ class LSD_Dummy extends LSD_Base
         {
             // Attributes
             foreach(array(
-                array('label' => esc_html__('Discount', 'listdom'), 'type' => 'text', 'icon' => 'fa fa-money', 'index' => '1.00', 'values' => ''),
-                array('label' => esc_html__('Pets Allowed', 'listdom'), 'type' => 'dropdown', 'icon' => 'fa fa-heart-o', 'index' => '2.00', 'values' => 'Yes,No,Only Cats,Only Dogs'),
+                array('label' => esc_html__('Discount', 'listdom'), 'type' => 'text', 'icon' => 'far fa-money-bill-alt', 'index' => '1.00', 'values' => ''),
+                array('label' => esc_html__('Pets Allowed', 'listdom'), 'type' => 'dropdown', 'icon' => 'far fa-heart', 'index' => '2.00', 'values' => 'Yes,No,Only Cats,Only Dogs'),
                 array('label' => esc_html__('Parking Capacity', 'listdom'), 'type' => 'number', 'icon' => 'fa fa-car', 'index' => '3.00', 'values' => ''),
             ) as $attribute)
             {

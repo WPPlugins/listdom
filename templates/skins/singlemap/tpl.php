@@ -18,7 +18,9 @@ defined('ABSPATH') or die();
         'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
         'mapcontrols'=>$this->mapcontrols,
         'atts'=>$this->atts,
-        'mapsearch'=>$this->mapsearch
+        'mapsearch'=>$this->mapsearch,
+        'autoGPS'=>$this->autoGPS,
+        'max_bounds'=>$this->maxBounds,
     ));
     ?>
 </div>

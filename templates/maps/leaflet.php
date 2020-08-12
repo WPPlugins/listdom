@@ -17,6 +17,7 @@ $canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : NULL;
 $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
 $mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
 $gplaces = (isset($args['gplaces']) and $args['gplaces']) ? true : false;
+$max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : array();
 $access_token = LSD_Options::mapbox_token();
 
 // The Unique ID
@@ -59,6 +60,7 @@ jQuery(document).ready(function()
         atts: "'.http_build_query(array('atts'=>$atts), '', '&').'",
         mapsearch: '.($mapsearch ? 'true' : 'false').',
         gplaces: false,
+        max_bounds: '.json_encode($max_bounds, JSON_NUMERIC_CHECK).',
         access_token: "'.$access_token.'",
         tileserver: '.apply_filters('lsd_leaflet_tileserver', '""').',
     });

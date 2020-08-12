@@ -78,10 +78,11 @@ class LSD_Dashboard_Terms extends LSD_Base
             $children = get_term_children($term->term_id, $args['taxonomy']);
             if(is_array($children) and count($children))
             {
-                $args['parent'] = $term->term_id;
-                $args['level'] = $args['level']+1;
+                $a = $args;
+                $a['parent'] = $term->term_id;
+                $a['level'] = $a['level']+1;
 
-                $output .= self::checkboxes($args, $selecteds);
+                $output .= self::checkboxes($a, $selecteds);
             }
 
             $output .= '</li>';

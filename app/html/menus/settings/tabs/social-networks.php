@@ -20,7 +20,7 @@ $networks = LSD_Options::socials();
                 <?php foreach($networks as $network=>$values): $obj = $SN->get($network, $values); if(!$obj) continue; ?>
                 <div class="lsd-form-row lsd-social-network">
                     <div class="lsd-col-1 lsd-text-right lsd-cursor-move lsd-pr-4">
-                        <i class="lsd-icon fa fa-arrows"></i>
+                        <i class="lsd-icon fas fa-arrows-alt"></i>
                     </div>
                     <div class="lsd-col-1 lsd-text-left">
                         <strong><?php echo esc_html($obj->label()); ?></strong>

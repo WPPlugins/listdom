@@ -49,7 +49,9 @@ jQuery(document).ready(function()
                 'mapcontrols'=>$this->mapcontrols,
                 'canvas_height'=>$this->map_height,
                 'atts'=>$this->atts,
-                'mapsearch'=>$this->mapsearch
+                'mapsearch'=>$this->mapsearch,
+                'autoGPS'=>$this->autoGPS,
+                'max_bounds'=>$this->maxBounds,
             )); ?>
         </div>
 

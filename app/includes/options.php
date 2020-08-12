@@ -237,6 +237,7 @@ class LSD_Options extends LSD_Base
 
                 $defaults = array(
                     'default_currency' => 'USD',
+                    'timepicker_format' => 24,
                     'map_provider' => 'googlemap',
                     'map_backend_zl' => 6,
                     'map_backend_lt' => '37.0625',

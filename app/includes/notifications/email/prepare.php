@@ -69,7 +69,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             }
 
             $sender = new LSD_Notifications_Email_Sender();
-            $mails[] = $sender->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
+            $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
         }
 
         return $mails;
@@ -109,7 +109,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             }
 
             $sender = new LSD_Notifications_Email_Sender();
-            $mails[] = $sender->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
+            $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
         }
 
         return $mails;
