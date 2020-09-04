@@ -91,7 +91,7 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
 
     public function edit_form($term)
     {
-        $image = get_metadata('term', $term->term_id, 'lsd_image', true);
+        $image = get_term_meta($term->term_id, 'lsd_image', true);
         ?>
         <tr class="form-field">
             <th scope="row">
@@ -152,7 +152,7 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
         {
             case 'image':
 
-                $content = wp_get_attachment_image(get_metadata('term', $term_id, 'lsd_image', true), array(50, 50));
+                $content = wp_get_attachment_image(get_term_meta($term_id, 'lsd_image', true), array(50, 50));
                 break;
 
             default:

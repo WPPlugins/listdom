@@ -74,7 +74,7 @@ class LSD_Skins_Halfmap extends LSD_Skins
         // Generate the output
         $output = $this->listings_html();
 
-        $response = array('success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings);
+        $response = array('success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings, 'seed'=>(isset($this->atts['seed']) ? $this->atts['seed'] : NULL));
         $this->response($response);
     }
 }

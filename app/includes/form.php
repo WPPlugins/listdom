@@ -57,6 +57,12 @@ class LSD_Form extends LSD_Base
         return self::input($args, 'email');
     }
 
+    public static function datepicker($args = array())
+    {
+        if(!count($args)) return false;
+        return self::input($args, 'date');
+    }
+
     public static function separator($args = array())
     {
         if(!count($args)) return false;
@@ -91,7 +97,10 @@ class LSD_Form extends LSD_Base
             foreach($args['attributes'] as $key=>$value) $attributes .= $key.'="'.esc_attr($value).'" ';
         }
 
-        return '<select name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" '.trim($attributes).'>
+        // Required
+        $required = (isset($args['required']) and $args['required']) ? true : false;
+
+        return '<select name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" '.trim($attributes).' '.($required ? 'required' : '').'>
             '.$options.'                       
         </select>';
     }
@@ -518,6 +527,46 @@ class LSD_Form extends LSD_Base
         $output .= '</div>';
 
         return $output;
+    }
+
+    public static function uploader($args)
+    {
+        if(!count($args)) return false;
+        if(!current_user_can('upload_files')) return false;
+
+        $name = isset($args['name']) ? $args['name'] : '';
+        if(!trim($name)) return false;
+
+        $value = isset($args['value']) ? trim($args['value'], ', ') : '';
+        $values = explode(', ', $value);
+
+        $preview_html = '';
+        foreach($values as $attach_id)
+        {
+            if(!trim($attach_id)) continue;
+
+            $attachment = wp_get_attachment_url($attach_id);
+            $preview_html .= '<a href="'.esc_url($attachment).'" target="_blank">'.$attachment.'</a><br>';
+        }
+
+        $unique = isset($args['unique']) ? $args['unique'] : LSD_id::code(10);
+        $multiple = (isset($args['multiple']) and $args['multiple']) ? true : false;
+        $preview = (isset($args['preview']) and $args['preview']) ? true : false;
+
+        return '<div class="lsd-uploader" id="lsd_uploader_'.esc_attr($unique).'_wrapper">
+            <div class="lsd-form-row">
+                <div class="lsd-col-12">
+                    <input type="file" id="lsd_uploader_'.esc_attr($unique).'" '.($multiple ? 'multiple' : '').' data-key="'.esc_attr($unique).'" data-nonce="'.esc_attr(wp_create_nonce('lsd_uploader_'.$unique)).'">
+                    <div id="lsd_uploader_'.esc_attr($unique).'_message"></div>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-12">
+                    <input type="hidden" class="lsd-uploader-value" name="'.esc_attr($name).'" value="'.esc_attr($value).'">
+                    '.($preview ? '<div class="lsd-uploader-preview">'.(trim($preview_html) ? $preview_html : '').'</div>' : '').'
+                </div>
+            </div>
+        </div>';
     }
 
     public static function submit($args = array())

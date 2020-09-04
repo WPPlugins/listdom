@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Search_Helper $helper */
+
 $title = isset($data['title']) ? $data['title'] : '';
 
 $placeholder = isset($data['placeholder']) ? $data['placeholder'] : '';
@@ -12,6 +14,8 @@ $max_default_value = isset($data['max_default_value']) ? $data['max_default_valu
 
 $radius = isset($data['radius']) ? $data['radius'] : 5000;
 $hide_empty = isset($data['hide_empty']) ? $data['hide_empty'] : 1;
+$display_all_terms = isset($data['all_terms']) ? $data['all_terms'] : 1;
+$terms = (isset($data['terms']) and is_array($data['terms'])) ? $data['terms'] : array();
 
 $min = isset($data['min']) ? $data['min'] : 0;
 $max = isset($data['max']) ? $data['max'] : 100;
@@ -93,6 +97,30 @@ $th_separator = isset($data['th_separator']) ? $data['th_separator'] : 1;
                     <option value="0" <?php echo ($th_separator == 0 ? 'selected="selected"' : ''); ?>><?php echo esc_html__('No', 'listdom'); ?></option>
                 </select>
             </div>
+
+            <?php if($type == 'taxonomy'): ?>
+            <div class="lsd-search-method-dependant lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-hierarchical lsd-search-method-checkboxes lsd-search-method-radio">
+                <div class="lsd-search-field-param lsd-search-field-all-terms">
+                    <label for="lsd_fields_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_all_terms"><?php esc_html_e('Terms Method', 'listdom'); ?></label>
+                    <select class="widefat" name="lsd[fields][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][all_terms]" title="<?php esc_attr_e('You can display certain rms if you like.', 'listdom'); ?>">
+                        <option value="1" <?php echo ($display_all_terms == 1 ? 'selected="selected"' : ''); ?>><?php echo esc_html__('Display All Terms', 'listdom'); ?></option>
+                        <option value="0" <?php echo ($display_all_terms == 0 ? 'selected="selected"' : ''); ?>><?php echo esc_html__('Display Selected Terms', 'listdom'); ?></option>
+                    </select>
+                </div>
+                <div class="lsd-search-field-param lsd-search-field-terms <?php echo ($display_all_terms == 1 ? 'lsd-util-hide' : ''); ?>">
+                    <label><?php esc_html_e('Terms', 'listdom'); ?></label>
+                    <ul>
+                        <?php echo $helper->tax_checkboxes(array(
+                            'taxonomy' => $key,
+                            'hide_empty' => $hide_empty,
+                            'current' => $terms,
+                            'id_prefix' => $key,
+                            'name' => 'lsd[fields]['.esc_attr($i).'][filters]['.esc_attr($key).'][terms]',
+                        )); ?>
+                    </ul>
+                </div>
+            </div>
+            <?php endif; ?>
 
         </div>
     </div>

@@ -146,6 +146,9 @@ class LSD_Search_Helper extends LSD_Base
     {
         $key = isset($filter['key']) ? $filter['key'] : NULL;
 
+        $all_terms = isset($filter['all_terms']) ? $filter['all_terms'] : 1;
+        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : array();
+
         $terms = get_terms(array(
             'taxonomy' => $key,
             'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : NULL),
@@ -160,6 +163,9 @@ class LSD_Search_Helper extends LSD_Base
         $output = '';
         foreach($terms as $term)
         {
+            // Term is not in the predefined terms
+            if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$term->term_id])) continue;
+
             $output .= '<option class="level-'.esc_attr($level).'" value="'.esc_attr($term->term_id).'" '.($current == $term->term_id ? 'selected="selected"' : '').'>'.esc_html(($prefix.(trim($prefix) ? ' ' : '').$term->name)).'</option>';
 
             $children = get_term_children($term->term_id, $key);
@@ -179,6 +185,9 @@ class LSD_Search_Helper extends LSD_Base
         $ph = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
         $placeholders = explode(',', $ph);
 
+        $all_terms = isset($filter['all_terms']) ? $filter['all_terms'] : 1;
+        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : array();
+
         $id = isset($args['id']) ? $args['id'] : NULL;
         $name = isset($args['name']) ? $args['name'] : 'sf-'.$key;
         $current = isset($args['current']) ? $args['current'] : NULL;
@@ -194,6 +203,9 @@ class LSD_Search_Helper extends LSD_Base
         $hierarchy = array();
         foreach($terms as $term)
         {
+            // Term is not in the predefined terms
+            if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$term->term_id])) continue;
+
             $level = count(LSD_Taxonomies::parents($term))+1;
 
             if(!isset($hierarchy[$level])) $hierarchy[$level] = array();

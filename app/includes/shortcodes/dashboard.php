@@ -52,6 +52,10 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Delete Listing
         add_action('wp_ajax_lsd_dashboard_listing_delete', array($this, 'delete'));
         add_action('wp_ajax_nopriv_lsd_dashboard_listing_delete', array($this, 'delete'));
+
+        // Upload Gallery
+        add_action('wp_ajax_lsd_dashboard_listing_upload_gallery', array($this, 'gallery'));
+        add_action('wp_ajax_nopriv_lsd_dashboard_listing_upload_gallery', array($this, 'gallery'));
 	}
 
     public function output($atts = array())
@@ -306,8 +310,8 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
     public function upload()
     {
-        // User is not logged in
-        if(!get_current_user_id()) $this->response(array('success' => 0, 'message' => esc_html__('You should be logged in to upload image!', 'listdom')));
+        // User is not allowed to upload files
+        if(!current_user_can('upload_files')) $this->response(array('success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')));
 
         // Nonce is not set!
         if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
@@ -329,7 +333,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $extension = end($ex);
 
         // Invalid Extension
-        if(!in_array($extension, $allowed)) $this->response(array('success' => 0, 'message' => esc_html__('Only JPG and PNG images are allowed!', 'listdom')));
+        if(!in_array(strtolower($extension), $allowed)) $this->response(array('success' => 0, 'message' => esc_html__('Only JPG and PNG images are allowed!', 'listdom')));
 
         $uploaded = wp_handle_upload($image, array('test_form' => false));
 
@@ -388,6 +392,78 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Response
         $this->response(array('success' => 1));
+    }
+
+    public function gallery()
+    {
+        // User is not allowed to upload files
+        if(!current_user_can('upload_files')) $this->response(array('success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')));
+
+        // Nonce is not set!
+        if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
+
+        // Nonce is not valid!
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')));
+
+        // Include the function
+        if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
+
+        $images = (isset($_FILES['files']) and is_array($_FILES['files'])) ? $_FILES['files'] : array();
+
+        // No images
+        if(!count($images)) $this->response(array('success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')));
+
+        // Allowed Extensions
+        $allowed = array('jpeg', 'jpg', 'png');
+
+        $success = 0;
+        $data = array();
+
+        $count = count($images['name']);
+        for($i = 0; $i < $count; $i++)
+        {
+            $image = array(
+                'name' => $images['name'][$i],
+                'type' => $images['type'][$i],
+                'tmp_name' => $images['tmp_name'][$i],
+                'error' => $images['error'][$i],
+                'size' => $images['size'][$i],
+            );
+
+            $ex = explode('.', $image['name']);
+            $extension = end($ex);
+
+            // Invalid Extension
+            if(!in_array(strtolower($extension), $allowed)) continue;
+
+            $uploaded = wp_handle_upload($image, array('test_form' => false));
+
+            if($uploaded and !isset($uploaded['error']))
+            {
+                $success = 1;
+                $attachment = array(
+                    'post_mime_type' => $uploaded['type'],
+                    'post_title' => '',
+                    'post_content' => '',
+                    'post_status' => 'inherit'
+                );
+
+                // Add as Attachment
+                $attachment_id = wp_insert_attachment($attachment, $uploaded['file']);
+
+                // Update Metadata
+                require_once ABSPATH.'wp-admin/includes/image.php';
+                wp_update_attachment_metadata($attachment_id, wp_generate_attachment_metadata($attachment_id, $uploaded['file']));
+
+                $data[] = array(
+                    'id' => $attachment_id,
+                    'url' => $uploaded['url']
+                );
+            }
+        }
+
+        $message = $success ? esc_html__('The images are uploaded!', 'listdom') : esc_html__('An error occurred!', 'listdom');
+        $this->response(array('success'=>$success, 'message'=>$message, 'data'=>$data));
     }
 }
 

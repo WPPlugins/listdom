@@ -23,7 +23,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
     public function init()
     {
         add_action('init', array($this, 'register'));
-        add_action('add_meta_boxes', array($this, 'register_metaboxes'), 10, 2);
+        add_action('add_meta_boxes', array($this, 'register_metaboxes'), 5, 2);
 
         add_action(LSD_Base::TAX_CATEGORY.'_add_form_fields', array($this, 'add_form'));
         add_action(LSD_Base::TAX_CATEGORY.'_edit_form_fields', array($this, 'edit_form'));
@@ -77,14 +77,20 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         register_taxonomy_for_object_type(LSD_Base::TAX_CATEGORY, LSD_Base::PTYPE_LISTING);
     }
 
+    public function register_metaboxes()
+    {
+        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' <span class="lsd-required">*</span>', array($this, 'metabox_cateory'), LSD_Base::PTYPE_LISTING, 'side', 'low');
+    }
+
     public function metabox_cateory($post)
     {
-        $terms = wp_get_object_terms($post->ID, LSD_Base::TAX_CATEGORY, array('orderby'=>'term_id', 'order'=>'ASC'));
+        // Primary Category
+        $category = LSD_Entity_Listing::get_primary_category($post->ID);
 
-        $category = NULL;
-        if(isset($terms[0]) and isset($terms[0]->term_id)) $category = $terms[0]->term_id;
+        // Security Nonce
+        LSD_Form::nonce('lsd_listing_cpt', '_lsdnonce');
 
-        echo '<p>'.esc_html__('Please select mandatory category first.', 'listdom').'</p>';
+        echo '<p>'.esc_html__('Please select primary category.', 'listdom').'</p>';
         echo wp_dropdown_categories(array
         (
             'echo' => 0,
@@ -93,17 +99,15 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             'id' => 'lsd_listing_category',
             'taxonomy' => LSD_Base::TAX_CATEGORY,
             'show_option_none' => '-----',
-            'selected' => $category,
+            'selected' => ($category ? $category->term_id : NULL),
             'class' => 'widefat',
             'hierarchical'=>1,
             'orderby' => 'name',
             'order' => 'ASC',
         ));
-    }
 
-    public function register_metaboxes()
-    {
-        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' <span class="required">*</span>', array($this, 'metabox_cateory'), LSD_Base::PTYPE_LISTING, 'side', 'low');
+        // Additional Categories
+        do_action('lsd_after_primary_category', $post, NULL);
     }
 
     public function add_form()
@@ -155,10 +159,10 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
     public function edit_form($term)
     {
-        $icon = get_metadata('term', $term->term_id, 'lsd_icon', true);
-        $color = get_metadata('term', $term->term_id, 'lsd_color', true);
-        $image = get_metadata('term', $term->term_id, 'lsd_image', true);
-        $schema = get_metadata('term', $term->term_id, 'lsd_schema', true);
+        $icon = get_term_meta($term->term_id, 'lsd_icon', true);
+        $color = get_term_meta($term->term_id, 'lsd_color', true);
+        $image = get_term_meta($term->term_id, 'lsd_image', true);
+        $schema = get_term_meta($term->term_id, 'lsd_schema', true);
         ?>
         <tr class="form-field">
             <th scope="row">
@@ -271,12 +275,12 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         {
             case 'image':
 
-                $content = wp_get_attachment_image(get_metadata('term', $term_id, 'lsd_image', true), array(50, 50));
+                $content = wp_get_attachment_image(get_term_meta($term_id, 'lsd_image', true), array(50, 50));
                 break;
 
             case 'icon':
 
-                $content = '<div class="lsd-preview-color" style="background-color: '.get_metadata('term', $term_id, 'lsd_color', true).'"><div class="lsd-icon-wrapper"><i class="lsd-icon '.get_metadata('term', $term_id, 'lsd_icon', true).' fa-lg"></i></div></div>';
+                $content = '<div class="lsd-preview-color" style="background-color: '.get_term_meta($term_id, 'lsd_color', true).'"><div class="lsd-icon-wrapper">'.LSD_Taxonomies::icon($term_id, 'fa-lg').'</div></div>';
                 break;
 
             default:

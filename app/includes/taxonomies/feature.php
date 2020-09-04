@@ -105,8 +105,8 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
 
     public function edit_form($term)
     {
-        $icon = get_metadata('term', $term->term_id, 'lsd_icon', true);
-        $itemprop = get_metadata('term', $term->term_id, 'lsd_itemprop', true);
+        $icon = get_term_meta($term->term_id, 'lsd_icon', true);
+        $itemprop = get_term_meta($term->term_id, 'lsd_itemprop', true);
         ?>
         <tr class="form-field">
             <th scope="row">
@@ -177,7 +177,7 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
         {
             case 'icon':
 
-                $content = '<i class="lsd-icon '.get_metadata('term', $term_id, 'lsd_icon', true).' fa-lg"></i>';
+                $content = LSD_Taxonomies::icon($term_id, 'fa-lg');
                 break;
 
             default:

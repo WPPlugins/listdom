@@ -3,11 +3,11 @@
  * Plugin Name: Listdom
  * Plugin URI: https://totalery.com/listdom/
  * Description: An advanced but simple tool to list everything on your website and show them in modern responsive skins like list, grid, map and masonry.
- * Version: 1.7.0
+ * Version: 1.8.0
  * Author: Totalery
  * Author URI: https://totalery.com/
  * Requires at least: 4.0.0
- * Tested up to: 5.4.1
+ * Tested up to: 5.5.1
  *
  * Text Domain: listdom
  * Domain Path: /i18n/languages/

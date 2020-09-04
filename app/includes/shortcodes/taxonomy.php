@@ -18,6 +18,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
     protected $default_style = 'clean';
     protected $valid_styles = array();
     protected $columns = 1;
+    protected $hierarchical = false;
 
     /**
 	 * Constructor method
@@ -51,8 +52,14 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
             return $this->alert(sprintf(esc_html__('Style is invalid! Valid styles are: %s', 'listdom'), trim($valid_styles, ', ')), 'warning');
         }
 
+        // Hierarchical
+        $this->hierarchical = (isset($this->atts['hierarchical']) and $this->atts['hierarchical']) ? true : false;
+
+        // Parent
+        $parent = ($this->hierarchical ? ((isset($this->atts['parent']) and trim($this->atts['parent']) != '') ? $this->atts['parent'] : 0) : NULL);
+
         // Terms
-        $this->terms = $this->get_terms();
+        $this->terms = $this->get_terms($parent);
 
         // Output
         switch($style)
@@ -74,7 +81,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         return $output;
     }
 
-    public function get_terms()
+    public function get_terms($parent = NULL)
     {
         $args = array();
 
@@ -82,7 +89,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         $args['hide_empty'] = isset($this->atts['hide_empty']) ? $this->atts['hide_empty'] : false;
 
         // Filter by Parent
-        if(isset($this->atts['parent']) and trim($this->atts['parent']))
+        if(is_null($parent) and isset($this->atts['parent']) and trim($this->atts['parent']) != '')
         {
             $parent = $this->atts['parent'];
 
@@ -95,9 +102,9 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
                 $term = get_term_by('name', $parent, $this->TX);
                 if(isset($term->term_id)) $parent = $term->term_id;
             }
-
-            $args['parent'] = $parent;
         }
+
+        if(!is_null($parent)) $args['parent'] = $parent;
 
         // Term IDs
         if(isset($this->atts['ids']) and trim($this->atts['ids'])) $args['object_ids'] = explode(',', $this->atts['ids']);

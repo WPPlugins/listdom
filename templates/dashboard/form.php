@@ -99,7 +99,9 @@ jQuery(document).ready(function()
                             <input type="hidden" name="id" value="<?php echo esc_attr($this->post->ID); ?>" id="lsd_dashboard_id">
                             <input type="hidden" name="action" value="lsd_dashboard_listing_save">
 
-                            <?php wp_nonce_field('lsd_dashboard'); ?>
+                            <?php LSD_Form::nonce('lsd_dashboard'); ?>
+                            <?php /* Security Nonce */ LSD_Form::nonce('lsd_listing_cpt', '_lsdnonce'); ?>
+
                             <button type="submit" class="lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>">
                                 <?php esc_html_e('Save', 'listdom'); ?>
                             </button>
@@ -115,16 +117,19 @@ jQuery(document).ready(function()
                             <h4><?php esc_html_e('Category', 'listdom'); ?></h4>
                             <div>
                                 <?php
-                                echo LSD_Dashboard_Terms::category(array(
-                                    'taxonomy' => LSD_Base::TAX_CATEGORY,
-                                    'hide_empty' => 0,
-                                    'orderby' => 'name',
-                                    'order' => 'ASC',
-                                    'selected' => ($category and isset($category->term_id)) ? $category->term_id : NULL,
-                                    'hierarchical' => 0,
-                                    'id' => 'lsd_listing_category',
-                                    'name' => 'lsd[listing_category]'
-                                ));
+                                    echo LSD_Dashboard_Terms::category(array(
+                                        'taxonomy' => LSD_Base::TAX_CATEGORY,
+                                        'hide_empty' => 0,
+                                        'orderby' => 'name',
+                                        'order' => 'ASC',
+                                        'selected' => ($category and isset($category->term_id)) ? $category->term_id : NULL,
+                                        'hierarchical' => 0,
+                                        'id' => 'lsd_listing_category',
+                                        'name' => 'lsd[listing_category]'
+                                    ));
+
+                                    // Additional Categories
+                                    do_action('lsd_after_primary_category', $this->post, $this);
                                 ?>
                             </div>
                         </div>

@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.5
-Stable tag: 1.7.0
+Tested up to: 5.5.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,8 +101,6 @@ Here you can have a look on some of [Listdom features](https://totalery.com/list
 *   [Labelize](https://totalery.com/listdom/documentation/addons/labelize-addon/) [ADDON]
 *   [Advanced Map](https://totalery.com/listdom/documentation/addons/advanced-map/) [ADDON]
 
-
-
 **Display Features**
 
 *	[Half Map / Split View](https://totalery.com/listdom/demo/half-map-split-view/)
@@ -183,6 +181,23 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.8.0 =
+* [ADDON] Released Booking addon!
+* [ADDON] Released Multiple Categories addon!
+* [ADDON] Released Advanced Icon addon!
+* [ADDON] Released Listing Visibility addon!
+* [PRO] Added an option to load locations and features in multiple dropdown instead of checkboxes in frontend dashboard.
+* [PRO] Added required option for the attribute fields.
+* Added a new feature to select some predefined terms in taxonomy fields of search builder.
+* Added list / grid switcher in the half map skin.
+* Added random sort option.
+* Added an option to manage zoom levels of GPS feature.
+* Added no listing message.
+* Improved the settings menu.
+* Fixed an issue of not having HTML codes in Notifications.
+* Fixed an issue in modal content.
+* Fixed an issue in featured image uploading for guest users.
 
 = 1.7.0 =
 * [ADDON] Released Team addon!

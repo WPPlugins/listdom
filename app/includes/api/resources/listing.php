@@ -104,6 +104,33 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
         return $items;
     }
 
+    public static function minify($id)
+    {
+        // Listing
+        $listing = get_post($id);
+
+        // Featured Image
+        $thumbnail_id = get_post_thumbnail_id($listing);
+
+        // Listing Status
+        $status = get_post_status_object($listing->post_status);
+
+        return apply_filters('lsd_api_resource_listing', array(
+            'id' => $listing->ID,
+            'data' => array(
+                'ID' => $listing->ID,
+                'title' => get_the_title($listing),
+                'status' => array(
+                    'key' => $listing->post_status,
+                    'label' => $status->label,
+                ),
+            ),
+            'media' => array(
+                'featured_image' => LSD_API_Resources_Image::get($thumbnail_id),
+            ),
+        ), $id);
+    }
+
     public static function pagination($skin)
     {
         $found = $skin->found_listings;

@@ -17,6 +17,8 @@ $canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : NULL;
 $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
 $mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
 $autoGPS = (isset($args['autoGPS']) and $args['autoGPS']) ? true : false;
+$gps_zl = isset($settings['map_gps_zl']) ? $settings['map_gps_zl'] : 13;
+$gps_zl_current = isset($settings['map_gps_zl_current']) ? $settings['map_gps_zl_current'] : 7;
 $max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : array();
 $gplaces = (isset($args['gplaces']) and $args['gplaces']) ? true : false;
 $direction = (isset($args['direction']) and $args['direction']) ? true : false;
@@ -67,6 +69,10 @@ jQuery(document).ready(function()
             atts: "'.http_build_query(array('atts'=>$atts), '', '&').'",
             mapsearch: '.($mapsearch ? 'true' : 'false').',
             autoGPS: '.($autoGPS ? 'true' : 'false').',
+            gps_zoom: {
+                zl: '.$gps_zl.',
+                current: '.$gps_zl_current.'
+            },
             max_bounds: '.json_encode($max_bounds, JSON_NUMERIC_CHECK).',
             gplaces: '.($gplaces ? 'true' : 'false').',
             direction:

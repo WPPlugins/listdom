@@ -443,6 +443,15 @@ class LSD_Skins extends LSD_Base
         // Apply Filter
         $args = apply_filters('lsd_before_search', $args, $this);
 
+        // Random Order
+        if(isset($args['orderby']) and $args['orderby'] == 'rand')
+        {
+            $seed = (isset($this->atts['seed']) and isset($args['paged']) and $args['paged'] != 1) ? $this->atts['seed'] : rand(10000, 99999);
+
+            $args['orderby'] = 'RAND('.$seed.')';
+            $this->atts['seed'] = $seed;
+        }
+
         // The Query
         $query = new WP_Query($args);
 
@@ -567,7 +576,16 @@ class LSD_Skins extends LSD_Base
 
         ob_start();
         include $path;
-        return ob_get_clean();
+        $output = ob_get_clean();
+
+        // No Listing Found
+        if(trim($output) === '')
+        {
+            if(isset($this->settings['no_listings_message']) and trim($this->settings['no_listings_message'])) $output = do_shortcode(stripslashes($this->settings['no_listings_message']));
+            else $output = $this->alert(esc_html__('No Listing Found!', 'listdom'));
+        }
+
+        return $output;
     }
 
     public function output()

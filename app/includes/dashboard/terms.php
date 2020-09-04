@@ -30,7 +30,21 @@ class LSD_Dashboard_Terms extends LSD_Base
 
     public static function locations($args)
     {
-        $output = LSD_Dashboard_Terms::checkboxes($args);
+        // Settings
+        $settings = LSD_Options::settings();
+
+        // Field Method
+        $method = (isset($settings['submission_tax_'.$args['taxonomy'].'_method']) and trim($settings['submission_tax_'.$args['taxonomy'].'_method'])) ? $settings['submission_tax_'.$args['taxonomy'].'_method'] : 'checkboxes';
+
+        if($method == 'dropdown')
+        {
+            $args['multiple'] = true;
+            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : array();
+			$args['class'] = 'lsd-select-multiple';
+
+            $output = LSD_Dashboard_Terms::dropdown($args);
+        }
+        else $output = LSD_Dashboard_Terms::checkboxes($args);
 
         // Apply Filters
         return apply_filters('lsd_dashboard_locations_options', $output, $args);
@@ -38,7 +52,21 @@ class LSD_Dashboard_Terms extends LSD_Base
 
     public static function features($args)
     {
-        $output = LSD_Dashboard_Terms::checkboxes($args);
+        // Settings
+        $settings = LSD_Options::settings();
+
+        // Field Method
+        $method = (isset($settings['submission_tax_'.$args['taxonomy'].'_method']) and trim($settings['submission_tax_'.$args['taxonomy'].'_method'])) ? $settings['submission_tax_'.$args['taxonomy'].'_method'] : 'checkboxes';
+
+        if($method == 'dropdown')
+        {
+            $args['multiple'] = true;
+            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : array();
+			$args['class'] = 'lsd-select-multiple';
+			
+            $output = LSD_Dashboard_Terms::dropdown($args);
+        }
+        else $output = LSD_Dashboard_Terms::checkboxes($args);
 
         // Apply Filters
         return apply_filters('lsd_dashboard_features_options', $output, $args);
@@ -59,6 +87,7 @@ class LSD_Dashboard_Terms extends LSD_Base
 
         // Field Name
         $name = isset($args['name']) ? $args['name'] : '';
+        $pre = isset($args['pre']) ? $args['pre'] : '-';
 
         // Current Values
         if(is_null($selecteds)) $selecteds = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : array();
@@ -67,7 +96,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         $terms = self::terms($a);
 
         $prefix = '';
-        for($i = 0; $i < $args['level']; $i++) $prefix .= '-';
+        for($i = 0; $i < $args['level']; $i++) $prefix .= $pre;
 
         $output = '<ul '.($args['level'] > 0 ? 'class="lsd-children"' : '').'>';
         foreach($terms as $term)
@@ -101,8 +130,9 @@ class LSD_Dashboard_Terms extends LSD_Base
         $id = isset($args['id']) ? $args['id'] : '';
         $class = isset($args['class']) ? $args['class'] : 'postform';
         $selected = isset($args['selected']) ? $args['selected'] : '';
+        $multiple = isset($args['multiple']) ? (boolean) $args['multiple'] : false;
 
-        $output = '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" class="'.esc_attr($class).'">';
+        $output = '<select name="'.esc_attr($name).($multiple ? '[]' : '').'" id="'.esc_attr($id).'" class="'.esc_attr($class).'" '.($multiple ? 'multiple' : '').'>';
         $output .= self::options($a, 0, $selected, 0);
         $output .= '</select>';
 
@@ -120,7 +150,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         $output = '';
         foreach($terms as $term)
         {
-            $output .= '<option class="level-'.esc_attr($level).'" value="'.esc_attr($term->term_id).'" '.($selected == $term->term_id ? 'selected="selected"' : '').'>'.esc_html(($prefix.(trim($prefix) ? ' ' : '').$term->name)).'</option>';
+            $output .= '<option class="level-'.esc_attr($level).'" value="'.esc_attr($term->term_id).'" '.(((is_array($selected) and in_array($term->term_id, $selected)) or (!is_array($selected) and $selected == $term->term_id)) ? 'selected="selected"' : '').'>'.esc_html(($prefix.(trim($prefix) ? ' ' : '').$term->name)).'</option>';
 
             $children = get_term_children($term->term_id, $args['taxonomy']);
             if(is_array($children) and count($children))

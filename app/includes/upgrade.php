@@ -42,6 +42,7 @@ class LSD_Upgrade extends LSD_Base
         // Run the updates one by one
         if(version_compare($version, '1.2.1', '<')) $this->v121();
         if(version_compare($version, '1.7.0', '<')) $this->v170();
+        if(version_compare($version, '1.8.0', '<')) $this->v180();
     }
 
     private function v121()
@@ -458,6 +459,21 @@ class LSD_Upgrade extends LSD_Base
                 // Use New Icon
                 if(isset($icons[$icon])) update_term_meta($term->term_id, 'lsd_icon', $icons[$icon]);
             }
+        }
+    }
+
+    private function v180()
+    {
+        // Add Primary Category Meta
+        $listings = get_posts(array(
+            'post_type' => LSD_Base::PTYPE_LISTING,
+            'posts_per_page' => '-1'
+        ));
+
+        foreach($listings as $listing)
+        {
+            $category = LSD_Entity_Listing::get_primary_category($listing->ID);
+            add_post_meta($listing->ID, 'lsd_primary_category', ($category ? $category->term_id : NULL), true);
         }
     }
 }

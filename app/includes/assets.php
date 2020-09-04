@@ -81,6 +81,9 @@ class LSD_Assets extends LSD_Base
 
         // Include Lightbox
         $this->lightbox();
+		
+		// Include Select2
+        $this->select2();
     }
     
     public function admin()
@@ -168,7 +171,18 @@ class LSD_Assets extends LSD_Base
         wp_enqueue_style('wp-color-picker');
     }
 
-    public static function lightbox()
+    public static function select2()
+    {
+        $base = new LSD_Base();
+
+        // Include Select2 JavaScript file
+        wp_enqueue_script('select2', $base->lsd_asset_url('packages/select2/select2.full.min.js'), array(), LSD_Assets::version());
+
+        // Include Select2 CSS file
+        wp_enqueue_style('select2', $base->lsd_asset_url('packages/select2/select2.min.css'), array(), LSD_Assets::version());
+    }
+	
+	public static function lightbox()
     {
         $base = new LSD_Base();
 

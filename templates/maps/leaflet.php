@@ -13,6 +13,8 @@ $latitude = isset($args['default_lt']) ? $args['default_lt'] : $settings['map_ba
 $longitude = isset($args['default_ln']) ? $args['default_ln'] : $settings['map_backend_ln'];
 $style = isset($args['mapstyle']) ? $args['mapstyle'] : NULL;
 $zoomlevel = isset($args['zoomlevel']) ? $args['zoomlevel'] : 14;
+$gps_zl = isset($settings['map_gps_zl']) ? $settings['map_gps_zl'] : 13;
+$gps_zl_current = isset($settings['map_gps_zl_current']) ? $settings['map_gps_zl_current'] : 7;
 $canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : NULL;
 $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
 $mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
@@ -61,6 +63,10 @@ jQuery(document).ready(function()
         mapsearch: '.($mapsearch ? 'true' : 'false').',
         gplaces: false,
         max_bounds: '.json_encode($max_bounds, JSON_NUMERIC_CHECK).',
+        gps_zoom: {
+            zl: '.$gps_zl.',
+            current: '.$gps_zl_current.'
+        },
         access_token: "'.$access_token.'",
         tileserver: '.apply_filters('lsd_leaflet_tileserver', '""').',
     });

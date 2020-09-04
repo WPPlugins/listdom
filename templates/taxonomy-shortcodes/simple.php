@@ -16,16 +16,30 @@ $grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 1);
 
         <div class="lsd-col-<?php echo (12/$grid); ?>">
             <a href="<?php echo esc_url(get_term_link($term->term_id)); ?>">
-
                 <span class="lsd-title"><?php echo esc_html($term->name); ?></span>
-				
 				<?php if(!isset($this->atts['show_count']) or (isset($this->atts['show_count']) and $this->atts['show_count'])): ?>
                     <span class="lsd-count">
                         (<?php echo esc_html($term->count); ?>)
                     </span>
                 <?php endif; ?>
-				
             </a>
+
+            <?php if($this->hierarchical and $children = $this->get_terms($term->term_id)): ?>
+            <ul class="lsd-children">
+                <?php foreach($children as $child): ?>
+                <li>
+                    <a href="<?php echo esc_url(get_term_link($child->term_id)); ?>">
+                        <div class="lsd-title">
+                            <?php echo esc_html($child->name); ?>
+                            <?php if(isset($this->atts['show_count']) and $this->atts['show_count']): ?>
+                                <span class="lsd-count">(<?php echo esc_html($child->count); ?>)</span>
+                            <?php endif; ?>
+                        </div>
+                    </a>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+            <?php endif; ?>
         </div>
 
         <?php if($i == $grid): $i = 0; ?></div><?php endif; ?>

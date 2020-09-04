@@ -204,11 +204,14 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $title = isset($filter['title']) ? $filter['title'] : '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
+        $all_terms = isset($filter['all_terms']) ? $filter['all_terms'] : 1;
+        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : array();
+
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key;
 
         $default = isset($filter['default_value']) ? $filter['default_value'] : '';
-        if(!is_numeric($default)) $default = $this->helper->get_term_id($key, $default);
+        if(trim($default) and !is_numeric($default)) $default = $this->helper->get_term_id($key, $default);
 
         $current = $this->current($name, $default);
 
@@ -230,7 +233,13 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $output .= '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'[]" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" multiple>';
 
             $terms = $this->helper->get_terms($filter);
-            foreach($terms as $key=>$term) $output .= '<option value="'.esc_attr($key).'" '.(in_array($key, $current) ? 'selected="selected"' : '').'>'.esc_html($term).'</option>';
+            foreach($terms as $key=>$term)
+            {
+                // Term is not in the predefined terms
+                if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$key])) continue;
+
+                $output .= '<option value="'.esc_attr($key).'" '.(in_array($key, $current) ? 'selected="selected"' : '').'>'.esc_html($term).'</option>';
+            }
 
             $output .= '</select>';
         }
@@ -243,12 +252,24 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $current = $this->current($name, explode(',', $default));
 
             $terms = $this->helper->get_terms($filter);
-            foreach($terms as $key=>$term) $output .= '<label><input type="checkbox" class="'.esc_attr($key).'" name="'.esc_attr($name).'[]" value="'.esc_attr($key).'" '.(in_array($key, $current) ? 'checked="checked"' : '').'>'.esc_html($term).'</label>';
+            foreach($terms as $key=>$term)
+            {
+                // Term is not in the predefined terms
+                if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$key])) continue;
+
+                $output .= '<label><input type="checkbox" class="'.esc_attr($key).'" name="'.esc_attr($name).'[]" value="'.esc_attr($key).'" '.(in_array($key, $current) ? 'checked="checked"' : '').'>'.esc_html($term).'</label>';
+            }
         }
         elseif($method === 'radio')
         {
             $terms = $this->helper->get_terms($filter);
-            foreach($terms as $key=>$term) $output .= '<label><input type="radio" class="'.esc_attr($key).'" name="'.esc_attr($name).'" value="'.esc_attr($key).'" '.($current == $key ? 'checked="checked"' : '').'>'.esc_html($term).'</label>';
+            foreach($terms as $key=>$term)
+            {
+                // Term is not in the predefined terms
+                if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$key])) continue;
+
+                $output .= '<label><input type="radio" class="'.esc_attr($key).'" name="'.esc_attr($name).'" value="'.esc_attr($key).'" '.($current == $key ? 'checked="checked"' : '').'>'.esc_html($term).'</label>';
+            }
         }
         elseif($method === 'hierarchical' and $this->isPro())
         {

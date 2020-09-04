@@ -28,11 +28,18 @@ $attributes = $taxonomy->get_terms();
             $options = array();
             $options_str = get_term_meta($attribute->term_id, 'lsd_values', true);
             foreach(explode(',', trim($options_str, ', ')) as $option) $options[$option] = $option;
+
+            $required = get_term_meta($attribute->term_id, 'lsd_required', true);
+            if(trim($required) == '') $required = 0;
         ?>
         <div class="lsd-form-row lsd-category-specific <?php echo esc_attr(trim($categories_class)); ?>" id="lsd_attribute_<?php echo esc_attr($attribute->term_id); ?>">
             <?php if($type != 'separator'): ?>
             <div class="lsd-col-3 lsd-text-right">
-                <?php echo LSD_Form::label(array('for'=>'lsd_listing_atributes'.$attribute->term_id, 'title'=>$attribute->name)); ?>
+                <?php echo LSD_Form::label(array(
+                    'for'=>'lsd_listing_atributes'.$attribute->term_id,
+                    'title'=>$attribute->name
+                )); ?>
+                <?php if($required): ?><span class="lsd-required">*</span><?php endif; ?>
             </div>
             <?php endif; ?>
             <div class="lsd-col-<?php echo ($type != 'separator' ? '9' : '12'); ?>">
@@ -41,6 +48,7 @@ $attributes = $taxonomy->get_terms();
                         'id'=>'lsd_listing_atributes'.$attribute->term_id,
                         'options'=>$options,
                         'name'=>'lsd[attributes]['.$attribute->term_id.']',
+                        'required'=>$required,
                         'value'=>get_post_meta($post->ID, 'lsd_attribute_'.$attribute->term_id, true)
                     ));
                     elseif($type == 'separator') echo LSD_Form::separator(array(
@@ -50,6 +58,7 @@ $attributes = $taxonomy->get_terms();
                     else echo LSD_Form::input(array(
                         'id'=>'lsd_listing_atributes'.$attribute->term_id,
                         'name'=>'lsd[attributes]['.$attribute->term_id.']',
+                        'required'=>$required,
                         'value'=>get_post_meta($post->ID, 'lsd_attribute_'.$attribute->term_id, true)
                     ), $type);
                 ?>

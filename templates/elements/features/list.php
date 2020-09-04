@@ -8,9 +8,9 @@ if(!count($terms)) return '';
 <ul>
     <?php foreach($terms as $term): ?>
     <?php
-        $icon = get_term_meta($term->term_id, 'lsd_icon', true);
+        $icon = LSD_Taxonomies::icon($term->term_id);
         $itemprop = get_term_meta($term->term_id, 'lsd_itemprop', true);
     ?>
-    <li <?php echo ($itemprop ? lsd_schema()->prop(esc_url($itemprop)) : ''); ?>><?php echo (($this->show_icons and trim($icon)) ? '<i class="lsd-icon '.esc_attr($icon).'" aria-hidden="true"></i> ' : ''); ?><a href="<?php echo esc_url(get_term_link($term->term_id)); ?>"><?php echo esc_html($term->name); ?></a></li>
+    <li <?php echo ($itemprop ? lsd_schema()->prop(esc_url($itemprop)) : ''); ?>><?php echo (($this->show_icons and trim($icon)) ? $icon.' ' : ''); ?><a href="<?php echo esc_url(get_term_link($term->term_id)); ?>"><?php echo esc_html($term->name); ?></a></li>
     <?php endforeach; ?>
 </ul>

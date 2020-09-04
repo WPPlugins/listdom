@@ -250,6 +250,14 @@ class LSD_Taxonomies extends LSD_Base
 
         return $current;
     }
+
+    public static function icon($term_id, $class = 'fa-fw')
+    {
+        $icon = get_term_meta($term_id, 'lsd_icon', true);
+        $HTML = trim($icon) ? '<i class="lsd-icon '.esc_attr($icon).' '.esc_attr($class).'" aria-hidden="true"></i>' : '';
+
+        return apply_filters('lsd_term_icon', $HTML, $term_id, $class);
+    }
 }
 
 endif;

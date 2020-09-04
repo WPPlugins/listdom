@@ -55,11 +55,11 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		</div>
 
 		<?php if($map) echo LSD_Kses::form($map); ?>
-		<?php if($share) echo LSD_Kses::element($share); ?>
-
+		
         {booking}
         {discussion}
 		
+		<?php if($share) echo LSD_Kses::element($share); ?>
     </div>
     <div class="lsd-col-4 lsd-single-page-section-right-col">
 		

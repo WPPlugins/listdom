@@ -59,6 +59,9 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
 
     public function content($content)
     {
+        // Auto Paragraph
+        $content = wpautop($content);
+
         // Do Shortcodes
         $content = do_shortcode($content);
 
@@ -142,7 +145,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
                 $this->{$item} = str_replace('#listing_date#', $publish_date, $this->{$item});
 
                 $this->{$item} = str_replace('#listing_link#', '<a href="'.get_permalink($listing_id).'">'.get_the_title($listing_id).'</a>', $this->{$item});
-                $this->{$item} = str_replace('#admin_link#', '<a href="'.get_edit_post_link($listing_id).'">'.get_the_title($listing_id).'</a>', $this->{$item});
+                $this->{$item} = str_replace('#admin_link#', '<a href="'.$this->get_edit_post_link($listing_id).'">'.get_the_title($listing_id).'</a>', $this->{$item});
             }
         }
 

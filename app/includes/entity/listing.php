@@ -39,7 +39,11 @@ class LSD_Entity_Listing extends LSD_Entity
         // Category is valid
         if(trim($category) and !empty($term) and !is_wp_error($term))
         {
-            wp_set_object_terms($this->post->ID, $term->term_id, LSD_Base::TAX_CATEGORY, false);
+            // Category Term
+            wp_set_object_terms($this->post->ID, $term->term_id, LSD_Base::TAX_CATEGORY, true);
+
+            // Primary Category Meta
+            update_post_meta($this->post->ID, 'lsd_primary_category', $term->term_id);
         }
         // A valid category is required!
         elseif($trigger_actions)
@@ -285,11 +289,11 @@ class LSD_Entity_Listing extends LSD_Entity
     public function get_marker()
     {
         $category = $this->get_data_category();
-        $icon = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_icon', true) : '';
+        $icon = isset($category->term_id) ? LSD_Taxonomies::icon($category->term_id) : '';
         $bgcolor = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_color', true) : '';
 
         $marker = '<div class="lsd-marker-container" style="background-color: '.esc_attr($bgcolor).'">
-            <i class="lsd-icon '.esc_attr($icon).' fa-fw"></i>
+            '.$icon.'
         </div>';
 
         // Apply Filters
@@ -307,9 +311,30 @@ class LSD_Entity_Listing extends LSD_Entity
         return apply_filters('lsd_infowindow', $infowindow, $this);
     }
 
+    /**
+     * @return bool|WP_Term
+     */
     public function get_data_category()
     {
-        $terms = wp_get_post_terms($this->post->ID, LSD_Base::TAX_CATEGORY, array());
+        return self::get_primary_category($this->post->ID);
+    }
+
+    /**
+     * @param $listing_id
+     * @return bool|WP_Term
+     */
+    public static function get_primary_category($listing_id)
+    {
+        // Primary Category
+        $primary_id = get_post_meta($listing_id, 'lsd_primary_category', true);
+        if($primary_id)
+        {
+            $term = get_term($primary_id);
+            if($term instanceof WP_Term) return $term;
+        }
+
+        // Get the First Category
+        $terms = wp_get_post_terms($listing_id, LSD_Base::TAX_CATEGORY, array());
         if(!count($terms)) return false;
 
         return $terms[0];

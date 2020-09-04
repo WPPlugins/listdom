@@ -57,6 +57,7 @@ class LSD_API_Routes extends LSD_API
         register_rest_route($this->namespace, 'login/redirect/(?P<key>[a-zA-Z0-9-]+)', array(
             'methods'  => 'GET',
             'callback' => array($login, 'redirect'),
+            'permission_callback' => '__return_true',
         ));
 
         // Password Controller

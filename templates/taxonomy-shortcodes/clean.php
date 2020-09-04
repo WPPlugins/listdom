@@ -17,9 +17,8 @@ $grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 2);
 
         <div class="lsd-col-<?php echo (12/$grid); ?>">
             <a href="<?php echo esc_url(get_term_link($term->term_id)); ?>">
-
-                <?php if(!isset($this->atts['show_icon']) or (isset($this->atts['show_icon']) and $this->atts['show_icon'])): $icon = get_term_meta($term->term_id, 'lsd_icon', true); ?>
-                    <?php if(trim($icon)): $have_icon = true; ?><div class="lsd-icon"><i class="lsd-icon <?php echo esc_attr($icon); ?> fa-fw"></i></div><?php endif; ?>
+                <?php if(!isset($this->atts['show_icon']) or (isset($this->atts['show_icon']) and $this->atts['show_icon'])): $icon = LSD_Taxonomies::icon($term->term_id); ?>
+                    <?php if(trim($icon)): $have_icon = true; ?><div class="lsd-icon"><?php echo $icon; ?></div><?php endif; ?>
                 <?php endif; ?>
 
                 <div class="lsd-title<?php if(!$have_icon) echo ' lsd-title-full'; ?>">
@@ -28,8 +27,24 @@ $grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 2);
                         <span class="lsd-count">(<?php echo esc_html($term->count); ?>)</span>
                     <?php endif; ?>
                 </div>
-
             </a>
+
+            <?php if($this->hierarchical and $children = $this->get_terms($term->term_id)): ?>
+            <ul class="lsd-children">
+                <?php foreach($children as $child): ?>
+                <li>
+                    <a href="<?php echo esc_url(get_term_link($child->term_id)); ?>">
+                        <div class="lsd-title">
+                            <?php echo esc_html($child->name); ?>
+                            <?php if(isset($this->atts['show_count']) and $this->atts['show_count']): ?>
+                                <span class="lsd-count">(<?php echo esc_html($child->count); ?>)</span>
+                            <?php endif; ?>
+                        </div>
+                    </a>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+            <?php endif; ?>
         </div>
 
         <?php if($i == $grid): $i = 0; ?></div><?php endif; ?>

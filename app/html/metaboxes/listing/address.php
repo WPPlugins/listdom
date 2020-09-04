@@ -68,7 +68,6 @@ $shape = LSD_Shape::get(array(
         <div class="lsd-tab-content <?php echo ($object_type == 'shape' ? 'lsd-tab-content-active' : ''); ?>" id="lsd_tab_content_shape" data-key="shape"></div>
     </div>
 
-    <?php /* Security Nonce */ LSD_Form::nonce('lsd_listing_cpt', '_lsdnonce'); ?>
     <input type="hidden" name="lsd[object_type]" id="lsd_object_type" value="<?php echo esc_attr($object_type); ?>" />
     <input type="hidden" name="lsd[zoomlevel]" id="lsd_object_type_zoomlevel" value="<?php echo esc_attr($zoomlevel); ?>" />
 

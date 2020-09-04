@@ -183,10 +183,16 @@ $dashboard = LSD_Payload::get('dashboard');
             <div class="lsd-col-3"></div>
             <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Gallery', 'listdom'); ?></h3></div>
 			<div class="lsd-col-7 lsd-gallery-buttons">
-				<button class="button lsd-select-gallery-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php esc_html_e('Add Images', 'listdom'); ?></button>
+				<button class="button lsd-color-m-bg <?php echo (get_current_user_id() ? 'lsd-select-gallery-button' : 'lsd-upload-gallery-button'); ?> <?php echo esc_attr($this->get_text_class()); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php esc_html_e('Add Images', 'listdom'); ?></button>
                 <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php esc_html_e('Remove All Images', 'listdom'); ?></button>
 			</div>
         </div>
+        <?php if(!get_current_user_id()): ?>
+        <div class="lsd-form-row">
+            <div class="lsd-col-12" id="lsd_listing_gallery_uploader_message"></div>
+            <input type="file" class="lsd-util-hide" id="lsd_listing_gallery_uploader" multiple data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]">
+        </div>
+        <?php endif; ?>
         <div class="lsd-form-row">
             <div class="lsd-col-3">
             </div>

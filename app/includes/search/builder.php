@@ -195,6 +195,7 @@ class LSD_Search_Builder extends LSD_Base
                 'type' => $type,
                 'i' => $index,
                 'methods' => $methods,
+                'helper' => $this->helper,
             )
         ));
 	}

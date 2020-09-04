@@ -6,21 +6,18 @@ $settings = LSD_Options::settings();
 ?>
 <div class="lsd-settings-wrap">
     <form id="lsd_settings_form">
-        <div class="lsd-settings-form-group">
-            <h3><?php esc_html_e('General', 'listdom'); ?></h3>
+        <div class="lsd-accordion-title lsd-accordion-active">
             <div class="lsd-form-row">
-                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => esc_html__('Default Currency', 'listdom'),
-                    'for' => 'lsd_settings_default_currency',
-                )); ?></div>
-                <div class="lsd-col-4">
-                    <?php echo LSD_Form::currency(array(
-                        'id' => 'lsd_settings_default_currency',
-                        'name' => 'lsd[default_currency]',
-                        'value' => (isset($settings['default_currency']) ? $settings['default_currency'] : '')
-                    )); ?>
+                <div class="lsd-col-11">
+                    <h3><?php esc_html_e('General', 'listdom'); ?></h3>
+                </div>
+                <div class="lsd-col-1 lsd-accordion-icons">
+                    <i class="lsd-icon fa fa-plus"></i>
+                    <i class="lsd-icon fa fa-minus"></i>
                 </div>
             </div>
+        </div>
+        <div class="lsd-settings-form-group lsd-accordion-panel lsd-accordion-open">
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('Time Picker Format', 'listdom'),
@@ -38,9 +35,50 @@ $settings = LSD_Options::settings();
                     )); ?>
                 </div>
             </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__('Default Currency', 'listdom'),
+                    'for' => 'lsd_settings_default_currency',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::currency(array(
+                        'id' => 'lsd_settings_default_currency',
+                        'name' => 'lsd[default_currency]',
+                        'value' => (isset($settings['default_currency']) ? $settings['default_currency'] : '')
+                    )); ?>
+                    <p class="description"><?php esc_html_e("It sets as currency while adding a new listing!", 'listdom'); ?></p>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__('No Listing Message', 'listdom'),
+                    'for' => 'lsd_settings_no_listings_message',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::textarea(array(
+                        'id' => 'lsd_settings_no_listings_message',
+                        'name' => 'lsd[no_listings_message]',
+                        'rows' => 7,
+                        'placeholder' => esc_html__('No Listing Found!', 'listdom'),
+                        'value' => (isset($settings['no_listings_message']) ? $settings['no_listings_message'] : '')
+                    )); ?>
+                    <p class="description"><?php esc_html_e("It will show instead of search results when nothing found. You can insert HTML and shortcodes.", 'listdom'); ?></p>
+                </div>
+            </div>
         </div>
-        <div class="lsd-settings-form-group">
-            <h3><?php esc_html_e('Map Module', 'listdom'); ?></h3>
+
+        <div class="lsd-accordion-title">
+            <div class="lsd-form-row">
+                <div class="lsd-col-11">
+                    <h3><?php esc_html_e('Map Module', 'listdom'); ?></h3>
+                </div>
+                <div class="lsd-col-1 lsd-accordion-icons">
+                    <i class="lsd-icon fa fa-plus"></i>
+                    <i class="lsd-icon fa fa-minus"></i>
+                </div>
+            </div>
+        </div>
+        <div class="lsd-settings-form-group lsd-accordion-panel">
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('Default Map Provider', 'listdom'),
@@ -104,8 +142,28 @@ $settings = LSD_Options::settings();
                         'options' => array('4' => 4, '5' => 5, '6' => 6, '7' => 7, '8' => 8, '9' => 9, '10' => 10, '11' => 11, '12' => 12, '13' => 13, '14' => 14)
                     )); ?>
                 </div>
-                <div class="lsd-col-9 lsd-pl-4">
+                <div class="lsd-col-9">
                     <p class="description"><?php esc_html_e("It's for Google Maps in Add/Edit Map Objects menu.", 'listdom'); ?></p>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__('GPS Zoom Level', 'listdom'),
+                    'for' => 'lsd_settings_map_gps_zl',
+                )); ?></div>
+                <div class="lsd-col-10 lsd-col-inline">
+                    <p class="description"><?php echo sprintf(__("Change map zoom level to %s after detecting the geo point by GPS if current zoom level was less or equal to %s", 'listdom'), LSD_Form::select(array(
+                        'id' => 'lsd_settings_map_gps_zl',
+                        'name' => 'lsd[map_gps_zl]',
+                        'class' => 'lsd-d-inline',
+                        'value' => (isset($settings['map_gps_zl']) ? $settings['map_gps_zl'] : ''),
+                        'options' => array('4' => 4, '5' => 5, '6' => 6, '7' => 7, '8' => 8, '9' => 9, '10' => 10, '11' => 11, '12' => 12, '13' => 13, '14' => 14)
+                    )), LSD_Form::select(array(
+                        'id' => 'lsd_settings_map_gps_zl_current',
+                        'name' => 'lsd[map_gps_zl_current]',
+                        'value' => (isset($settings['map_gps_zl_current']) ? $settings['map_gps_zl_current'] : ''),
+                        'options' => array('4' => 4, '5' => 5, '6' => 6, '7' => 7, '8' => 8, '9' => 9, '10' => 10, '11' => 11, '12' => 12, '13' => 13, '14' => 14)
+                    ))); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -136,80 +194,90 @@ $settings = LSD_Options::settings();
                     )); ?>
                 </div>
             </div>
-            <div class="lsd-form-row lsd-form-row-shape-display-options">
+            <div class="lsd-form-row lsd-form-row-shape-display-options lsd-mt-5">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('Shape Display Options', 'listdom'),
                     'for' => 'lsd_settings_map_shape_options_fill_color',
-                    'class' => 'lsd-shape-display-options-heading'
                 )); ?></div>
                 <div class="lsd-col-10">
-					<div class="lsd-form-row">
-						<div class="lsd-col-3">
-							<?php echo LSD_Form::label(array(
-								'title' => esc_html__('Fill Color', 'listdom'),
-								'for' => 'lsd_settings_map_shape_options_fill_color',
-							)); ?>
-							<?php echo LSD_Form::colorpicker(array(
-								'id' => 'lsd_settings_map_shape_options_fill_color',
-								'name' => 'lsd[map_shape_fill_color]',
-								'default' => '#1e90ff',
-								'value' => (isset($settings['map_shape_fill_color']) ? $settings['map_shape_fill_color'] : '#1e90ff'),
-							)); ?>
-						</div>
-						<div class="lsd-col-2">
-							<?php echo LSD_Form::label(array(
-								'title' => esc_html__('Fill Opacity', 'listdom'),
-								'for' => 'lsd_settings_map_shape_options_fill_opacity',
-							)); ?>
-							<?php echo LSD_Form::select(array(
-								'id' => 'lsd_settings_map_shape_options_fill_opacity',
-								'name' => 'lsd[map_shape_fill_opacity]',
-								'options' => array('0.3'=>'0.3', '0.4'=>'0.4', '0.5'=>'0.5', '0.6'=>'0.6', '0.7'=>'0.7', '0.8'=>'0.8'),
-								'value' => (isset($settings['map_shape_fill_opacity']) ? $settings['map_shape_fill_opacity'] : '0.3'),
-							)); ?>
-						</div>
-						<div class="lsd-col-3 lsd-pl-3">
-							<?php echo LSD_Form::label(array(
-								'title' => esc_html__('Border Color', 'listdom'),
-								'for' => 'lsd_settings_map_shape_options_stroke_color',
-							)); ?>
-							<?php echo LSD_Form::colorpicker(array(
-								'id' => 'lsd_settings_map_shape_options_stroke_color',
-								'name' => 'lsd[map_shape_stroke_color]',
-								'default' => '#1e74c7',
-								'value' => (isset($settings['map_shape_stroke_color']) ? $settings['map_shape_stroke_color'] : '#1e74c7'),
-							)); ?>
-						</div>
-						<div class="lsd-col-2">
-							<?php echo LSD_Form::label(array(
-								'title' => esc_html__('Border Opacity', 'listdom'),
-								'for' => 'lsd_settings_map_shape_options_stroke_opacity',
-							)); ?>
-							<?php echo LSD_Form::select(array(
-								'id' => 'lsd_settings_map_shape_options_stroke_opacity',
-								'name' => 'lsd[map_shape_stroke_opacity]',
-								'options' => array('0.3'=>'0.3', '0.4'=>'0.4', '0.5'=>'0.5', '0.6'=>'0.6', '0.7'=>'0.7', '0.8'=>'0.8'),
-								'value' => (isset($settings['map_shape_stroke_opacity']) ? $settings['map_shape_stroke_opacity'] : '0.8'),
-							)); ?>
-						</div>
-						<div class="lsd-col-2 lsd-pl-3">
-							<?php echo LSD_Form::label(array(
-								'title' => esc_html__('Border Weight', 'listdom'),
-								'for' => 'lsd_settings_map_shape_options_stroke_weight',
-							)); ?>
-							<?php echo LSD_Form::select(array(
-								'id' => 'lsd_settings_map_shape_options_stroke_weight',
-								'name' => 'lsd[map_shape_stroke_weight]',
-								'options' => array('1'=>'1', '2'=>'2', '3'=>'3', '4'=>'4', '5'=>'5'),
-								'value' => (isset($settings['map_shape_stroke_weight']) ? $settings['map_shape_stroke_weight'] : '2'),
-							)); ?>
-						</div>
-					</div>
+                    <div class="lsd-form-row">
+                        <div class="lsd-col-3">
+                            <?php echo LSD_Form::label(array(
+                                'title' => esc_html__('Fill Color', 'listdom'),
+                                'for' => 'lsd_settings_map_shape_options_fill_color',
+                            )); ?>
+                            <?php echo LSD_Form::colorpicker(array(
+                                'id' => 'lsd_settings_map_shape_options_fill_color',
+                                'name' => 'lsd[map_shape_fill_color]',
+                                'default' => '#1e90ff',
+                                'value' => (isset($settings['map_shape_fill_color']) ? $settings['map_shape_fill_color'] : '#1e90ff'),
+                            )); ?>
+                        </div>
+                        <div class="lsd-col-2">
+                            <?php echo LSD_Form::label(array(
+                                'title' => esc_html__('Fill Opacity', 'listdom'),
+                                'for' => 'lsd_settings_map_shape_options_fill_opacity',
+                            )); ?>
+                            <?php echo LSD_Form::select(array(
+                                'id' => 'lsd_settings_map_shape_options_fill_opacity',
+                                'name' => 'lsd[map_shape_fill_opacity]',
+                                'options' => array('0.3'=>'0.3', '0.4'=>'0.4', '0.5'=>'0.5', '0.6'=>'0.6', '0.7'=>'0.7', '0.8'=>'0.8'),
+                                'value' => (isset($settings['map_shape_fill_opacity']) ? $settings['map_shape_fill_opacity'] : '0.3'),
+                            )); ?>
+                        </div>
+                        <div class="lsd-col-3 lsd-pl-3">
+                            <?php echo LSD_Form::label(array(
+                                'title' => esc_html__('Border Color', 'listdom'),
+                                'for' => 'lsd_settings_map_shape_options_stroke_color',
+                            )); ?>
+                            <?php echo LSD_Form::colorpicker(array(
+                                'id' => 'lsd_settings_map_shape_options_stroke_color',
+                                'name' => 'lsd[map_shape_stroke_color]',
+                                'default' => '#1e74c7',
+                                'value' => (isset($settings['map_shape_stroke_color']) ? $settings['map_shape_stroke_color'] : '#1e74c7'),
+                            )); ?>
+                        </div>
+                        <div class="lsd-col-2">
+                            <?php echo LSD_Form::label(array(
+                                'title' => esc_html__('Border Opacity', 'listdom'),
+                                'for' => 'lsd_settings_map_shape_options_stroke_opacity',
+                            )); ?>
+                            <?php echo LSD_Form::select(array(
+                                'id' => 'lsd_settings_map_shape_options_stroke_opacity',
+                                'name' => 'lsd[map_shape_stroke_opacity]',
+                                'options' => array('0.3'=>'0.3', '0.4'=>'0.4', '0.5'=>'0.5', '0.6'=>'0.6', '0.7'=>'0.7', '0.8'=>'0.8'),
+                                'value' => (isset($settings['map_shape_stroke_opacity']) ? $settings['map_shape_stroke_opacity'] : '0.8'),
+                            )); ?>
+                        </div>
+                        <div class="lsd-col-2 lsd-pl-3">
+                            <?php echo LSD_Form::label(array(
+                                'title' => esc_html__('Border Weight', 'listdom'),
+                                'for' => 'lsd_settings_map_shape_options_stroke_weight',
+                            )); ?>
+                            <?php echo LSD_Form::select(array(
+                                'id' => 'lsd_settings_map_shape_options_stroke_weight',
+                                'name' => 'lsd[map_shape_stroke_weight]',
+                                'options' => array('1'=>'1', '2'=>'2', '3'=>'3', '4'=>'4', '5'=>'5'),
+                                'value' => (isset($settings['map_shape_stroke_weight']) ? $settings['map_shape_stroke_weight'] : '2'),
+                            )); ?>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="lsd-settings-form-group">
-            <h3><?php esc_html_e('Frontend Submission', 'listdom'); ?></h3>
+
+        <div class="lsd-accordion-title">
+            <div class="lsd-form-row">
+                <div class="lsd-col-11">
+                    <h3><?php esc_html_e('Frontend Submission', 'listdom'); ?></h3>
+                </div>
+                <div class="lsd-col-1 lsd-accordion-icons">
+                    <i class="lsd-icon fa fa-plus"></i>
+                    <i class="lsd-icon fa fa-minus"></i>
+                </div>
+            </div>
+        </div>
+        <div class="lsd-settings-form-group lsd-accordion-panel">
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('Page', 'listdom'),
@@ -225,7 +293,31 @@ $settings = LSD_Options::settings();
                     <p class="description"><?php echo sprintf(esc_html__("Put %s shortcode into the page.", 'listdom'), '<code>[listdom-dashboard]</code>'); ?></p>
                 </div>
             </div>
+
+            <?php foreach(array(
+                LSD_Base::TAX_LOCATION => esc_html__('Locations'),
+                LSD_Base::TAX_FEATURE => esc_html__('Features'),
+            ) as $tax => $label): ?>
             <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__($label, 'listdom'),
+                    'for' => 'lsd_settings_tax_'.$tax.'_method',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::select(array(
+                        'id' => 'lsd_settings_tax_'.$tax.'_method',
+                        'options' => array(
+                            'checkboxes' => esc_html__('Checkboxes', 'listdom'),
+                            'dropdown' => esc_html__('Dropdown', 'listdom'),
+                        ),
+                        'value' => (isset($settings['submission_tax_'.$tax.'_method']) ? $settings['submission_tax_'.$tax.'_method'] : 'checkboxes'),
+                        'name' => 'lsd[submission_tax_'.$tax.'_method]',
+                    )); ?>
+                </div>
+            </div>
+            <?php endforeach; ?>
+
+            <div class="lsd-form-row lsd-mt-4">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('Guest', 'listdom'),
                     'for' => 'lsd_settings_submission_guest',
@@ -257,10 +349,20 @@ $settings = LSD_Options::settings();
                 </div>
             </div>
             <?php endforeach; ?>
-
         </div>
-        <div class="lsd-settings-form-group">
-            <h3><?php esc_html_e('Display Options', 'listdom'); ?></h3>
+
+        <div class="lsd-accordion-title">
+            <div class="lsd-form-row">
+                <div class="lsd-col-11">
+                    <h3><?php esc_html_e('Display Options', 'listdom'); ?></h3>
+                </div>
+                <div class="lsd-col-1 lsd-accordion-icons">
+                    <i class="lsd-icon fa fa-plus"></i>
+                    <i class="lsd-icon fa fa-minus"></i>
+                </div>
+            </div>
+        </div>
+        <div class="lsd-settings-form-group lsd-accordion-panel">
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('Main Color', 'listdom'),
@@ -340,13 +442,24 @@ $settings = LSD_Options::settings();
                 </div>
             </div>
         </div>
-        <div class="lsd-settings-form-group">
-            <h3><?php esc_html_e('Google recaptcha', 'listdom'); ?></h3>
+
+        <div class="lsd-accordion-title">
+            <div class="lsd-form-row">
+                <div class="lsd-col-11">
+                    <h3><?php esc_html_e('Google recaptcha', 'listdom'); ?></h3>
+                </div>
+                <div class="lsd-col-1 lsd-accordion-icons">
+                    <i class="lsd-icon fa fa-plus"></i>
+                    <i class="lsd-icon fa fa-minus"></i>
+                </div>
+            </div>
+        </div>
+        <div class="lsd-settings-form-group lsd-accordion-panel">
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => esc_html__('Status', 'listdom'),
-                    'for' => 'lsd_settings_grecaptcha_status',
-                )); ?></div>
+                        'title' => esc_html__('Status', 'listdom'),
+                        'for' => 'lsd_settings_grecaptcha_status',
+                    )); ?></div>
                 <div class="lsd-col-10">
                     <?php echo LSD_Form::switcher(array(
                         'id' => 'lsd_settings_grecaptcha_status',
@@ -386,8 +499,19 @@ $settings = LSD_Options::settings();
                 </div>
             </div>
         </div>
-        <div class="lsd-settings-form-group">
-            <h3><?php esc_html_e('Integrations', 'listdom'); ?></h3>
+
+        <div class="lsd-accordion-title">
+            <div class="lsd-form-row">
+                <div class="lsd-col-11">
+                    <h3><?php esc_html_e('Integrations', 'listdom'); ?></h3>
+                </div>
+                <div class="lsd-col-1 lsd-accordion-icons">
+                    <i class="lsd-icon fa fa-plus"></i>
+                    <i class="lsd-icon fa fa-minus"></i>
+                </div>
+            </div>
+        </div>
+        <div class="lsd-settings-form-group lsd-accordion-panel">
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('Block Editor', 'listdom'),

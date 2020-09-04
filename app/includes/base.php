@@ -24,6 +24,7 @@ class LSD_Base
     const TAX_LABEL = 'listdom-label';
     const STATUS_EXPIRED = 'expired';
     const STATUS_HOLD = 'hold';
+    const STATUS_OFFLINE = 'offline';
     const EP_LISTING = 701;
     const DB_VERSION = 1;
 
@@ -180,6 +181,11 @@ class LSD_Base
             'author' => array(
                 'status' => 1,
                 'name' => esc_html__('Author', 'listdom'),
+                'order' => 'ASC',
+            ),
+            'rand' => array(
+                'status' => 0,
+                'name' => esc_html__('Random', 'listdom'),
                 'order' => 'ASC',
             )
         );
@@ -448,6 +454,7 @@ class LSD_Base
     public function tax_checkboxes($args)
     {
         $taxonomy = isset($args['taxonomy']) ? $args['taxonomy'] : LSD_Base::TAX_CATEGORY;
+        $hide_empty = isset($args['hide_empty']) ? (boolean) $args['hide_empty'] : false;
         $parent = isset($args['parent']) ? $args['parent'] : 0;
         $current = isset($args['current']) ? $args['current'] : array();
         $name = isset($args['name']) ? $args['name'] : 'lsd_tax';
@@ -455,7 +462,7 @@ class LSD_Base
 
         $terms = get_terms(array(
             'taxonomy' => $taxonomy,
-            'hide_empty' => false,
+            'hide_empty' => $hide_empty,
             'parent' => $parent,
             'orderby' => 'name',
             'order' => 'ASC',
@@ -508,8 +515,12 @@ class LSD_Base
         return $trimmed;
     }
 
-    public static function getPostStatusLabel($status)
+    public static function getPostStatusLabel($status, $override = array())
     {
+        // Return From Provided Labels
+        if(isset($override[$status])) return $override[$status];
+
+        // Return WP Label
         $obj = get_post_status_object($status);
         return $obj->label;
     }
@@ -566,6 +577,43 @@ class LSD_Base
 
         if(function_exists('wp_date')) return wp_date($format, $time);
         else return date($format, $time);
+    }
+
+    public static function diff($start, $end, $type = 'days')
+    {
+        try
+        {
+            $s = new DateTime($start);
+            $e = new DateTime($end);
+
+            // Interval
+            $interval = $s->diff($e);
+
+            // End is before Start!
+            if(isset($interval->invert) and $interval->invert) return false;
+
+            // Return Diff
+            return (isset($interval->{$type}) ? $interval->{$type} : false);
+        }
+        catch(Exception $e)
+        {
+            return false;
+        }
+    }
+
+    /**
+     * We don't use WP get_edit_post_link function because it returns empty string
+     * for guest users but we need it to be included in the email notifications
+     * @param int $id
+     * @return mixed|void
+     */
+    public function get_edit_post_link($id = 0)
+    {
+        $post = get_post($id);
+        $post_type_object = get_post_type_object($post->post_type);
+
+        $link = admin_url(sprintf($post_type_object->_edit_link . '&action=edit', $post->ID));
+        return apply_filters('get_edit_post_link', $link, $post->ID, 'display');
     }
 
     public function render_price($price, $currency, $minimized = false)
@@ -660,7 +708,7 @@ class LSD_Base
             'CZK'=>'CZK',
             'DKK'=>'DKK',
             'DJF'=>'DJF',
-            'DOP'=>'DOP',
+            'RD$'=>'DOP',
             'XCD'=>'XCD',
             'EGP'=>'EGP',
             'ERN'=>'ERN',
@@ -1479,8 +1527,8 @@ class LSD_Base
         $path = LSD_LOG_DIR.'debug.log';
         if(LSD_File::exists($path) and !$append) LSD_File::delete($path);
 
-        if($append) LSD_File::append($path, $message);
-        else LSD_File::write($path, $message);
+        if($append) LSD_File::append($path, $message."\n\n");
+        else LSD_File::write($path, $message."\n\n");
     }
 }
 

@@ -239,6 +239,8 @@ class LSD_Options extends LSD_Base
                     'default_currency' => 'USD',
                     'timepicker_format' => 24,
                     'map_provider' => 'googlemap',
+                    'map_gps_zl' => 13,
+                    'map_gps_zl_current' => 7,
                     'map_backend_zl' => 6,
                     'map_backend_lt' => '37.0625',
                     'map_backend_ln' => '-95.677068',
@@ -266,6 +268,8 @@ class LSD_Options extends LSD_Base
                     'tag_archive' => '',
                     'feature_archive' => '',
                     'label_archive' => '',
+                    'submission_tax_listdom-location_method' => 'checkboxes',
+                    'submission_tax_listdom-feature_method' => 'checkboxes',
                     'submission_module' => array(
                         'address' => 1,
                         'price' => 1,

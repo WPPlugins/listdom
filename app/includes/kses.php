@@ -58,6 +58,7 @@ class LSD_Kses extends LSD_Base
         'frameborder' => 1,
         'allow' => 1,
         'allowfullscreen' => 1,
+        'label' => 1,
     );
 
     public function __construct()
@@ -138,12 +139,13 @@ class LSD_Kses extends LSD_Base
     {
         if(in_array($context, array('form', 'page')))
         {
-            if(!isset($tags['form'])) $tags['form'] = self::$allowed_attrs;
-            if(!isset($tags['label'])) $tags['label'] = self::$allowed_attrs;
-            if(!isset($tags['input'])) $tags['input'] = self::$allowed_attrs;
-            if(!isset($tags['select'])) $tags['select'] = self::$allowed_attrs;
-            if(!isset($tags['option'])) $tags['option'] = self::$allowed_attrs;
-            if(!isset($tags['textarea'])) $tags['textarea'] = self::$allowed_attrs;
+            $tags['form'] = self::$allowed_attrs;
+            $tags['label'] = self::$allowed_attrs;
+            $tags['input'] = self::$allowed_attrs;
+            $tags['select'] = self::$allowed_attrs;
+            $tags['option'] = self::$allowed_attrs;
+            $tags['optgroup'] = self::$allowed_attrs;
+            $tags['textarea'] = self::$allowed_attrs;
         }
 
         if(in_array($context, array('embed', 'rich')))

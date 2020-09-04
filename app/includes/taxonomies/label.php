@@ -88,7 +88,7 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
 
     public function edit_form($term)
     {
-        $color = get_metadata('term', $term->term_id, 'lsd_color', true);
+        $color = get_term_meta($term->term_id, 'lsd_color', true);
         ?>
         <tr class="form-field">
             <th scope="row">

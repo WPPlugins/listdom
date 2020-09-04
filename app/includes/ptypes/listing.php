@@ -198,7 +198,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
     public function add_filters($post_type)
     {
-        if($post_type != LSD_Base::PTYPE_LISTING) return;
+        if($post_type != $this->PT) return;
 
         $taxonomy = LSD_Base::TAX_CATEGORY;
         if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
