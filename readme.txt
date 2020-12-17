@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.4
-Tested up to: 5.5.1
-Stable tag: 1.8.0
+Tested up to: 5.6
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,22 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 1.9.0 =
+* [ADDON] Released ACF Integration addon!
+* [ADDON] Released Auction addon!
+* [ADDON] Released BuddyPress Integration addon!
+* [ADDON] Released KML addon!
+* Added price class feature.
+* Added an option to display human readable criteria to the search module.
+* Added an option to change the currency position.
+* Added style 3 to list, grid, listgrid, and halfmap skins.
+* Added style 5 to carousel skin.
+* Added style 4 to cover skin.
+* Added style 3 to masonry skin.
+* Added style 3 to table skin.
+* Added website field to contact details of listing and owner.
+* Disabled scroll wheel on leaflet map.
 
 = 1.8.0 =
 * [ADDON] Released Booking addon!

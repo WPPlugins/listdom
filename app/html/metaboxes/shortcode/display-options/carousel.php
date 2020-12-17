@@ -21,7 +21,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_carousel_style',
             'name' => 'lsd[display][carousel][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom'), 'style4'=>esc_html__('Style 4', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom'), 'style4'=>esc_html__('Style 4', 'listdom'), 'style5'=>esc_html__('Style 5', 'listdom')),
             'value' => (isset($carousel['style']) ? $carousel['style'] : 'style1')
         )); ?>
     </div>

@@ -39,8 +39,12 @@ class LSD_Base
     {
         // File is empty
         if(!trim($file)) return esc_html__('HTML file is empty!', 'listdom');
-        
+
+        // Core File
         $path = $this->get_listdom_path().'/app/html/'.ltrim($file, '/');
+
+        // Apply Filter
+        $path = apply_filters('lsd_include_html_file', $path, $file, $args);
         
         // File is not exists
         if(!file_exists($path)) return esc_html__('HTML file is not exists! Check the file path please.', 'listdom');
@@ -216,45 +220,12 @@ class LSD_Base
 
     public static function get_text_color($bg_color = NULL)
     {
-        // Get Main BG color
-        if(is_null($bg_color))
-        {
-            $settings = LSD_Options::settings();
-            $bg_color = $settings['dply_main_color'];
-        }
-
-        // Clean it
-        $bg_color = trim($bg_color, '# ');
-
-        $r = hexdec(substr($bg_color, 0, 2));
-        $g = hexdec(substr($bg_color, 2, 2));
-        $b = hexdec(substr($bg_color, 4, 2));
-
-        $yiq = (($r * 299) + ($g * 587) + ($b * 114)) / 1000;
-        return ($yiq >= 130) ? '#000000' : '#ffffff';
+        return LSD_Color::text_color($bg_color);
     }
 
     public static function get_text_class($color = 'main')
     {
-        $settings = LSD_Options::settings();
-
-        // Get Main BG color
-        if($color == 'main') $bg_color = $settings['dply_main_color'];
-        // Get Secondary BG color
-        elseif($color == 'secondary') $bg_color = $settings['dply_secondary_color'];
-        // Custom Color
-        else $bg_color = $color;
-
-        // Clean it
-        $bg_color = trim($bg_color, '# ');
-
-        $r = hexdec(substr($bg_color, 0, 2));
-        $g = hexdec(substr($bg_color, 2, 2));
-        $b = hexdec(substr($bg_color, 4, 2));
-
-        $yiq = (($r * 299) + ($g * 587) + ($b * 114)) / 1000;
-
-        return ($yiq >= 130) ? 'lsd-color-black-txt' : 'lsd-color-white-txt';
+        return LSD_Color::text_class($color);
     }
 
     public function get_sf($default = array())
@@ -618,12 +589,15 @@ class LSD_Base
 
     public function render_price($price, $currency, $minimized = false)
     {
-        // return Free if price is 0
+        // Return Free if price is 0
         if($price == '0') return esc_html__('Free', 'mec');
+
+        // General Settings
+        $settings = LSD_Options::settings();
 
         $thousand_separator = ',';
         $decimal_separator = '.';
-        $currency_sign_position = 'before';
+        $currency_sign_position = ((isset($settings['currency_position']) and trim($settings['currency_position'])) ? $settings['currency_position'] : 'before');
 
         // Force to double
         if(is_string($price)) $price = (double) $price;
@@ -641,6 +615,8 @@ class LSD_Base
         $sign = $this->get_currency_sign($currency);
 
         if($currency_sign_position == 'after') $rendered = $rendered.$sign;
+        elseif($currency_sign_position == 'after_ws') $rendered = $rendered.' '.$sign;
+        elseif($currency_sign_position == 'before_ws') $rendered = $sign.' '.$rendered;
         else $rendered = $sign.$rendered;
 
         return $rendered;
@@ -649,9 +625,11 @@ class LSD_Base
     public function get_currency_sign($currency)
     {
         $currencies = $this->get_currencies();
-        $sign = array_search($currency, $currencies);
 
-        return apply_filters('lsd_currency_sign', (trim($sign) ? $sign : $currency));
+        $sign = array_search($currency, $currencies);
+        $sign = (trim($sign) ? $sign : $currency);
+
+        return apply_filters('lsd_currency_sign', $sign, $currency, $currencies);
     }
 
     /**
@@ -1488,6 +1466,17 @@ class LSD_Base
         return apply_filters('lsd_mapstyles', $mapstyles);
     }
 
+    public static function get_clustering_icons()
+    {
+        $icons = array(
+            'img/cluster1/m' => esc_html__('Classic Bubbles', 'listdom'),
+            'img/cluster2/m' => esc_html__('Modern Bubbles', 'listdom')
+        );
+
+        // Apply Filters
+        return apply_filters('lsd_clustering_icons', $icons);
+    }
+
     public static function get_fonts()
     {
         return array(
@@ -1495,6 +1484,7 @@ class LSD_Base
             'roboto' => array('label' => esc_html__('Roboto', 'listdom'), 'code' => 'Roboto', 'family' => 'Roboto'),
             'raleway' => array('label' => esc_html__('Raleway', 'listdom'), 'code' => 'Raleway', 'family' => 'Raleway'),
             'open-sans' => array('label' => esc_html__('Open Sans', 'listdom'), 'code' => 'Open Sans', 'family' => 'Open Sans'),
+            'poppins' => array('label' => esc_html__('Poppins', 'listdom'), 'code' => 'Poppins', 'family' => 'Poppins'),
         );
     }
 

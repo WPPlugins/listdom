@@ -16,7 +16,7 @@ class LSD_Shortcodes_Category extends LSD_Shortcodes_Taxonomy
     protected $TX = LSD_Base::TAX_CATEGORY;
 
     // Valid Styles
-    protected $valid_styles = array('image', 'simple', 'clean');
+    protected $valid_styles = array('image', 'simple', 'clean', 'carousel');
 
     /**
 	 * Constructor method

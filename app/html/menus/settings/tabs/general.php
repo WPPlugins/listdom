@@ -51,6 +51,25 @@ $settings = LSD_Options::settings();
             </div>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__('Currency Position', 'listdom'),
+                    'for' => 'lsd_settings_currency_position',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::select(array(
+                        'id' => 'lsd_settings_currency_position',
+                        'name' => 'lsd[currency_position]',
+                        'value' => (isset($settings['currency_position']) ? $settings['currency_position'] : 'before'),
+                        'options' => array(
+                            'before' => esc_html__('Before ($100)', 'listdom'),
+                            'before_ws' => esc_html__('Before With Space ($ 100)', 'listdom'),
+                            'after' => esc_html__('After (100$)', 'listdom'),
+                            'after_ws' => esc_html__('After With Space (100 $)', 'listdom'),
+                        ),
+                    )); ?>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('No Listing Message', 'listdom'),
                     'for' => 'lsd_settings_no_listings_message',
                 )); ?></div>
@@ -316,6 +335,24 @@ $settings = LSD_Options::settings();
                 </div>
             </div>
             <?php endforeach; ?>
+
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__('Gallery Method', 'listdom'),
+                    'for' => 'lsd_settings_submission_gallery_method',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::select(array(
+                        'id' => 'lsd_settings_submission_gallery_method',
+                        'options' => array(
+                            'wp' => esc_html__('WordPress Media', 'listdom'),
+                            'uploader' => esc_html__('Simple Uploader', 'listdom'),
+                        ),
+                        'value' => (isset($settings['submission_gallery_method']) ? $settings['submission_gallery_method'] : 'wp'),
+                        'name' => 'lsd[submission_gallery_method]',
+                    )); ?>
+                </div>
+            </div>
 
             <div class="lsd-form-row lsd-mt-4">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(

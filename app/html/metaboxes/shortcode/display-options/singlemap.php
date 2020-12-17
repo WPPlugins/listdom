@@ -67,7 +67,7 @@ $singlemap = isset($options['singlemap']) ? $options['singlemap'] : array();
                 <?php echo LSD_Form::select(array(
                     'id' => 'lsd_display_options_skin_singlemap_clustering_images',
                     'name' => 'lsd[display][singlemap][clustering_images]',
-                    'options' => array('img/cluster1/m'=>esc_html__('Classic Bubbles', 'listdom'), 'img/cluster2/m'=>esc_html__('Modern Bubbles', 'listdom')),
+                    'options' => LSD_Base::get_clustering_icons(),
                     'value' => (isset($singlemap['clustering_images']) ? $singlemap['clustering_images'] : 'img/cluster1/m')
                 )); ?>
             </div>

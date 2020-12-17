@@ -11,6 +11,7 @@ $walker = new LSD_Walker_Taxonomy();
     <div class="lsd-form-row">
 		<div class="lsd-col-12">
 			<label class="lsd-filter-label"><?php esc_html_e('Categories', 'listdom'); ?></label>
+            <p class="description"><?php esc_html_e("Leave the options if you don't want to filter listings by category. Then it will show all listings from all categories.", 'listdom'); ?></p>
 			<ul class="lsd-categories">
 				<?php
 					wp_terms_checklist(0, array
@@ -24,12 +25,12 @@ $walker = new LSD_Walker_Taxonomy();
 					));
 				?>
 			</ul>
-			<p class="description"><?php esc_html_e("Leave the options if you don't want to filter listings by category. Then it will show all listings from all categories.", 'listdom'); ?></p>
 		</div>
     </div>
     <div class="lsd-form-row">
 		<div class="lsd-col-12">
 			<label class="lsd-filter-label"><?php esc_html_e('Locations', 'listdom'); ?></label>
+            <p class="description"><?php esc_html_e("Leave all locations unchecked if you don't want to filter listings by their location.", 'listdom'); ?></p>
 			<ul class="lsd-locations">
 				<?php
 					wp_terms_checklist(0, array
@@ -43,7 +44,6 @@ $walker = new LSD_Walker_Taxonomy();
 					));
 				?>
 			</ul>
-			<p class="description"><?php esc_html_e("Leave all locations unchecked if you don't want to filter listings by their location.", 'listdom'); ?></p>
 		</div>
     </div>
     <div class="lsd-form-row">
@@ -52,11 +52,11 @@ $walker = new LSD_Walker_Taxonomy();
             <input id="lsd_filter_options_tag" type="text" name="lsd[filter][<?php echo LSD_Base::TAX_TAG; ?>]" value="<?php echo (isset($options[LSD_Base::TAX_TAG]) ? esc_attr($options[LSD_Base::TAX_TAG]) : ''); ?>" class="widefat" />
 			<p class="description"><?php esc_html_e('Insert your desired tags separated by comma.', 'listdom'); ?></p>
         </div>
-        
     </div>
     <div class="lsd-form-row">
 		<div class="lsd-col-12">
 			<label class="lsd-filter-label"><?php esc_html_e('Features', 'listdom'); ?></label>
+            <p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by features.", 'listdom'); ?></p>
 			<ul class="lsd-features">
 				<?php
 					wp_terms_checklist(0, array
@@ -70,12 +70,12 @@ $walker = new LSD_Walker_Taxonomy();
 					));
 				?>
 			</ul>
-			<p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by features.", 'listdom'); ?></p>
 		</div>
     </div>
     <div class="lsd-form-row">
 		<div class="lsd-col-12">
 			<label class="lsd-filter-label"><?php esc_html_e('Labels', 'listdom'); ?></label>
+            <p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by labels.", 'listdom'); ?></p>
 			<ul class="lsd-features">
 				<?php
 				wp_terms_checklist(0, array
@@ -89,12 +89,12 @@ $walker = new LSD_Walker_Taxonomy();
 				));
 				?>
 			</ul>
-			<p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by labels.", 'listdom'); ?></p>
 		</div>
     </div>
     <div class="lsd-form-row">
 		<div class="lsd-col-12">
 			<label class="lsd-filter-label"><?php esc_html_e('Authors', 'listdom'); ?></label>
+            <p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by authors.", 'listdom'); ?></p>
 			<ul class="lsd-authors">
 				<?php
 					$authors = get_users(array

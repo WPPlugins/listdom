@@ -52,6 +52,9 @@ class LSD_Author extends LSD_Base
         // Mobile
         update_user_meta($user_id, 'lsd_mobile', sanitize_text_field($_POST['lsd_mobile']));
 
+        // Website
+        update_user_meta($user_id, 'lsd_website', sanitize_text_field($_POST['lsd_website']));
+
         // Fax
         update_user_meta($user_id, 'lsd_fax', sanitize_text_field($_POST['lsd_fax']));
 

@@ -34,9 +34,7 @@ $image_sizes = array
             <div class="lsd-ts-image <?php echo ($image_id ? '' : 'lsd-no-image'); ?> lsd-ts-image-<?php ++$i; echo ($i % $max_grid != 0 ? $i % $max_grid : $max_grid); ?>">
                 <a href="<?php echo esc_url(get_term_link($term->term_id)); ?>">
 
-                    <?php
-                        echo ($image_id ? '<div class="lsd-image">'.wp_get_attachment_image($image_id, $image_sizes[$size]).'</div>' : '');
-                    ?>
+                    <?php echo ($image_id ? '<div class="lsd-image">'.wp_get_attachment_image($image_id, $image_sizes[$size]).'</div>' : ''); ?>
 
                     <h3 class="lsd-title">
                         <?php echo esc_html($term->name); ?>

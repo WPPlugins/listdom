@@ -9,10 +9,14 @@ $price = get_post_meta($post->ID, 'lsd_price', true);
 $price_max = get_post_meta($post->ID, 'lsd_price_max', true);
 $price_after = get_post_meta($post->ID, 'lsd_price_after', true);
 
+$price_class = get_post_meta($post->ID, 'lsd_price_class', true);
+if(!trim($price_class)) $price_class = 2;
+
 $ava = get_post_meta($post->ID, 'lsd_ava', true);
 
 $email = get_post_meta($post->ID, 'lsd_email', true);
 $phone = get_post_meta($post->ID, 'lsd_phone', true);
+$website = get_post_meta($post->ID, 'lsd_website', true);
 $link = get_post_meta($post->ID, 'lsd_link', true);
 $remark = get_post_meta($post->ID, 'lsd_remark', true);
 
@@ -28,6 +32,10 @@ $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
 
 // If Called by Dashboard
 $dashboard = LSD_Payload::get('dashboard');
+
+// Gallery Method
+$gallery_method = ($dashboard ? (isset($this->settings['submission_gallery_method']) ? $this->settings['submission_gallery_method'] : 'wp') : 'wp');
+if(!is_user_logged_in()) $gallery_method = 'uploader';
 ?>
 <div class="lsd-metabox">
 
@@ -92,6 +100,19 @@ $dashboard = LSD_Payload::get('dashboard');
                 <input type="text" name="lsd[price_after]" id="lsd_price_after" placeholder="<?php esc_attr_e('Per night, Per cup, ...', 'listdom'); ?>" value="<?php echo esc_attr($price_after); ?>" />
             </div>
         </div>
+        <div class="lsd-form-row">
+            <div class="lsd-col-3 lsd-text-right">
+                <label for="lsd_price_class"><?php esc_html_e('Price Class', 'listdom'); ?></label>
+            </div>
+            <div class="lsd-col-9">
+                <select name="lsd[price_class]" id="lsd_price_class">
+                    <option value="1" <?php echo ($price_class == '1' ? 'selected="selected"' : ''); ?>><?php esc_html_e('$ (Cheap)', 'listdom'); ?></option>
+                    <option value="2" <?php echo ($price_class == '2' ? 'selected="selected"' : ''); ?>><?php esc_html_e('$$ (Normal)', 'listdom'); ?></option>
+                    <option value="3" <?php echo ($price_class == '3' ? 'selected="selected"' : ''); ?>><?php esc_html_e('$$$ (High)', 'listdom'); ?></option>
+                    <option value="4" <?php echo ($price_class == '4' ? 'selected="selected"' : ''); ?>><?php esc_html_e('$$$$ (Ultra High)', 'listdom'); ?></option>
+                </select>
+            </div>
+        </div>
     </div>
     <?php endif; ?>
 
@@ -143,6 +164,14 @@ $dashboard = LSD_Payload::get('dashboard');
                 <input type="tel" name="lsd[phone]" id="lsd_phone" placeholder="<?php esc_attr_e('Phone', 'listdom'); ?>" value="<?php echo esc_attr($phone); ?>" />
             </div>
         </div>
+        <div class="lsd-form-row">
+            <div class="lsd-col-3 lsd-text-right">
+                <label for="lsd_website"><?php esc_html_e('Website', 'listdom'); ?></label>
+            </div>
+            <div class="lsd-col-9">
+                <input type="url" name="lsd[website]" id="lsd_website" placeholder="<?php esc_attr_e('https://yourwebsite.com', 'listdom'); ?>" value="<?php echo esc_url($website); ?>" />
+            </div>
+        </div>
     </div>
     <div class="lsd-form-row">
         <div class="lsd-col-3 lsd-text-right">
@@ -183,11 +212,11 @@ $dashboard = LSD_Payload::get('dashboard');
             <div class="lsd-col-3"></div>
             <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Gallery', 'listdom'); ?></h3></div>
 			<div class="lsd-col-7 lsd-gallery-buttons">
-				<button class="button lsd-color-m-bg <?php echo (get_current_user_id() ? 'lsd-select-gallery-button' : 'lsd-upload-gallery-button'); ?> <?php echo esc_attr($this->get_text_class()); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php esc_html_e('Add Images', 'listdom'); ?></button>
+				<button class="button lsd-color-m-bg <?php echo (($gallery_method == 'wp') ? 'lsd-select-gallery-button' : 'lsd-upload-gallery-button'); ?> <?php echo esc_attr($this->get_text_class()); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php esc_html_e('Add Images', 'listdom'); ?></button>
                 <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php esc_html_e('Remove All Images', 'listdom'); ?></button>
 			</div>
         </div>
-        <?php if(!get_current_user_id()): ?>
+        <?php if(($gallery_method == 'uploader')): ?>
         <div class="lsd-form-row">
             <div class="lsd-col-12" id="lsd_listing_gallery_uploader_message"></div>
             <input type="file" class="lsd-util-hide" id="lsd_listing_gallery_uploader" multiple data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]">

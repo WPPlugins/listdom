@@ -64,8 +64,6 @@ $ids = $this->listings;
 					<div class="lsd-listing-locations">
 						<?php echo LSD_Kses::element($listing->get_locations()); ?>
 					</div>
-				
-					
 					
                 </div>
 				

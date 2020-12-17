@@ -51,6 +51,13 @@ class LSD_Entity_Attribute extends LSD_Base
                 return '<div class="lsd-separator">'.esc_html($data).'</div>';
                 break;
 
+            case 'textarea':
+
+                $editor = get_term_meta($this->term_id, 'lsd_editor', true);
+
+                return ($editor ? wpautop($data) : esc_html($data));
+                break;
+
             case 'dropdown':
             default:
 

@@ -120,6 +120,14 @@ class LSD_Search_Builder extends LSD_Base
             'methods' => $this->getFieldMethods('price'),
         );
 
+        // Price Class
+        if(!in_array('class', $existings)) $fields[] = array(
+            'type' => 'class',
+            'key' => 'class',
+            'title' => esc_html__('Price Class', 'listdom'),
+            'methods' => $this->getFieldMethods('class'),
+        );
+
         // Address
         if(!in_array('address', $existings)) $fields[] = array(
             'type' => 'address',
@@ -148,6 +156,9 @@ class LSD_Search_Builder extends LSD_Base
             'text' => array(
                 'text-input' => esc_html__('Text Input', 'listdom'),
             ),
+            'textarea' => array(
+                'text-input' => esc_html__('Text Input', 'listdom'),
+            ),
             'number' => array(
                 'number-input' => esc_html__('Number Input', 'listdom'),
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
@@ -166,6 +177,9 @@ class LSD_Search_Builder extends LSD_Base
             'price' => array(
                 'dropdown-plus' => esc_html__('Dropdown+', 'listdom'),
                 'mm-input' => esc_html__('Min/Max Input', 'listdom'),
+            ),
+            'class' => array(
+                'dropdown' => esc_html__('Dropdown', 'listdom'),
             ),
         );
 

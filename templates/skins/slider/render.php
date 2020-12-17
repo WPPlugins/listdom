@@ -6,6 +6,11 @@ defined('ABSPATH') or die();
 
 switch($this->style)
 {
+    case 'style5':
+
+        include lsd_template('skins/'.$this->skin.'/style5/render.php');
+        break;
+
     case 'style4':
 
         include lsd_template('skins/'.$this->skin.'/style4/render.php');

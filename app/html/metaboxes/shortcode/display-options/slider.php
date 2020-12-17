@@ -21,7 +21,7 @@ $slider = isset($options['slider']) ? $options['slider'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_slider_style',
             'name' => 'lsd[display][slider][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom'), 'style4'=>esc_html__('Style 4', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom'), 'style4'=>esc_html__('Style 4', 'listdom'), 'style5'=>esc_html__('Style 5', 'listdom')),
             'value' => (isset($slider['style']) ? $slider['style'] : 'style1')
         )); ?>
     </div>

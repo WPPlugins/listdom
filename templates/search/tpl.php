@@ -7,6 +7,7 @@ defined('ABSPATH') or die();
 $action = isset($this->form['page']) ? get_page_link($this->form['page']) : home_url();
 $shortcode = (isset($this->form['shortcode']) and trim($this->form['shortcode'])) ? $this->form['shortcode'] : '';
 $style = (isset($this->form['style']) and trim($this->form['style'])) ? trim(strtolower($this->form['style'])) : 'default';
+$criteria = isset($this->form['criteria']) ? $this->form['criteria'] : 0;
 
 // Add JS codes to footer
 $assets = new LSD_Assets();
@@ -29,6 +30,9 @@ jQuery(document).ready(function()
         <?php
             $HTML = '';
             foreach($this->filters as $row) $HTML .= $this->row($row);
+
+            // Display Criteria
+            if($criteria) $HTML .= $this->criteria();
 
             // Print the Search Form
             echo apply_filters('lsd_search_form_html', $HTML);

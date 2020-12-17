@@ -47,8 +47,13 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		<?php if($content) echo LSD_Kses::element($content); ?>
         <?php if($embeds) echo LSD_Kses::rich($embeds); ?>
 		<?php if($attributes) echo LSD_Kses::element($attributes); ?>
+		
+		{acf}
+		
 		<?php if($remark) echo LSD_Kses::element($remark); ?>
-			
+
+		{auction}
+		
 		<div class="lsd-single-page-section-map-top">
 			<?php if($locations) echo LSD_Kses::element($locations); ?>
 			<?php if($address) echo LSD_Kses::element($address); ?>

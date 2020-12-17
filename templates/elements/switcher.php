@@ -7,7 +7,7 @@ defined('ABSPATH') or die();
 <div class="lsd-view-switcher-sortbar-wrapper">
     <div class="lsd-row">
         <div class="lsd-col-9">
-            <?php echo LSD_Kses::element($this->get_sortbar()); ?>
+            <?php echo LSD_Kses::form($this->get_sortbar()); ?>
         </div>
         <div class="lsd-col-3">
             <ul class="lsd-view-switcher-buttons">

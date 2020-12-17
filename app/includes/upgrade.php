@@ -43,6 +43,7 @@ class LSD_Upgrade extends LSD_Base
         if(version_compare($version, '1.2.1', '<')) $this->v121();
         if(version_compare($version, '1.7.0', '<')) $this->v170();
         if(version_compare($version, '1.8.0', '<')) $this->v180();
+        if(version_compare($version, '1.9.0', '<')) $this->v190();
     }
 
     private function v121()
@@ -475,6 +476,17 @@ class LSD_Upgrade extends LSD_Base
             $category = LSD_Entity_Listing::get_primary_category($listing->ID);
             add_post_meta($listing->ID, 'lsd_primary_category', ($category ? $category->term_id : NULL), true);
         }
+    }
+
+    private function v190()
+    {
+        // Add Price Class
+        $listings = get_posts(array(
+            'post_type' => LSD_Base::PTYPE_LISTING,
+            'posts_per_page' => '-1'
+        ));
+
+        foreach($listings as $listing) add_post_meta($listing->ID, 'lsd_price_class', 2, true);
     }
 }
 

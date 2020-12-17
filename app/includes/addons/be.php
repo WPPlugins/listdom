@@ -34,7 +34,7 @@ class LSD_Addons_BE extends LSD_Addons
         add_filter('block_categories', array($this, 'cateogry'), 9999);
 
         // Enable Listdom Assets on Block Editor
-        add_filter('lsd_should_include_backend', array($this, 'include_assets'), 9999);
+        add_filter('lsd_should_include_backend', array($this, 'should_include'), 9999);
 
         // Include Assets
         add_action('lsd_admin_assets', array($this, 'assets'), 9999);
@@ -66,7 +66,7 @@ class LSD_Addons_BE extends LSD_Addons
         return $categories;
     }
 
-    public function include_assets($include)
+    public function should_include($include)
     {
         // Current Screen
         $screen = get_current_screen();

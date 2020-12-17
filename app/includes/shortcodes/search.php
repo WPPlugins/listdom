@@ -128,6 +128,49 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $buttons;
     }
 
+    public function criteria()
+    {
+        // Search Criteria
+        $sf = $this->get_sf();
+
+        // Human Readable Criteria
+        $categories = '';
+        $labels = '';
+        $locations = '';
+
+        // Category
+        if(isset($sf[LSD_Base::TAX_CATEGORY]) and $sf[LSD_Base::TAX_CATEGORY])
+        {
+            $names = LSD_Taxonomies::name($sf[LSD_Base::TAX_CATEGORY], LSD_Base::TAX_CATEGORY);
+            $categories = (is_array($names) ? '<strong>'.implode('</strong>, <strong>', $names).'</strong>' : '<strong>'.$names.'</strong>');
+        }
+
+        // Label
+        if(isset($sf[LSD_Base::TAX_LABEL]) and $sf[LSD_Base::TAX_LABEL])
+        {
+            $names = LSD_Taxonomies::name($sf[LSD_Base::TAX_LABEL], LSD_Base::TAX_LABEL);
+            $labels = (is_array($names) ? '<strong>'.implode('</strong>, <strong>', $names).'</strong>' : '<strong>'.$names.'</strong>');
+        }
+
+        // Location
+        if(isset($sf[LSD_Base::TAX_LOCATION]) and $sf[LSD_Base::TAX_LOCATION])
+        {
+            $names = LSD_Taxonomies::name($sf[LSD_Base::TAX_LOCATION], LSD_Base::TAX_LOCATION);
+            $locations = (is_array($names) ? '<strong>'.implode('</strong>, <strong>', $names).'</strong>' : '<strong>'.$names.'</strong>');
+        }
+
+        $criteria = '';
+        if(trim($categories)) $criteria .= $categories.', ';
+        if(trim($labels)) $criteria .= $labels.', ';
+        if(trim($locations)) $criteria .= $locations.', ';
+
+        $HR = (trim($criteria) ? sprintf(esc_html__("Results %s %s", 'listdom'), '<i class="lsd-icon fas fa-caret-right"></i>', trim($criteria, ', ')) : '');
+
+        return '<div class="lsd-search-criteria">
+            <span>'.$HR.'</span>
+        </div>';
+    }
+
     public function filter($filter)
     {
         $output = '';
@@ -149,6 +192,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
                 break;
 
             case 'text':
+            case 'textarea':
 
                 $output = $this->field_text($filter);
                 break;
@@ -166,6 +210,11 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             case 'price':
 
                 $output = $this->field_price($filter);
+                break;
+
+            case 'class':
+
+                $output = $this->field_class($filter);
                 break;
 
             case 'address':
@@ -482,6 +531,41 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         $output .= '</div>';
 
+        return $output;
+    }
+
+    public function field_class($filter)
+    {
+        $key = isset($filter['key']) ? $filter['key'] : '';
+        $method = isset($filter['method']) ? $filter['method'] : 'dropdown';
+        $title = isset($filter['title']) ? $filter['title'] : '';
+        $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
+
+        $id = 'lsd_search_'.$this->id.'_'.$key;
+
+        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        if(!is_numeric($default)) $default = (int) substr_count($default, '$');
+
+        $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
+        $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
+
+        if($method === 'dropdown')
+        {
+            $name = 'sf-att-'.$key.'-eq';
+            $current = $this->current($name, $default);
+
+            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'">';
+
+            $output .= '<option value="">'.esc_html__('Any', 'listdom').'</option>';
+            $output .= '<option value="1" '.(($current == 1) ? 'selected="selected"' : '').'>'.esc_html__('$', 'listdom').'</option>';
+            $output .= '<option value="2" '.(($current == 2) ? 'selected="selected"' : '').'>'.esc_html__('$$', 'listdom').'</option>';
+            $output .= '<option value="3" '.(($current == 3) ? 'selected="selected"' : '').'>'.esc_html__('$$$', 'listdom').'</option>';
+            $output .= '<option value="4" '.(($current == 4) ? 'selected="selected"' : '').'>'.esc_html__('$$$$', 'listdom').'</option>';
+
+            $output .= '</select>';
+        }
+
+        $output .= '</div>';
         return $output;
     }
 

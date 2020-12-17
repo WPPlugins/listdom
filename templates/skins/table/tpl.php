@@ -28,7 +28,7 @@ jQuery(document).ready(function()
 
     <?php if($this->sm_shortcode and $this->sm_position == 'top') echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <?php echo LSD_Kses::element($this->get_sortbar()); ?>
+    <?php echo LSD_Kses::form($this->get_sortbar()); ?>
 
     <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
 

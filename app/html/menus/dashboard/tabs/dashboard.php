@@ -11,7 +11,7 @@ defined('ABSPATH') or die();
                 <div class="welcome-panel-column">
                     <h3><?php esc_html_e('Get Started', 'listdom'); ?></h3>
                     <a class="button button-primary button-hero" href="https://totalery.com/listdom/documentation/"><?php esc_html_e('Check Documentation', 'listdom'); ?></a>
-                    <p>or, <a href="https://totalery.com/support/"><?php esc_html_e('contact our support team!', 'listdom'); ?></a></p>
+                    <p><?php esc_html_e('or,', 'listdom'); ?> <a href="https://totalery.com/support/"><?php esc_html_e('contact our support team!', 'listdom'); ?></a></p>
                 </div>
                 <div class="welcome-panel-column">
                     <h3><?php esc_html_e('Next Steps', 'listdom'); ?></h3>
@@ -26,7 +26,7 @@ defined('ABSPATH') or die();
                     <ul>
                         <li><a href="<?php echo esc_url(admin_url('edit.php?post_type='.LSD_Base::PTYPE_LISTING)); ?>" class="welcome-icon dashicons-media-text"><?php esc_html_e('Manage/Add Listings', 'listdom'); ?></a></li>
                         <li><a href="<?php echo esc_url(admin_url('edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE)); ?>" class="welcome-icon dashicons-grid-view"><?php esc_html_e('Manage/Add Shortcodes', 'listdom'); ?></a></li>
-                        <li><a href="<?php echo esc_url(admin_url('admin.php?page=lsd-settings')); ?>" class="welcome-icon dashicons-admin-settings"><?php esc_html_e('Configure the Listdom', 'listdom'); ?></a></li>
+                        <li><a href="<?php echo esc_url(admin_url('admin.php?page=listdom-settings')); ?>" class="welcome-icon dashicons-admin-settings"><?php esc_html_e('Configure the Listdom', 'listdom'); ?></a></li>
                     </ul>
                 </div>
             </div>

@@ -13,6 +13,7 @@ if(!class_exists('LSD_Shortcodes_Taxonomy')):
 class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
 {
     protected $TX;
+    protected $id;
     protected $atts = array();
     protected $terms = array();
     protected $default_style = 'clean';
@@ -26,6 +27,9 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
 	public function __construct()
     {
         parent::__construct();
+
+        // Unique ID
+        $this->id = LSD_id::get(mt_rand(100, 999));
 	}
 
     public function init()
@@ -70,6 +74,10 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
 
             case 'simple';
                 $output = $this->simple();
+                break;
+
+            case 'carousel';
+                $output = $this->carousel();
                 break;
 
             default:
@@ -144,6 +152,14 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         // Generate output
         ob_start();
         include lsd_template('taxonomy-shortcodes/clean.php');
+        return LSD_Kses::element(ob_get_clean());
+    }
+
+    public function carousel()
+    {
+        // Generate output
+        ob_start();
+        include lsd_template('taxonomy-shortcodes/carousel.php');
         return LSD_Kses::element(ob_get_clean());
     }
 }

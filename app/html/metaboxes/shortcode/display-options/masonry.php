@@ -21,7 +21,7 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_masonry_style',
             'name' => 'lsd[display][masonry][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom')),
             'value' => (isset($masonry['style']) ? $masonry['style'] : 'style1')
         )); ?>
     </div>

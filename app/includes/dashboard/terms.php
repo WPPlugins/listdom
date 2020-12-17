@@ -131,8 +131,12 @@ class LSD_Dashboard_Terms extends LSD_Base
         $class = isset($args['class']) ? $args['class'] : 'postform';
         $selected = isset($args['selected']) ? $args['selected'] : '';
         $multiple = isset($args['multiple']) ? (boolean) $args['multiple'] : false;
+        $none = isset($args['none']) ? (boolean) $args['none'] : false;
+        $none_label = isset($args['none_label']) ? $args['none_label'] : '-----';
 
         $output = '<select name="'.esc_attr($name).($multiple ? '[]' : '').'" id="'.esc_attr($id).'" class="'.esc_attr($class).'" '.($multiple ? 'multiple' : '').'>';
+        if($none) $output .= '<option class="level-0" value="">'.$none_label.'</option>';
+
         $output .= self::options($a, 0, $selected, 0);
         $output .= '</select>';
 

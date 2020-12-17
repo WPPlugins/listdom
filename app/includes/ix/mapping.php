@@ -219,7 +219,9 @@ class LSD_IX_Mapping extends LSD_IX
             case 'csv':
 
                 $fh = fopen($file, 'r');
-                while(($row = fgetcsv($fh, 0, $this->delimiter($file))) !== false)
+                $delimiter = $this->delimiter($file);
+
+                while(($row = fgetcsv($fh, 0, $delimiter)) !== false)
                 {
                     $fields = array();
                     foreach($row as $k => $v) $fields[$k] = utf8_encode($this->unbom($v));

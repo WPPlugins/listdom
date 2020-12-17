@@ -26,6 +26,7 @@ class LSD_Query extends LSD_Base
 
         if($id == 'address') $field = 'lsd_address';
         elseif($id == 'price') $field = 'lsd_price';
+        elseif($id == 'class') $field = 'lsd_price_class';
         else $field = 'lsd_attribute_'.$id;
 
         $query = array();

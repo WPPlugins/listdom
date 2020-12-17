@@ -21,7 +21,7 @@ $cover = isset($options['cover']) ? $options['cover'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_cover_style',
             'name' => 'lsd[display][cover][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom'), 'style4'=>esc_html__('Style 4', 'listdom')),
             'value' => (isset($cover['style']) ? $cover['style'] : 'style1')
         )); ?>
     </div>

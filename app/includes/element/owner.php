@@ -107,6 +107,16 @@ class LSD_Element_Owner extends LSD_Element
                     )).'
                 </div>
                 <div class="lsd-col-2">
+                    <label for="lsd_elements_'.esc_attr($this->key).'_display_website">'.esc_html__('Website', 'listdom').'</label>
+                    '.LSD_Form::switcher(array
+                    (
+                        'id'=>'lsd_elements_'.esc_attr($this->key).'_display_website',
+                        'name'=>'lsd[elements]['.esc_attr($this->key).'][display_website]',
+                        'options'=>array('1'=>esc_html__('Yes', 'listdom'), '0'=>esc_html__('No', 'listdom')),
+                        'value'=>(isset($data['display_website']) ? $data['display_website'] : 0),
+                    )).'
+                </div>
+                <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_display_fax">'.esc_html__('Fax', 'listdom').'</label>
                     '.LSD_Form::switcher(array
                     (

@@ -114,6 +114,7 @@ class LSD_Ajax extends LSD_Base
                 'post_type' => $source,
                 's' => $term,
                 'numberposts' => 10,
+                'post_status' => 'publish'
             ));
 
             foreach($posts as $post)

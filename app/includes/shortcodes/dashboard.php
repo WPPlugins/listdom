@@ -240,6 +240,9 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $guest_email = isset($lsd['guest_email']) ? $lsd['guest_email'] : '';
         if(!get_current_user_id() and !trim($guest_email)) $this->response(array('success' => 0, 'message' => esc_html__('Please insert your email!', 'listdom')));
 
+        // Trigger Event
+        do_action('lsd_dashboard_validation', $lsd, $id);
+
         // Post Status
         $status = apply_filters('lsd_dashboard_listing_status', 'pending', $lsd);
         if(current_user_can('publish_posts')) $status = 'publish';

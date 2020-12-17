@@ -59,7 +59,7 @@ jQuery(document).ready(function()
 
             <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
 
-            <?php echo LSD_Kses::element($this->get_switcher_buttons()); ?>
+            <?php echo LSD_Kses::form($this->get_switcher_buttons()); ?>
 
             <div class="lsd-halfmap-view-listings-wrapper lsd-viewstyle-<?php echo esc_attr($this->default_view); ?>">
                 <div class="lsd-listing-wrapper">

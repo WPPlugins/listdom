@@ -29,6 +29,7 @@ class LSD_Search_Helper extends LSD_Base
             return get_term_meta($ex[1], 'lsd_field_type', true);
         }
         elseif($key == 'price') return 'price';
+        elseif($key == 'class') return 'class';
         elseif($key == 'address') return 'address';
         else return 'textsearch';
     }

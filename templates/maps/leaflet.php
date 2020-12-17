@@ -69,6 +69,7 @@ jQuery(document).ready(function()
         },
         access_token: "'.$access_token.'",
         tileserver: '.apply_filters('lsd_leaflet_tileserver', '""').',
+        layers: '.json_encode(apply_filters('lsd_map_layers', array(), LSD_MP_LEAFLET), JSON_NUMERIC_CHECK).',
     });
 });
 </script>');

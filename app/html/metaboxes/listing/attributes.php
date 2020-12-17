@@ -4,6 +4,9 @@ defined('ABSPATH') or die();
 
 $taxonomy = new LSD_Taxonomies_Attribute();
 $attributes = $taxonomy->get_terms();
+
+$raw = get_post_meta($post->ID, 'lsd_attributes', true);
+if(!is_array($raw)) $raw = array();
 ?>
 <div class="lsd-metabox lsd-metabox-attributes">
     <?php if(!count($attributes)): ?>
@@ -31,6 +34,9 @@ $attributes = $taxonomy->get_terms();
 
             $required = get_term_meta($attribute->term_id, 'lsd_required', true);
             if(trim($required) == '') $required = 0;
+
+            $editor = get_term_meta($attribute->term_id, 'lsd_editor', true);
+            if(trim($editor) == '') $editor = 0;
         ?>
         <div class="lsd-form-row lsd-category-specific <?php echo esc_attr(trim($categories_class)); ?>" id="lsd_attribute_<?php echo esc_attr($attribute->term_id); ?>">
             <?php if($type != 'separator'): ?>
@@ -50,6 +56,18 @@ $attributes = $taxonomy->get_terms();
                         'name'=>'lsd[attributes]['.$attribute->term_id.']',
                         'required'=>$required,
                         'value'=>get_post_meta($post->ID, 'lsd_attribute_'.$attribute->term_id, true)
+                    ));
+                    elseif($type == 'textarea' and !$editor) echo LSD_Form::textarea(array(
+                        'id'=>'lsd_listing_atributes'.$attribute->term_id,
+                        'name'=>'lsd[attributes]['.$attribute->term_id.']',
+                        'required'=>$required,
+                        'rows'=>8,
+                        'value'=>get_post_meta($post->ID, 'lsd_attribute_'.$attribute->term_id, true)
+                    ));
+                    elseif($type == 'textarea' and $editor) echo LSD_Form::editor(array(
+                        'id'=>'lsd_listing_atributes'.$attribute->term_id,
+                        'name'=>'lsd[attributes]['.$attribute->term_id.']',
+                        'value'=>(isset($raw[$attribute->term_id]) ? $raw[$attribute->term_id] : '')
                     ));
                     elseif($type == 'separator') echo LSD_Form::separator(array(
                         'id'=>'lsd_listing_atributes'.$attribute->term_id,

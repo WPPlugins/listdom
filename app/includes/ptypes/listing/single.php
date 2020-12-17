@@ -67,6 +67,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // It's not singular page of listing
         if(!is_singular($this->PT)) return $content;
 
+        global $post;
+        if($post->post_type != $this->PT) return $content;
+
         // Is it an endpoint?
         if($ep = LSD_Endpoints::is()) return LSD_Endpoints::output($ep);
 
@@ -372,7 +375,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function categories()
     {
-        $categories = $this->entity->get_categories();
+        // Display Main Category or All Categories
+        $multiple = apply_filters('lsd_listing_display_multiple_categories', false);
+
+        // Get Categories
+        $categories = $this->entity->get_categories(true, $multiple);
 
         // Don't show anything when there is no category!
         if(!trim($categories)) return '';

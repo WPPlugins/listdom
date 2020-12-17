@@ -75,6 +75,7 @@ jQuery(document).ready(function()
             },
             max_bounds: '.json_encode($max_bounds, JSON_NUMERIC_CHECK).',
             gplaces: '.($gplaces ? 'true' : 'false').',
+            layers: '.json_encode(apply_filters('lsd_map_layers', array(), LSD_MP_GOOGLE), JSON_NUMERIC_CHECK).',
             direction:
             {
                 status: '.($direction ? 'true' : 'false').',

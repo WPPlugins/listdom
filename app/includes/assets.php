@@ -269,6 +269,15 @@ class LSD_Assets extends LSD_Base
             wp_enqueue_script('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.js'), $dependencies, LSD_Assets::version());
         }
 
+        $omnivore = apply_filters('lsd_leaflet_omnivore_include', false);
+        if($omnivore)
+        {
+            // Add Leaflet to Dependencies
+            $dependencies[] = 'leaflet';
+
+            wp_enqueue_script('leaflet-omnivore', $base->lsd_asset_url('packages/leaflet/leaflet.omnivore.js'), $dependencies, LSD_Assets::version());
+        }
+
         return true;
     }
 

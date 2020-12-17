@@ -6,7 +6,7 @@ defined('ABSPATH') or die();
 
 $availability = $this->listing->get_availability(true);
 ?>
-<div class="lsd-infowindow-wrapper">
+<div class="lsd-infowindow-wrapper lsd-infowindow-style1">
     <div class="lsd-infowindow-container lsd-font-m lsd-color-m-brd <?php echo ($this->listing->is_shape() ? 'lsd-shape' : ''); ?>">
         
 		<div class="lsd-listing-image">
@@ -26,6 +26,11 @@ $availability = $this->listing->get_availability(true);
 			<?php echo LSD_Kses::element($availability); ?>
 		</div>
         <?php endif; ?>
+
+        <?php
+            // Infowindow Bottom
+            do_action('lsd_infowindow_bottom', $this->listing);
+        ?>
 		
     </div>
 	

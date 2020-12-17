@@ -51,6 +51,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
         }
 
         if(isset($metas['lsd_required'])) $data['required'] = $metas['lsd_required'];
+        if(isset($metas['lsd_editor'])) $data['editor'] = $metas['lsd_editor'];
         if(isset($metas['lsd_icon'])) $data['icon'] = $metas['lsd_icon'];
         if(isset($metas['lsd_symbol'])) $data['symbol'] = LSD_API_Resources_Image::get($metas['lsd_symbol']);
         if(isset($metas['lsd_image'])) $data['image'] = LSD_API_Resources_Image::get($metas['lsd_image']);
@@ -123,6 +124,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
         }
 
         if(isset($metas['lsd_required'])) $data['required'] = $metas['lsd_required'];
+        if(isset($metas['lsd_editor'])) $data['editor'] = $metas['lsd_editor'];
         if(isset($metas['lsd_icon'])) $data['icon'] = $metas['lsd_icon'];
         if(isset($metas['lsd_symbol'])) $data['symbol'] = LSD_API_Resources_Image::get($metas['lsd_symbol']);
         if(isset($metas['lsd_image'])) $data['image'] = LSD_API_Resources_Image::get($metas['lsd_image']);

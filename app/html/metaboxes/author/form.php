@@ -30,6 +30,12 @@ defined('ABSPATH') or die();
             </td>
         </tr>
         <tr>
+            <th><label for="lsd_website"><?php esc_html_e('Website', 'listdom'); ?></label></th>
+            <td>
+                <input type="url" name="lsd_website" id="lsd_website" value="<?php echo esc_url(get_the_author_meta('lsd_website', $user->ID)); ?>" class="regular-text ltr" placeholder="<?php esc_attr_e('https://yourwebsite.com', 'listdom'); ?>">
+            </td>
+        </tr>
+        <tr>
             <th><label for="lsd_fax"><?php esc_html_e('Fax', 'listdom'); ?></label></th>
             <td>
                 <input type="tel" name="lsd_fax" id="lsd_fax" value="<?php echo esc_attr(get_the_author_meta('lsd_fax', $user->ID)); ?>" class="regular-text ltr">

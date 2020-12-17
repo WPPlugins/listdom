@@ -21,7 +21,7 @@ $table = isset($options['table']) ? $options['table'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_table_style',
             'name' => 'lsd[display][table][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom')),
             'value' => (isset($table['style']) ? $table['style'] : 'style1')
         )); ?>
     </div>

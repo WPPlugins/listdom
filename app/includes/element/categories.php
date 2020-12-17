@@ -15,18 +15,24 @@ class LSD_Element_Categories extends LSD_Element
     public $key = 'categories';
     public $label;
     public $show_color;
+    public $color_method;
+    public $multiple_categories;
 
     /**
 	 * Constructor method
      * @param boolean $show_color
+     * @param boolean $multiple_categories
+     * @param string $color_method
 	 */
-	public function __construct($show_color = true)
+	public function __construct($show_color = true, $multiple_categories = false, $color_method = 'bg')
     {
         // Call the parent constructor
         parent::__construct();
 
         $this->label = esc_html__('Categories', 'listdom');
         $this->show_color = $show_color;
+        $this->multiple_categories = $multiple_categories;
+        $this->color_method = $color_method;
 	}
 
     public function get($post_id = NULL)
@@ -40,8 +46,17 @@ class LSD_Element_Categories extends LSD_Element
         // Entity
         $entity = new LSD_Entity_Listing($post_id);
 
-        $category = $entity->get_data_category();
-        if(!$category) return '';
+        if(!$this->multiple_categories)
+        {
+            $category = $entity->get_data_category();
+            if(!$category) return '';
+        }
+        else
+        {
+            // Get All Categories
+            $categories = wp_get_post_terms($post_id, LSD_Base::TAX_CATEGORY, array());
+            if(!count($categories)) return '';
+        }
 
         // Generate output
         ob_start();
@@ -49,12 +64,16 @@ class LSD_Element_Categories extends LSD_Element
         return ob_get_clean();
     }
 
-    public static function styles($category_id)
+    public static function styles($category_id, $method = 'bg')
     {
         $color = get_term_meta($category_id, 'lsd_color', true);
-        $text = LSD_Base::get_text_color($color);
 
-        return 'style="background-color: '.esc_attr($color).'; color: '.esc_attr($text).';"';
+        if($method == 'text') return 'style="color: '.esc_attr($color).';"';
+        else
+        {
+            $text = LSD_Base::get_text_color($color);
+            return 'style="background-color: '.esc_attr($color).'; color: '.esc_attr($text).';"';
+        }
     }
 }
 

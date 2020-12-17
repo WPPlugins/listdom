@@ -24,7 +24,8 @@ class LSD_Form extends LSD_Base
     {
         if(!count($args)) return false;
 
-        return '<label for="'.(isset($args['for']) ? esc_attr($args['for']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'">'.esc_html($args['title']).'</label>';
+        $required = (isset($args['required']) and $args['required']);
+        return '<label for="'.(isset($args['for']) ? esc_attr($args['for']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'">'.esc_html($args['title']).($required ? ' <span class="lsd-required">*</span>' : '').'</label>';
     }
 
     public static function text($args = array())
@@ -73,8 +74,14 @@ class LSD_Form extends LSD_Base
     {
         if(!count($args)) return false;
 
-        $required = (isset($args['required']) and $args['required']) ? true : false;
-        return '<input type="'.esc_attr($type).'" name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" value="'.(isset($args['value']) ? esc_attr($args['value']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" '.($required ? 'required' : '').'>';
+        $attributes = '';
+        if(isset($args['attributes']) and is_array($args['attributes']) and count($args['attributes']))
+        {
+            foreach($args['attributes'] as $key=>$value) $attributes .= $key.'="'.esc_attr($value).'" ';
+        }
+
+        $required = (isset($args['required']) and $args['required']);
+        return '<input type="'.esc_attr($type).'" name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" value="'.(isset($args['value']) ? esc_attr($args['value']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" '.trim($attributes).' '.($required ? 'required' : '').'>';
     }
 
     public static function select($args = array())
@@ -125,6 +132,21 @@ class LSD_Form extends LSD_Base
         return '<textarea name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" rows="'.(isset($args['rows']) ? esc_attr($args['rows']) : '').'" '.($required ? 'required' : '').'>'.(isset($args['value']) ? esc_textarea(stripslashes($args['value'])) : '').'</textarea>';
     }
 
+    public static function editor($args = array())
+    {
+        if(!count($args)) return false;
+
+        $value = (isset($args['value']) ? stripslashes($args['value']) : '');
+        $id = (isset($args['id']) ? esc_attr($args['id']) : '');
+
+        $name = (isset($args['name']) ? esc_attr($args['name']) : '');
+        $args['textarea_name'] = $name;
+
+        ob_start();
+        wp_editor($value, $id, $args);
+        return ob_get_clean();
+    }
+
     public static function iconpicker($args = array())
     {
         if(!count($args)) return false;
@@ -173,9 +195,22 @@ class LSD_Form extends LSD_Base
         $image = $image_id ? wp_get_attachment_image($image_id, array('400', '266')) : '';
 
         return '<div id="'.esc_attr($args['id']).'_img" class="lsd-imagepicker-image-placeholder">'.(trim($image) ? $image : '').'</div>
-        <input type="hidden" name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" value="'.esc_attr($image_id).'" />
+        <input type="hidden" name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" value="'.esc_attr($image_id).'">
         <button type="button" class="lsd-select-image-button button '.($image_id ? 'lsd-util-hide' : '').'" id="'.esc_attr($args['id']).'_button" data-for="#'.esc_attr($args['id']).'">'.esc_html__('Upload/Select image', 'listdom').'</button>
         <button type="button" class="lsd-remove-image-button button '.($image_id ? '' : 'lsd-util-hide').'" data-for="#'.esc_attr($args['id']).'">'.esc_html__('Remove image', 'listdom').'</button>';
+    }
+
+    public static function filepicker($args)
+    {
+        if(!count($args)) return false;
+
+        $file_id = isset($args['value']) ? $args['value'] : '';
+        $url = $file_id ? wp_get_attachment_url($file_id) : '';
+
+        return '<div id="'.esc_attr($args['id']).'_file" class="lsd-filepicker-preview">'.(trim($url) ? '<a href="'.esc_url($url).'" target="_blank">'.$url.'</a>' : '').'</div>
+        <input type="hidden" name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" value="'.esc_attr($file_id).'">
+        <button type="button" class="lsd-select-file-button button '.($file_id ? 'lsd-util-hide' : '').'" id="'.esc_attr($args['id']).'_button" data-for="#'.esc_attr($args['id']).'">'.esc_html__('Upload/Select file', 'listdom').'</button>
+        <button type="button" class="lsd-remove-file-button button '.($file_id ? '' : 'lsd-util-hide').'" data-for="#'.esc_attr($args['id']).'">'.esc_html__('Remove file', 'listdom').'</button>';
     }
 
     public static function mapstyle($args)
@@ -432,6 +467,7 @@ class LSD_Form extends LSD_Base
         $description = (isset($args['description']) and trim($args['description'])) ? $args['description'] : '';
         $name = (isset($args['name']) and trim($args['name'])) ? $args['name'] : 'lsd[team]';
         $id = (isset($args['id']) and trim($args['id'])) ? $args['id'] : 'lsd_autosuggest_append';
+        $input_id = (isset($args['input_id']) and trim($args['input_id'])) ? $args['input_id'] : '';
         $suggestions = (isset($args['suggestions']) and trim($args['suggestions'])) ? $args['suggestions'] : 'lsd_autosuggest_sugestions';
         $min = (isset($args['min-characters']) and is_numeric($args['min-characters'])) ? (int) $args['min-characters'] : 3;
         $nonce = wp_create_nonce('lsd_autosuggest');
@@ -445,12 +481,12 @@ class LSD_Form extends LSD_Base
             if($source === 'users')
             {
                 $user = get_user_by('id', $value);
-                $current .= '<span class="lsd-autosuggest-items-'.$user->ID.'">'.$user->user_email.' <i class="lsd-icon fa fa-remove" data-value="'.esc_attr($user->ID).'" data-confirm="0"></i><input type="hidden" name="'.$name.'[]" value="'.$user->ID.'"></span>';
+                $current .= '<span class="lsd-autosuggest-items-'.$user->ID.'">'.$user->user_email.' <i class="lsd-icon far fa-trash-alt" data-value="'.esc_attr($user->ID).'" data-confirm="0"></i><input type="hidden" name="'.$name.'[]" value="'.$user->ID.'"></span>';
             }
             else
             {
                 $post = get_post($value);
-                $current .= '<span class="lsd-autosuggest-items-'.$post->ID.'">'.$post->post_title.' <i class="lsd-icon fa fa-remove" data-value="'.esc_attr($post->ID).'" data-confirm="0"></i><input type="hidden" name="'.$name.'[]" value="'.$post->ID.'"></span>';
+                $current .= '<span class="lsd-autosuggest-items-'.$post->ID.'">'.$post->post_title.' <i class="lsd-icon far fa-trash-alt" data-value="'.esc_attr($post->ID).'" data-confirm="0"></i><input type="hidden" name="'.$name.'[]" value="'.$post->ID.'"></span>';
             }
         }
 
@@ -458,7 +494,7 @@ class LSD_Form extends LSD_Base
         $output = '<div class="lsd-autosuggest-wrapper">';
 
         // Input
-        $output .= '<input type="text" class="lsd-autosuggest" data-source="'.esc_attr($source).'" data-name="'.esc_attr($name).'" data-append="#'.esc_attr($id).'" data-suggestions="#'.esc_attr($suggestions).'" data-min-characters="'.esc_attr($min).'" data-nonce="'.esc_attr($nonce).'" placeholder="'.esc_attr($placeholder).'">';
+        $output .= '<input type="text" id="'.esc_attr($input_id).'" class="lsd-autosuggest" data-source="'.esc_attr($source).'" data-name="'.esc_attr($name).'" data-append="#'.esc_attr($id).'" data-suggestions="#'.esc_attr($suggestions).'" data-min-characters="'.esc_attr($min).'" data-nonce="'.esc_attr($nonce).'" placeholder="'.esc_attr($placeholder).'">';
 
         // Suggestions Placeholder
         $output .= '<div class="lsd-autosuggest-suggestions" id="'.esc_attr($suggestions).'"></div>';

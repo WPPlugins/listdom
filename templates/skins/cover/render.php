@@ -15,6 +15,11 @@ switch($this->style)
 
         include lsd_template('skins/'.$this->skin.'/style3/render.php');
         break;
+	
+	case 'style4':
+
+        include lsd_template('skins/'.$this->skin.'/style4/render.php');
+        break;
 
     default:
 

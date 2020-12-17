@@ -21,7 +21,7 @@ $list = isset($options['list']) ? $options['list'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_list_style',
             'name' => 'lsd[display][list][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom')),
+            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom')),
             'value' => (isset($list['style']) ? $list['style'] : 'style1')
         )); ?>
     </div>
@@ -97,7 +97,7 @@ $list = isset($options['list']) ? $options['list'] : array();
                     <?php echo LSD_Form::select(array(
                         'id' => 'lsd_display_options_skin_list_clustering_images',
                         'name' => 'lsd[display][list][clustering_images]',
-                        'options' => array('img/cluster1/m'=>esc_html__('Classic Bubbles', 'listdom'), 'img/cluster2/m'=>esc_html__('Modern Bubbles', 'listdom')),
+                        'options' => LSD_Base::get_clustering_icons(),
                         'value' => (isset($list['clustering_images']) ? $list['clustering_images'] : 'img/cluster1/m')
                     )); ?>
                 </div>

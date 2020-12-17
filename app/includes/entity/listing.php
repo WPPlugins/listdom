@@ -95,6 +95,7 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_price', (isset($data['price']) ? sanitize_text_field($data['price']) : 0));
         update_post_meta($this->post->ID, 'lsd_price_max', (isset($data['price_max']) ? sanitize_text_field($data['price_max']) : 0));
         update_post_meta($this->post->ID, 'lsd_price_after', (isset($data['price_after']) ? sanitize_text_field($data['price_after']) : ''));
+        update_post_meta($this->post->ID, 'lsd_price_class', (isset($data['price_class']) ? sanitize_text_field($data['price_class']) : 2));
         update_post_meta($this->post->ID, 'lsd_currency', (isset($data['currency']) ? sanitize_text_field($data['currency']) : 'USD'));
 
         // Availability
@@ -103,6 +104,7 @@ class LSD_Entity_Listing extends LSD_Entity
         // Contact Details
         update_post_meta($this->post->ID, 'lsd_email', (isset($data['email']) ? sanitize_email($data['email']) : ''));
         update_post_meta($this->post->ID, 'lsd_phone', (isset($data['phone']) ? sanitize_text_field($data['phone']) : ''));
+        update_post_meta($this->post->ID, 'lsd_website', (isset($data['website']) ? esc_url($data['website']) : ''));
 
         // Remark
         update_post_meta($this->post->ID, 'lsd_remark', (isset($data['remark']) ? sanitize_text_field($data['remark']) : ''));
@@ -186,9 +188,9 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_categories($show_color = true)
+    public function get_categories($show_color = true, $multiple_categories = false, $color_method = 'bg')
     {
-        $element = new LSD_Element_Categories($show_color);
+        $element = new LSD_Element_Categories($show_color, $multiple_categories, $color_method);
         return $element->get($this->post->ID);
     }
 
@@ -244,6 +246,41 @@ class LSD_Entity_Listing extends LSD_Entity
     {
         $element = new LSD_Element_Price();
         return $element->get($this->post->ID, $minimized);
+    }
+
+    public function get_price_class()
+    {
+        $class = (int) get_post_meta($this->post->ID, 'lsd_price_class', true);
+        if(!trim($class)) $class = 2;
+
+        switch($class)
+        {
+            case 1:
+
+                $tag = '$';
+                $label = esc_html__('Cheap', 'listdom');
+                break;
+
+            case 3:
+
+                $tag = '$$$';
+                $label = esc_html__('High', 'listdom');
+                break;
+
+            case 4:
+
+                $tag = '$$$$';
+                $label = esc_html__('Ultra High', 'listdom');
+                break;
+
+            default:
+
+                $tag = '$$';
+                $label = esc_html__('Normal', 'listdom');
+                break;
+        }
+
+        return '<span title="'.esc_attr($label).'">'.$tag.'</span>';
     }
 
     public function get_availability($oneday = false, $day = NULL)
@@ -308,7 +345,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $infowindow = $element->get($this->post->ID);
 
         // Apply Filters
-        return apply_filters('lsd_infowindow', $infowindow, $this);
+        return apply_filters('lsd_infowindow', $infowindow, $element);
     }
 
     /**
@@ -359,14 +396,19 @@ class LSD_Entity_Listing extends LSD_Entity
         return apply_filters('lsd_favorite_button', '', $type, $this);
     }
 
+    public function is_claimed()
+    {
+        return $this->is('claimed');
+    }
+
     public function get_claim_button()
     {
         return apply_filters('lsd_claim_button', '', $this);
     }
 
-    public function get_rate_stars($link = true)
+    public function get_rate_stars($type = 'stars', $link = true)
     {
-        return apply_filters('lsd_rate_stars', '', $link, $this);
+        return apply_filters('lsd_rate_stars', '', $type, $link, $this);
     }
 
     public function get_shape_fill_color()
@@ -421,6 +463,25 @@ class LSD_Entity_Listing extends LSD_Entity
         if(!$visits) $visits = apply_filters('lsd_listing_visits_start', 0);
 
         return $visits;
+    }
+
+    public function is($key = NULL)
+    {
+        // Status
+        $status = false;
+
+        // No Key
+        if(!trim($key)) return $status;
+
+        switch($key)
+        {
+            case 'claimed':
+
+                $status = (boolean) get_post_meta($this->post->ID, 'lsd_claimed', true);
+                break;
+        }
+
+        return $status;
     }
 }
 
