@@ -44,6 +44,7 @@ class LSD_Upgrade extends LSD_Base
         if(version_compare($version, '1.7.0', '<')) $this->v170();
         if(version_compare($version, '1.8.0', '<')) $this->v180();
         if(version_compare($version, '1.9.0', '<')) $this->v190();
+        if(version_compare($version, '2.0.0', '<')) $this->v200();
     }
 
     private function v121()
@@ -487,6 +488,59 @@ class LSD_Upgrade extends LSD_Base
         ));
 
         foreach($listings as $listing) add_post_meta($listing->ID, 'lsd_price_class', 2, true);
+    }
+
+    private function v200()
+    {
+        // Listing Status Notification
+        $post_id = wp_insert_post(array
+        (
+            'post_type' => LSD_Base::PTYPE_NOTIFICATION,
+            'post_status' => 'draft',
+            'post_title' => 'Listing Status Changed!',
+            'post_content' => '',
+        ));
+
+        update_post_meta($post_id, 'lsd_hook', 'lsd_listing_status_changed');
+        update_post_meta($post_id, 'lsd_original_to', 1);
+        update_post_meta($post_id, 'lsd_to', '');
+        update_post_meta($post_id, 'lsd_cc', '');
+        update_post_meta($post_id, 'lsd_bcc', '');
+        update_post_meta($post_id, 'lsd_content', 'Hi,
+
+        Status of #listing_title# changed at #datetime#.
+        
+        Previous Status: #previous_status#
+        New Status: #listing_status#
+        
+        Regards,
+        #site_name#');
+
+        // Report Abuse Notification
+        $post_id = wp_insert_post(array
+        (
+            'post_type' => LSD_Base::PTYPE_NOTIFICATION,
+            'post_status' => 'publish',
+            'post_title' => 'Abuse Report',
+            'post_content' => '',
+        ));
+
+        update_post_meta($post_id, 'lsd_hook', 'lsd_listing_report_abuse');
+        update_post_meta($post_id, 'lsd_original_to', 1);
+        update_post_meta($post_id, 'lsd_to', '');
+        update_post_meta($post_id, 'lsd_cc', '');
+        update_post_meta($post_id, 'lsd_bcc', '');
+        update_post_meta($post_id, 'lsd_content', 'Hi,
+
+        Following abuse report received for #listing_link#.
+        
+        Name: #name#
+        Email: #email#
+        Phone: #phone#
+        Message: #message#
+        
+        Regards,
+        #site_name#');
     }
 }
 

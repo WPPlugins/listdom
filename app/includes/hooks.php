@@ -137,6 +137,25 @@ class LSD_Hooks extends LSD_Base
             $atts['lsd_filter']['circle'] = $sf['circle'];
         }
 
+        // Inquiry Period
+        if(isset($sf['period']) and is_array($sf['period']) and count($sf['period']))
+        {
+            // Inquiry Key
+            if(!isset($atts['lsd_filter']['inquiry'])) $atts['lsd_filter']['inquiry'] = array();
+
+            $atts['lsd_filter']['inquiry']['period'] = $sf['period'];
+        }
+
+        // Inquiry Capacity
+        if((isset($sf['adults']) and trim($sf['adults'])) or (isset($sf['children']) and trim($sf['children'])))
+        {
+            // Inquiry Key
+            if(!isset($atts['lsd_filter']['inquiry'])) $atts['lsd_filter']['inquiry'] = array();
+
+            if(isset($sf['adults']) and trim($sf['adults'])) $atts['lsd_filter']['inquiry']['adults'] = $sf['adults'];
+            if(isset($sf['children']) and trim($sf['children'])) $atts['lsd_filter']['inquiry']['children'] = $sf['children'];
+        }
+
         return $atts;
     }
 

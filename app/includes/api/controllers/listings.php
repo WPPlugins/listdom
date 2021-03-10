@@ -33,6 +33,12 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
             'status' => 404,
         ));
 
+        // Update Listing Visits
+        (new LSD_Entity_Listing($listing))->update_visits();
+
+        // Trigger Action
+        do_action('lsd_listing_visited', $listing);
+
         // Response
         return $this->response(array(
             'data' => array(
@@ -293,8 +299,62 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
             'post_id' => $id,
         ));
 
+        // Update Listing Contacts
+        (new LSD_Entity_Listing($id))->update_contacts();
+
         // Trigger Action
-        do_action('lsd_api_listing_contact', $id, $request);
+        do_action('lsd_api_contact_owner', $id, $request);
+
+        // Response
+        return $this->response(array(
+            'data' => array(
+                'success' => 1
+            ),
+            'status' => 200
+        ));
+    }
+
+    public function abuse(WP_REST_Request $request)
+    {
+        $id = $request->get_param('id');
+
+        // Listing
+        $listing = get_post($id);
+
+        // Not Found!
+        if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
+            'status' => 404,
+        ));
+
+        $name = $request->get_param('name');
+        $email = sanitize_email($request->get_param('email'));
+        $phone = $request->get_param('phone');
+        $message = $request->get_param('message');
+
+        // Required
+        if(!trim($name) or !trim($email) or !trim($phone) or !trim($message)) return $this->response(array(
+            'data' => new WP_Error('400', esc_html__("Name, Email, Phone and Message fields are required!", 'listdom')),
+            'status' => 400
+        ));
+
+        // Email is not valid
+        if(!is_email($email)) return $this->response(array(
+            'data' => new WP_Error('400', esc_html__("Email is not valid!", 'listdom')),
+            'status' => 400
+        ));
+
+        // Trigger Notification
+        do_action('lsd_listing_report_abuse', array(
+            'name' => $name,
+            'email' => $email,
+            'phone' => $phone,
+            'message' => $message,
+            'post_id' => $id,
+        ));
+
+        // Trigger Action
+        do_action('lsd_api_listing_report_abuse', $id, $request);
 
         // Response
         return $this->response(array(

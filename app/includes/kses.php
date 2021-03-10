@@ -61,6 +61,13 @@ class LSD_Kses extends LSD_Base
         'label' => 1,
     );
 
+    static $schema_attr = array(
+        'itemtype' => 1,
+        'itemscope' => 1,
+        'itemprop' => 1,
+        'content' => 1,
+    );
+
     public function __construct()
     {
         parent::__construct();
@@ -152,6 +159,9 @@ class LSD_Kses extends LSD_Base
         {
             if(!isset($tags['iframe'])) $tags['iframe'] = self::$allowed_attrs;
         }
+
+        // Add Schema Attributes
+        if(LSD_Base::isPro()) foreach($tags as $tag => $attr) $tags[$tag] = array_merge($attr, self::$schema_attr);
 
         return $tags;
     }

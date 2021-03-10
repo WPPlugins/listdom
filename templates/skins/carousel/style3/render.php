@@ -16,7 +16,7 @@ $ids = $this->listings;
 			<div class="lsd-listing-data-wrapper">
 				
 				<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-					<a href="<?php echo esc_url(get_the_permalink($id)); ?>" <?php echo lsd_schema()->url(); ?>><?php echo get_the_title($id); ?></a>
+                    <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
 				</h3>
 				
 				<?php if($address = $listing->get_address(false)): ?>
@@ -32,7 +32,6 @@ $ids = $this->listings;
                 </p>
 				
 			</div>
-			
         </div>
 		
     </div>

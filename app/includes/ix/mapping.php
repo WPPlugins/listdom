@@ -133,6 +133,13 @@ class LSD_IX_Mapping extends LSD_IX
                 'description' => esc_html__("An phone field should get mapped.", 'listdom'),
                 'default' => array($default, 'text'),
             ),
+            'lsd_website' => array(
+                'label' => esc_html__('Listing Website', 'listdom'),
+                'type' => 'url',
+                'mandatory' => false,
+                'description' => esc_html__("A URL field should get mapped.", 'listdom'),
+                'default' => array($default, 'url'),
+            ),
             'lsd_remark' => array(
                 'label' => esc_html__('Listing Remark', 'listdom'),
                 'type' => 'text',

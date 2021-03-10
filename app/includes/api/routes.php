@@ -227,6 +227,18 @@ class LSD_API_Routes extends LSD_API
             )
         ));
 
+        // Report Abuse
+        register_rest_route($this->namespace, 'listings/(?P<id>\d+)/abuse', array(
+            'methods'  => 'POST',
+            'callback' => array($listings, 'abuse'),
+            'permission_callback' => array($listings, 'guest'),
+            'args' => array(
+                'id' => array(
+                    'validate_callback' => array($validation, 'numeric')
+                ),
+            )
+        ));
+
         // Listing Fields
         register_rest_route($this->namespace, 'listings/fields', array(
             'methods'  => 'GET',

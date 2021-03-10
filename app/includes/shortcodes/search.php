@@ -197,6 +197,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
                 $output = $this->field_text($filter);
                 break;
 
+            case 'numeric':
             case 'number':
 
                 $output = $this->field_number($filter);
@@ -220,6 +221,11 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             case 'address':
 
                 $output = $this->field_address($filter);
+                break;
+
+            case 'period':
+
+                $output = $this->field_period($filter);
                 break;
         }
 
@@ -601,6 +607,36 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $output .= '<input type="hidden" name="sf-circle-radius" value="'.esc_attr($radius).'">';
         }
 
+        $output .= '</div>';
+
+        return $output;
+    }
+
+    public function field_period($filter)
+    {
+        // Listdom Assets
+        $assets = new LSD_Assets();
+
+        // Date Range Picker
+        $assets->moment();
+        $assets->daterangepicker();
+
+        $key = isset($filter['key']) ? $filter['key'] : '';
+        $title = isset($filter['title']) ? $filter['title'] : '';
+        $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
+
+        $id = 'lsd_search_'.$this->id.'_'.$key;
+        $name = 'sf-'.$key;
+
+        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $current = $this->current($name, $default);
+
+        $months = array();
+        for($i = 0; $i <= 13; $i++) $months[] = LSD_Base::date(strtotime('+'.$i.' Months'), 'M Y');
+
+        $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
+        $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
+        $output .= '<input type="text" class="lsd-date-range-picker" data-periods="'.htmlspecialchars(json_encode($months), ENT_QUOTES, 'UTF-8').'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         $output .= '</div>';
 
         return $output;

@@ -20,24 +20,28 @@ $ids = $this->listings;
     <?php endif; ?>
 
     <div class="lsd-col-<?php echo (12 / $this->columns); ?>">
-        <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
-            <div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
-                <?php echo LSD_Kses::element($listing->get_cover_image($sizes[$this->columns])); ?>
+        <div class="lsd-listing<?php if(!$this->display_image) echo " lsd-listing-no-image"; ?>" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
+							
+			<?php if($this->display_image): ?>
+			<div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
+				<?php echo LSD_Kses::element($listing->get_cover_image($sizes[$this->columns])); ?>
+			</div>
+			<?php endif; ?>
+			
+            <div class="lsd-listing-body">
 				
-                <?php if($this->display_labels): ?>
-                <div class="lsd-listing-labels">
-                    <?php echo LSD_Kses::element($listing->get_labels()); ?>
-                </div>
-                <?php endif; ?>
+				<?php if($this->display_labels): ?>
+				<div class="lsd-listing-labels">
+					<?php echo LSD_Kses::element($listing->get_labels()); ?>
+				</div>
+				<?php endif; ?>
 				
 				<?php echo LSD_Kses::element($listing->get_rate_stars()); ?>
-            </div>
-            <div class="lsd-listing-body">
 				
 				<?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
 				
                 <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-                    <a href="<?php echo esc_url(get_the_permalink($id)); ?>" <?php echo lsd_schema()->url(); ?>><?php echo get_the_title($id); ?></a>
+                    <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
                 </h3>
                 <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
                     <?php echo LSD_Kses::element($listing->get_address(false)); ?>
@@ -60,7 +64,6 @@ $ids = $this->listings;
 					
                 </div>
 				
-				
             </div>
         </div>
     </div>
@@ -70,4 +73,4 @@ $ids = $this->listings;
     <?php $i = 0; endif; ?>
 
     <?php $i++; endforeach; ?>
-<?php /** Close the unclosed Row **/ if($this->columns and $i != 1 and $i != $this->columns) echo '</div>';
+<?php /** Close the unclosed Row **/ if($this->columns and ($i - 1) > 0 and ($i - 1) != $this->columns) echo '</div>';

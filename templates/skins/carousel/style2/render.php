@@ -11,7 +11,6 @@ $ids = $this->listings;
     <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
 		<div>
 			<div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
-			
                 <?php echo LSD_Kses::element($listing->get_cover_image()); ?>
 				
 				<?php if($this->display_labels): ?>
@@ -25,7 +24,7 @@ $ids = $this->listings;
             <div class="lsd-listing-body">
 				
                 <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-                    <a href="<?php echo esc_url(get_the_permalink($id)); ?>" <?php echo lsd_schema()->url(); ?>><?php echo get_the_title($id); ?></a>
+                    <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
                 </h3>
 				
 				<div class="lsd-listing-price-categories">

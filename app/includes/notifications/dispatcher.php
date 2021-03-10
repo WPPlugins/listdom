@@ -25,9 +25,32 @@ class LSD_Notifications_Dispatcher extends LSD_Notifications
         // Contact Form
         add_action('wp_ajax_lsd_owner_contact', array($this, 'contact'));
         add_action('wp_ajax_nopriv_lsd_owner_contact', array($this, 'contact'));
+
+        // Report Abuse Form
+        add_action('wp_ajax_lsd_report_abuse', array($this, 'abuse'));
+        add_action('wp_ajax_nopriv_lsd_report_abuse', array($this, 'abuse'));
 	}
 
     public function contact()
+    {
+        $post_id = isset($_POST['lsd_post_id']) ? sanitize_text_field($_POST['lsd_post_id']) : '';
+        $this->handle('lsd_contact_owner', 'lsd_contact_'.$post_id);
+
+        // Update Listing Contacts
+        (new LSD_Entity_Listing($post_id))->update_contacts();
+
+        $this->response(array('success'=>1, 'message'=>esc_html__("Your message sent successfully.", 'listdom')));
+    }
+
+    public function abuse()
+    {
+        $post_id = isset($_POST['lsd_post_id']) ? sanitize_text_field($_POST['lsd_post_id']) : '';
+        $this->handle('lsd_listing_report_abuse', 'lsd_abuse_'.$post_id);
+
+        $this->response(array('success'=>1, 'message'=>esc_html__("Your report sent successfully.", 'listdom')));
+    }
+
+    public function handle($hook, $nonce_action)
     {
         $name = isset($_POST['lsd_name']) ? sanitize_text_field($_POST['lsd_name']) : '';
         $email = isset($_POST['lsd_email']) ? sanitize_email($_POST['lsd_email']) : '';
@@ -42,7 +65,7 @@ class LSD_Notifications_Dispatcher extends LSD_Notifications
         if(!isset($_POST['_wpnonce'])) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is required.", 'listdom')));
 
         // Verify that the nonce is valid
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_contact_'.$post_id)) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is invalid.", 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), $nonce_action)) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is invalid.", 'listdom')));
 
         // Email is not valid
         if(!is_email($email)) $this->response(array('success'=>0, 'message'=>esc_html__("Invalid email!", 'listdom')));
@@ -50,15 +73,13 @@ class LSD_Notifications_Dispatcher extends LSD_Notifications
         $g_recaptcha_response = isset($_POST['g-recaptcha-response']) ? sanitize_text_field($_POST['g-recaptcha-response']) : NULL;
         if(!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(array('success'=>0, 'message'=>esc_html__("Google recaptcha is invalid.", 'listdom')));
 
-        do_action('lsd_contact_owner', array(
+        do_action($hook, array(
             'name' => $name,
             'email' => $email,
             'phone' => $phone,
             'message' => $message,
             'post_id' => $post_id,
         ));
-
-        $this->response(array('success'=>1, 'message'=>esc_html__("Your message sent successfully.", 'listdom')));
     }
 }
 

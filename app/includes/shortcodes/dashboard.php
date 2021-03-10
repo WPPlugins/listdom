@@ -112,12 +112,21 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Filter by Author
         if(!current_user_can('edit_others_posts')) $query['author'] = get_current_user_id();
 
+        // Apply Filters
+        $query = apply_filters('lsd_dashboard_manage_query', $query);
+
+        // Search Listings
         $this->listings = get_current_user_id() ? get_posts($query) : array();
 
         // Dashboard
         ob_start();
         include lsd_template('dashboard/manage.php');
         return ob_get_clean();
+	}
+
+    public function item($listing)
+    {
+        include lsd_template('dashboard/item.php');
 	}
 
     public function form()

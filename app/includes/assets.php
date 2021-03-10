@@ -77,7 +77,7 @@ class LSD_Assets extends LSD_Base
         $this->fontawesome();
 
         // Include OWL
-        $this->owl();
+        $this->owl(array('lsd-frontend'));
 
         // Include Lightbox
         $this->lightbox();
@@ -138,10 +138,10 @@ class LSD_Assets extends LSD_Base
         return true;
     }
 
-    public function owl()
+    public function owl($deps = array())
     {
         // Scripts
-        wp_enqueue_script('owl', $this->lsd_asset_url('packages/owl-carousel/owl.carousel.min.js'), array(), LSD_Assets::version());
+        wp_enqueue_script('owl', $this->lsd_asset_url('packages/owl-carousel/owl.carousel.min.js'), $deps, LSD_Assets::version());
     }
 
     public function isotope()

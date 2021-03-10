@@ -112,8 +112,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Filtered Content
         if($filtered = apply_filters('lsd_listing_before_single_content', false, $this)) return $filtered;
 
-        // Update Total Visits of a Listing
+        // Update Listing Visits
         $this->entity->update_visits();
+
+        // Trigger Action
+        do_action('lsd_listing_visited', $post);
 
         switch($this->style)
         {
@@ -135,6 +138,15 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
     {
         // Rendered Listing Content
         $rendered = $this->pattern;
+		
+		// Abuse
+        if(strpos($this->pattern, '{abuse}') !== false)
+        {
+			$abuse = $this->abuse();
+			if(trim($abuse)) $abuse = '<div class="lsd-single-abuse-wrapper">'.$abuse.'</div>';
+
+            $rendered = str_replace('{abuse}', LSD_Kses::form($abuse), $rendered);
+        }
 		
 		// Listing Labels
         if(strpos($this->pattern, '{labels}') !== false)
@@ -339,6 +351,21 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $output .= '<div class="lsd-single-owner-box lsd-single-element lsd-single-owner">'.$owner.'</div>';
 		$output .= '</div>';
 		
+        return $output;
+    }
+
+    public function abuse()
+    {
+        $abuse = $this->entity->get_abuse();
+
+        // Don't show anything if nothing found
+        if(trim($abuse) == '') return '';
+
+        $output = '<div class="lsd-single-page-section lsd-single-page-abuse">';
+        if($this->details_page_options['elements']['abuse']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Report Abuse', 'listdom').'</h2>';
+        $output .= '<div class="lsd-single-abuse-box lsd-single-element lsd-single-abuse">'.$abuse.'</div>';
+        $output .= '</div>';
+
         return $output;
     }
 

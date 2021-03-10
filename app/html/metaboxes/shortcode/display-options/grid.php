@@ -21,7 +21,7 @@ $grid = isset($options['grid']) ? $options['grid'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_grid_style',
             'name' => 'lsd[display][grid][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom')),
+            'options' => LSD_Styles::grid(),
             'value' => (isset($grid['style']) ? $grid['style'] : 'style1')
         )); ?>
     </div>
@@ -185,6 +185,51 @@ $grid = isset($options['grid']) ? $options['grid'] : array();
         <p class="description"><?php echo sprintf(esc_html__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
+
+<?php if($this->isPro()): ?>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Listing Link', 'listdom'),
+        'for' => 'lsd_display_options_skin_grid_listing_link',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select(array(
+            'id' => 'lsd_display_options_skin_grid_listing_link',
+            'name' => 'lsd[display][grid][listing_link]',
+            'value' => (isset($grid['listing_link']) ? $grid['listing_link'] : 'normal'),
+            'options' => array(
+                'normal' => esc_html__('Same Window', 'listdom'),
+                'blank' => esc_html__('New Window', 'listdom'),
+                'disabled' => esc_html__('Disabled', 'listdom'),
+            ),
+        )); ?>
+        <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
+    </div>
+</div>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Display Image', 'listdom'),
+        'for' => 'lsd_display_options_skin_grid_display_image',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::switcher(array(
+            'id' => 'lsd_display_options_skin_grid_display_image',
+            'name' => 'lsd[display][grid][display_image]',
+            'value' => (isset($grid['display_image']) ? $grid['display_image'] : '1')
+        )); ?>
+        <p class="description"><?php esc_html_e("Display listing image.", 'listdom'); ?></p>
+    </div>
+</div>
+<?php else: ?>
+<div class="lsd-form-row">
+    <div class="lsd-col-2">
+    </div>
+    <div class="lsd-col-6">
+        <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Listing Link & Display Image', 'listdom'), true); ?></p>
+    </div>
+</div>
+<?php endif; ?>
+
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
         'title' => esc_html__('Load More', 'listdom'),
@@ -224,6 +269,6 @@ $grid = isset($options['grid']) ? $options['grid'] : array();
             'name' => 'lsd[display][grid][display_share_buttons]',
             'value' => (isset($grid['display_share_buttons']) ? $grid['display_share_buttons'] : '0')
         )); ?>
-        <p class="description"><?php esc_html_e("Display share buttons on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display share buttons.", 'listdom'); ?></p>
     </div>
 </div>

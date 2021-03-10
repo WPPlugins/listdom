@@ -21,7 +21,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_carousel_style',
             'name' => 'lsd[display][carousel][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom'), 'style4'=>esc_html__('Style 4', 'listdom'), 'style5'=>esc_html__('Style 5', 'listdom')),
+            'options' => LSD_Styles::carousel(),
             'value' => (isset($carousel['style']) ? $carousel['style'] : 'style1')
         )); ?>
     </div>
@@ -53,6 +53,37 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
         )); ?>
     </div>
 </div>
+
+<?php if($this->isPro()): ?>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Listing Link', 'listdom'),
+        'for' => 'lsd_display_options_skin_carousel_listing_link',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select(array(
+            'id' => 'lsd_display_options_skin_carousel_listing_link',
+            'name' => 'lsd[display][carousel][listing_link]',
+            'value' => (isset($carousel['listing_link']) ? $carousel['listing_link'] : 'normal'),
+            'options' => array(
+                'normal' => esc_html__('Same Window', 'listdom'),
+                'blank' => esc_html__('New Window', 'listdom'),
+                'disabled' => esc_html__('Disabled', 'listdom'),
+            ),
+        )); ?>
+        <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
+    </div>
+</div>
+<?php else: ?>
+<div class="lsd-form-row">
+    <div class="lsd-col-2">
+    </div>
+    <div class="lsd-col-6">
+        <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Listing Link', 'listdom')); ?></p>
+    </div>
+</div>
+<?php endif; ?>
+
 <div class="lsd-form-row lsd-not-for-style lsd-not-for-style-style2">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
         'title' => esc_html__('Display Labels', 'listdom'),
@@ -78,6 +109,6 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : array();
             'name' => 'lsd[display][carousel][display_share_buttons]',
             'value' => (isset($carousel['display_share_buttons']) ? $carousel['display_share_buttons'] : '0')
         )); ?>
-        <p class="description"><?php esc_html_e("Display share buttons on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display share buttons.", 'listdom'); ?></p>
     </div>
 </div>

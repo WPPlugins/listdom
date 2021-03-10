@@ -40,6 +40,8 @@ class LSD_Notifications extends LSD_Base
         $hooks = array(
             'lsd_contact_owner' => esc_html__('Contact Owner', 'listdom'),
             'lsd_new_listing' => esc_html__('New Listing', 'listdom'),
+            'lsd_listing_status_changed' => esc_html__('Listing Status Changed', 'listdom'),
+            'lsd_listing_report_abuse' => esc_html__('Abuse Report', 'listdom'),
         );
 
         return apply_filters('lsd_notification_hooks', $hooks);
@@ -63,6 +65,22 @@ class LSD_Notifications extends LSD_Base
                 'owner_email' => esc_html__('Email or listing owner', 'listdom'),
                 'listing_link' => esc_html__('Link to the listing', 'listdom'),
                 'admin_link' => esc_html__('Link to the listing manage page in WordPress backend', 'listdom'),
+            ),
+            'lsd_listing_status_changed' => array(
+                'previous_status' => esc_html__('Previous Status', 'listdom'),
+                'listing_status' => esc_html__('New Status', 'listdom'),
+                'listing_date' => esc_html__('Listing creation date', 'listdom'),
+                'listing_title' => esc_html__('Title to the listing', 'listdom'),
+                'owner_name' => esc_html__('Name of listing owner', 'listdom'),
+                'owner_email' => esc_html__('Email or listing owner', 'listdom'),
+                'listing_link' => esc_html__('Link to the listing', 'listdom'),
+            ),
+            'lsd_listing_report_abuse' => array(
+                'name' => esc_html__('Name field of abuse form', 'listdom'),
+                'email' => esc_html__('Email field of abuse form', 'listdom'),
+                'phone' => esc_html__('Phone field of abuse form', 'listdom'),
+                'message' => esc_html__('Sent message', 'listdom'),
+                'listing_link' => esc_html__('Link to the listing', 'listdom'),
             ),
             'general' => array(
                 'date' => esc_html__('Current date while sending', 'listdom'),

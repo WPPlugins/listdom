@@ -267,6 +267,14 @@ class LSD_Base
             {
                 $sf[$parameter] = sanitize_text_field($value);
             }
+            elseif(in_array($parameter, array('adults-eq', 'children-eq')))
+            {
+                $sf[substr($parameter, 0, -3)] = sanitize_text_field($value);
+            }
+            elseif($parameter == 'period')
+            {
+                $sf[$parameter] = explode(' - ', sanitize_text_field($value));
+            }
             else
             {
                 if(in_array($parameter, array('label', 'location', 'tag', 'category', 'feature'))) $parameter = 'listdom-'.$parameter;
@@ -1440,7 +1448,8 @@ class LSD_Base
             'fab fa-yoast'                              => 'f2b1',
             'fab fa-themeisle'                         	=> 'f2b2',
             'fab fa-google-plus'                		=> 'f2b3',
-            'fab fa-font-awesome'                       => 'f2b4'
+            'fab fa-font-awesome'                       => 'f2b4',
+			'fas fa-khanda'								=> 'f66d'
         );
     }
 

@@ -136,7 +136,8 @@ class LSD_Search_Builder extends LSD_Base
             'methods' => $this->getFieldMethods('address'),
         );
 
-        return $fields;
+        // Apply Filters
+        return apply_filters('lsd_search_fields', $fields, $existings, $this);
 	}
 
     public function getFieldMethods($type)
@@ -164,6 +165,9 @@ class LSD_Search_Builder extends LSD_Base
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
                 'dropdown-plus' => esc_html__('Dropdown+', 'listdom'),
             ),
+            'numeric' => array(
+                'number-input' => esc_html__('Number Input', 'listdom'),
+            ),
             'dropdown' => array(
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
                 'dropdown-multiple' => esc_html__('Dropdown (Multiple Selection)', 'listdom'),
@@ -181,6 +185,9 @@ class LSD_Search_Builder extends LSD_Base
             'class' => array(
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
             ),
+            'period' => array(
+                'date-range-picker' => esc_html__('Date Range Picker', 'listdom'),
+            ),
         );
 
         // Pro Methods
@@ -189,6 +196,9 @@ class LSD_Search_Builder extends LSD_Base
             $methods['taxonomy']['hierarchical'] = esc_html__('Hierarchical Dropdowns', 'listdom');
             $methods['address']['radius'] = esc_html__('Radius Search', 'listdom');
         }
+
+        // Apply Filters
+        $methods = apply_filters('lsd_search_field_methods', $methods);
 
         return isset($methods[$type]) ? $methods[$type] : array();
 	}

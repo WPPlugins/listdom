@@ -3,7 +3,7 @@
 defined('ABSPATH') or die();
 
 $price_currency = get_post_meta($post->ID, 'lsd_currency', true);
-if(trim($price_currency) == '') $price_currency = (isset($this->settings['default_currency']) ? $this->settings['default_currency'] : '');
+if(trim($price_currency) == '') $price_currency = LSD_Options::currency();
 
 $price = get_post_meta($post->ID, 'lsd_price', true);
 $price_max = get_post_meta($post->ID, 'lsd_price_max', true);

@@ -21,7 +21,7 @@ $list = isset($options['list']) ? $options['list'] : array();
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_list_style',
             'name' => 'lsd[display][list][style]',
-            'options' => array('style1'=>esc_html__('Style 1', 'listdom'), 'style2'=>esc_html__('Style 2', 'listdom'), 'style3'=>esc_html__('Style 3', 'listdom')),
+            'options' => LSD_Styles::listSkin(),
             'value' => (isset($list['style']) ? $list['style'] : 'style1')
         )); ?>
     </div>
@@ -133,7 +133,7 @@ $list = isset($options['list']) ? $options['list'] : array();
                 )); ?>
                 <p class="description"><?php esc_html_e("Provide ability to filter listings based on current map position.", 'listdom'); ?></p>
             <?php else: ?>
-                <p class="lsd-alert lsd-warning"><?php echo LSD_Base::missFeatureMessage(esc_html__('Map Search', 'listdom')); ?></p>
+                <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Map Search', 'listdom')); ?></p>
             <?php endif; ?>
         </div>
     </div>
@@ -171,6 +171,51 @@ $list = isset($options['list']) ? $options['list'] : array();
         <p class="description"><?php esc_html_e("Number of Listings Per Page", 'listdom'); ?></p>
     </div>
 </div>
+
+<?php if($this->isPro()): ?>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Listing Link', 'listdom'),
+        'for' => 'lsd_display_options_skin_list_listing_link',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select(array(
+            'id' => 'lsd_display_options_skin_list_listing_link',
+            'name' => 'lsd[display][list][listing_link]',
+            'value' => (isset($list['listing_link']) ? $list['listing_link'] : 'normal'),
+            'options' => array(
+                'normal' => esc_html__('Same Window', 'listdom'),
+                'blank' => esc_html__('New Window', 'listdom'),
+                'disabled' => esc_html__('Disabled', 'listdom'),
+            ),
+        )); ?>
+        <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
+    </div>
+</div>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Display Image', 'listdom'),
+        'for' => 'lsd_display_options_skin_list_display_image',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::switcher(array(
+            'id' => 'lsd_display_options_skin_list_display_image',
+            'name' => 'lsd[display][list][display_image]',
+            'value' => (isset($list['display_image']) ? $list['display_image'] : '1')
+        )); ?>
+        <p class="description"><?php esc_html_e("Display listing image.", 'listdom'); ?></p>
+    </div>
+</div>
+<?php else: ?>
+<div class="lsd-form-row">
+    <div class="lsd-col-2">
+    </div>
+    <div class="lsd-col-6">
+        <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Listing Link & Display Image', 'listdom'), true); ?></p>
+    </div>
+</div>
+<?php endif; ?>
+
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
         'title' => esc_html__('Load More', 'listdom'),
@@ -210,6 +255,6 @@ $list = isset($options['list']) ? $options['list'] : array();
             'name' => 'lsd[display][list][display_share_buttons]',
             'value' => (isset($list['display_share_buttons']) ? $list['display_share_buttons'] : '0')
         )); ?>
-        <p class="description"><?php esc_html_e("Display share buttons on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display share buttons.", 'listdom'); ?></p>
     </div>
 </div>

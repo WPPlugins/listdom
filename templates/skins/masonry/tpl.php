@@ -20,6 +20,7 @@ jQuery(document).ready(function()
         id: "'.$this->id.'",
         ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
         atts: "'.http_build_query(array('atts'=>$this->atts), '', '&').'",
+        rtl: '.(is_rtl() ? 'true' : 'false').',
     });
 });
 </script>');

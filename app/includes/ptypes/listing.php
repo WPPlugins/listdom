@@ -48,6 +48,12 @@ class LSD_PTypes_Listing extends LSD_PTypes
         add_action('save_post', array($this, 'save'), 10, 2);
         add_filter('post_type_link', array($this, 'filter_link'), 10, 2);
 
+        // Delete
+        add_action('delete_post', array($this, 'delete'));
+
+        // New Status
+        add_action('transition_post_status', array($this, 'status'), 10, 3);
+
         $single = new LSD_PTypes_Listing_Single();
         add_filter('the_content', array($single, 'filter_content'));
         add_filter('lsd_ptype_listing_supports', array($single, 'add_comments_support'));
@@ -183,6 +189,26 @@ class LSD_PTypes_Listing extends LSD_PTypes
         // Save the Data
         $entity = new LSD_Entity_Listing($post_id);
         $entity->save($lsd, true);
+    }
+
+    public function delete($post_id)
+    {
+        // Post
+        $post = get_post($post_id);
+
+        // It's not a listing
+        if($post->post_type != LSD_Base::PTYPE_LISTING) return false;
+
+        $db = new LSD_db();
+        return $db->q("DELETE FROM `#__lsd_data` WHERE `id`=".esc_sql($post_id), 'DELETE');
+    }
+
+    public function status($new_status, $old_status, $post)
+    {
+        if($post->post_type === $this->PT)
+        {
+            do_action('lsd_listing_status_changed', $post->ID, $old_status, $new_status);
+        }
     }
 
     public function filter_link($url, $post)

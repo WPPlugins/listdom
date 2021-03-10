@@ -55,8 +55,8 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_zoomlevel', (isset($data['zoomlevel']) ? sanitize_text_field($data['zoomlevel']) : $this->settings['map_backend_zl']));
 
         // Lat / Long
-        $lat =(isset($data['latitude']) ? sanitize_text_field($data['latitude']) : $this->settings['map_backend_lt']);
-        $lng =(isset($data['longitude']) ? sanitize_text_field($data['longitude']) : $this->settings['map_backend_ln']);
+        $lat = (isset($data['latitude']) ? sanitize_text_field($data['latitude']) : $this->settings['map_backend_lt']);
+        $lng = (isset($data['longitude']) ? sanitize_text_field($data['longitude']) : $this->settings['map_backend_ln']);
 
         // Geo Point on WP Meta Table
         update_post_meta($this->post->ID, 'lsd_address', (isset($data['address']) ? sanitize_text_field($data['address']) : ''));
@@ -311,6 +311,12 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
+    public function get_abuse()
+    {
+        $element = new LSD_Element_Abuse();
+        return $element->get($this->post->ID);
+    }
+
     public function get_labels()
     {
         $element = new LSD_Element_Labels();
@@ -465,6 +471,20 @@ class LSD_Entity_Listing extends LSD_Entity
         return $visits;
     }
 
+    public function update_contacts()
+    {
+        $visits = $this->get_contacts();
+        update_post_meta($this->post->ID, 'lsd_contacts', ++$visits);
+    }
+
+    public function get_contacts()
+    {
+        $contacts = $this->get_meta('lsd_contacts');
+        if(!$contacts) $contacts = apply_filters('lsd_listing_contacts_start', 0);
+
+        return $contacts;
+    }
+
     public function is($key = NULL)
     {
         // Status
@@ -482,6 +502,25 @@ class LSD_Entity_Listing extends LSD_Entity
         }
 
         return $status;
+    }
+
+    public function get_children($limit = -1)
+    {
+        // Get Childs
+        return get_posts(array(
+            'post_type' => LSD_Base::PTYPE_LISTING,
+            'posts_per_page' => $limit,
+            'meta_query' => array(array
+            (
+                'key' => 'lsd_parent',
+                'value' => $this->post->ID
+            ))
+        ));
+    }
+
+    public function has_child()
+    {
+        return (boolean) count($this->get_children(1));
     }
 }
 

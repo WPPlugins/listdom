@@ -156,6 +156,7 @@ class LSD_Options extends LSD_Base
                         'availability'=>array('enabled'=>1, 'show_title'=>1),
                         'owner'=>array('enabled'=>1, 'show_title'=>0),
                         'share'=>array('enabled'=>1, 'show_title'=>0),
+                        'abuse'=>array('enabled'=>0, 'show_title'=>0),
                     )
                 );
 
@@ -347,6 +348,14 @@ class LSD_Options extends LSD_Base
         $token = isset($settings['mapbox_access_token']) ? $settings['mapbox_access_token'] : '';
 
         return apply_filters('lsd_mapbox_token', trim($token));
+    }
+
+    public static function currency()
+    {
+        $settings = self::settings();
+        $currency = (isset($settings['default_currency']) ? $settings['default_currency'] : 'USD');
+
+        return apply_filters('lsd_default_currency', trim($currency));
     }
 }
 

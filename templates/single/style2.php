@@ -25,6 +25,7 @@ $features = (isset($elements['features']) and isset($elements['features']['enabl
 $attributes = (isset($elements['attributes']) and isset($elements['attributes']['enabled']) and $elements['attributes']['enabled']) ? $this->attributes() : '';
 $map = (isset($elements['map']) and isset($elements['map']['enabled']) and $elements['map']['enabled']) ? $this->map() : '';
 $owner = (isset($elements['owner']) and isset($elements['owner']['enabled']) and $elements['owner']['enabled']) ? $this->owner() : '';
+$abuse = (isset($elements['abuse']) and isset($elements['abuse']['enabled']) and $elements['abuse']['enabled']) ? $this->abuse() : '';
 $availability = (isset($elements['availability']) and isset($elements['availability']['enabled']) and $elements['availability']['enabled']) ? $this->availability() : '';
 ?>
 <div class="lsd-row">
@@ -52,7 +53,9 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		
 		<?php if($remark) echo LSD_Kses::element($remark); ?>
 
+        {franchise}
 		{auction}
+		{stats}
 		
 		<div class="lsd-single-page-section-map-top">
 			<?php if($locations) echo LSD_Kses::element($locations); ?>
@@ -65,6 +68,7 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
         {discussion}
 		
 		<?php if($share) echo LSD_Kses::element($share); ?>
+
     </div>
     <div class="lsd-col-4 lsd-single-page-section-right-col">
 		
@@ -77,6 +81,8 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		<?php if($contact_info) echo LSD_Kses::element($contact_info); ?>
 
         {team}
+
+        <?php if($abuse) echo LSD_Kses::form($abuse); ?>
 		
     </div>
 </div>

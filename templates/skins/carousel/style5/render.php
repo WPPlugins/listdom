@@ -11,7 +11,6 @@ $ids = $this->listings;
     <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
 		<div>
 			<div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
-
 				<?php echo LSD_Kses::element($listing->get_cover_image()); ?>
 
 				<?php if($this->display_labels): ?>
@@ -27,18 +26,17 @@ $ids = $this->listings;
 				<div class="lsd-listing-availability">
 					<?php echo LSD_Kses::element($listing->get_availability(true)); ?>
 				</div>
-				
 			</div>
 
 			<div class="lsd-listing-body">
 
 				<div class="lsd-listing-top-bar lsd-row">
-					<div class="lsd-col-10">
+					<div class="lsd-col-8">
 						<div class="lsd-listing-category">
 							<?php echo LSD_Kses::element($listing->get_categories(true, false, 'text')); ?>
 						</div>
 					</div>
-					<div class="lsd-col-2">
+					<div class="lsd-col-4">
 						<div class="lsd-listing-price-class">
 							<?php echo LSD_Kses::element($listing->get_price_class()); ?>
 						</div>
@@ -46,10 +44,8 @@ $ids = $this->listings;
 				</div>
 
 				<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-					<a href="<?php echo esc_url(get_the_permalink($id)); ?>" <?php echo lsd_schema()->url(); ?>>
-                        <?php echo get_the_title($id); ?>
-                        <?php echo ($listing->is_claimed() ? '<i class="lsd-icon fas fa-check-square" title="'.esc_attr__('Verified', 'listdom').'"></i>' : ''); ?>
-                    </a>
+                    <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
+                    <?php echo ($listing->is_claimed() ? '<i class="lsd-icon fas fa-check-square" title="'.esc_attr__('Verified', 'listdom').'"></i>' : ''); ?>
 				</h3>
 
 				<p class="lsd-listing-content" <?php echo lsd_schema()->description(); ?>>

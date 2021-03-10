@@ -605,6 +605,42 @@ class LSD_Form extends LSD_Base
         </div>';
     }
 
+    public static function franchise($args)
+    {
+        if(!count($args)) return false;
+
+        return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'lsd-franchise-dropdown').'">
+            <option value="0" '.((isset($args['value']) and $args['value'] == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? esc_html($args['empty_label']) : '-----').'</option>
+            '.self::franchiseOptions($args, 0).'                    
+        </select>';
+    }
+
+    protected static function franchiseOptions($args, $parent = 0, $prefix = '')
+    {
+        // Get Listings
+        $listings = get_posts(array(
+            'post_type' => LSD_Base::PTYPE_LISTING,
+            'posts_per_page' => -1,
+            'exclude' => (isset($args['exclude']) ? $args['exclude'] : array()),
+            'meta_query' => array(array
+            (
+                'key' => 'lsd_parent',
+                'value' => $parent
+            ))
+        ));
+
+        $options = '';
+        foreach($listings as $listing)
+        {
+            $options .= '<option value="'.esc_attr($listing->ID).'" '.((isset($args['value']) and $args['value'] == $listing->ID) ? 'selected="selected"' : '').'>'.esc_html((trim($prefix) ? $prefix.' ' : '')).esc_html($listing->post_title).'</option>';
+
+            // Children
+            if((new LSD_Entity_Listing($listing))->has_child()) $options .= self::franchiseOptions($args, $listing->ID, $prefix.'-');
+        }
+
+        return $options;
+    }
+
     public static function submit($args = array())
     {
         return '<button type="submit" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'button button-primary').'">'.esc_html($args['label']).'</button>';

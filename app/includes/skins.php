@@ -36,6 +36,7 @@ class LSD_Skins extends LSD_Base
     public $default_style;
     public $load_more = false;
     public $display_labels = false;
+    public $display_image = true;
     public $display_share_buttons = false;
     public $columns = 1;
     public $default_view = 'grid';
@@ -116,6 +117,7 @@ class LSD_Skins extends LSD_Base
         // Default Options
         $this->map_provider = (isset($this->skin_options['map_provider']) and $this->skin_options['map_provider']) ? sanitize_text_field($this->skin_options['map_provider']) : false;
         $this->style = (isset($this->skin_options['style']) and $this->skin_options['style']) ? sanitize_text_field($this->skin_options['style']) : $this->default_style;
+        $this->display_image = ($this->isLite() or !isset($this->skin_options['display_image']) or (isset($this->skin_options['display_image']) and $this->skin_options['display_image'])) ? true : false;
         $this->load_more = (isset($this->skin_options['load_more']) and $this->skin_options['load_more']) ? true : false;
         $this->display_labels = (isset($this->skin_options['display_labels']) and $this->skin_options['display_labels']) ? true : false;
         $this->display_share_buttons = (isset($this->skin_options['display_share_buttons']) and $this->skin_options['display_share_buttons']) ? true : false;
@@ -215,7 +217,8 @@ class LSD_Skins extends LSD_Base
             $tax_query[] = array(
                 'taxonomy'=>LSD_Base::TAX_CATEGORY,
                 'field'=>'term_id',
-                'terms'=>$this->filter_options[LSD_Base::TAX_CATEGORY]
+                'terms'=>$this->filter_options[LSD_Base::TAX_CATEGORY],
+                'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_CATEGORY.'_operator', 'IN')
             );
         }
 
@@ -225,7 +228,8 @@ class LSD_Skins extends LSD_Base
             $tax_query[] = array(
                 'taxonomy'=>LSD_Base::TAX_LOCATION,
                 'field'=>'term_id',
-                'terms'=>$this->filter_options[LSD_Base::TAX_LOCATION]
+                'terms'=>$this->filter_options[LSD_Base::TAX_LOCATION],
+                'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_LOCATION.'_operator', 'IN')
             );
         }
 
@@ -237,7 +241,8 @@ class LSD_Skins extends LSD_Base
                 $tax_query[] = array(
                     'taxonomy'=>LSD_Base::TAX_TAG,
                     'field'=>'term_id',
-                    'terms'=>$this->filter_options[LSD_Base::TAX_TAG]
+                    'terms'=>$this->filter_options[LSD_Base::TAX_TAG],
+                    'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_TAG.'_operator', 'IN')
                 );
             }
             elseif(trim($this->filter_options[LSD_Base::TAX_TAG]))
@@ -245,7 +250,8 @@ class LSD_Skins extends LSD_Base
                 $tax_query[] = array(
                     'taxonomy'=>LSD_Base::TAX_TAG,
                     'field'=>'name',
-                    'terms'=>explode(',', sanitize_text_field(trim($this->filter_options[LSD_Base::TAX_TAG], ', ')))
+                    'terms'=>explode(',', sanitize_text_field(trim($this->filter_options[LSD_Base::TAX_TAG], ', '))),
+                    'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_TAG.'_operator', 'IN')
                 );
             }
         }
@@ -256,7 +262,8 @@ class LSD_Skins extends LSD_Base
             $tax_query[] = array(
                 'taxonomy'=>LSD_Base::TAX_FEATURE,
                 'field'=>'term_id',
-                'terms'=>$this->filter_options[LSD_Base::TAX_FEATURE]
+                'terms'=>$this->filter_options[LSD_Base::TAX_FEATURE],
+                'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_FEATURE.'_operator', 'IN')
             );
         }
 
@@ -266,7 +273,8 @@ class LSD_Skins extends LSD_Base
             $tax_query[] = array(
                 'taxonomy'=>LSD_Base::TAX_LABEL,
                 'field'=>'term_id',
-                'terms'=>$this->filter_options[LSD_Base::TAX_LABEL]
+                'terms'=>$this->filter_options[LSD_Base::TAX_LABEL],
+                'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_LABEL.'_operator', 'IN')
             );
         }
 
@@ -640,6 +648,25 @@ class LSD_Skins extends LSD_Base
         ob_start();
         include lsd_template('elements/switcher.php');
         return ob_get_clean();
+    }
+
+    /**
+     * @param LSD_Entity_Listing $listing
+     * @return string
+     */
+    public function get_title_tag($listing)
+    {
+        $listing_link_method = $this->get_listing_link_method();
+
+        // Link is Enabled
+        if(in_array($listing_link_method, array('normal', 'blank'))) return '<a href="'.esc_url(get_the_permalink($listing->post->ID)).'" '.($listing_link_method === 'blank' ? 'target="_blank"' : '').' '.lsd_schema()->url().'>'.LSD_Kses::element($listing->get_title()).'</a>';
+        // Link is Disabled
+        else return LSD_Kses::element($listing->get_title());
+    }
+
+    public function get_listing_link_method()
+    {
+        return (($this->isPro() and isset($this->skin_options['listing_link']) and trim($this->skin_options['listing_link'])) ? $this->skin_options['listing_link'] : 'normal');
     }
 
     public function getField($field)

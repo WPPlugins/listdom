@@ -6,23 +6,28 @@ defined('ABSPATH') or die();
 
 switch($this->style)
 {
-    case 'style2':
+    case 'style4':
 
-        include lsd_template('skins/'.$this->skin.'/style2/render.php');
+        include lsd_template('skins/'.$this->skin.'/style4/render.php');
         break;
 
     case 'style3':
 
         include lsd_template('skins/'.$this->skin.'/style3/render.php');
         break;
-	
-	case 'style4':
 
-        include lsd_template('skins/'.$this->skin.'/style4/render.php');
+    case 'style2':
+
+        include lsd_template('skins/'.$this->skin.'/style2/render.php');
+        break;
+
+    case 'style1':
+
+        include lsd_template('skins/'.$this->skin.'/style1/render.php');
         break;
 
     default:
 
-        include lsd_template('skins/'.$this->skin.'/style1/render.php');
+        LSD_Styles::render($this);
         break;
 }

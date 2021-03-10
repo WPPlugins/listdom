@@ -3,9 +3,9 @@ Contributors: totalery
 Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
-Requires PHP: 5.4
-Tested up to: 5.6
-Stable tag: 1.9.0
+Requires PHP: 5.6
+Tested up to: 5.7
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,7 +161,7 @@ Yes, using our advanced configuration options you're able to disable / enable th
 
 Listdom PRO supports free OpenStreetMap! Also it's possible to use both of them at once! For example in details page you can use Google Maps but in List, Grid and other skins you can use OpenStreetMap.
 
-= I like to use OpenStreetMap but with more beatiful tiles! What can I do? =
+= I like to use OpenStreetMap but with more beautiful tiles! What can I do? =
 
 You're able to insert your mapbox API key in configuration options and use mapbox tiles instead of OpenStreetMap tiles.
 
@@ -181,6 +181,18 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 2.0.0 =
+* [ADDON] Released Franchise addon!
+* [ADDON] Released Compare addon!
+* [ADDON] Released APS addon!
+* [ADDON] Released Stats addon!
+* [PRO] Added an ability to disable image display per short-code.
+* [PRO] Added a feature to change the listing link method with normal, blank, and disabled options.
+* Added new notification for listing status update.
+* Added report abuse element.
+* Fixed some issues regarding schema feature.
+* Fixed some issues.
 
 = 1.9.0 =
 * [ADDON] Released ACF Integration addon!
@@ -226,7 +238,7 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 
 = 1.6.2 =
 * [ADDON] Released Rate & Review addon!
-* [PRO] Added radius seacrh in search module.
+* [PRO] Added radius search in search module.
 * Added compatibility with WP 2020 theme.
 * Applied many improvements.
 * Fixed an issue in assigning listing to user after approving by admin.

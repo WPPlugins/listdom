@@ -288,6 +288,7 @@ class LSD_IX extends LSD_Base
             'ava' => (isset($metas['lsd_ava']) ? $metas['lsd_ava'] : array()),
             'email' => (isset($metas['lsd_email']) ? $metas['lsd_email'] : ''),
             'phone' => (isset($metas['lsd_phone']) ? $metas['lsd_phone'] : ''),
+            'website' => (isset($metas['lsd_website']) ? $metas['lsd_website'] : ''),
             'remark' => (isset($metas['lsd_remark']) ? $metas['lsd_remark'] : ''),
             'displ' => (isset($metas['lsd_displ']) ? $metas['lsd_displ'] : array()),
             'gallery' => $gallery,
@@ -307,6 +308,8 @@ class LSD_IX extends LSD_Base
 
         // New Listing Imported
         do_action('lsd_listing_imported', $post_id);
+
+        return $post_id;
     }
 
     public function get_attributes($post_id)

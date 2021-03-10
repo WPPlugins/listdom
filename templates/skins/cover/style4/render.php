@@ -10,7 +10,6 @@ $ids = $this->listings;
 
     <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
         <div class="lsd-listing-image">
-
             <?php echo LSD_Kses::element($listing->get_cover_image(array(1100, 550))); ?>
 
 			<div class="lsd-listing-detail">
@@ -24,10 +23,8 @@ $ids = $this->listings;
 					</div>
 
 					<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-						<a href="<?php echo esc_url(get_the_permalink($id)); ?>" <?php echo lsd_schema()->url(); ?>>
-							<?php echo get_the_title($id); ?>
-							<?php echo ($listing->is_claimed() ? '<i class="lsd-icon fas fa-check-square" title="'.esc_attr__('Verified', 'listdom').'"></i>' : ''); ?>
-						</a>
+                        <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
+                        <?php echo ($listing->is_claimed() ? '<i class="lsd-icon fas fa-check-square" title="'.esc_attr__('Verified', 'listdom').'"></i>' : ''); ?>
 					</h3>
                 </div>
 
@@ -44,7 +41,6 @@ $ids = $this->listings;
                     </div>
                 </div>
 			</div>
-			
         </div>
     </div>
 

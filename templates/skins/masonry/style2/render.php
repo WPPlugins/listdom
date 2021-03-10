@@ -10,25 +10,28 @@ foreach($ids as $id)
     $listing = new LSD_Entity_Listing($id);
 ?>
 <div class="lsd-col-<?php echo esc_attr((12 / $this->columns)); ?> <?php echo esc_attr($this->filters_classes($id)); ?>">
-    <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
-        <div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
-            
-			<?php echo LSD_Kses::element($listing->get_cover_image()); ?>
+    <div class="lsd-listing<?php if(!$this->display_image) echo " lsd-listing-no-image"; ?>" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
 
-            <?php if($this->display_labels): ?>
+        <?php if($this->display_image): ?>
+        <div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
+			<?php echo LSD_Kses::element($listing->get_cover_image()); ?>
+        </div>
+        <?php endif; ?>
+
+        <div class="lsd-listing-body">
+			
+			<?php if($this->display_labels): ?>
             <div class="lsd-listing-labels">
                 <?php echo LSD_Kses::element($listing->get_labels()); ?>
             </div>
             <?php endif; ?>
 			
 			<?php echo LSD_Kses::element($listing->get_rate_stars()); ?>
-        </div>
-        <div class="lsd-listing-body">
-		
+			
 			<?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
 			
 			<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-				<a href="<?php echo esc_url(get_the_permalink($id)); ?>" <?php echo lsd_schema()->url(); ?>><?php echo get_the_title($id); ?></a>
+                <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
 			</h3>
 			
 			<div class="lsd-listing-price-categories">

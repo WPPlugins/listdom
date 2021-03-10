@@ -31,6 +31,8 @@ class LSD_Search_Helper extends LSD_Base
         elseif($key == 'price') return 'price';
         elseif($key == 'class') return 'class';
         elseif($key == 'address') return 'address';
+        elseif($key == 'period') return 'period';
+        elseif(in_array($key, array('adults', 'children'))) return 'numeric';
         else return 'textsearch';
     }
 
