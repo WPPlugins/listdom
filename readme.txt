@@ -5,7 +5,7 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.6
 Tested up to: 5.7
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,15 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 2.1.0 =
+* Added an option to change date format of date picker fields.
+* Added an option to disable "Listing Link" field.
+* Added HTML editor to the remark field.
+* Added an ability to switch languages in REST API.
+* Added some new endpoints to the REST API for multilingual websites.
+* Fixed an issue regarding halfmap skin.
+* Fixed an issue in search module.
 
 = 2.0.0 =
 * [ADDON] Released Franchise addon!

@@ -107,7 +107,7 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_website', (isset($data['website']) ? esc_url($data['website']) : ''));
 
         // Remark
-        update_post_meta($this->post->ID, 'lsd_remark', (isset($data['remark']) ? sanitize_text_field($data['remark']) : ''));
+        update_post_meta($this->post->ID, 'lsd_remark', (isset($data['remark']) ? $data['remark'] : ''));
 
         // Display Options
         update_post_meta($this->post->ID, 'lsd_displ', (isset($data['displ']) ? $data['displ'] : array()));

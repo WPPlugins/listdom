@@ -40,58 +40,58 @@ jQuery(document).ready(function()
             <form class="lsd-dashboard-form" id="lsd_dashboard_form" enctype="multipart/form-data">
                 <div class="lsd-row">
                     <div class="lsd-col-8">
+						<div class="lsd-dashboard-form-left-col-wrapper">
+							<div class="lsd-dashboard-title">
+								<input type="text" name="lsd[title]" required value="<?php echo isset($this->post->post_title) ? esc_attr($this->post->post_title) : ''; ?>" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
+							</div>
 
-                        <div class="lsd-dashboard-title">
-                            <input type="text" name="lsd[title]" required value="<?php echo isset($this->post->post_title) ? esc_attr($this->post->post_title) : ''; ?>" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
-                        </div>
+							<div class="lsd-dashboard-editor">
+								<?php wp_editor((isset($this->post->post_content) ? $this->post->post_content : ''), 'lsd_dashboard_content', array('textarea_name'=>'lsd[content]')); ?>
+							</div>
 
-                        <div class="lsd-dashboard-editor">
-                            <?php wp_editor((isset($this->post->post_content) ? $this->post->post_content : ''), 'lsd_dashboard_content', array('textarea_name'=>'lsd[content]')); ?>
-                        </div>
+							<?php if($this->is_enabled('address')): ?>
+							<div class="lsd-dashboard-right-box lsd-dashboard-address">
+								<h4><?php esc_html_e('Address / Map', 'listdom'); ?></h4>
+								<div>
+									<?php $postType->metabox_address($this->post); ?>
+								</div>
+							</div>
+							<?php endif; ?>
 
-                        <?php if($this->is_enabled('address')): ?>
-                        <div class="lsd-dashboard-right-box lsd-dashboard-address">
-                            <h4><?php esc_html_e('Address / Map', 'listdom'); ?></h4>
-                            <div>
-                                <?php $postType->metabox_address($this->post); ?>
-                            </div>
-                        </div>
-                        <?php endif; ?>
+							<div class="lsd-dashboard-right-box lsd-dashboard-details">
+								<h4><?php esc_html_e('Details', 'listdom'); ?></h4>
+								<div>
+									<?php $postType->metabox_details($this->post); ?>
+								</div>
+							</div>
 
-                        <div class="lsd-dashboard-right-box lsd-dashboard-details">
-                            <h4><?php esc_html_e('Details', 'listdom'); ?></h4>
-                            <div>
-                                <?php $postType->metabox_details($this->post); ?>
-                            </div>
-                        </div>
+							<?php if($this->is_enabled('attributes')): ?>
+							<div class="lsd-dashboard-right-box lsd-dashboard-attributes">
+								<h4><?php esc_html_e('Attributes', 'listdom'); ?></h4>
+								<div>
+									<?php $attributes->metabox_attributes($this->post); ?>
+								</div>
+							</div>
+							<?php endif; ?>
 
-                        <?php if($this->is_enabled('attributes')): ?>
-                        <div class="lsd-dashboard-right-box lsd-dashboard-attributes">
-                            <h4><?php esc_html_e('Attributes', 'listdom'); ?></h4>
-                            <div>
-                                <?php $attributes->metabox_attributes($this->post); ?>
-                            </div>
-                        </div>
-                        <?php endif; ?>
+							<?php do_action('lsd_dashboard_after_attributes', $this->post, $this); ?>
 
-                        <?php do_action('lsd_dashboard_after_attributes', $this->post, $this); ?>
+							<?php if(!get_current_user_id()): ?>
+							<div class="lsd-dashboard-right-box lsd-dashboard-message">
+								<h4><?php esc_html_e('To Reviewer', 'listdom'); ?></h4>
 
-                        <?php if(!get_current_user_id()): ?>
-                        <div class="lsd-dashboard-right-box lsd-dashboard-message">
-                            <h4><?php esc_html_e('To Reviewer', 'listdom'); ?></h4>
+								<div class="lsd-dashboard-guest-email">
+									<label for="lsd_guest_email"><?php esc_html_e('Email', 'listdom'); ?> <span class="lsd-required">*</span></label>
+									<input type="email" id="lsd_guest_email" name="lsd[guest_email]" required value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_email', true)); ?>" placeholder="<?php esc_attr_e('Your Email', 'listdom'); ?>">
+								</div>
 
-                            <div class="lsd-dashboard-guest-email">
-                                <label for="lsd_guest_email"><?php esc_html_e('Email', 'listdom'); ?> <span class="lsd-required">*</span></label>
-                                <input type="email" id="lsd_guest_email" name="lsd[guest_email]" required value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_email', true)); ?>" placeholder="<?php esc_attr_e('Your Email', 'listdom'); ?>">
-                            </div>
-
-                            <div class="lsd-dashboard-guest-message">
-                                <label for="lsd_guest_message"><?php esc_html_e('Message', 'listdom'); ?></label>
-                                <textarea id="lsd_guest_message" name="lsd[guest_message]" placeholder="<?php esc_attr_e('Message to Reviewer', 'listdom'); ?>" rows="7"><?php echo esc_textarea(stripslashes(get_post_meta($this->post->ID, 'lsd_guest_message', true))); ?></textarea>
-                            </div>
-                        </div>
-                        <?php endif; ?>
-
+								<div class="lsd-dashboard-guest-message">
+									<label for="lsd_guest_message"><?php esc_html_e('Message', 'listdom'); ?></label>
+									<textarea id="lsd_guest_message" name="lsd[guest_message]" placeholder="<?php esc_attr_e('Message to Reviewer', 'listdom'); ?>" rows="7"><?php echo esc_textarea(stripslashes(get_post_meta($this->post->ID, 'lsd_guest_message', true))); ?></textarea>
+								</div>
+							</div>
+							<?php endif; ?>
+						</div>
                     </div>
                     <div class="lsd-col-4">
 

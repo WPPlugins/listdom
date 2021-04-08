@@ -18,11 +18,11 @@ $ids = $this->listings;
 			<?php echo LSD_Kses::element($listing->get_address(false)); ?>
 		</td>
 		
-		<td <?php echo lsd_schema()->priceRange(); ?>>
+		<td class="lsd-listing-price" <?php echo lsd_schema()->priceRange(); ?>>
 			<?php echo LSD_Kses::element($listing->get_price()); ?>
 		</td>
 		
-		<td>
+		<td class="lsd-listing-availability">
 			<?php echo LSD_Kses::element($listing->get_availability(true)); ?>
 		</td>
 		

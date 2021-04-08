@@ -9,11 +9,14 @@ if(!is_array($availability) or (is_array($availability) and !count($availability
 
 $day = $this->day ? $this->day : current_time('N');
 ?>
-<?php /** One Day **/ if($this->oneday): ?>
-<div class="lsd-ava-one-day">
-    <?php $today = isset($availability[$day]) ? $availability[$day] : array(); ?>
+<?php 
+	/** One Day **/ if($this->oneday): 
+	$today = isset($availability[$day]) ? $availability[$day] : array(); 
+	$isoffday = (isset($today['off']) and $today['off']);
+?>
+<div class="lsd-ava-one-day<?php if($isoffday) echo " lsd-ava-one-day-off" ?>">
     <i class="lsd-icon far fa-calendar-alt" aria-hidden="true"></i>
-    <span class="lsd-ava-hour"><?php echo ((isset($today['off']) and $today['off']) ? esc_html__('Off', 'listdom') : esc_html($today['hours'])); ?></span>
+    <span class="lsd-ava-hour"><?php echo ($isoffday ? esc_html__('Off', 'listdom') : esc_html($today['hours'])); ?></span>
 </div>
 <?php /** Weekly **/ else: ?>
 <div class="lsd-ava-week">

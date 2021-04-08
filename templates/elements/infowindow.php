@@ -13,25 +13,25 @@ $availability = $this->listing->get_availability(true);
             <?php echo LSD_Kses::element($this->listing->get_cover_image(array(300, 160))); ?>
         </div>
         
-		<h4 class="lsd-listing-title">
-            <a href="<?php echo esc_url(get_permalink($post_id)); ?>"><?php echo LSD_Kses::element($this->listing->get_title()); ?></a>
-        </h4>
-        
-		<div class="lsd-listing-address">
-			<?php echo LSD_Kses::element($this->listing->get_address(false)); ?>
-		</div>
-		
-        <?php if(trim($availability)): ?>
-		<div class="lsd-listing-availability">
-			<?php echo LSD_Kses::element($availability); ?>
-		</div>
-        <?php endif; ?>
+        <div class="lsd-infowindow-body">
+			<h4 class="lsd-listing-title">
+				<a href="<?php echo esc_url(get_permalink($post_id)); ?>"><?php echo LSD_Kses::element($this->listing->get_title()); ?></a>
+			</h4>
+			<div class="lsd-listing-address">
+				<?php echo LSD_Kses::element($this->listing->get_address(false)); ?>
+			</div>
+			
+			<?php if(trim($availability)): ?>
+			<div class="lsd-listing-availability">
+				<?php echo LSD_Kses::element($availability); ?>
+			</div>
+			<?php endif; ?>
 
-        <?php
-            // Infowindow Bottom
-            do_action('lsd_infowindow_bottom', $this->listing);
-        ?>
-		
+			<?php
+				// Infowindow Bottom
+				do_action('lsd_infowindow_bottom', $this->listing);
+			?>
+		</div>
     </div>
 	
 </div>

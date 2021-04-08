@@ -30,6 +30,15 @@ class LSD_API_Routes extends LSD_API
         // Validation Library
         $validation = new LSD_API_Validation();
 
+        // I18n Controller
+        $i18n = new LSD_API_Controllers_I18n();
+
+        register_rest_route($this->namespace, 'languages', array(
+            'methods'  => 'GET',
+            'callback' => array($i18n, 'languages'),
+            'permission_callback' => array($i18n, 'guest'),
+        ));
+
         // Register Controller
         $register = new LSD_API_Controllers_Register();
 

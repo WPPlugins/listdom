@@ -33,8 +33,21 @@ class LSD_API extends LSD_Base
     
     public function init()
     {
+        add_action('init', array($this, 'language'), 20);
+
         $routes = new LSD_API_Routes();
         $routes->init();
+    }
+
+    public function language()
+    {
+        // Requested Language
+        $locale = (isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? $_SERVER['HTTP_ACCEPT_LANGUAGE'] : NULL);
+
+        if(!$locale) return;
+
+        // Switch the Language
+        LSD_i18n::set($locale);
     }
 }
 

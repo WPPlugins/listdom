@@ -48,6 +48,41 @@ class LSD_i18n extends LSD_Base
             load_plugin_textdomain('listdom', false, dirname(LSD_BASENAME).'/i18n/languages/');
         }
     }
+
+    public static function set($locale)
+    {
+        // WPML
+        if(class_exists('SitePress'))
+        {
+            global $sitepress;
+
+            do_action('wpml_switch_language', $locale);
+            $sitepress->switch_lang($locale);
+        }
+		// Polylang
+		else if(function_exists('PLL'))
+		{
+			PLL()->curlang = PLL()->model->get_language($locale);
+		}
+    }
+
+    public static function languages()
+    {
+        // WPML
+        if(class_exists('SitePress'))
+        {
+            global $sitepress;
+            $langs = array();
+
+            $languages = $sitepress->get_active_languages();
+            foreach($languages as $language) $langs[] = $language['code'];
+
+            return $langs;
+        }
+        // Polylang
+        else if(function_exists('pll_languages_list')) return pll_languages_list();
+        else return array();
+    }
 }
 
 endif;

@@ -35,13 +35,13 @@ if(!count($enableds)) return '';
 			</ul>
             <div class="lsd-sortbar-dropdown">
 				<span>
-				  <?php echo esc_html("Sort By", 'listdom') ?>
-				  <i class="lsd-icon fas fa-caret-right"></i>
+                    <?php echo esc_html__('Sort By', 'listdom') ?>
+                    <i class="lsd-icon fas fa-caret-right"></i>
 				</span>
                 <select>
                     <?php foreach($enableds as $key=>$option): ?>
-                    <option value="<?php echo esc_attr($key); ?>" data-order="ASC"><?php echo $option['name']; ?> &#8595;</option>
-                    <option value="<?php echo esc_attr($key); ?>" data-order="DESC"><?php echo $option['name']; ?> &#8593;</option>
+                    <option value="<?php echo esc_attr($key); ?>" data-order="ASC" <?php echo (($this->orderby == $key and $this->order == 'ASC') ? 'selected="selected"' : ''); ?>><?php echo $option['name']; ?> &#8593;</option>
+                    <option value="<?php echo esc_attr($key); ?>" data-order="DESC" <?php echo (($this->orderby == $key and $this->order == 'DESC') ? 'selected="selected"' : ''); ?>><?php echo $option['name']; ?> &#8595;</option>
                     <?php endforeach; ?>
                 </select>
             </div>

@@ -400,13 +400,13 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function categories()
+    public function categories($show_color = true,  $color_method = 'bg')
     {
         // Display Main Category or All Categories
         $multiple = apply_filters('lsd_listing_display_multiple_categories', false);
 
         // Get Categories
-        $categories = $this->entity->get_categories(true, $multiple);
+        $categories = $this->entity->get_categories($show_color, $multiple, $color_method);
 
         // Don't show anything when there is no category!
         if(!trim($categories)) return '';
@@ -608,7 +608,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function title()
+    public function title($claim = true, $favorite = true)
     {
         $title = $this->entity->get_title();
 
@@ -622,10 +622,10 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if($this->details_page_options['elements']['title']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Title', 'listdom').'</div>';
 		
 		// Claim
-        $output .= LSD_Kses::element($this->entity->get_claim_button());
+        if($claim) $output .= LSD_Kses::element($this->entity->get_claim_button());
 
         // Favorite
-        $output .= LSD_Kses::element($this->entity->get_favorite_button('button'));
+        if($favorite) $output .= LSD_Kses::element($this->entity->get_favorite_button('button'));
 		
         $output .= '<h1 class="lsd-single-element lsd-single-title" '.$schema.'>'.$title.'</h1>';
 

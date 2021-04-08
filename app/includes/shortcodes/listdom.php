@@ -55,7 +55,7 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
 
     public function widget($shortcode_id)
     {
-        $atts = apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, array('html_class'=>'lsd-widget lsd-shortcode-widget', 'widget'=>true)));
+        $atts = apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, array('id' => $shortcode_id, 'html_class'=>'lsd-widget lsd-shortcode-widget', 'widget'=>true)));
         $skin = (isset($atts['lsd_display']) and isset($atts['lsd_display']['skin'])) ? $atts['lsd_display']['skin'] : $this->get_default_skin();
 
         return $this->skin($skin, $atts);
@@ -63,7 +63,7 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
 
     public function embed($shortcode_id)
     {
-        $atts = apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, array('html_class'=>'lsd-embed lsd-shortcode-embed', 'embed'=>true)));
+        $atts = apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, array('id' => $shortcode_id, 'html_class'=>'lsd-embed lsd-shortcode-embed', 'embed'=>true)));
         $skin = (isset($atts['lsd_display']) and isset($atts['lsd_display']['skin'])) ? $atts['lsd_display']['skin'] : $this->get_default_skin();
 
         return $this->skin($skin, $atts);

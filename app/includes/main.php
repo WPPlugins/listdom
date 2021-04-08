@@ -186,6 +186,32 @@ class LSD_Main extends LSD_Base
         // Assign Listing
         $db->q("UPDATE `#__posts` SET `post_author`='$user_id' WHERE `ID`='$post_id'");
     }
+
+    public function standardize_format($date, $from, $to = 'Y-m-d')
+    {
+        if(!trim($date)) return '';
+
+        $date = str_replace('.', '-', $date);
+        if($from === 'dd/mm/yyyy')
+        {
+            $d = explode('/', $date);
+            $date = $d[2].'-'.$d[1].'-'.$d[0];
+        }
+
+        return date($to, strtotime($date));
+    }
+
+    public function jstophp_format($js_format = 'yyyy-mm-dd')
+    {
+        if($js_format === 'dd-mm-yyyy') $php_format = 'd-m-Y';
+        elseif($js_format === 'yyyy/mm/dd') $php_format = 'Y/m/d';
+        elseif($js_format === 'dd/mm/yyyy') $php_format = 'd/m/Y';
+        elseif($js_format === 'yyyy.mm.dd') $php_format = 'Y.m.d';
+        elseif($js_format === 'dd.mm.yyyy') $php_format = 'd.m.Y';
+        else $php_format = 'Y-m-d';
+
+        return $php_format;
+    }
 }
 
 endif;

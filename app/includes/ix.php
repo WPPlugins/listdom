@@ -307,7 +307,7 @@ class LSD_IX extends LSD_Base
         if(isset($listing['unique_id']) and trim($listing['unique_id'])) update_post_meta($post_id, 'lsd_sys_unique_id', $listing['unique_id']);
 
         // New Listing Imported
-        do_action('lsd_listing_imported', $post_id);
+        do_action('lsd_listing_imported', $post_id, $listing);
 
         return $post_id;
     }

@@ -76,7 +76,7 @@ class LSD_Hooks extends LSD_Base
         $shortcode = (isset($_GET['sf-shortcode']) and trim($_GET['sf-shortcode'])) ? sanitize_text_field($_GET['sf-shortcode']) : NULL;
 
         // Validate the Shortcode
-        if($shortcode and (!isset($atts['id']) or (isset($atts['id']) and $atts['id'] !== $shortcode))) return $atts;
+        if($shortcode and (!isset($atts['id']) or (isset($atts['id']) and $atts['id'] != $shortcode))) return $atts;
 
         // Set the Filter Array
         if(!isset($atts['lsd_filter'])) $atts['lsd_filter'] = array();

@@ -3,6 +3,30 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v2.1.0 <span>April 8th, 2021</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added an option to change date format of date picker fields.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added an option to disable "Listing Link" field.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added HTML editor to the remark field.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added an ability to switch languages in REST API.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added some new endpoints to the REST API for multilingual websites.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue regarding halfmap skin.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue in search module.', 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v2.0.0 <span>February 27th, 2021</span></h2>
     <ul class="lsd-changelog">
         <li>
@@ -161,7 +185,7 @@ defined('ABSPATH') or die();
             <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Rate & Review', 'listdom').'</strong>'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added radius seacrh in search module.', 'listdom'); ?></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added radius search in search module.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added compatibility with WP 2020 theme.', 'listdom'); ?></span>

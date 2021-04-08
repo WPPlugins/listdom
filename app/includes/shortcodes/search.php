@@ -20,6 +20,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
     protected $col_filter;
     protected $col_button;
     protected $more_options;
+    protected $settings;
 
     /**
      * @var LSD_Search_Helper
@@ -35,6 +36,8 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         $this->more_options = false;
         $this->helper = new LSD_Search_Helper();
+
+        $this->settings = LSD_Options::settings();
 	}
 
     public function init()
@@ -624,6 +627,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $key = isset($filter['key']) ? $filter['key'] : '';
         $title = isset($filter['title']) ? $filter['title'] : '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
+        $format = (isset($this->settings['datepicker_format']) ? $this->settings['datepicker_format'] : 'yyyy-mm-dd');
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key;
@@ -636,7 +640,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
-        $output .= '<input type="text" class="lsd-date-range-picker" data-periods="'.htmlspecialchars(json_encode($months), ENT_QUOTES, 'UTF-8').'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+        $output .= '<input type="text" class="lsd-date-range-picker" data-format="'.strtoupper(esc_attr($format)).'" data-periods="'.htmlspecialchars(json_encode($months), ENT_QUOTES, 'UTF-8').'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         $output .= '</div>';
 
         return $output;

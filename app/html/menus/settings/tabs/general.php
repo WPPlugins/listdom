@@ -20,6 +20,27 @@ $settings = LSD_Options::settings();
         <div class="lsd-settings-form-group lsd-accordion-panel lsd-accordion-open">
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__('Date Picker Format', 'listdom'),
+                    'for' => 'lsd_settings_datepicker_format',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::select(array(
+                        'id' => 'lsd_settings_datepicker_format',
+                        'name' => 'lsd[datepicker_format]',
+                        'options' => array(
+                            'yyyy-mm-dd' => esc_html(current_time('Y-m-d').' '.esc_html__('(Y-m-d)', 'mec')),
+                            'dd-mm-yyyy' => esc_html(current_time('d-m-Y').' '.esc_html__('(d-m-Y)', 'mec')),
+                            'yyyy/mm/dd' => esc_html(current_time('Y/m/d').' '.esc_html__('(Y/m/d)', 'mec')),
+                            'dd/mm/yyyy' => esc_html(current_time('d/m/Y').' '.esc_html__('(d/m/Y)', 'mec')),
+                            'yyyy.mm.dd' => esc_html(current_time('Y.m.d').' '.esc_html__('(Y.m.d)', 'mec')),
+                            'dd.mm.yyyy' => esc_html(current_time('d.m.Y').' '.esc_html__('(d.m.Y)', 'mec')),
+                        ),
+                        'value' => (isset($settings['datepicker_format']) ? $settings['datepicker_format'] : 'yyyy-mm-dd')
+                    )); ?>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => esc_html__('Time Picker Format', 'listdom'),
                     'for' => 'lsd_settings_timepicker_format',
                 )); ?></div>
@@ -37,16 +58,16 @@ $settings = LSD_Options::settings();
             </div>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                    'title' => esc_html__('Default Currency', 'listdom'),
-                    'for' => 'lsd_settings_default_currency',
+                    'title' => esc_html__('Listing Link Status', 'listdom'),
+                    'for' => 'lsd_settings_listing_link_status',
                 )); ?></div>
                 <div class="lsd-col-4">
-                    <?php echo LSD_Form::currency(array(
-                        'id' => 'lsd_settings_default_currency',
-                        'name' => 'lsd[default_currency]',
-                        'value' => (isset($settings['default_currency']) ? $settings['default_currency'] : '')
+                    <?php echo LSD_Form::switcher(array(
+                        'id' => 'lsd_settings_listing_link_status',
+                        'name' => 'lsd[listing_link_status]',
+                        'value' => (isset($settings['listing_link_status']) ? $settings['listing_link_status'] : '1'),
                     )); ?>
-                    <p class="description"><?php esc_html_e("It sets as currency while adding a new listing!", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("You can disable listing link if needed.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -66,6 +87,20 @@ $settings = LSD_Options::settings();
                             'after_ws' => esc_html__('After With Space (100 $)', 'listdom'),
                         ),
                     )); ?>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                    'title' => esc_html__('Default Currency', 'listdom'),
+                    'for' => 'lsd_settings_default_currency',
+                )); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::currency(array(
+                        'id' => 'lsd_settings_default_currency',
+                        'name' => 'lsd[default_currency]',
+                        'value' => (isset($settings['default_currency']) ? $settings['default_currency'] : '')
+                    )); ?>
+                    <p class="description"><?php esc_html_e("It sets as currency while adding a new listing!", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">

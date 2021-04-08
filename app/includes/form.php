@@ -194,7 +194,7 @@ class LSD_Form extends LSD_Base
         $image_id = isset($args['value']) ? $args['value'] : '';
         $image = $image_id ? wp_get_attachment_image($image_id, array('400', '266')) : '';
 
-        return '<div id="'.esc_attr($args['id']).'_img" class="lsd-imagepicker-image-placeholder">'.(trim($image) ? $image : '').'</div>
+        return '<div id="'.esc_attr($args['id']).'_img" class="lsd-imagepicker-image-placeholder lsd-mb-2">'.(trim($image) ? $image : '').'</div>
         <input type="hidden" name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" value="'.esc_attr($image_id).'">
         <button type="button" class="lsd-select-image-button button '.($image_id ? 'lsd-util-hide' : '').'" id="'.esc_attr($args['id']).'_button" data-for="#'.esc_attr($args['id']).'">'.esc_html__('Upload/Select image', 'listdom').'</button>
         <button type="button" class="lsd-remove-image-button button '.($image_id ? '' : 'lsd-util-hide').'" data-for="#'.esc_attr($args['id']).'">'.esc_html__('Remove image', 'listdom').'</button>';

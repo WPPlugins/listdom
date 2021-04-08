@@ -240,6 +240,7 @@ class LSD_Options extends LSD_Base
                     'default_currency' => 'USD',
                     'currency_position' => 'before',
                     'timepicker_format' => 24,
+                    'listing_link_status' => 1,
                     'map_provider' => 'googlemap',
                     'map_gps_zl' => 13,
                     'map_gps_zl_current' => 7,

@@ -173,6 +173,8 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
             </div>
         </div>
     </div>
+
+    <?php if(!isset($this->settings['listing_link_status']) or (isset($this->settings['listing_link_status']) and $this->settings['listing_link_status'])): ?>
     <div class="lsd-form-row">
         <div class="lsd-col-3 lsd-text-right">
             <label for="lsd_link"><?php esc_html_e('Listing Link', 'listdom'); ?></label>
@@ -186,6 +188,10 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
 			<p class="description"><?php esc_html_e("If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!", 'listdom'); ?></p>
 		</div>
     </div>
+    <?php else: ?>
+    <input type="hidden" name="lsd[link]" value="" />
+    <?php endif; ?>
+
     <?php endif; ?>
 
     <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('remark'))): ?>
@@ -199,7 +205,12 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
                 <label for="lsd_remark"><?php esc_html_e('Owner Message', 'listdom'); ?></label>
             </div>
             <div class="lsd-col-9">
-                <textarea name="lsd[remark]" id="lsd_remark" rows="8" placeholder="<?php esc_attr_e('Owner message to the visitors ...', 'listdom'); ?>"><?php echo esc_textarea(stripslashes($remark)); ?></textarea>
+                <?php wp_editor($remark, 'lsd_remark', array(
+                    'textarea_name' => 'lsd[remark]',
+                    'textarea_rows' => 6,
+                    'quicktags' => false,
+                    'media_buttons' => false,
+                )); ?>
                 <p class="description"><?php esc_html_e("It will show to the visitors in a different style so you can use it as remark or an ad remark!", 'listdom'); ?></p>
             </div>
         </div>

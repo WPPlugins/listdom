@@ -273,7 +273,17 @@ class LSD_Base
             }
             elseif($parameter == 'period')
             {
-                $sf[$parameter] = explode(' - ', sanitize_text_field($value));
+                // Dates
+                $ex = explode(' - ', sanitize_text_field($value));
+
+                // Main Library
+                $main = new LSD_Main();
+
+                // Format
+                $settings = LSD_Options::settings();
+                $format = (isset($settings['datepicker_format']) and trim($settings['datepicker_format'])) ? $settings['datepicker_format'] : 'yyyy-mm-dd';
+
+                $sf[$parameter] = array($main->standardize_format($ex[0], $format), $main->standardize_format($ex[1], $format));
             }
             else
             {
