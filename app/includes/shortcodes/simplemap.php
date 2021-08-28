@@ -27,6 +27,10 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
 
     public function output($atts = array())
     {
+        // Listdom Pre Shortcode
+        $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom_simplemap');
+        if(trim($pre)) return $pre;
+
         $lat = isset($atts['lat']) ? $atts['lat'] : 0;
         $lng = isset($atts['lng']) ? $atts['lng'] : 0;
 

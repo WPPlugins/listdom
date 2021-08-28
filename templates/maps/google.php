@@ -46,7 +46,7 @@ jQuery(document).ready(function()
 {
     listdom_add_googlemaps_callbacks(function()
     {
-        jQuery("#lsd_map'.$id.'").listdomGoogleMaps(
+        var lsdMap = jQuery("#lsd_map'.$id.'").listdomGoogleMaps(
         {
             latitude: "'.$latitude.'",
             longitude: "'.$longitude.'",
@@ -88,6 +88,9 @@ jQuery(document).ready(function()
                 end_marker: "'.apply_filters('lsd_direction_end_icon', $assets->lsd_asset_url('img/markers/red.png')).'"
             }
         });
+        
+        // Listdom Maps
+        (new ListdomMaps(lsdMap.id)).set(lsdMap);
     });
 });
 </script>');

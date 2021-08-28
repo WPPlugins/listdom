@@ -18,6 +18,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
     public $subject;
     public $content;
     public $id = 0;
+    public $listing_id = NULL;
 
     /**
 	 * Constructor method
@@ -86,6 +87,9 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         // Remove the HTML Email filter
         remove_filter('wp_mail_content_type', array($this, 'html'));
 
+        // Trigger Action
+        do_action('lsd_email_notification_sent', $this->id, $this->listing_id);
+
         return $response;
 	}
 
@@ -96,6 +100,9 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
 
     public function render($listing_id = NULL)
     {
+        // Listing ID
+        $this->listing_id = $listing_id;
+
         // Site Options
         $site_name = get_bloginfo('name');
         $site_url = get_home_url();
@@ -115,9 +122,9 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         $listing_title = '';
 
         // Listing Option
-        if($listing_id)
+        if($this->listing_id)
         {
-            $listing = get_post($listing_id);
+            $listing = get_post($this->listing_id);
             $status = get_post_status_object($listing->post_status);
             $publish_date = get_the_date(NULL, $listing);
             $listing_title = get_the_title($listing);
@@ -138,19 +145,19 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
             $this->{$item} = str_replace('#datetime#', $datetime, $this->{$item});
 
             // Listing Placeholders
-            if($listing_id)
+            if($this->listing_id)
             {
                 $this->{$item} = str_replace('#listing_title#', $listing_title, $this->{$item});
                 $this->{$item} = str_replace('#listing_status#', $status->label, $this->{$item});
                 $this->{$item} = str_replace('#listing_date#', $publish_date, $this->{$item});
 
-                $this->{$item} = str_replace('#listing_link#', '<a href="'.get_permalink($listing_id).'">'.get_the_title($listing_id).'</a>', $this->{$item});
-                $this->{$item} = str_replace('#admin_link#', '<a href="'.$this->get_edit_post_link($listing_id).'">'.get_the_title($listing_id).'</a>', $this->{$item});
+                $this->{$item} = str_replace('#listing_link#', '<a href="'.get_permalink($this->listing_id).'">'.get_the_title($this->listing_id).'</a>', $this->{$item});
+                $this->{$item} = str_replace('#admin_link#', '<a href="'.$this->get_edit_post_link($this->listing_id).'">'.get_the_title($this->listing_id).'</a>', $this->{$item});
             }
         }
 
         // Apply Filters
-        return apply_filters('lsd_notification_after_render', $this, $listing_id);
+        return apply_filters('lsd_notification_after_render', $this, $this->listing_id);
     }
 
     private function headers()

@@ -7,6 +7,16 @@ defined('ABSPATH') or die();
 $availability = get_post_meta($post_id, 'lsd_ava', true);
 if(!is_array($availability) or (is_array($availability) and !count($availability))) return '';
 
+$valid = false;
+foreach($availability as $a)
+{
+    $valid = ((isset($a['hours']) and $a['hours']) or (isset($a['off']) and $a['off']));
+    if($valid) break;
+}
+
+// Do not print anything
+if(!$this->oneday and !$valid) return '';
+
 $day = $this->day ? $this->day : current_time('N');
 ?>
 <?php 
@@ -15,8 +25,10 @@ $day = $this->day ? $this->day : current_time('N');
 	$isoffday = (isset($today['off']) and $today['off']);
 ?>
 <div class="lsd-ava-one-day<?php if($isoffday) echo " lsd-ava-one-day-off" ?>">
+    <?php if($isoffday or (isset($today['hours']) and trim($today['hours']))): ?>
     <i class="lsd-icon far fa-calendar-alt" aria-hidden="true"></i>
     <span class="lsd-ava-hour"><?php echo ($isoffday ? esc_html__('Off', 'listdom') : esc_html($today['hours'])); ?></span>
+    <?php endif; ?>
 </div>
 <?php /** Weekly **/ else: ?>
 <div class="lsd-ava-week">

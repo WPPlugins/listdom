@@ -3,6 +3,24 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v2.1.1 <span>June 27th, 2021</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Instagram to social network options.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('[PRO] Improved guest user listing submission.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved the social network options.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some PHP notices.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue in status change notification.', 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v2.1.0 <span>April 8th, 2021</span></h2>
     <ul class="lsd-changelog">
         <li>

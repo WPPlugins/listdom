@@ -82,7 +82,7 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
 
         // Not Found!
         if(!$user or ($user and !$user->ID)) return $this->response(array(
-            'data' => new WP_Error('404', esc_html__('User not found!', 'listdom-claim')),
+            'data' => new WP_Error('404', esc_html__('User not found!', 'listdom')),
             'status' => 404,
         ));
 

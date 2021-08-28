@@ -29,6 +29,10 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
 
     public function output($atts = array())
     {
+        // Listdom Pre Shortcode
+        $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom_terms');
+        if(trim($pre)) return $pre;
+
         // Set the Attributes
         $this->atts = $atts;
 

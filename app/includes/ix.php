@@ -297,6 +297,7 @@ class LSD_IX extends LSD_Base
         if(isset($metas['lsd_guest_email']))
         {
             $data['guest_email'] = (isset($metas['lsd_guest_email']) ? sanitize_email($metas['lsd_guest_email']) : '');
+            $data['guest_fullname'] = (isset($metas['lsd_guest_fullname']) ? sanitize_email($metas['lsd_guest_fullname']) : '');
             $data['guest_message'] = (isset($metas['lsd_guest_message']) ? $metas['lsd_guest_message'] : '');
         }
 
@@ -417,7 +418,12 @@ class LSD_IX extends LSD_Base
         $buffer = LSD_File::download($image);
         if(!$buffer) return false;
 
-        $upload = wp_upload_bits(basename($image), NULL, $buffer);
+        return $this->attach_by_buffer($buffer, basename($image));
+    }
+
+    public function attach_by_buffer($buffer, $name)
+    {
+        $upload = wp_upload_bits($name, NULL, $buffer);
 
         $file = $upload['file'];
         $wp_filetype = wp_check_filetype($file, NULL);

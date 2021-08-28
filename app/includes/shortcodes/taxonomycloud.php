@@ -30,6 +30,10 @@ class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
 
     public function output($atts = array())
     {
+        // Listdom Pre Shortcode
+        $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom_cloud');
+        if(trim($pre)) return $pre;
+
         // Set the Attributes
         $this->atts = $atts;
 

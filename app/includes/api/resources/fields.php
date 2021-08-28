@@ -407,27 +407,54 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         // Guest Fields
         if(isset($settings['submission_guest']) and $settings['submission_guest'])
         {
+            // Registration Method
+            $guest_registration = (isset($settings['submission_guest_registration']) ? $settings['submission_guest_registration'] : 'approval');
+
+            $guest_fields = array(
+                'guest_email' => array(
+                    'key' => 'guest_email',
+                    'method' => 'email-input',
+                    'label' => esc_html__('Email', 'listdom'),
+                    'placeholder' => esc_html__('Your Email', 'listdom'),
+                    'required' => true,
+                ),
+                'guest_message' => array(
+                    'key' => 'guest_message',
+                    'method' => 'textarea',
+                    'label' => esc_html__('Message', 'listdom'),
+                    'placeholder' => esc_html__('Message to Reviewer', 'listdom'),
+                    'required' => false,
+                ),
+            );
+
+            if($guest_registration)
+            {
+                $guest_fields['guest_fullname'] = array(
+                    'key' => 'guest_fullname',
+                    'method' => 'text-input',
+                    'label' => esc_html__('Full Name', 'listdom'),
+                    'placeholder' => esc_html__('Please insert your full name', 'listdom'),
+                    'required' => false,
+                );
+            }
+
+            if($guest_registration === 'submission')
+            {
+                $guest_fields['guest_password'] = array(
+                    'key' => 'guest_password',
+                    'method' => 'password-input',
+                    'label' => esc_html__('Password', 'listdom'),
+                    'placeholder' => esc_html__('Should be at-least 8 characters', 'listdom'),
+                    'required' => true,
+                );
+            }
+
             $form['guest'] = array(
                 'section' => array(
                     'title' => esc_html__('To Reviewer', 'listdom'),
                     'guest' => true,
                 ),
-                'fields' => array(
-                    'guest_email' => array(
-                        'key' => 'guest_email',
-                        'method' => 'email-input',
-                        'label' => esc_html__('Email', 'listdom'),
-                        'placeholder' => esc_html__('Your Email', 'listdom'),
-                        'required' => true,
-                    ),
-                    'guest_message' => array(
-                        'key' => 'guest_message',
-                        'method' => 'textarea',
-                        'label' => esc_html__('Message', 'listdom'),
-                        'placeholder' => esc_html__('Message to Reviewer', 'listdom'),
-                        'required' => false,
-                    ),
-                )
+                'fields' => $guest_fields
             );
         }
 

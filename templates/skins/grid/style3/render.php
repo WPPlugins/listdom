@@ -61,13 +61,11 @@ $ids = $this->listings;
 
                 <div class="lsd-listing-bottom-bar">
 					<?php echo LSD_Kses::element($listing->get_rate_stars('summary')); ?>
-					
                     <?php if($address = $listing->get_address(true)): ?>
                     <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
                         <?php echo LSD_Kses::element($address); ?>
                     </div>
                     <?php endif; ?>
-
                 </div>
 				
             </div>

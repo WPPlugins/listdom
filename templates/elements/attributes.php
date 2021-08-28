@@ -26,7 +26,7 @@ foreach($terms as $term)
     if($all_categories) $categories = array();
 
     // This attribute is not specified for listing category
-    if(!$all_categories and (count($categories) and !isset($categories[$category->term_id]))) continue;
+    if(!$all_categories and (count($categories) and $category and isset($category->term_id) and !isset($categories[$category->term_id]))) continue;
     $attributes[$term->term_id] = $term;
 }
 ?>

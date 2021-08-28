@@ -23,7 +23,7 @@ class LSD_Socials_Facebook extends LSD_Socials
         $this->label = esc_html__('Facebook', 'listdom');
 	}
 
-    public function url($post_id)
+    public function share($post_id)
     {
         $url = get_the_permalink($post_id);
         return '<a class="lsd-share-facebook" href="https://www.facebook.com/sharer/sharer.php?u='.esc_attr($url).'" onclick="window.open(this.href, \'\', \'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=500,width=600\'); return false;" title="'.esc_attr__('Share on Facebook', 'listdom').'">
@@ -31,7 +31,7 @@ class LSD_Socials_Facebook extends LSD_Socials
         </a>';
     }
 
-    public function owner($url)
+    public function icon($url)
     {
         return '<a class="lsd-share-facebook" href="'.esc_url($url).'" target="_blank">
             <i class="lsd-icon fab fa-facebook-f"></i>

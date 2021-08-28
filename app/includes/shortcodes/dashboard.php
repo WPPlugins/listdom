@@ -19,6 +19,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public $alert;
     public $settings;
     public $guest_status;
+    public $guest_registration;
     public $listings;
     public $post;
 
@@ -65,6 +66,10 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             return $this->alert($this->missFeatureMessage(esc_html__('Dashboard', 'listdom')), 'error');
         }
 
+        // Listdom Pre Shortcode
+        $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom-dashboard');
+        if(trim($pre)) return $pre;
+
         // Include WordPress Media
         LSD_Assets::media();
 
@@ -83,6 +88,9 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Guest Status
         $this->guest_status = (isset($this->settings['submission_guest']) and $this->settings['submission_guest']) ? true : false;
+
+        // Registration Method
+        $this->guest_registration = (isset($this->settings['submission_guest_registration']) ? $this->settings['submission_guest_registration'] : 'approval');
 
         // Payload
         LSD_Payload::set('dashboard', $this);
@@ -233,6 +241,9 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $g_recaptcha_response = isset($_POST['g-recaptcha-response']) ? sanitize_text_field($_POST['g-recaptcha-response']) : NULL;
         if(!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(array('success' => 0, 'message' => esc_html__("Google recaptcha is invalid.", 'listdom')));
 
+        // Registration Method
+        $guest_registration = (isset($this->settings['submission_guest_registration']) ? $this->settings['submission_guest_registration'] : 'approval');
+
         // Additional Validations
         $valid = apply_filters('lsd_dashboard_validate_request', true);
         if($valid !== true) $this->response(array('success' => 0, 'message' => $valid));
@@ -248,6 +259,10 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         $guest_email = isset($lsd['guest_email']) ? $lsd['guest_email'] : '';
         if(!get_current_user_id() and !trim($guest_email)) $this->response(array('success' => 0, 'message' => esc_html__('Please insert your email!', 'listdom')));
+
+        // Password Validation
+        $guest_password = isset($lsd['guest_password']) ? $lsd['guest_password'] : '';
+        if(!get_current_user_id() and $guest_registration === 'submission' and strlen($guest_password) < 8) $this->response(array('success' => 0, 'message' => esc_html__('Please insert your password! It should be at-least 8 characters.', 'listdom')));
 
         // Trigger Event
         do_action('lsd_dashboard_validation', $lsd, $id);

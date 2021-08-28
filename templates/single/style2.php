@@ -30,20 +30,22 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 ?>
 <div class="lsd-row">
     <div class="lsd-col-8">
-		
+
+        <?php if($labels or $image): ?>
 		<div class="lsd-single-image-wrapper">
 			<?php 
 				if($labels) echo LSD_Kses::element($labels);
 				if($image) echo LSD_Kses::element($image);
 			?>
 		</div>
+        <?php endif; ?>
 
 		<?php if($gallery) echo LSD_Kses::element($gallery); ?>
-		<?php if($title) echo LSD_Kses::element($title);  ?>
+		<?php if($title) echo LSD_Kses::element($title); ?>
 		
 		<?php if($categories) echo LSD_Kses::element($categories); ?>
 		<?php if($price) echo LSD_Kses::element($price); ?>
-		<?php if($tags) echo LSD_Kses::element($tags);  ?>
+		<?php if($tags) echo LSD_Kses::element($tags); ?>
 			
 		<?php if($content) echo LSD_Kses::element($content); ?>
         <?php if($embeds) echo LSD_Kses::rich($embeds); ?>
@@ -56,11 +58,13 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
         {franchise}
 		{auction}
 		{stats}
-		
+
+        <?php if($locations or $address): ?>
 		<div class="lsd-single-page-section-map-top">
 			<?php if($locations) echo LSD_Kses::element($locations); ?>
 			<?php if($address) echo LSD_Kses::element($address); ?>
 		</div>
+        <?php endif; ?>
 
 		<?php if($map) echo LSD_Kses::form($map); ?>
 		
@@ -69,11 +73,13 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		
 		<?php if($share) echo LSD_Kses::element($share); ?>
 
+        {application}
+
     </div>
     <div class="lsd-col-4 lsd-single-page-section-right-col">
 		
 		<?php if($owner) echo LSD_Kses::form($owner); ?>
-		<?php if($features) echo LSD_Kses::element($features);  ?>
+		<?php if($features) echo LSD_Kses::element($features); ?>
 
         {locallogic}
 		

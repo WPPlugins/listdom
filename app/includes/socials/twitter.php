@@ -23,7 +23,7 @@ class LSD_Socials_Twitter extends LSD_Socials
         $this->label = esc_html__('Twitter', 'listdom');
 	}
 
-    public function url($post_id)
+    public function share($post_id)
     {
         $url = get_the_permalink($post_id);
         return '<a class="lsd-share-twitter" href="https://twitter.com/share?url='.esc_attr($url).'" onclick="window.open(this.href, \'\', \'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=500\'); return false;" target="_blank" title="'.esc_attr__('Tweet', 'listdom').'">
@@ -31,7 +31,7 @@ class LSD_Socials_Twitter extends LSD_Socials
         </a>';
     }
 
-    public function owner($url)
+    public function icon($url)
     {
         return '<a class="lsd-share-twitter" href="'.esc_url($url).'" target="_blank">
             <i class="lsd-icon fab fa-twitter"></i>

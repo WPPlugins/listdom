@@ -18,7 +18,7 @@ jQuery(document).ready(function()
         ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
         atts: "'.http_build_query(array('atts'=>$this->atts), '', '&').'",
         items: "'.$this->columns.'",
-        loop: true,
+        loop: '.(count($this->listings) > $this->columns ? 'true' : 'false').',
         autoplay: true,
         autoplayHoverPause: true,
         dots: true,

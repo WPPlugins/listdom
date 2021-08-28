@@ -32,6 +32,10 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
         $atts = wp_parse_args($override, apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, $atts)));
         $skin = (isset($atts['lsd_display']) and isset($atts['lsd_display']['skin'])) ? $atts['lsd_display']['skin'] : $this->get_default_skin();
 
+        // Listdom Pre Shortcode
+        $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom');
+        if(trim($pre)) return $pre;
+
         return $this->skin($skin, $atts);
     }
 

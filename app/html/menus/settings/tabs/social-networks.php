@@ -10,11 +10,12 @@ $networks = LSD_Options::socials();
     <form id="lsd_socials_form">
         <div class="lsd-settings-form-group">
             <h3><?php esc_html_e('Social Networks', 'listdom'); ?></h3>
-            <div class="lsd-form-row">
+            <div class="lsd-form-row lsd-mb-3">
                 <div class="lsd-col-2"></div>
                 <div class="lsd-col-1"><?php esc_html_e('Profile', 'listdom'); ?></div>
-                <div class="lsd-col-1"><?php esc_html_e('Archive Pages', 'listdom'); ?></div>
-                <div class="lsd-col-1"><?php esc_html_e('Details Page', 'listdom'); ?></div>
+                <div class="lsd-col-1"><?php esc_html_e('Archive', 'listdom'); ?></div>
+                <div class="lsd-col-1"><?php esc_html_e('Details', 'listdom'); ?></div>
+                <div class="lsd-col-1"><?php esc_html_e('Contact', 'listdom'); ?></div>
             </div>
             <div class="lsd-social-networks lsd-sortable">
                 <?php foreach($networks as $network=>$values): $obj = $SN->get($network, $values); if(!$obj) continue; ?>
@@ -44,6 +45,13 @@ $networks = LSD_Options::socials();
                         <label class="lsd-switch">
                             <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][single_share]" value="0">
                             <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][single_share]" value="1" <?php echo ($obj->option('single_share') == 1 ? 'checked="checked"' : ''); ?>>
+                            <span class="lsd-slider"></span>
+                        </label>
+                    </div>
+                    <div class="lsd-col-1">
+                        <label class="lsd-switch">
+                            <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][listing]" value="0">
+                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][listing]" value="1" <?php echo ($obj->option('listing') == 1 ? 'checked="checked"' : ''); ?>>
                             <span class="lsd-slider"></span>
                         </label>
                     </div>

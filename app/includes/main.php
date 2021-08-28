@@ -184,7 +184,7 @@ class LSD_Main extends LSD_Base
         $db = new LSD_db();
 
         // Assign Listing
-        $db->q("UPDATE `#__posts` SET `post_author`='$user_id' WHERE `ID`='$post_id'");
+        $db->q("UPDATE `#__posts` SET `post_author`=".((int) $user_id)." WHERE `ID`=".((int) $post_id));
     }
 
     public function standardize_format($date, $from, $to = 'Y-m-d')
@@ -211,6 +211,20 @@ class LSD_Main extends LSD_Base
         else $php_format = 'Y-m-d';
 
         return $php_format;
+    }
+
+    public static function get_name_parts($fullname)
+    {
+        $ex = explode(' ', trim($fullname));
+
+        // First Name
+        $first_name = $ex[0];
+        unset($ex[0]);
+
+        // Last Name
+        $last_name = implode(' ', $ex);
+
+        return array($first_name, $last_name);
     }
 }
 

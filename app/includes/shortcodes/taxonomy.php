@@ -38,6 +38,10 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
 
     public function output($atts = array())
     {
+        // Listdom Pre Shortcode
+        $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom-tax-terms');
+        if(trim($pre)) return $pre;
+
         // If taxonomy is invalid
         if(!trim($this->TX)) return $this->alert(esc_html__('Taxonomy is invalid!', 'listdom'), 'warning');
 

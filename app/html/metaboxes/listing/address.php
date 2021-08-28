@@ -30,7 +30,7 @@ $shape = LSD_Shape::get(array(
     'radius' => $shape_radius,
 ));
 ?>
-<div class="lsd-metabox">
+<div class="lsd-metabox lsd-listing-module-address">
 
     <div class="lsd-object-type-address">
         <div class="lsd-form-row">

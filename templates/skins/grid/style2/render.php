@@ -29,7 +29,6 @@ $ids = $this->listings;
                 <?php endif; ?>
 				
 				<?php echo LSD_Kses::element($listing->get_rate_stars()); ?>
-				
 				<?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
 				
                 <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
@@ -55,17 +54,14 @@ $ids = $this->listings;
 				</div>
 				
 				<div class="lsd-listing-bottom-bar">
-                  
 					<?php if($this->display_share_buttons): ?>
 						<div class="lsd-listing-share">
 							<?php echo LSD_Kses::element($listing->get_share_buttons('archive')); ?>
 						</div>
 					<?php endif; ?>
-					
 					<div class="lsd-listing-locations">
 						<?php echo LSD_Kses::element($listing->get_locations()); ?>
 					</div>
-					
                 </div>
 				
             </div>

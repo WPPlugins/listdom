@@ -85,6 +85,21 @@ jQuery(document).ready(function()
 									<input type="email" id="lsd_guest_email" name="lsd[guest_email]" required value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_email', true)); ?>" placeholder="<?php esc_attr_e('Your Email', 'listdom'); ?>">
 								</div>
 
+                                <?php if($this->guest_registration): ?>
+                                <div class="lsd-dashboard-guest-name">
+                                    <label for="lsd_guest_fullname"><?php esc_html_e('Full Name', 'listdom'); ?></label>
+                                    <input type="text" id="lsd_guest_fullname" name="lsd[guest_fullname]" value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_fullname', true)); ?>" placeholder="<?php esc_attr_e('Please insert your full name', 'listdom'); ?>">
+                                </div>
+
+                                <?php if($this->guest_registration === 'submission'): ?>
+                                <div class="lsd-dashboard-guest-password">
+                                    <label for="lsd_guest_password"><?php esc_html_e('Password', 'listdom'); ?> <span class="lsd-required">*</span></label>
+                                    <input type="password" id="lsd_guest_password" name="lsd[guest_password]" required value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_password', true)); ?>" placeholder="<?php esc_attr_e('Should be at-least 8 characters', 'listdom'); ?>">
+                                </div>
+                                <?php endif; ?>
+
+                                <?php endif; ?>
+
 								<div class="lsd-dashboard-guest-message">
 									<label for="lsd_guest_message"><?php esc_html_e('Message', 'listdom'); ?></label>
 									<textarea id="lsd_guest_message" name="lsd[guest_message]" placeholder="<?php esc_attr_e('Message to Reviewer', 'listdom'); ?>" rows="7"><?php echo esc_textarea(stripslashes(get_post_meta($this->post->ID, 'lsd_guest_message', true))); ?></textarea>

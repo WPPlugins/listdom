@@ -27,6 +27,7 @@ class LSD_API_Resources_Attribute extends LSD_API_Resource
         $category = $entity->get_data_category();
 
         $values = get_post_meta($id, 'lsd_attributes', true);
+        if(!is_array($values)) $values = array();
 
         $attributes = array();
         foreach($values as $attribute_id => $value)

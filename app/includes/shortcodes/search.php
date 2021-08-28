@@ -12,20 +12,21 @@ if(!class_exists('LSD_Shortcodes_Search')):
  */
 class LSD_Shortcodes_Search extends LSD_Shortcodes
 {
-    protected $id;
-    protected $atts;
-    protected $filters;
-    protected $form;
-    protected $sf;
-    protected $col_filter;
-    protected $col_button;
-    protected $more_options;
-    protected $settings;
+    public $id;
+    public $atts;
+    public $filters;
+    public $form;
+    public $sf;
+    public $col_filter;
+    public $col_button;
+    public $more_options;
+    public $settings;
+    public $ajax;
 
     /**
      * @var LSD_Search_Helper
      */
-    protected $helper;
+    public $helper;
 
     /**
 	 * Constructor method
@@ -47,7 +48,18 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
     public function output($atts = array())
     {
+        // Listdom Pre Shortcode
+        $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom-search');
+        if(trim($pre)) return $pre;
+
+        // Shortcode ID
         $this->id = isset($atts['id']) ? $atts['id'] : 0;
+
+        // AJAX Search
+        $this->ajax = isset($atts['ajax']) ? $atts['ajax'] : 0;
+
+        // APS Addon is Required
+        if(!apply_filters('lsd_is_addaps_installed', false)) $this->ajax = 0;
 
         // Attributes
         $this->atts = apply_filters('lsd_search_atts', $this->parse($this->id, $atts));
@@ -232,7 +244,8 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
                 break;
         }
 
-        return $output;
+        // Apply Filters
+        return apply_filters('lsd_search_filter_field', $output, $filter, $this);
     }
 
     public function field_textsearch($filter)

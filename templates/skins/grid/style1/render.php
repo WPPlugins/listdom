@@ -37,7 +37,6 @@ $ids = $this->listings;
 				<?php endif; ?>
 				
 				<?php echo LSD_Kses::element($listing->get_rate_stars()); ?>
-				
 				<?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
 				
                 <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
@@ -57,11 +56,9 @@ $ids = $this->listings;
 							<?php echo LSD_Kses::element($listing->get_share_buttons('archive')); ?>
 						</div>
 					<?php endif; ?>
-					
 					<div class="lsd-listing-price" <?php echo lsd_schema()->priceRange(); ?>>
 						<?php echo LSD_Kses::element($listing->get_price()); ?>
 					</div>
-					
                 </div>
 				
             </div>

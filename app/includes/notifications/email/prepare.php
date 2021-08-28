@@ -75,6 +75,12 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
 
             $sender = new LSD_Notifications_Email_Sender();
             $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
+
+            // Trigger Action
+            do_action('lsd_send_notification', $this->admin_id(), array(
+                'owner_name' => $owner_name,
+                'owner_email' => $owner_email,
+            ), $notification->ID, $listing_id);
         }
 
         return $mails;
@@ -82,6 +88,9 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
 
     public function listing_status_changed($listing_id, $previous)
     {
+        // Do not send anything for new listings
+        if($previous === 'new') return false;
+
         $owner_id = get_post_field('post_author', $listing_id);
         $owner_name = get_the_author_meta('display_name', $owner_id);
         $owner_email = get_the_author_meta('user_email', $owner_id);
@@ -119,6 +128,13 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
 
             $sender = new LSD_Notifications_Email_Sender();
             $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
+
+            // Trigger Action
+            do_action('lsd_send_notification', $owner_id, array(
+                'previous_status' => (isset($status->label) ? $status->label : ''),
+                'owner_name' => $owner_name,
+                'owner_email' => $owner_email,
+            ), $notification->ID, $listing_id);
         }
 
         return $mails;
@@ -174,6 +190,14 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
 
             $sender = new LSD_Notifications_Email_Sender();
             $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
+
+            // Trigger Action
+            do_action('lsd_send_notification', ($hook === 'lsd_listing_report_abuse' ? $this->admin_id() : $owner_id), array(
+                'name' => $name,
+                'email' => $email,
+                'phone' => $phone,
+                'message' => $message,
+            ), $notification->ID, $listing_id);
         }
 
         return $mails;

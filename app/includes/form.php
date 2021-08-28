@@ -93,10 +93,10 @@ class LSD_Form extends LSD_Base
         // Show Empty Option
         if(isset($args['show_empty']) and $args['show_empty'])
         {
-            $options .= '<option value="" '.((isset($args['value']) and esc_attr($args['value']) == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? esc_html($args['empty_label']) : '-----').'</option>';
+            $options .= '<option value="" '.((isset($args['value']) and !is_array($args['value']) and $args['value'] == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? esc_html($args['empty_label']) : '-----').'</option>';
         }
 
-        foreach($args['options'] as $value=>$label) $options .= '<option value="'.esc_attr($value).'" '.((isset($args['value']) and trim($args['value']) != '' and $args['value'] == $value) ? 'selected="selected"' : '').'>'.esc_html($label).'</option>';
+        foreach($args['options'] as $value=>$label) $options .= '<option value="'.esc_attr($value).'" '.((isset($args['value']) and ((!is_array($args['value']) and trim($args['value']) != '' and $args['value'] == $value) or (is_array($args['value']) and in_array($value, $args['value'])))) ? 'selected="selected"' : '').'>'.esc_html($label).'</option>';
 
         $attributes = '';
         if(isset($args['attributes']) and is_array($args['attributes']) and count($args['attributes']))
@@ -115,12 +115,14 @@ class LSD_Form extends LSD_Base
     public static function switcher($args = array())
     {
         if(!count($args)) return false;
+
         $toggle = isset($args['toggle']) ? true : false;
+        $toggle2 = isset($args['toggle2']) ? true : false;
 
         return '<label class="lsd-switch">
             <input type="hidden" name="'.esc_attr($args['name']).'" value="0">
             <input type="checkbox" id="'.esc_attr($args['id']).'" name="'.esc_attr($args['name']).'" value="1" '.((isset($args['value']) and trim($args['value']) != '' and $args['value'] == 1) ? 'checked="checked"' : '').'>
-            <span class="lsd-slider '.($toggle ? 'lsd-toggle' : '').'" '.($toggle ? 'data-for="'.esc_attr($args['toggle']).'"' : '').'></span>
+            <span class="lsd-slider '.($toggle ? 'lsd-toggle' : '').'" '.($toggle ? 'data-for="'.esc_attr($args['toggle']).'"' : '').' '.($toggle2 ? 'data-for2="'.esc_attr($args['toggle2']).'"' : '').'></span>
         </label>';
     }
 
@@ -323,6 +325,26 @@ class LSD_Form extends LSD_Base
         return self::select($args);
     }
 
+    public static function taxonomy($taxonomy, $args = array())
+    {
+        // Get Terms
+        $terms = get_terms(array(
+            'taxonomy' => $taxonomy,
+            'orderby' => (isset($args['orderby']) ? $args['orderby'] : 'name'),
+            'order' => (isset($args['order']) ? $args['order'] : 'ASC'),
+            'hide_empty' => (isset($args['hide_empty']) ? $args['hide_empty'] : false),
+        ));
+
+        $options = array();
+        foreach($terms as $term) $options[$term->term_id] = $term->name;
+
+        // Options
+        $args['options'] = $options;
+
+        // Dropdown Field
+        return self::select($args);
+    }
+
     public static function hidden($args = array())
     {
         if(!count($args)) return false;
@@ -350,7 +372,11 @@ class LSD_Form extends LSD_Base
         if(!count($args)) return false;
 
         // Get Products
-        $products = wc_get_products(array());
+        $products = wc_get_products(array(
+            'posts_per_page' => -1,
+            'orderby' => 'title',
+            'order' => 'ASC',
+        ));
 
         $options = array();
         foreach($products as $product) $options[$product->get_id()] = $product->get_title();
@@ -402,7 +428,16 @@ class LSD_Form extends LSD_Base
             $options .= '<option value="" '.((isset($args['value']) and esc_attr($args['value']) == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? esc_html($args['empty_label']) : '-----').'</option>';
         }
 
-        foreach($currencies as $symbol=>$currency) $options .= '<option value="'.esc_attr($currency).'" '.((isset($args['value']) and $args['value'] == $currency) ? 'selected="selected"' : '').'>'.esc_html($symbol).'</option>';
+        // Database
+        $db = new LSD_db();
+
+        $hide_empty = (isset($args['hide_empty']) and $args['hide_empty']);
+        foreach($currencies as $symbol=>$currency)
+        {
+            if($hide_empty and !$db->select("SELECT COUNT(`meta_id`) FROM `#__postmeta` WHERE `meta_key`='lsd_currency' AND `meta_value`='".$currency."'", 'loadResult')) continue;
+
+            $options .= '<option value="'.esc_attr($currency).'" '.((isset($args['value']) and $args['value'] == $currency) ? 'selected="selected"' : '').'>'.esc_html($symbol).'</option>';
+        }
 
         return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'lsd-currency').'">
             '.$options.'                       
@@ -617,6 +652,15 @@ class LSD_Form extends LSD_Base
 
     protected static function franchiseOptions($args, $parent = 0, $prefix = '')
     {
+        $tax_query = array();
+        if(isset($args['category']) and trim($args['category']))
+        {
+            $tax_query[] = array(
+                'taxonomy' => LSD_Base::TAX_CATEGORY,
+                'terms' => (int) $args['category'],
+            );
+        }
+
         // Get Listings
         $listings = get_posts(array(
             'post_type' => LSD_Base::PTYPE_LISTING,
@@ -626,7 +670,8 @@ class LSD_Form extends LSD_Base
             (
                 'key' => 'lsd_parent',
                 'value' => $parent
-            ))
+            )),
+            'tax_query' => $tax_query
         ));
 
         $options = '';

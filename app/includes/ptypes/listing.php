@@ -205,7 +205,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
     public function status($new_status, $old_status, $post)
     {
-        if($post->post_type === $this->PT)
+        if($post->post_type === $this->PT and $new_status !== $old_status)
         {
             do_action('lsd_listing_status_changed', $post->ID, $old_status, $new_status);
         }

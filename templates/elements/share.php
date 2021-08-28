@@ -18,7 +18,10 @@ $SN = new LSD_Socials();
                     // Social Network is not Enabled
                     if(!$obj or ($obj and !$obj->option('archive_share'))) continue;
 
-                    echo '<li class="lsd-share-list-item">'.$obj->url($post_id).'</li>';
+                    $share = $obj->share($post_id);
+                    if(!trim($share)) continue;
+
+                    echo '<li class="lsd-share-list-item">'.$share.'</li>';
                 }
 			?>
 		</ul>
@@ -36,7 +39,10 @@ $SN = new LSD_Socials();
                     // Social Network is not Enabled
                     if(!$obj or ($obj and !$obj->option('single_share'))) continue;
 
-                    echo '<li class="lsd-share-list-item">'.$obj->url($post_id).'</li>';
+                    $share = $obj->share($post_id);
+                    if(!trim($share)) continue;
+
+                    echo '<li class="lsd-share-list-item">'.$share.'</li>';
                 }
             ?>
         </ul>

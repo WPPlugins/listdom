@@ -23,17 +23,20 @@ class LSD_Ajax extends LSD_Base
     public function init()
     {
         // Get Map Objects
-        add_action('wp_ajax_lsd_map_search', array($this, 'map_search'));
-        add_action('wp_ajax_nopriv_lsd_map_search', array($this, 'map_search'));
+        add_action('wp_ajax_lsd_ajax_search', array($this, 'search'));
+        add_action('wp_ajax_nopriv_lsd_ajax_search', array($this, 'search'));
 
         // AutoSuggest
         add_action('wp_ajax_lsd_autosuggest', array($this, 'autosuggest'));
         add_action('wp_ajax_nopriv_lsd_autosuggest', array($this, 'autosuggest'));
     }
 
-    public function map_search()
+    public function search()
     {
         $args = (isset($_POST['args']) and is_array($_POST['args'])) ? $_POST['args'] : array();
+
+        // Get From Request
+        if(!count($args)) $args = $_POST;
 
         // Sanitization
         array_walk_recursive($args, 'sanitize_text_field');

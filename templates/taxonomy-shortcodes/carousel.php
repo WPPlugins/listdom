@@ -12,7 +12,7 @@ jQuery(document).on("ready", function()
     jQuery("#lsd_terms_carousel_'.$this->id.'").owlCarousel(
     {
         items: 4,
-        loop: true,
+        loop: '.(count($this->terms) > 4 ? 'true' : 'false').',
         autoplay: true,
         autoplayHoverPause: true,
         dots: true,

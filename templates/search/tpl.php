@@ -17,6 +17,8 @@ jQuery(document).ready(function()
     jQuery("#lsd_search_'.$this->id.'").listdomSearchForm(
     {
         id: "'.$this->id.'",
+        shortcode: "'.$shortcode.'",
+        ajax: '.$this->ajax.',
         ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
         sf: '.json_encode($this->sf).'
     });

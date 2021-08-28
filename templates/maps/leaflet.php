@@ -39,7 +39,7 @@ else
 $assets->footer('<script>
 jQuery(document).ready(function()
 {
-    jQuery("#lsd_map'.$id.'").listdomLeaflet(
+    var lsdMap = jQuery("#lsd_map'.$id.'").listdomLeaflet(
     {
         latitude: "'.$latitude.'",
         longitude: "'.$longitude.'",
@@ -71,6 +71,9 @@ jQuery(document).ready(function()
         tileserver: '.apply_filters('lsd_leaflet_tileserver', '""').',
         layers: '.json_encode(apply_filters('lsd_map_layers', array(), LSD_MP_LEAFLET), JSON_NUMERIC_CHECK).',
     });
+    
+    // Listdom Maps
+    (new ListdomMaps(lsdMap.id)).set(lsdMap);
 });
 </script>');
 ?>

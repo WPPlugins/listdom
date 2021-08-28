@@ -17,6 +17,7 @@ $ava = get_post_meta($post->ID, 'lsd_ava', true);
 $email = get_post_meta($post->ID, 'lsd_email', true);
 $phone = get_post_meta($post->ID, 'lsd_phone', true);
 $website = get_post_meta($post->ID, 'lsd_website', true);
+$contact_address = get_post_meta($post->ID, 'lsd_contact_address', true);
 $link = get_post_meta($post->ID, 'lsd_link', true);
 $remark = get_post_meta($post->ID, 'lsd_remark', true);
 
@@ -28,6 +29,7 @@ if(!is_array($embeds)) $embeds = array();
 
 // Approval
 $guest_email = get_post_meta($post->ID, 'lsd_guest_email', true);
+$guest_fullname = get_post_meta($post->ID, 'lsd_guest_fullname', true);
 $guest_message = get_post_meta($post->ID, 'lsd_guest_message', true);
 
 // If Called by Dashboard
@@ -42,24 +44,32 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <?php if(current_user_can('edit_others_posts') and isset($post->post_status) and in_array($post->post_status, array('pending')) and trim($guest_email)): ?>
     <div class="lsd-approval lsd-mt-4 lsd-mb-4">
         <div class="lsd-form-row">
-            <div class="lsd-col-2"></div>
-            <div class="lsd-col-8"><h3 class="lsd-mt-0"><?php esc_html_e('Submitter Request', 'listdom'); ?></h3></div>
+            <div class="lsd-col-3"></div>
+            <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Submitter Request', 'listdom'); ?></h3></div>
         </div>
         <div class="lsd-alert lsd-info">
+
+            <?php if($guest_fullname): ?>
             <div class="lsd-form-row">
-                <div class="lsd-col-2 lsd-text-right"><?php esc_html_e('Email', 'listdom'); ?></div>
-                <div class="lsd-col-8"><?php echo esc_html($guest_email); ?></div>
+                <div class="lsd-col-3 lsd-text-right"><?php esc_html_e('Name', 'listdom'); ?></div>
+                <div class="lsd-col-9"><?php echo esc_html($guest_fullname); ?></div>
+            </div>
+            <?php endif; ?>
+
+            <div class="lsd-form-row">
+                <div class="lsd-col-3 lsd-text-right"><?php esc_html_e('Email', 'listdom'); ?></div>
+                <div class="lsd-col-9"><?php echo esc_html($guest_email); ?></div>
             </div>
             <div class="lsd-form-row">
-                <div class="lsd-col-2 lsd-text-right"><?php esc_html_e('Message', 'listdom'); ?></div>
-                <div class="lsd-col-8"><?php echo nl2br($guest_message); ?></div>
+                <div class="lsd-col-3 lsd-text-right"><?php esc_html_e('Message', 'listdom'); ?></div>
+                <div class="lsd-col-9"><?php echo nl2br($guest_message); ?></div>
             </div>
         </div>
     </div>
     <?php endif; ?>
 
     <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('price'))): ?>
-    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-mb-0 lsd-form-group-price">
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-mb-0 lsd-form-group-price lsd-listing-module-price">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
             <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Price Options', 'listdom'); ?></h3></div>
@@ -117,7 +127,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <?php endif; ?>
 
     <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('availability'))): ?>
-    <div class="lsd-form-group lsd-no-border lsd-mt-0">
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-module-availability">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
             <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Work Hours', 'listdom'); ?></h3></div>
@@ -143,7 +153,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <?php endif; ?>
 
     <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('contact'))): ?>
-    <div class="lsd-form-group lsd-no-border lsd-mt-0">
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-module-contact">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
             <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Contact Details', 'listdom'); ?></h3></div>
@@ -172,6 +182,16 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
                 <input type="url" name="lsd[website]" id="lsd_website" placeholder="<?php esc_attr_e('https://yourwebsite.com', 'listdom'); ?>" value="<?php echo esc_url($website); ?>" />
             </div>
         </div>
+        <div class="lsd-form-row">
+            <div class="lsd-col-3 lsd-text-right">
+                <label for="lsd_website"><?php esc_html_e('Contact Address', 'listdom'); ?></label>
+            </div>
+            <div class="lsd-col-9">
+                <input type="text" name="lsd[contact_address]" id="lsd_contact_address" placeholder="<?php esc_attr_e('Unit X, City, Zipcode State', 'listdom'); ?>" value="<?php echo esc_attr($contact_address); ?>" />
+            </div>
+        </div>
+
+        <?php do_action('lsd_social_networks_listing_form', $post); ?>
     </div>
 
     <?php if(!isset($this->settings['listing_link_status']) or (isset($this->settings['listing_link_status']) and $this->settings['listing_link_status'])): ?>
@@ -195,7 +215,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <?php endif; ?>
 
     <?php if(!$dashboard or ($dashboard and $dashboard->is_enabled('remark'))): ?>
-    <div class="lsd-form-group lsd-no-border lsd-mt-0">
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-module-remark">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
             <div class="lsd-col-9"><h3 class="lsd-mt-0"><?php esc_html_e('Remark', 'listdom'); ?></h3></div>
@@ -218,7 +238,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <?php endif; ?>
 
     <?php if((!$dashboard or ($dashboard and $dashboard->is_enabled('gallery'))) and current_user_can('upload_files')): ?>
-    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-gallery-container">
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-gallery-container lsd-listing-module-gallery">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
             <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Gallery', 'listdom'); ?></h3></div>
@@ -252,7 +272,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <?php endif; ?>
 
     <?php if($this->isPro() and (!$dashboard or ($dashboard and $dashboard->is_enabled('embed')))): ?>
-    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-embed-container">
+    <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-embed-container lsd-listing-module-embed">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
             <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Embed', 'listdom'); ?></h3></div>

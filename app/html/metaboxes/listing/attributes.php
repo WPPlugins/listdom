@@ -8,7 +8,7 @@ $attributes = $taxonomy->get_terms();
 $raw = get_post_meta($post->ID, 'lsd_attributes', true);
 if(!is_array($raw)) $raw = array();
 ?>
-<div class="lsd-metabox lsd-metabox-attributes">
+<div class="lsd-metabox lsd-metabox-attributes lsd-listing-module-attributes">
     <?php if(!count($attributes)): ?>
         <p class="description"><?php esc_html_e("No attribute are available.", 'listdom'); ?></p>
     <?php else: ?>

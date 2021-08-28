@@ -5,9 +5,29 @@ defined('ABSPATH') or die();
 $email = get_post_meta($post_id, 'lsd_email', true);
 $phone = get_post_meta($post_id, 'lsd_phone', true);
 $website = get_post_meta($post_id, 'lsd_website', true);
+$contact_address = get_post_meta($post_id, 'lsd_contact_address', true);
+
+$SN = new LSD_Socials();
+$networks = LSD_Options::socials();
+
+$socials = '';
+foreach($networks as $network=>$values)
+{
+    $obj = $SN->get($network, $values);
+
+    // Social Network is not Enabled
+    if(!$obj or ($obj and !$obj->option('listing'))) continue;
+
+    $link = get_post_meta($post_id, 'lsd_'.$obj->key(), true);
+
+    // Social Network is not filled
+    if(trim($link) == '') continue;
+
+    $socials .= '<li>'.$obj->listing($link).'</li>';
+}
 
 // No data
-if(!$email and !$phone and !$website) return '';
+if(!$email and !$phone and !$website and !$contact_address and !$socials) return '';
 ?>
 <div class="lsd-contact-info">
     <ul>
@@ -39,5 +59,18 @@ if(!$email and !$phone and !$website) return '';
         </li>
         <?php endif; ?>
 
+        <?php if($contact_address): ?>
+        <li>
+            <strong><i class="lsd-icon fas fa-search-location"></i></strong>
+            <span><?php echo esc_html($contact_address); ?></span>
+        </li>
+        <?php endif; ?>
+
     </ul>
+
+    <?php if(trim($socials)): ?>
+    <div class="lsd-listing-social-networks">
+        <ul><?php echo LSD_Kses::element($socials); ?></ul>
+    </div>
+    <?php endif; ?>
 </div>

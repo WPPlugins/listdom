@@ -103,25 +103,36 @@ class LSD_Options extends LSD_Base
                         'key'=>'facebook',
                         'profile'=>1,
                         'archive_share'=>1,
-                        'single_share'=>1
+                        'single_share'=>1,
+                        'listing'=>1,
                     ),
                     'twitter'=>array(
                         'key'=>'twitter',
                         'profile'=>1,
                         'archive_share'=>1,
-                        'single_share'=>1
+                        'single_share'=>1,
+                        'listing'=>1,
                     ),
                     'pinterest'=>array(
                         'key'=>'pinterest',
                         'profile'=>0,
                         'archive_share'=>0,
-                        'single_share'=>1
+                        'single_share'=>1,
+                        'listing'=>0,
                     ),
                     'linkedin'=>array(
                         'key'=>'linkedin',
                         'profile'=>1,
                         'archive_share'=>0,
-                        'single_share'=>1
+                        'single_share'=>1,
+                        'listing'=>0,
+                    ),
+                    'instagram'=>array(
+                        'key'=>'instagram',
+                        'profile'=>1,
+                        'archive_share'=>0,
+                        'single_share'=>10,
+                        'listing'=>1,
                     )
                 );
 

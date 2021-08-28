@@ -88,6 +88,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if($this->isPro() and isset($this->details_page_options['general']['displ']) and $this->details_page_options['general']['displ'])
         {
             $displ = get_post_meta($post->ID, 'lsd_displ', true);
+            if(!is_array($displ)) $displ = array();
 
             $this->details_page_options['general']['style'] = isset($displ['style']) ? $displ['style'] : $this->details_page_options['general']['style'];
             if(isset($displ['elements']) and is_array($displ['elements']) and count($displ['elements']))
@@ -108,6 +109,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $this->filtered_content = $content;
 
         $this->entity = new LSD_Entity_Listing($post);
+
+        // Filter The Details Page Options
+        $this->details_page_options = apply_filters('lsd_details_page_options', $this->details_page_options, $post);
 
         // Filtered Content
         if($filtered = apply_filters('lsd_listing_before_single_content', false, $this)) return $filtered;

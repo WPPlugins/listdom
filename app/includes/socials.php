@@ -29,8 +29,13 @@ class LSD_Socials extends LSD_Base
     
     public function init()
     {
-        add_action('lsd_social_networks_profile_form', array($this, 'profileForm'));
-        add_action('lsd_social_networks_profile_save', array($this, 'profileSave'));
+        // Profile
+        add_action('lsd_social_networks_profile_form', array($this, 'profile_form'));
+        add_action('lsd_social_networks_profile_save', array($this, 'profile_save'));
+
+        // Listing
+        add_action('lsd_social_networks_listing_form', array($this, 'listing_form'));
+        add_action('lsd_listing_saved', array($this, 'listing_save'), 10, 2);
     }
 
     /**
@@ -67,7 +72,25 @@ class LSD_Socials extends LSD_Base
         return isset($this->option[$name]) ? $this->option[$name] : NULL;
     }
 
-    public function profileForm($user)
+    public function share($post_id)
+    {
+    }
+
+    public function icon($link)
+    {
+    }
+
+    public function owner($link)
+    {
+        return $this->icon($link);
+    }
+
+    public function listing($link)
+    {
+        return $this->icon($link);
+    }
+
+    public function profile_form($user)
     {
         $networks = LSD_Options::socials();
         foreach($networks as $network=>$values)
@@ -84,7 +107,7 @@ class LSD_Socials extends LSD_Base
         }
     }
 
-    public function profileSave($user_id)
+    public function profile_save($user_id)
     {
         $networks = LSD_Options::socials();
         foreach($networks as $network=>$values)
@@ -99,12 +122,53 @@ class LSD_Socials extends LSD_Base
         }
     }
 
-    public function url($post_id)
+    /**
+     * @param WP_Post $listing
+     */
+    public function listing_form($listing)
     {
+        $networks = LSD_Options::socials();
+        foreach($networks as $network=>$values)
+        {
+            $obj = $this->get($network, $values);
+
+            // Social Network is not Enabled
+            if(!$obj or ($obj and !$obj->option('listing'))) continue;
+
+            echo '<div class="lsd-form-row">
+                <div class="lsd-col-3 lsd-text-right">
+                    <label for="lsd_'.$obj->key().'">'.$obj->label().'</label>
+                </div>
+                <div class="lsd-col-9">
+                    <input type="url" name="lsd[sc]['.$obj->key().']" id="lsd_'.$obj->key().'" placeholder="" value="'.esc_url(get_post_meta($listing->ID, 'lsd_'.$obj->key(), true)).'">
+                </div>
+            </div>';
+        }
     }
 
-    public function owner($link)
+    /**
+     * @param WP_Post $listing
+     * @param array $data
+     */
+    public function listing_save($listing, $data)
     {
+        // Social Data
+        $data = (isset($data['sc']) and is_array($data['sc'])) ? $data['sc'] : array();
+
+        $networks = LSD_Options::socials();
+        foreach($networks as $network=>$values)
+        {
+            $obj = $this->get($network, $values);
+
+            // Social Network is not Enabled
+            if(!$obj or ($obj and !$obj->option('listing'))) continue;
+
+            // URL is not Set
+            if(!isset($data[$obj->key()])) continue;
+
+            // Save
+            update_post_meta($listing->ID, 'lsd_'.$obj->key(), sanitize_text_field($data[$obj->key()]));
+        }
     }
 }
 

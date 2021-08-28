@@ -18,8 +18,9 @@ class LSD_Skins extends LSD_Base
     public $skin_options = array();
     public $filter_options = array();
     public $search_options = array();
-    public $sm_shortcode = array();
-    public $sm_position = array();
+    public $sm_shortcode;
+    public $sm_position;
+    public $sm_ajax = 0;
     public $mapcontrols = array();
     public $sorts = array();
     public $sortbar = false;
@@ -107,6 +108,7 @@ class LSD_Skins extends LSD_Base
         $this->search_options = isset($this->atts['lsd_search']) ? $this->atts['lsd_search'] : array();
         $this->sm_shortcode = (isset($this->search_options['shortcode']) and trim($this->search_options['shortcode'])) ? $this->search_options['shortcode'] : NULL;
         $this->sm_position = (isset($this->search_options['position']) and trim($this->search_options['position'])) ? $this->search_options['position'] : 'top';
+        $this->sm_ajax = (isset($this->search_options['ajax']) and trim($this->search_options['ajax']) !== '') ? (int) $this->search_options['ajax'] : 0;
 
         // Filter Options
         $this->filter_options = isset($this->atts['lsd_filter']) ? $this->atts['lsd_filter'] : array();
@@ -622,7 +624,7 @@ class LSD_Skins extends LSD_Base
     public function get_search_module()
     {
         global $post;
-        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.((is_singular() and $post and isset($post->ID)) ? $post->ID : '').'" shortcode="'.$this->id.'"]');
+        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.((is_singular() and $post and isset($post->ID)) ? $post->ID : '').'" shortcode="'.$this->id.'" ajax="'.$this->sm_ajax.'"]');
     }
 
     public function get_sortbar()
@@ -636,7 +638,7 @@ class LSD_Skins extends LSD_Base
 
     public function get_loadmore_button()
     {
-        if(!$this->load_more or ($this->load_more and $this->found_listings <= $this->limit)) return '';
+        if(!$this->load_more or ($this->load_more and $this->found_listings <= $this->limit and !$this->sm_ajax)) return '';
 
         ob_start();
         include lsd_template('elements/loadmore.php');
