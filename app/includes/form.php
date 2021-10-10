@@ -112,6 +112,25 @@ class LSD_Form extends LSD_Base
         </select>';
     }
 
+    public static function checkboxes($args = array())
+    {
+        if(!count($args)) return false;
+
+        $attributes = '';
+        if(isset($args['attributes']) and is_array($args['attributes']) and count($args['attributes']))
+        {
+            foreach($args['attributes'] as $key=>$value) $attributes .= $key.'="'.esc_attr($value).'" ';
+        }
+
+        // Required
+        $required = (isset($args['required']) and $args['required']) ? true : false;
+
+        $checkboxes = '';
+        foreach($args['options'] as $value=>$label) $checkboxes .= '<li><label><input name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" type="checkbox" value="'.esc_attr($value).'" '.((isset($args['value']) and is_array($args['value']) and in_array($value, $args['value'])) ? 'checked="checked"' : '').' '.trim($attributes).' '.($required ? 'required' : '').'> '.esc_html($label).'</label></li>';
+
+        return '<ul class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'">'.$checkboxes.'</ul>';
+    }
+
     public static function switcher($args = array())
     {
         if(!count($args)) return false;
@@ -383,8 +402,10 @@ class LSD_Form extends LSD_Base
 
         $args['options'] = $options;
 
+        $checkbox = (isset($args['checkboxes']) and $args['checkboxes']);
+
         // Dropdown Field
-        return self::select($args);
+        return ($checkbox ? self::checkboxes($args) : self::select($args));
     }
 
     public static function searches($args)

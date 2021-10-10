@@ -3,6 +3,27 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v2.2.0 <span>October 10th, 2021</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Elementor Compatibility', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Divi Builder Compatibility', 'listdom').'</strong>'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added webp image support.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added pagination to frontend dashboard.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('[PRO] Fixed some issues in hierarchical dropdown.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue regarding style 1 of details page.', 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v2.1.1 <span>June 27th, 2021</span></h2>
     <ul class="lsd-changelog">
         <li>

@@ -22,6 +22,12 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public $guest_registration;
     public $listings;
     public $post;
+    public $limit;
+
+    /**
+     * @var WP_Query
+     */
+    public $q;
 
     /**
 	 * Constructor method
@@ -110,11 +116,18 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             return $this->alert(sprintf(esc_html__("Unfortunately you don't have permission to view this page. Please %s first.", 'listdom'), '<a href="'.wp_login_url($this->current_url()).'">'.esc_html__('login', 'listdom').'</a>'), 'error');
         }
 
+        // Listing Per Page
+        $this->limit = 20;
+
+        // Current Page
+        $paged = max(1, get_query_var('paged'));
+
         // Get Listings
         $query = array(
             'post_type' => LSD_Base::PTYPE_LISTING,
-            'posts_per_page' => '-1',
+            'posts_per_page' => $this->limit,
             'post_status' => array('publish', 'pending', 'draft', 'trash', LSD_Base::STATUS_HOLD, LSD_Base::STATUS_EXPIRED),
+            'paged' => $paged,
         );
 
         // Filter by Author
@@ -123,8 +136,21 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Apply Filters
         $query = apply_filters('lsd_dashboard_manage_query', $query);
 
+        // Query
+        $this->q = new WP_Query($query);
+
         // Search Listings
-        $this->listings = get_current_user_id() ? get_posts($query) : array();
+        if(get_current_user_id() and $this->q->have_posts())
+        {
+            while($this->q->have_posts())
+            {
+                $this->q->the_post();
+                $this->listings[] = get_post();
+            }
+
+            wp_reset_postdata();
+        }
+        else $this->listings = array();
 
         // Dashboard
         ob_start();
@@ -354,7 +380,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // No file
         if(!$image) $this->response(array('success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')));
 
-        $allowed = array('jpeg', 'jpg', 'png');
+        $allowed = array('jpeg', 'jpg', 'png', 'webp');
 
         $ex = explode('.', $image['name']);
         $extension = end($ex);
@@ -441,7 +467,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         if(!count($images)) $this->response(array('success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')));
 
         // Allowed Extensions
-        $allowed = array('jpeg', 'jpg', 'png');
+        $allowed = array('jpeg', 'jpg', 'png', 'webp');
 
         $success = 0;
         $data = array();

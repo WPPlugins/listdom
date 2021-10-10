@@ -33,6 +33,18 @@ jQuery(document).ready(function()
                     <ul>
                         <?php foreach($this->listings as $listing) $this->item($listing); ?>
                     </ul>
+
+                    <div class="pagination lsd-pagination">
+                        <?php echo paginate_links(array(
+                            'base' => str_replace($this->limit, '%#%', esc_url(get_pagenum_link($this->limit))),
+                            'format' => '?paged=%#%',
+                            'current' => max(1, get_query_var('paged')),
+                            'total' => $this->q->max_num_pages,
+                            'type' => 'list',
+                            'prev_next' => true,
+                        )); ?>
+                    </div>
+
                     <?php else: echo LSD_Base::alert(sprintf(esc_html__("No listing found! %s your first listing now.", 'listdom'), '<a href="'.esc_url($this->get_form_link()).'">'.esc_html__('Add', 'listdom').'</a>'), 'info'); ?>
                     <?php endif; ?>
 

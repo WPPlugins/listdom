@@ -200,7 +200,7 @@ class LSD_Hooks extends LSD_Base
         if(!count($files)) $this->response(array('success' => 0, 'message' => esc_html__('Please upload a file!', 'listdom')));
 
         // Allowed Extensions
-        $allowed = array('jpeg', 'jpg', 'png', 'pdf', 'zip', 'gif');
+        $allowed = array('jpeg', 'jpg', 'png', 'webp', 'pdf', 'zip', 'gif');
 
         $success = 0;
         $data = array();

@@ -20,6 +20,7 @@ jQuery(document).ready(function()
         shortcode: "'.$shortcode.'",
         ajax: '.$this->ajax.',
         ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
+        nonce: "'.wp_create_nonce('lsd_search_form').'",
         sf: '.json_encode($this->sf).'
     });
 });

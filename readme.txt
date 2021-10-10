@@ -5,7 +5,7 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.6
 Tested up to: 5.8
-Stable tag: 2.1.1
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,14 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 2.2.0 =
+* [ADDON] Released Elementor Compatibility addon!
+* [ADDON] Released Divi Builder Compatibility addon!
+* Added webp image support.
+* [PRO] Added pagination to frontend dashboard.
+* [PRO] Fixed some issues in hierarchical dropdown.
+* Fixed an issue regarding style 1 of details page.
 
 = 2.1.1 =
 * Added Instagram to social network options.

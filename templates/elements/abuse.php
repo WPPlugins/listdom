@@ -30,7 +30,7 @@ $owner_id = get_post_field('post_author', $post_id);
 		
 		<div class="lsd-report-abuse-form-row lsd-report-abuse-form-third-row">
 			<?php echo LSD_Main::grecaptcha_field(); ?>
-			<button class="lsd-form-submit lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" type="submit"><?php esc_html_e('Send', 'listdom'); ?></button>
+			<button type="submit" class="lsd-form-submit lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>"><?php esc_html_e('Send', 'listdom'); ?></button>
 
 			<?php wp_nonce_field('lsd_abuse_'.$post_id); ?>
 			<input type="hidden" name="lsd_post_id" value="<?php echo esc_attr($post_id); ?>">

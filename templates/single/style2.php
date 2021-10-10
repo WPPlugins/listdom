@@ -33,7 +33,7 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 
         <?php if($labels or $image): ?>
 		<div class="lsd-single-image-wrapper">
-			<?php 
+			<?php
 				if($labels) echo LSD_Kses::element($labels);
 				if($image) echo LSD_Kses::element($image);
 			?>
@@ -71,9 +71,9 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
         {booking}
         {discussion}
 		
+		{application}
+		
 		<?php if($share) echo LSD_Kses::element($share); ?>
-
-        {application}
 
     </div>
     <div class="lsd-col-4 lsd-single-page-section-right-col">

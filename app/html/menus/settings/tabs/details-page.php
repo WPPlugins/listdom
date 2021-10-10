@@ -3,6 +3,7 @@
 defined('ABSPATH') or die();
 
 $details_page = LSD_Options::details_page();
+$styles = LSD_Styles::details();
 
 $templates = array();
 $templates[''] = esc_html__('Default Layout', 'listdom');
@@ -22,10 +23,7 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                         'id'=>'lsd_details_page_style',
                         'name'=>'lsd[general][style]',
                         'value'=>(isset($details_page['general']['style']) ? $details_page['general']['style'] : 'style1'),
-                        'options'=>array(
-                            'style1'=>esc_html__('Style 1', 'listdom'),
-                            'style2'=>esc_html__('Style 2', 'listdom'),
-                        ),
+                        'options'=>$styles,
                     )); ?></div>
                 </div>
                 <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style1">

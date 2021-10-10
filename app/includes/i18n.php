@@ -59,11 +59,6 @@ class LSD_i18n extends LSD_Base
             do_action('wpml_switch_language', $locale);
             $sitepress->switch_lang($locale);
         }
-		// Polylang
-		else if(function_exists('PLL'))
-		{
-			PLL()->curlang = PLL()->model->get_language($locale);
-		}
     }
 
     public static function languages()

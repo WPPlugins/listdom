@@ -29,6 +29,10 @@ class LSD_Ajax extends LSD_Base
         // AutoSuggest
         add_action('wp_ajax_lsd_autosuggest', array($this, 'autosuggest'));
         add_action('wp_ajax_nopriv_lsd_autosuggest', array($this, 'autosuggest'));
+
+        // Hierarchical Dropdowns
+        add_action('wp_ajax_lsd_hierarchical_terms', array($this, 'terms'));
+        add_action('wp_ajax_nopriv_lsd_hierarchical_terms', array($this, 'terms'));
     }
 
     public function search()
@@ -131,6 +135,44 @@ class LSD_Ajax extends LSD_Base
 
         $this->response(array(
             'success' => ((int) $found),
+            'items' => $items,
+        ));
+    }
+
+    public function terms()
+    {
+        // Check if security nonce is set
+        if(!isset($_REQUEST['_wpnonce'])) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is required.", 'listdom')));
+
+        // Verify that the nonce is valid
+        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_search_form')) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is invalid.", 'listdom')));
+
+        // Taxonomy
+        $taxonomy = (isset($_REQUEST['taxonomy']) ? $_REQUEST['taxonomy'] : LSD_Base::TAX_LOCATION);
+        $hide_empty = (isset($_REQUEST['hide_empty']) ? $_REQUEST['hide_empty'] : 0);
+        $parent = (isset($_REQUEST['parent']) ? $_REQUEST['parent'] : 0);
+
+        $terms = get_terms(array(
+            'taxonomy' => $taxonomy,
+            'parent' => $parent,
+            'hide_empty' => $hide_empty,
+            'orderby' => 'name',
+            'order' => 'ASC',
+        ));
+
+        $items = array();
+        foreach($terms as $term)
+        {
+            $items[] = array(
+                'id' => $term->term_id,
+                'name' => $term->name,
+                'parent' => $term->parent,
+            );
+        }
+
+        $this->response(array(
+            'success' => 1,
+            'found' => (count($terms) ? 1 : 0),
             'items' => $items,
         ));
     }

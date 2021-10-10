@@ -2,6 +2,9 @@
 // no direct access
 defined('ABSPATH') or die();
 
+// Details Page Styles
+$styles = LSD_Styles::details();
+
 // Display Per Listing
 $displ = get_post_meta($post->ID, 'lsd_displ', true);
 
@@ -18,10 +21,7 @@ $elements = isset($displ['elements']) ? $displ['elements'] : $this->details_page
             'id'=>'lsd_displ_style',
             'name'=>'lsd[displ][style]',
             'value'=>$style,
-            'options'=>array(
-                'style1'=>esc_html__('Style 1', 'listdom'),
-                'style2'=>esc_html__('Style 2', 'listdom'),
-            ),
+            'options'=>$styles,
         )); ?></div>
     </div>
     <div class="lsd-form-row">

@@ -34,6 +34,68 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $this->details_page_options = LSD_Options::details_page();
 	}
 
+    public static function preview()
+    {
+        // Self Object
+        $single = new self();
+
+        // Current Listing
+        if(is_singular(LSD_Base::PTYPE_LISTING)) $listing = get_post();
+        else
+        {
+            // Listings
+            $listings = get_posts(array(
+                'post_type' => LSD_Base::PTYPE_LISTING,
+                'post_status' => array('publish'),
+                'posts_per_page' => 1,
+                'orderby' => 'rand'
+            ));
+
+            // Sample Listing
+            $listing = $listings[0];
+        }
+
+        // Bootstrap the Parameters
+        $single->bootstrap($listing, $listing->post_content);
+
+        return $single;
+	}
+
+    public function bootstrap($post, $content = NULL)
+    {
+        // Single Page Pattern
+        $this->pattern = LSD_Options::details_page_pattern();
+
+        // Apply Listing Display Options
+        if($this->isPro() and isset($this->details_page_options['general']['displ']) and $this->details_page_options['general']['displ'])
+        {
+            $displ = get_post_meta($post->ID, 'lsd_displ', true);
+            if(!is_array($displ)) $displ = array();
+
+            $this->details_page_options['general']['style'] = isset($displ['style']) ? $displ['style'] : $this->details_page_options['general']['style'];
+            if(isset($displ['elements']) and is_array($displ['elements']) and count($displ['elements']))
+            {
+                $this->pattern = '';
+                foreach($displ['elements'] as $key=>$elm)
+                {
+                    if(isset($elm['enabled']))
+                    {
+                        $this->details_page_options['elements'][$key]['enabled'] = $elm['enabled'];
+                        if($elm['enabled']) $this->pattern .= '{'.$key.'}';
+                    }
+                }
+            }
+        }
+
+        $this->style = isset($this->details_page_options['general']['style']) ? $this->details_page_options['general']['style'] : 'style1';
+        $this->filtered_content = $content;
+
+        $this->entity = new LSD_Entity_Listing($post);
+
+        // Filter The Details Page Options
+        $this->details_page_options = apply_filters('lsd_details_page_options', $this->details_page_options, $post);
+	}
+
     public function add_comments_support($supports)
     {
         $comments = (isset($this->details_page_options['general']) and isset($this->details_page_options['general']['comments']) and $this->details_page_options['general']['comments']) ? true : false;
@@ -79,39 +141,10 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function get($content)
     {
-        // Single Page Pattern
-        $this->pattern = LSD_Options::details_page_pattern();
-
         global $post;
 
-        // Apply Listing Display Options
-        if($this->isPro() and isset($this->details_page_options['general']['displ']) and $this->details_page_options['general']['displ'])
-        {
-            $displ = get_post_meta($post->ID, 'lsd_displ', true);
-            if(!is_array($displ)) $displ = array();
-
-            $this->details_page_options['general']['style'] = isset($displ['style']) ? $displ['style'] : $this->details_page_options['general']['style'];
-            if(isset($displ['elements']) and is_array($displ['elements']) and count($displ['elements']))
-            {
-                $this->pattern = '';
-                foreach($displ['elements'] as $key=>$elm)
-                {
-                    if(isset($elm['enabled']))
-                    {
-                        $this->details_page_options['elements'][$key]['enabled'] = $elm['enabled'];
-                        if($elm['enabled']) $this->pattern .= '{'.$key.'}';
-                    }
-                }
-            }
-        }
-
-        $this->style = isset($this->details_page_options['general']['style']) ? $this->details_page_options['general']['style'] : 'style1';
-        $this->filtered_content = $content;
-
-        $this->entity = new LSD_Entity_Listing($post);
-
-        // Filter The Details Page Options
-        $this->details_page_options = apply_filters('lsd_details_page_options', $this->details_page_options, $post);
+        // Bootstrap the Parameters
+        $this->bootstrap($post, $content);
 
         // Filtered Content
         if($filtered = apply_filters('lsd_listing_before_single_content', false, $this)) return $filtered;
@@ -129,9 +162,14 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
                 $output = $this->style2();
                 break;
 
-            default:
+            case 'style1':
 
                 $output = $this->style1();
+                break;
+
+            default:
+
+                $output = $this->builders();
                 break;
         }
 
@@ -298,13 +336,29 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         include lsd_template('single/style2.php');
         $output = ob_get_clean();
 
+        // Wrap the content
+        return $this->wrapper($output);
+    }
+
+    public function builders()
+    {
+        // Remove Loop
+        remove_filter('the_content', array($this, 'filter_content'));
+
+        // Build and Return
+        $output = (new LSD_Builders())->single($this)->build($this->style);
+
+        // Wrap the content
         return $this->wrapper($output);
     }
 
     public function wrapper($content)
     {
+        // Style Wrapper Class
+        $style = (is_numeric($this->style) ? 'builder' : $this->style);
+
 		$schema = lsd_schema()->scope()->type(NULL, $this->entity->get_data_category());
-        $rendered = '<div class="lsd-single-page-wrapper lsd-font-m lsd-single-'.$this->style.'" '.$schema.'>'.$content.'</div>';
+        $rendered = '<div class="lsd-single-page-wrapper lsd-font-m lsd-single-'.$style.'" '.$schema.'>'.$content.'</div>';
 
         // Remove remained placeholders
         $rendered = preg_replace('/{.*}/', '', apply_filters('lsd_listing_single_content', $rendered, $this));
