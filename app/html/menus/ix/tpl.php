@@ -1,12 +1,16 @@
 <?php
 // no direct access
 defined('ABSPATH') or die();
+
+/** @var LSD_Menus_IX $this */
 ?>
 <div class="wrap about-wrap lsd-wrap">
     <h1><?php esc_html_e('Import / Export', 'listdom'); ?></h1>
     <div class="about-text">
 		<?php echo esc_html__("Simply import / export listings in your desired format!", 'listdom'); ?>
     </div>
+
+    <?php echo LSD_Ads::display('ix-top'); ?>
 
     <?php
         // Upgrade Message
@@ -23,5 +27,7 @@ defined('ABSPATH') or die();
             $this->include_html_file('menus/ix/content.php');
         }
     ?>
+
+    <?php echo LSD_Ads::display('ix-bottom'); ?>
     
 </div>

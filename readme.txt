@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.6
-Tested up to: 5.8
-Stable tag: 2.2.0
+Tested up to: 5.9
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,15 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 2.3.0 =
+* Added new map routes to the API.
+* Added an ability to disable marker click on maps.
+* Improved the map render time.
+* Disabled one finger drag in leaflet map for mobile devices.
+* Fixed an issue in search widget in some multilingual websites.
+* Fixed an issue in primary category.
+* Fixed an issue in marker lightbox.
 
 = 2.2.0 =
 * [ADDON] Released Elementor Compatibility addon!

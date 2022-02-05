@@ -122,8 +122,10 @@ class LSD_PTypes_Listing extends LSD_PTypes
     {
         if($column_name == 'category')
         {
-            $terms = wp_get_object_terms($post_id, LSD_Base::TAX_CATEGORY);
-            echo (isset($terms[0]) and isset($terms[0]->name)) ? '<strong>'.esc_html($terms[0]->name).'</strong>' : '';
+            // Primary Category
+            $category = LSD_Entity_Listing::get_primary_category($post_id);
+
+            echo ($category and isset($category->name)) ? '<strong>'.esc_html($category->name).'</strong>' : '';
         }
         elseif($column_name == 'address')
         {

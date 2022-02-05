@@ -186,11 +186,13 @@ class LSD_Assets extends LSD_Base
     {
         $base = new LSD_Base();
 
-        // Include Lightbox JavaScript file
+        // Simple Lightbox
 		wp_enqueue_script('simplelightbox', $base->lsd_asset_url('packages/simplelightbox/simple-lightbox.jquery.min.js'), array(), LSD_Assets::version());
-
-        // Include Lightbox CSS file
 		wp_enqueue_style('simplelightbox', $base->lsd_asset_url('packages/simplelightbox/simple-lightbox.min.css'), array(), LSD_Assets::version());
+
+		// Featherlight
+        wp_enqueue_script('featherlight', $base->lsd_asset_url('packages/featherlight/fl.min.js'), array(), LSD_Assets::version());
+        wp_enqueue_style('featherlight', $base->lsd_asset_url('packages/featherlight/fl.min.css'), array(), LSD_Assets::version());
     }
 
     public static function media()
@@ -225,7 +227,7 @@ class LSD_Assets extends LSD_Base
         else $dependencies[] = 'lsd-frontend';
 
         // Enqueue the JS API
-        wp_enqueue_script('lsd-map-upsert', $base->lsd_asset_url('js/map.upsert.min.js'), $dependencies, LSD_Assets::version(), true);
+        wp_enqueue_script('lsd-api', $base->lsd_asset_url('js/api.min.js'), $dependencies, LSD_Assets::version(), true);
     }
 
     public static function map($draw = false)
@@ -372,6 +374,7 @@ class LSD_Assets extends LSD_Base
             if(trim($base) and in_array($base, array(
                 'listdom_page_listdom-settings',
                 'listdom_page_listdom-ix',
+                'listdom_page_listdom-addons',
                 'toplevel_page_listdom',
                 'widgets',
             ))) return true;

@@ -136,6 +136,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         // Shortcode Input
         if(isset($this->form['shortcode']) and trim($this->form['shortcode'])) $buttons .= '<input type="hidden" name="sf-shortcode" value="'.esc_attr($this->form['shortcode']).'">';
 
+        // Language Input
+        $lang = $this->current('lang', NULL);
+        if($lang) $buttons .= '<input type="hidden" name="lang" value="'.esc_attr($lang).'">';
+
         // Submit Button
         $buttons .= '<div class="lsd-search-buttons-submit"><button type="submit" class="lsd-search-button">'.esc_html__('Search', 'listdom').'</button></div>';
 

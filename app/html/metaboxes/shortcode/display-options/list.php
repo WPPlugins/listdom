@@ -90,9 +90,9 @@ $list = isset($options['list']) ? $options['list'] : array();
         <div id="lsd_display_options_skin_list_clustering_options" <?php echo ((!isset($list['clustering']) or (isset($list['clustering']) and $list['clustering'])) ? '' : 'style="display: none;"'); ?>>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-                        'title' => esc_html__('Bubbles', 'listdom'),
-                        'for' => 'lsd_display_options_skin_list_clustering_images',
-                    )); ?></div>
+                    'title' => esc_html__('Bubbles', 'listdom'),
+                    'for' => 'lsd_display_options_skin_list_clustering_images',
+                )); ?></div>
                 <div class="lsd-col-6">
                     <?php echo LSD_Form::select(array(
                         'id' => 'lsd_display_options_skin_list_clustering_images',
@@ -113,7 +113,7 @@ $list = isset($options['list']) ? $options['list'] : array();
             <?php echo LSD_Form::select(array(
                 'id' => 'lsd_display_options_skin_list_mapobject_onclick',
                 'name' => 'lsd[display][list][mapobject_onclick]',
-                'options' => array('infowindow'=>esc_html__('Open Infowindow', 'listdom'), 'redirect'=>esc_html__('Redirect to Listing Details Page', 'listdom'), 'lightbox'=>esc_html__('Open Listing Details in Lightbox', 'listdom')),
+                'options' => array('infowindow'=>esc_html__('Open Infowindow', 'listdom'), 'redirect'=>esc_html__('Redirect to Listing Details Page', 'listdom'), 'lightbox'=>esc_html__('Open Listing Details in Lightbox', 'listdom'), 'none'=>esc_html__('None', 'listdom')),
                 'value' => (isset($list['mapobject_onclick']) ? $list['mapobject_onclick'] : 'infowindow')
             )); ?>
             <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on Marker or Shape on the map or open the listing details page directly.", 'listdom'); ?></p>

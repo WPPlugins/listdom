@@ -261,7 +261,7 @@ class LSD_API_Routes extends LSD_API
         // Listing Map
         register_rest_route($this->namespace, 'listings/(?P<id>\d+)/map', array(
             'methods'  => 'GET',
-            'callback' => array($map, 'map'),
+            'callback' => array($map, 'single'),
             'permission_callback' => array($map, 'guest'),
             'args' => array(
                 'id' => array(
@@ -280,6 +280,13 @@ class LSD_API_Routes extends LSD_API
                     'validate_callback' => array($validation, 'numeric')
                 ),
             )
+        ));
+
+        // Listings Map
+        register_rest_route($this->namespace, 'search/map', array(
+            'methods'  => 'GET',
+            'callback' => array($map, 'search'),
+            'permission_callback' => array($map, 'guest'),
         ));
 
         // Search Controller

@@ -39,8 +39,11 @@ class LSD_Entity_Listing extends LSD_Entity
         // Category is valid
         if(trim($category) and !empty($term) and !is_wp_error($term))
         {
+            // Append Category
+            $append = apply_filters('lsd_is_addcat_installed', false);
+
             // Category Term
-            wp_set_object_terms($this->post->ID, $term->term_id, LSD_Base::TAX_CATEGORY, true);
+            wp_set_object_terms($this->post->ID, $term->term_id, LSD_Base::TAX_CATEGORY, $append);
 
             // Primary Category Meta
             update_post_meta($this->post->ID, 'lsd_primary_category', $term->term_id);

@@ -23,7 +23,7 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         parent::__construct();
 	}
 
-    public function map(WP_REST_Request $request)
+    public function single(WP_REST_Request $request)
     {
         $id = $request->get_param('id');
 
@@ -42,18 +42,19 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         $entity = new LSD_Entity_Listing($listing);
         $map = $entity->get_map(array
         (
-            'provider'=>(isset($details_page_options['elements']['map']['map_provider']) ? $details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
-            'style'=>(isset($details_page_options['elements']['map']['style']) ? $details_page_options['elements']['map']['style'] : NULL),
-            'gplaces'=>(isset($details_page_options['elements']['map']['gplaces']) ? $details_page_options['elements']['map']['gplaces'] : 0),
-            'mapcontrols'=>array
+            'provider' => (isset($details_page_options['elements']['map']['map_provider']) ? $details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
+            'style' => (isset($details_page_options['elements']['map']['style']) ? $details_page_options['elements']['map']['style'] : NULL),
+            'gplaces' => (isset($details_page_options['elements']['map']['gplaces']) ? $details_page_options['elements']['map']['gplaces'] : 0),
+            'mapcontrols' => array
             (
-                'zoom'=>(isset($details_page_options['elements']['map']['control_zoom']) ? $details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
-                'maptype'=>(isset($details_page_options['elements']['map']['control_maptype']) ? $details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
-                'streetview'=>(isset($details_page_options['elements']['map']['control_streetview']) ? $details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
-                'scale'=>0,
-                'fullscreen'=>0,
+                'zoom' => (isset($details_page_options['elements']['map']['control_zoom']) ? $details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
+                'maptype' => (isset($details_page_options['elements']['map']['control_maptype']) ? $details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
+                'streetview' => (isset($details_page_options['elements']['map']['control_streetview']) ? $details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
+                'scale' => 0,
+                'fullscreen' => 0,
             ),
-            'args' => $details_page_options['elements']['map']
+            'args' => $details_page_options['elements']['map'],
+            'onclick' => 'none',
         ));
 
         // Include Map Assets
@@ -91,6 +92,53 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         ob_start();
         include lsd_template('maps/upsert.php');
         $map = ob_get_clean();
+
+        // Response
+        header('Content-Type: text/html');
+        echo trim($this->iframe($map));
+        exit;
+    }
+
+    public function search(WP_REST_Request $request)
+    {
+        // All Params
+        $vars = $request->get_params();
+
+        // Set Params
+        foreach($vars as $key => $value) $_GET[$key] = $value;
+
+        // Skin Object
+        $skin = new LSD_Skins_List();
+
+        // Start the skin
+        $skin->start(array());
+        $skin->after_start();
+
+        // Generate the Query
+        $skin->query();
+
+        // Apply Search Parameters
+        $skin->apply_search($vars);
+
+        // Fetch the listings
+        $listings = $skin->search(array(
+            'posts_per_page' => ((isset($vars['maplimit']) and $vars['maplimit'] > 0) ? $vars['maplimit'] : 300)
+        ));
+
+        // Include Map Assets
+        LSD_Assets::map();
+
+        // Include API Assets
+        LSD_Assets::api();
+
+        // Map Controls
+        $vars['mapcontrols'] = array_merge(LSD_Options::defaults('mapcontrols'), array('draw' => '0'));
+
+        // Disable Marker Click
+        $vars['onclick'] = 'none';
+
+        // Display Map
+        $map = lsd_map($listings, $vars);
 
         // Response
         header('Content-Type: text/html');

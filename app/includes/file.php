@@ -42,7 +42,7 @@ class LSD_File extends LSD_Base
 
     public static function delete($path)
     {
-        unlink($path);
+        return unlink($path);
     }
 
     public static function download($url)

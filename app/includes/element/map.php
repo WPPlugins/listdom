@@ -37,16 +37,16 @@ class LSD_Element_Map extends LSD_Element
         // Generate output
         return lsd_map(array($post_id), array
         (
-            'provider'=>(isset($args['provider']) ? $args['provider'] : LSD_Map_Provider::def()),
-            'clustering'=>false,
-            'id'=>$post_id,
-            'canvas_class'=>'lsd-map-canvas',
-            'mapstyle'=>(isset($args['style']) ? $args['style'] : NULL),
-            'gplaces'=>(isset($args['gplaces']) ? $args['gplaces'] : 0),
-            'onclick'=>'infowindow', // Force to infowindow since we're on the details page already
-            'mapcontrols'=>(isset($args['mapcontrols']) ? $args['mapcontrols'] : array()),
-            'args'=>(isset($args['args']) ? $args['args'] : array()),
-            'direction'=>apply_filters('lsd_map_direction', 0),
+            'provider' => (isset($args['provider']) ? $args['provider'] : LSD_Map_Provider::def()),
+            'clustering' => false,
+            'id' => $post_id,
+            'canvas_class' => 'lsd-map-canvas',
+            'mapstyle' => (isset($args['style']) ? $args['style'] : NULL),
+            'gplaces' => (isset($args['gplaces']) ? $args['gplaces'] : 0),
+            'onclick' => ((isset($args['onclick']) and $args['onclick'] === 'none') ? $args['onclick'] : 'infowindow'),
+            'mapcontrols' => (isset($args['mapcontrols']) ? $args['mapcontrols'] : array()),
+            'args' => (isset($args['args']) ? $args['args'] : array()),
+            'direction' => apply_filters('lsd_map_direction', 0),
         ));
     }
 

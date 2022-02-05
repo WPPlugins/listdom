@@ -15,6 +15,7 @@ class LSD_Menus extends LSD_Base
     protected $dashboard;
     protected $settings;
     protected $ix;
+    protected $addons;
     public $tab;
 
     /**
@@ -31,6 +32,7 @@ class LSD_Menus extends LSD_Base
         $this->dashboard = new LSD_Menus_Dashboard();
         $this->settings = new LSD_Menus_Settings();
         $this->ix = new LSD_Menus_IX();
+        $this->addons = new LSD_Menus_Addons();
 
         // Register Listdom Menus
         add_action('admin_menu', array($this, 'register_menus'), 1);
@@ -49,6 +51,7 @@ class LSD_Menus extends LSD_Base
         add_submenu_page('listdom', esc_html__('Notifications', 'listdom'), esc_html__('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION, NULL, 4);
         add_submenu_page('listdom', esc_html__('Settings', 'listdom'), esc_html__('Settings', 'listdom'), 'manage_options', 'listdom-settings', array($this->settings, 'output'), 5);
         add_submenu_page('listdom', esc_html__('Import / Export', 'listdom'), esc_html__('Import / Export', 'listdom'), 'manage_options', 'listdom-ix', array($this->ix, 'output'), 6);
+        add_submenu_page('listdom', esc_html__('Addons', 'listdom'), '<span style="color: #ffd700; font-weight: bold;">'.esc_html__('Addons', 'listdom').'</span>', 'manage_options', 'listdom-addons', array($this->addons, 'output'), 6);
 
         add_submenu_page('listdom', esc_html__('Documentation', 'listdom'), esc_html__('Documentation', 'listdom'), 'manage_options', 'https://totalery.com/listdom/documentation/', NULL, 30);
         add_submenu_page('listdom', esc_html__('Support', 'listdom'), esc_html__('Support', 'listdom'), 'manage_options', 'https://totalery.com/support/', NULL, 31);
