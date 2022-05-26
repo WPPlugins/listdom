@@ -26,7 +26,7 @@ class LSD_Socials_Twitter extends LSD_Socials
     public function share($post_id)
     {
         $url = get_the_permalink($post_id);
-        return '<a class="lsd-share-twitter" href="https://twitter.com/share?url='.esc_attr($url).'" onclick="window.open(this.href, \'\', \'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=500\'); return false;" target="_blank" title="'.esc_attr__('Tweet', 'listdom').'">
+        return '<a class="lsd-share-twitter" href="https://twitter.com/share?url='.esc_attr(urlencode($url)).'" onclick="window.open(this.href, \'\', \'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=500\'); return false;" target="_blank" title="'.esc_attr__('Tweet', 'listdom').'">
             <i class="lsd-icon fab fa-twitter"></i>
         </a>';
     }

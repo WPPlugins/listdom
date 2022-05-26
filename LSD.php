@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '2.3.0';
+	public $version = '2.4.0';
     
     /**
 	 * The single instance of the class.
@@ -132,6 +132,10 @@ final class Listdom
 
         // Plugin Activation / Deactivation / Uninstall
         LSD_Plugin_Hooks::instance();
+
+        // Life Cycle
+        $LifeCycle = new LSD_LifeCycle();
+        $LifeCycle->init();
 
         // Listdom Kses
         $Kses = new LSD_Kses();

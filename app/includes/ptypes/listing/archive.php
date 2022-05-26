@@ -22,6 +22,16 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
         // Call the parent constructor
         parent::__construct();
 	}
+
+    public function hooks()
+    {
+        add_action('lsd_listings', array($this, 'do_listings'), 10, 3);
+	}
+
+    public function unhook()
+    {
+        remove_action('lsd_listings', array($this, 'do_listings'), 10);
+    }
     
     public function render_map_objects($post_ids = array(), $args = array())
     {

@@ -34,7 +34,7 @@ class LSD_Socials extends LSD_Base
         add_action('lsd_social_networks_profile_save', array($this, 'profile_save'));
 
         // Listing
-        add_action('lsd_social_networks_listing_form', array($this, 'listing_form'));
+        add_action('lsd_social_networks_listing_form', array($this, 'listing_form'), 10, 2);
         add_action('lsd_listing_saved', array($this, 'listing_save'), 10, 2);
     }
 
@@ -80,14 +80,19 @@ class LSD_Socials extends LSD_Base
     {
     }
 
-    public function owner($link)
+    public function owner($value)
     {
-        return $this->icon($link);
+        return $this->icon($value);
     }
 
-    public function listing($link)
+    public function listing($value)
     {
-        return $this->icon($link);
+        return $this->icon($value);
+    }
+
+    public function get_input_type()
+    {
+        return 'url';
     }
 
     public function profile_form($user)
@@ -102,7 +107,7 @@ class LSD_Socials extends LSD_Base
 
             echo '<tr>';
             echo '<th><label for="lsd_'.$obj->key().'">'.$obj->label().'</label></th>';
-            echo '<td><input type="text" name="lsd_'.$obj->key().'" id="lsd_'.$obj->key().'" value="'.esc_attr(get_the_author_meta('lsd_'.$obj->key(), $user->ID)).'" class="regular-text ltr"></td>';
+            echo '<td><input type="'.esc_attr($obj->get_input_type()).'" name="lsd_'.$obj->key().'" id="lsd_'.$obj->key().'" value="'.esc_attr(get_the_author_meta('lsd_'.$obj->key(), $user->ID)).'" class="regular-text ltr"></td>';
             echo '</tr>';
         }
     }
@@ -124,8 +129,9 @@ class LSD_Socials extends LSD_Base
 
     /**
      * @param WP_Post $listing
+     * @param LSD_Shortcodes_Dashboard $dashboard
      */
-    public function listing_form($listing)
+    public function listing_form($listing, $dashboard = NULL)
     {
         $networks = LSD_Options::socials();
         foreach($networks as $network=>$values)
@@ -135,12 +141,15 @@ class LSD_Socials extends LSD_Base
             // Social Network is not Enabled
             if(!$obj or ($obj and !$obj->option('listing'))) continue;
 
+            $type = $obj->get_input_type();
+            $value = get_post_meta($listing->ID, 'lsd_'.$obj->key(), true);
+
             echo '<div class="lsd-form-row">
                 <div class="lsd-col-3 lsd-text-right">
-                    <label for="lsd_'.$obj->key().'">'.$obj->label().'</label>
+                    <label for="lsd_'.$obj->key().'">'.$obj->label().(($dashboard and $dashboard->is_required($obj->key())) ? ' '.LSD_Base::REQ_HTML : '').'</label>
                 </div>
                 <div class="lsd-col-9">
-                    <input type="url" name="lsd[sc]['.$obj->key().']" id="lsd_'.$obj->key().'" placeholder="" value="'.esc_url(get_post_meta($listing->ID, 'lsd_'.$obj->key(), true)).'">
+                    <input type="'.esc_attr($type).'" name="lsd[sc]['.$obj->key().']" id="lsd_'.$obj->key().'" placeholder="" value="'.($type === 'url' ? esc_url($value) : esc_attr($value)).'">
                 </div>
             </div>';
         }

@@ -213,6 +213,22 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         return apply_filters('lsd_dashboard_modules_status', $enabled, $module);
     }
 
+    public function is_required($field)
+    {
+        $required = false;
+
+        // Field is required
+        if(isset($this->settings['submission_fields']) and isset($this->settings['submission_fields'][$field]) and isset($this->settings['submission_fields'][$field]['required']) and $this->settings['submission_fields'][$field]['required']) $required = true;
+
+        // Apply Filters
+        return apply_filters('lsd_dashboard_field_required', $required, $field);
+    }
+
+    public function required_html($field)
+    {
+        echo ($this->is_required($field) ? ' '.LSD_Base::REQ_HTML : '');
+    }
+
     public function menus()
     {
         // Default Menus
@@ -276,6 +292,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         $id = isset($_POST['id']) ? ((int) sanitize_text_field($_POST['id'])) : 0;
         $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $social = isset($lsd['sc']) ? $lsd['sc'] : array(); // Social
         $tax = (isset($_POST['tax_input']) and is_array($_POST['tax_input'])) ? $_POST['tax_input'] : array();
 
         $post_title = isset($lsd['title']) ? sanitize_text_field($lsd['title']) : '';
@@ -289,6 +306,41 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Password Validation
         $guest_password = isset($lsd['guest_password']) ? $lsd['guest_password'] : '';
         if(!get_current_user_id() and $guest_registration === 'submission' and strlen($guest_password) < 8) $this->response(array('success' => 0, 'message' => esc_html__('Please insert your password! It should be at-least 8 characters.', 'listdom')));
+
+        // Required Fields
+        $fields = (new LSD_Dashboard())->fields();
+
+        // Validate
+        $errors = array();
+        foreach($fields as $f => $field)
+        {
+            // Not Required
+            if(!$this->is_required($f)) continue;
+
+            // Field module
+            $module = (isset($field['module']) ? $field['module'] : NULL);
+
+            // Related module is not enabled
+            if($module and !$this->is_enabled($module)) continue;
+
+            // Needed Capability
+            $capability = (isset($field['capability']) ? $field['capability'] : NULL);
+
+            // Current user is not permitted
+            if($capability and !current_user_can($capability)) continue;
+
+            $value = NULL;
+            if(isset($lsd[$f])) $value = $lsd[$f];
+            elseif(isset($tax[$f])) $value = $tax[$f];
+            elseif(isset($social[$f])) $value = $social[$f];
+            elseif(isset($_POST[$f])) $value = $_POST[$f];
+
+            if(is_array($value) and !count($value)) $errors[] = sprintf(esc_html__('At-least one value for %s field is required!', 'listdom'), strtolower($field['label']));
+            elseif(trim($value) === '') $errors[] = sprintf(esc_html__('%s field is required!', 'listdom'), $field['label']);
+        }
+
+        // There are some Errors
+        if(count($errors)) $this->response(array('success' => 0, 'message' => '<ul><li>'.implode('</li><li>', $errors).'</li></ul>'));
 
         // Trigger Event
         do_action('lsd_dashboard_validation', $lsd, $id);

@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var LSD_Shortcodes_Dashboard $dashboard */
+
 $price_currency = get_post_meta($post->ID, 'lsd_currency', true);
 if(trim($price_currency) == '') $price_currency = LSD_Options::currency();
 
@@ -88,7 +90,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_price"><?php esc_html_e('Price', 'listdom'); ?></label>
+                <label for="lsd_price"><?php esc_html_e('Price', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('price')); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="text" name="lsd[price]" id="lsd_price" placeholder="<?php esc_attr_e('Price', 'listdom'); ?>" value="<?php echo esc_attr($price); ?>" />
@@ -96,7 +98,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_price_max"><?php esc_html_e('Price (Max)', 'listdom'); ?></label>
+                <label for="lsd_price_max"><?php esc_html_e('Price (Max)', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('price_max')); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="text" name="lsd[price_max]" id="lsd_price_max" placeholder="<?php esc_attr_e('Price (Max)', 'listdom'); ?>" value="<?php echo esc_attr($price_max); ?>" />
@@ -104,7 +106,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_price_after"><?php esc_html_e('Price Description', 'listdom'); ?></label>
+                <label for="lsd_price_after"><?php esc_html_e('Price Description', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('price_after')); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="text" name="lsd[price_after]" id="lsd_price_after" placeholder="<?php esc_attr_e('Per night, Per cup, ...', 'listdom'); ?>" value="<?php echo esc_attr($price_after); ?>" />
@@ -160,7 +162,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_email"><?php esc_html_e('Email', 'listdom'); ?></label>
+                <label for="lsd_email"><?php esc_html_e('Email', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('email')); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="email" name="lsd[email]" id="lsd_email" placeholder="<?php esc_attr_e('Email', 'listdom'); ?>" value="<?php echo esc_attr($email); ?>" />
@@ -168,7 +170,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_phone"><?php esc_html_e('Phone', 'listdom'); ?></label>
+                <label for="lsd_phone"><?php esc_html_e('Phone', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('phone')); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="tel" name="lsd[phone]" id="lsd_phone" placeholder="<?php esc_attr_e('Phone', 'listdom'); ?>" value="<?php echo esc_attr($phone); ?>" />
@@ -176,7 +178,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_website"><?php esc_html_e('Website', 'listdom'); ?></label>
+                <label for="lsd_website"><?php esc_html_e('Website', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('website')); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="url" name="lsd[website]" id="lsd_website" placeholder="<?php esc_attr_e('https://yourwebsite.com', 'listdom'); ?>" value="<?php echo esc_url($website); ?>" />
@@ -184,14 +186,14 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_website"><?php esc_html_e('Contact Address', 'listdom'); ?></label>
+                <label for="lsd_contact_address"><?php esc_html_e('Contact Address', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('contact_address')); ?></label>
             </div>
             <div class="lsd-col-9">
                 <input type="text" name="lsd[contact_address]" id="lsd_contact_address" placeholder="<?php esc_attr_e('Unit X, City, Zipcode State', 'listdom'); ?>" value="<?php echo esc_attr($contact_address); ?>" />
             </div>
         </div>
 
-        <?php do_action('lsd_social_networks_listing_form', $post); ?>
+        <?php do_action('lsd_social_networks_listing_form', $post, $dashboard); ?>
     </div>
 
     <?php if(!isset($this->settings['listing_link_status']) or (isset($this->settings['listing_link_status']) and $this->settings['listing_link_status'])): ?>
@@ -202,8 +204,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         <div class="lsd-col-9">
             <input type="url" name="lsd[link]" id="lsd_link" placeholder="<?php esc_attr_e('http://anothersite.com/listing-page/', 'listdom'); ?>" value="<?php echo esc_attr($link); ?>" />    
         </div>
-		<div class="lsd-col-3">
-		</div>
+		<div class="lsd-col-3"></div>
 		<div class="lsd-col-9">
 			<p class="description"><?php esc_html_e("If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!", 'listdom'); ?></p>
 		</div>
@@ -222,7 +223,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row lsd-remark-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_remark"><?php esc_html_e('Owner Message', 'listdom'); ?></label>
+                <label for="lsd_remark"><?php esc_html_e('Owner Message', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('remark')); ?></label>
             </div>
             <div class="lsd-col-9">
                 <?php wp_editor($remark, 'lsd_remark', array(
@@ -241,7 +242,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-gallery-container lsd-listing-module-gallery">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
-            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Gallery', 'listdom'); ?></h3></div>
+            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Gallery', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('_gallery')); ?></h3></div>
 			<div class="lsd-col-7 lsd-gallery-buttons">
 				<button class="button lsd-color-m-bg <?php echo (($gallery_method == 'wp') ? 'lsd-select-gallery-button' : 'lsd-upload-gallery-button'); ?> <?php echo esc_attr($this->get_text_class()); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php esc_html_e('Add Images', 'listdom'); ?></button>
                 <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php esc_html_e('Remove All Images', 'listdom'); ?></button>
@@ -275,7 +276,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-embed-container lsd-listing-module-embed">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
-            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Embed', 'listdom'); ?></h3></div>
+            <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Embed', 'listdom'); ?><?php ($dashboard and $dashboard->required_html('_embeds')); ?></h3></div>
             <div class="lsd-col-7 lsd-embeds-buttons">
                 <button class="button lsd-add-embed-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" data-template="#lsd_listing_embeds_template" data-for="#lsd_listing_embeds" type="button"><?php esc_html_e('Add', 'listdom'); ?></button>
                 <button class="button lsd-remove-embed-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?> <?php echo count($embeds) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_embeds" type="button"><?php esc_html_e('Remove All Embed Codes', 'listdom'); ?></button>

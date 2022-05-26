@@ -81,23 +81,21 @@ jQuery(document).ready(function()
 								<h4><?php esc_html_e('To Reviewer', 'listdom'); ?></h4>
 
 								<div class="lsd-dashboard-guest-email">
-									<label for="lsd_guest_email"><?php esc_html_e('Email', 'listdom'); ?> <span class="lsd-required">*</span></label>
+									<label for="lsd_guest_email"><?php echo esc_html__('Email', 'listdom').' '.LSD_Base::REQ_HTML; ?></label>
 									<input type="email" id="lsd_guest_email" name="lsd[guest_email]" required value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_email', true)); ?>" placeholder="<?php esc_attr_e('Your Email', 'listdom'); ?>">
 								</div>
 
                                 <?php if($this->guest_registration): ?>
-                                <div class="lsd-dashboard-guest-name">
-                                    <label for="lsd_guest_fullname"><?php esc_html_e('Full Name', 'listdom'); ?></label>
-                                    <input type="text" id="lsd_guest_fullname" name="lsd[guest_fullname]" value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_fullname', true)); ?>" placeholder="<?php esc_attr_e('Please insert your full name', 'listdom'); ?>">
-                                </div>
-
-                                <?php if($this->guest_registration === 'submission'): ?>
-                                <div class="lsd-dashboard-guest-password">
-                                    <label for="lsd_guest_password"><?php esc_html_e('Password', 'listdom'); ?> <span class="lsd-required">*</span></label>
-                                    <input type="password" id="lsd_guest_password" name="lsd[guest_password]" required value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_password', true)); ?>" placeholder="<?php esc_attr_e('Should be at-least 8 characters', 'listdom'); ?>">
-                                </div>
-                                <?php endif; ?>
-
+                                    <div class="lsd-dashboard-guest-name">
+                                        <label for="lsd_guest_fullname"><?php esc_html_e('Full Name', 'listdom'); ?></label>
+                                        <input type="text" id="lsd_guest_fullname" name="lsd[guest_fullname]" value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_fullname', true)); ?>" placeholder="<?php esc_attr_e('Please insert your full name', 'listdom'); ?>">
+                                    </div>
+                                    <?php if($this->guest_registration === 'submission'): ?>
+                                    <div class="lsd-dashboard-guest-password">
+                                        <label for="lsd_guest_password"><?php echo esc_html__('Password', 'listdom').' '.LSD_Base::REQ_HTML; ?></label>
+                                        <input type="password" id="lsd_guest_password" name="lsd[guest_password]" required value="<?php echo esc_attr(get_post_meta($this->post->ID, 'lsd_guest_password', true)); ?>" placeholder="<?php esc_attr_e('Should be at-least 8 characters', 'listdom'); ?>">
+                                    </div>
+                                    <?php endif; ?>
                                 <?php endif; ?>
 
 								<div class="lsd-dashboard-guest-message">
@@ -129,7 +127,7 @@ jQuery(document).ready(function()
                         </div>
 
                         <div class="lsd-dashboard-box lsd-dashboard-category">
-                            <h4><?php esc_html_e('Category', 'listdom'); ?></h4>
+                            <h4><?php esc_html_e('Category', 'listdom'); ?><?php $this->required_html('listing_category'); ?></h4>
                             <div>
                                 <?php
                                     echo LSD_Dashboard_Terms::category(array(
@@ -151,7 +149,7 @@ jQuery(document).ready(function()
 
                         <?php if($this->is_enabled('locations')): ?>
                         <div class="lsd-dashboard-box lsd-dashboard-locations">
-                            <h4><?php esc_html_e('Locations', 'listdom'); ?></h4>
+                            <h4><?php esc_html_e('Locations', 'listdom'); ?><?php $this->required_html(LSD_Base::TAX_LOCATION); ?></h4>
                             <?php
                             echo LSD_Dashboard_Terms::locations(array(
                                 'taxonomy' => LSD_Base::TAX_LOCATION,
@@ -161,7 +159,7 @@ jQuery(document).ready(function()
                                 'orderby' => 'name',
                                 'order' => 'ASC',
                                 'post_id' => $this->post->ID,
-                                'name' => 'tax_input[listdom-location]'
+                                'name' => 'tax_input['.LSD_Base::TAX_LOCATION.']'
                             ));
                             ?>
                         </div>
@@ -169,7 +167,7 @@ jQuery(document).ready(function()
 
                         <?php if($this->is_enabled('tags')): ?>
                         <div class="lsd-dashboard-box lsd-dashboard-tags">
-                            <h4><?php esc_html_e('Tags', 'listdom'); ?></h4>
+                            <h4><?php esc_html_e('Tags', 'listdom'); ?><?php $this->required_html('tags'); ?></h4>
                             <?php
                             $terms = wp_get_post_terms($this->post->ID, LSD_Base::TAX_TAG);
 
@@ -182,7 +180,7 @@ jQuery(document).ready(function()
 
                         <?php if($this->is_enabled('features')): ?>
                         <div class="lsd-dashboard-box lsd-dashboard-features">
-                            <h4><?php esc_html_e('Features', 'listdom'); ?></h4>
+                            <h4><?php esc_html_e('Features', 'listdom'); ?><?php $this->required_html(LSD_Base::TAX_FEATURE); ?></h4>
                             <?php
                             echo LSD_Dashboard_Terms::features(array(
                                 'taxonomy' => LSD_Base::TAX_FEATURE,
@@ -192,7 +190,7 @@ jQuery(document).ready(function()
                                 'orderby' => 'name',
                                 'order' => 'ASC',
                                 'post_id' => $this->post->ID,
-                                'name' => 'tax_input[listdom-feature]'
+                                'name' => 'tax_input['.LSD_Base::TAX_FEATURE.']'
                             ));
                             ?>
                         </div>
@@ -200,7 +198,7 @@ jQuery(document).ready(function()
 
                         <?php if($this->is_enabled('labels')): ?>
                         <div class="lsd-dashboard-box lsd-dashboard-labels" id="lsd-dashboard-labels">
-                            <h4><?php esc_html_e('Labels', 'listdom'); ?></h4>
+                            <h4><?php esc_html_e('Labels', 'listdom'); ?><?php $this->required_html(LSD_Base::TAX_LABEL); ?></h4>
                             <?php
                             echo LSD_Dashboard_Terms::labels(array(
                                 'taxonomy' => LSD_Base::TAX_LABEL,
@@ -210,7 +208,7 @@ jQuery(document).ready(function()
                                 'orderby' => 'name',
                                 'order' => 'ASC',
                                 'post_id' => $this->post->ID,
-                                'name' => 'tax_input[listdom-label]'
+                                'name' => 'tax_input['.LSD_Base::TAX_LABEL.']'
                             ));
                             ?>
                         </div>
@@ -218,7 +216,7 @@ jQuery(document).ready(function()
 
                         <?php if($this->is_enabled('image') and current_user_can('upload_files')): ?>
                         <div class="lsd-dashboard-box lsd-dashboard-featured-image">
-                            <h4><?php esc_html_e('Featured Image', 'listdom'); ?></h4>
+                            <h4><?php esc_html_e('Featured Image', 'listdom'); ?><?php $this->required_html('featured_image'); ?></h4>
                             <div>
                                 <?php
                                 $attachment_id = get_post_thumbnail_id($this->post->ID);

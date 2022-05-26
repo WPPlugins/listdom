@@ -46,6 +46,17 @@ class LSD_Upgrade extends LSD_Base
         if(version_compare($version, '1.9.0', '<')) $this->v190();
         if(version_compare($version, '2.0.0', '<')) $this->v200();
         if(version_compare($version, '2.2.0', '<')) $this->v220();
+        if(version_compare($version, '2.4.0', '<')) $this->v240();
+    }
+
+    private function socials()
+    {
+        $socials = LSD_Options::parse_args(
+            LSD_Options::socials(),
+            LSD_Options::defaults('socials')
+        );
+
+        update_option('lsd_socials', $socials);
     }
 
     private function v121()
@@ -546,12 +557,12 @@ class LSD_Upgrade extends LSD_Base
 
     private function v220()
     {
-        $socials = LSD_Options::parse_args(
-            LSD_Options::socials(),
-            LSD_Options::defaults('socials')
-        );
+        $this->socials();
+    }
 
-        update_option('lsd_socials', $socials);
+    private function v240()
+    {
+        $this->socials();
     }
 }
 

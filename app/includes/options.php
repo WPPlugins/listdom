@@ -131,7 +131,28 @@ class LSD_Options extends LSD_Base
                         'key'=>'instagram',
                         'profile'=>1,
                         'archive_share'=>0,
-                        'single_share'=>10,
+                        'single_share'=>1,
+                        'listing'=>1,
+                    ),
+                    'whatsapp'=>array(
+                        'key'=>'whatsapp',
+                        'profile'=>1,
+                        'archive_share'=>0,
+                        'single_share'=>0,
+                        'listing'=>1,
+                    ),
+                    'youtube'=>array(
+                        'key'=>'youtube',
+                        'profile'=>1,
+                        'archive_share'=>0,
+                        'single_share'=>0,
+                        'listing'=>1,
+                    ),
+                    'tiktok'=>array(
+                        'key'=>'tiktok',
+                        'profile'=>1,
+                        'archive_share'=>0,
+                        'single_share'=>0,
                         'listing'=>1,
                     )
                 );

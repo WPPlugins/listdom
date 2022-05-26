@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.6
-Tested up to: 5.9
-Stable tag: 2.3.0
+Tested up to: 6.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,17 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 2.4.0 =
+* [PRO] Added an ability to manage required fields for frontend submission.
+* [PRO] Added an ability to display radius field in search form.
+* [PRO] Added radius-dropdown method to radius search.
+* Added WhatsApp, tiktok, and youtube to the social networks.
+* Added infinite scroll pagination method to list, grid, listgrid, halfmap and table skins.
+* Disabled auto GPS when a geo request is made by user.
+* Improved the interface of filter options in shortcode builder.
+* Fixed some multilingual issues.
+* Fixed a compatibility issue with Avada theme.
 
 = 2.3.0 =
 * Added new map routes to the API.

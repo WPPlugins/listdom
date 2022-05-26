@@ -25,7 +25,7 @@ class LSD_Form extends LSD_Base
         if(!count($args)) return false;
 
         $required = (isset($args['required']) and $args['required']);
-        return '<label for="'.(isset($args['for']) ? esc_attr($args['for']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'">'.esc_html($args['title']).($required ? ' <span class="lsd-required">*</span>' : '').'</label>';
+        return '<label for="'.(isset($args['for']) ? esc_attr($args['for']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'">'.esc_html($args['title']).($required ? ' '.LSD_Base::REQ_HTML : '').'</label>';
     }
 
     public static function text($args = array())
@@ -62,6 +62,12 @@ class LSD_Form extends LSD_Base
     {
         if(!count($args)) return false;
         return self::input($args, 'date');
+    }
+
+    public static function checkbox($args = array())
+    {
+        if(!count($args)) return false;
+        return self::input($args, 'checkbox');
     }
 
     public static function separator($args = array())
@@ -526,6 +532,7 @@ class LSD_Form extends LSD_Base
         $input_id = (isset($args['input_id']) and trim($args['input_id'])) ? $args['input_id'] : '';
         $suggestions = (isset($args['suggestions']) and trim($args['suggestions'])) ? $args['suggestions'] : 'lsd_autosuggest_sugestions';
         $min = (isset($args['min-characters']) and is_numeric($args['min-characters'])) ? (int) $args['min-characters'] : 3;
+        $max_items = (isset($args['max_items']) and is_numeric($args['max_items']) and $args['max_items'] > 0) ? (int) $args['max_items'] : NULL;
         $nonce = wp_create_nonce('lsd_autosuggest');
 
         $source = (isset($args['source']) and trim($args['source'])) ? $args['source'] : '';
@@ -550,7 +557,7 @@ class LSD_Form extends LSD_Base
         $output = '<div class="lsd-autosuggest-wrapper">';
 
         // Input
-        $output .= '<input type="text" id="'.esc_attr($input_id).'" class="lsd-autosuggest" data-source="'.esc_attr($source).'" data-name="'.esc_attr($name).'" data-append="#'.esc_attr($id).'" data-suggestions="#'.esc_attr($suggestions).'" data-min-characters="'.esc_attr($min).'" data-nonce="'.esc_attr($nonce).'" placeholder="'.esc_attr($placeholder).'">';
+        $output .= '<input type="text" id="'.esc_attr($input_id).'" class="lsd-autosuggest" data-source="'.esc_attr($source).'" data-name="'.esc_attr($name).'" data-append="#'.esc_attr($id).'" data-suggestions="#'.esc_attr($suggestions).'" data-min-characters="'.esc_attr($min).'" data-max-items="'.esc_attr($max_items).'" data-nonce="'.esc_attr($nonce).'" placeholder="'.esc_attr($placeholder).'">';
 
         // Suggestions Placeholder
         $output .= '<div class="lsd-autosuggest-suggestions" id="'.esc_attr($suggestions).'"></div>';

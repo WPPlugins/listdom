@@ -51,6 +51,9 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
         // Generate the Query
         $SKO->query();
 
+        // Apply Search
+        $SKO->apply_search($_GET);
+
         // Fetch the listings
         $SKO->fetch();
 

@@ -30,7 +30,7 @@ $addons = $this->get();
             ?>
             <div class="lsd-col-6">
 				<div class="lsd-addon <?php echo sanitize_html_class(trim($classes)); ?>">
-					<?php if(isset($addon->image) and trim($addon->image)): ?><img class="lsd-addon-icon" src="<?php echo esc_url($addon->image); ?>" alt="<?php echo $addon->name; ?>"><?php endif; ?>
+					<?php if(isset($addon->image) and trim($addon->image)): ?><img class="lsd-addon-icon" src="<?php echo esc_url($addon->image); ?>" alt="<?php echo esc_attr($addon->name); ?>"><?php endif; ?>
 					
 					<div class="lsd-buy-and-install">
 					<?php if(!$installed): ?>
@@ -43,10 +43,10 @@ $addons = $this->get();
 					</div>
 					
 					<h3>
-						<a href="<?php echo esc_url($addon->link); ?>"><?php echo $addon->name; ?></a>
+						<a href="<?php echo esc_url($addon->link); ?>"><?php echo esc_html($addon->name); ?></a>
 					</h3>
 					
-					<p><?php echo $addon->description; ?></p>
+					<p><?php echo LSD_Kses::element($addon->description); ?></p>
                 </div>
             </div>
             <?php endforeach; ?>

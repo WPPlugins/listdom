@@ -6,6 +6,9 @@ defined('ABSPATH') or die();
 $assets = new LSD_Assets();
 $assets->googlemaps();
 
+// Listdom
+$main = new LSD_Main();
+
 // Listdom Settings
 $settings = LSD_Options::settings();
 
@@ -69,6 +72,7 @@ jQuery(document).ready(function()
             atts: "'.http_build_query(array('atts'=>$atts), '', '&').'",
             mapsearch: '.($mapsearch ? 'true' : 'false').',
             autoGPS: '.($autoGPS ? 'true' : 'false').',
+            geo_request: '.($main->is_geo_request() ? 'true' : 'false').',
             gps_zoom: {
                 zl: '.$gps_zl.',
                 current: '.$gps_zl_current.'

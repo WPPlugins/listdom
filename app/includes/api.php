@@ -33,7 +33,7 @@ class LSD_API extends LSD_Base
     
     public function init()
     {
-        add_action('init', array($this, 'language'), 20);
+        add_action('rest_api_init', array($this, 'language'), 20);
 
         $routes = new LSD_API_Routes();
         $routes->init();

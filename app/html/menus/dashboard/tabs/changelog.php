@@ -3,6 +3,36 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v2.4.0 <span>April 24th, 2022</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added an ability to manage required fields for frontend submission.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added an ability to display radius field in search form.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added radius-dropdown method to radius search.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added WhatsApp, tiktok, and youtube to the social networks.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added infinite scroll pagination method to list, grid, listgrid, halfmap and table skins.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Disabled auto GPS when a geo request is made by user.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved the interface of filter options in shortcode builder.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some multilingual issues.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed a compatibility issue with Avada theme.', 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v2.3.0 <span>December 26th, 2021</span></h2>
     <ul class="lsd-changelog">
         <li>

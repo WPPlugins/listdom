@@ -54,13 +54,17 @@ class LSD_PTypes_Listing extends LSD_PTypes
         // New Status
         add_action('transition_post_status', array($this, 'status'), 10, 3);
 
+        // Single Page
         $single = new LSD_PTypes_Listing_Single();
-        add_filter('the_content', array($single, 'filter_content'));
-        add_filter('lsd_ptype_listing_supports', array($single, 'add_comments_support'));
-        add_filter('template_include', array($single, 'template'));
+        $single->hooks();
 
+        // Archive Pages
         $archive = new LSD_PTypes_Listing_Archive();
-        add_action('lsd_listings', array($archive, 'do_listings'), 10, 3);
+        $archive->hooks();
+
+        // Avada Builder Integration
+        add_action('awb_remove_third_party_the_content_changes', array($single, 'unhook'));
+        add_action('awb_readd_third_party_the_content_changes', array($single, 'hooks'));
     }
     
     public function register_post_type()

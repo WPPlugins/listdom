@@ -40,6 +40,25 @@ $table = isset($options['table']) ? $options['table'] : array();
         <p class="description"><?php esc_html_e("Number of Listings per Page", 'listdom'); ?></p>
     </div>
 </div>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Pagination Method', 'listdom'),
+        'for' => 'lsd_display_options_skin_table_pagination',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select(array(
+            'id' => 'lsd_display_options_skin_table_pagination',
+            'name' => 'lsd[display][table][pagination]',
+            'value' => (isset($table['pagination']) ? $table['pagination'] : ((isset($table['load_more']) and $table['load_more'] == 0) ? 'disabled' : 'loadmore')),
+            'options' => array(
+                'loadmore' => esc_html__('Load More Button', 'listdom'),
+                'scroll' => esc_html__('Infinite Scroll', 'listdom'),
+                'disabled' => esc_html__('Disabled', 'listdom'),
+            ),
+        )); ?>
+        <p class="description"><?php esc_html_e("Navigation method", 'listdom'); ?></p>
+    </div>
+</div>
 
 <?php if($this->isPro()): ?>
 <div class="lsd-form-row">
@@ -70,18 +89,3 @@ $table = isset($options['table']) ? $options['table'] : array();
     </div>
 </div>
 <?php endif; ?>
-
-<div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => esc_html__('Load More', 'listdom'),
-        'for' => 'lsd_display_options_skin_table_load_more',
-    )); ?></div>
-    <div class="lsd-col-6">
-        <?php echo LSD_Form::switcher(array(
-            'id' => 'lsd_display_options_skin_table_load_more',
-            'name' => 'lsd[display][table][load_more]',
-            'value' => (isset($table['load_more']) ? $table['load_more'] : '1')
-        )); ?>
-        <p class="description"><?php esc_html_e("This is for loading new listings into the page.", 'listdom'); ?></p>
-    </div>
-</div>

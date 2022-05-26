@@ -27,6 +27,7 @@ class LSD_Base
     const STATUS_OFFLINE = 'offline';
     const EP_LISTING = 701;
     const DB_VERSION = 1;
+    const REQ_HTML = '<span class="lsd-required">*</span>';
 
     /**
 	 * Constructor method
@@ -265,7 +266,7 @@ class LSD_Base
             }
             elseif(in_array($parameter, array('s', 'shortcode')))
             {
-                $sf[$parameter] = sanitize_text_field($value);
+                $sf[$parameter] = sanitize_text_field(urldecode($value));
             }
             elseif(in_array($parameter, array('adults-eq', 'children-eq')))
             {
@@ -613,7 +614,7 @@ class LSD_Base
     public function render_price($price, $currency, $minimized = false)
     {
         // Return Free if price is 0
-        if($price == '0') return esc_html__('Free', 'mec');
+        if($price == '0') return esc_html__('Free', 'listdom');
 
         // General Settings
         $settings = LSD_Options::settings();
@@ -656,7 +657,7 @@ class LSD_Base
     }
 
     /**
-     * Returns MEC currencies
+     * Returns Listdom currencies
      * @return array
      */
     public static function get_currencies()

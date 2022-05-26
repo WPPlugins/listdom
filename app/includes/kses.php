@@ -59,6 +59,8 @@ class LSD_Kses extends LSD_Base
         'allow' => 1,
         'allowfullscreen' => 1,
         'label' => 1,
+        'align' => 1,
+        'accept-charset' => 1,
     );
 
     static $schema_attr = array(
@@ -153,6 +155,9 @@ class LSD_Kses extends LSD_Base
             $tags['option'] = self::$allowed_attrs;
             $tags['optgroup'] = self::$allowed_attrs;
             $tags['textarea'] = self::$allowed_attrs;
+            $tags['button'] = self::$allowed_attrs;
+            $tags['fieldset'] = self::$allowed_attrs;
+            $tags['output'] = self::$allowed_attrs;
         }
 
         if(in_array($context, array('embed', 'rich')))

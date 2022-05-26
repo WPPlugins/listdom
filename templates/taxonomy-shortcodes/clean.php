@@ -18,7 +18,7 @@ $grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 2);
         <div class="lsd-col-<?php echo (12/$grid); ?>">
             <a href="<?php echo esc_url(get_term_link($term->term_id)); ?>">
                 <?php if(!isset($this->atts['show_icon']) or (isset($this->atts['show_icon']) and $this->atts['show_icon'])): $icon = LSD_Taxonomies::icon($term->term_id); ?>
-                    <?php if(trim($icon)): $have_icon = true; ?><div class="lsd-icon"><?php echo $icon; ?></div><?php endif; ?>
+                    <?php if(trim($icon)): $have_icon = true; ?><div class="lsd-icon"><?php echo LSD_Kses::element($icon); ?></div><?php endif; ?>
                 <?php endif; ?>
 
                 <div class="lsd-title<?php if(!$have_icon) echo ' lsd-title-full'; ?>">

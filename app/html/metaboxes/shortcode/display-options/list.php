@@ -171,6 +171,25 @@ $list = isset($options['list']) ? $options['list'] : array();
         <p class="description"><?php esc_html_e("Number of Listings Per Page", 'listdom'); ?></p>
     </div>
 </div>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Pagination Method', 'listdom'),
+        'for' => 'lsd_display_options_skin_list_pagination',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select(array(
+            'id' => 'lsd_display_options_skin_list_pagination',
+            'name' => 'lsd[display][list][pagination]',
+            'value' => (isset($list['pagination']) ? $list['pagination'] : ((isset($list['load_more']) and $list['load_more'] == 0) ? 'disabled' : 'loadmore')),
+            'options' => array(
+                'loadmore' => esc_html__('Load More Button', 'listdom'),
+                'scroll' => esc_html__('Infinite Scroll', 'listdom'),
+                'disabled' => esc_html__('Disabled', 'listdom'),
+            ),
+        )); ?>
+        <p class="description"><?php esc_html_e("Navigation method", 'listdom'); ?></p>
+    </div>
+</div>
 
 <?php if($this->isPro()): ?>
 <div class="lsd-form-row">
@@ -216,20 +235,6 @@ $list = isset($options['list']) ? $options['list'] : array();
 </div>
 <?php endif; ?>
 
-<div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => esc_html__('Load More', 'listdom'),
-        'for' => 'lsd_display_options_skin_list_load_more',
-    )); ?></div>
-    <div class="lsd-col-6">
-        <?php echo LSD_Form::switcher(array(
-            'id' => 'lsd_display_options_skin_list_load_more',
-            'name' => 'lsd[display][list][load_more]',
-            'value' => (isset($list['load_more']) ? $list['load_more'] : '1')
-        )); ?>
-        <p class="description"><?php esc_html_e("This is for loading new listings into the page.", 'listdom'); ?></p>
-    </div>
-</div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
         'title' => esc_html__('Display Labels', 'listdom'),

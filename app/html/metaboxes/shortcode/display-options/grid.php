@@ -185,6 +185,25 @@ $grid = isset($options['grid']) ? $options['grid'] : array();
         <p class="description"><?php echo sprintf(esc_html__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Pagination Method', 'listdom'),
+        'for' => 'lsd_display_options_skin_grid_pagination',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select(array(
+            'id' => 'lsd_display_options_skin_grid_pagination',
+            'name' => 'lsd[display][grid][pagination]',
+            'value' => (isset($grid['pagination']) ? $grid['pagination'] : ((isset($grid['load_more']) and $grid['load_more'] == 0) ? 'disabled' : 'loadmore')),
+            'options' => array(
+                'loadmore' => esc_html__('Load More Button', 'listdom'),
+                'scroll' => esc_html__('Infinite Scroll', 'listdom'),
+                'disabled' => esc_html__('Disabled', 'listdom'),
+            ),
+        )); ?>
+        <p class="description"><?php esc_html_e("Navigation method", 'listdom'); ?></p>
+    </div>
+</div>
 
 <?php if($this->isPro()): ?>
 <div class="lsd-form-row">
@@ -230,20 +249,6 @@ $grid = isset($options['grid']) ? $options['grid'] : array();
 </div>
 <?php endif; ?>
 
-<div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => esc_html__('Load More', 'listdom'),
-        'for' => 'lsd_display_options_skin_grid_load_more',
-    )); ?></div>
-    <div class="lsd-col-6">
-        <?php echo LSD_Form::switcher(array(
-            'id' => 'lsd_display_options_skin_grid_load_more',
-            'name' => 'lsd[display][grid][load_more]',
-            'value' => (isset($grid['load_more']) ? $grid['load_more'] : '1')
-        )); ?>
-        <p class="description"><?php esc_html_e("This is for loading new listings into the page.", 'listdom'); ?></p>
-    </div>
-</div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
         'title' => esc_html__('Display Labels', 'listdom'),

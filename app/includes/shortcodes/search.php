@@ -93,7 +93,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $value = isset($_REQUEST[$key]) ? $_REQUEST[$key] : $default;
 
         if(is_array($value) or is_object($value)) array_walk_recursive($value, 'sanitize_text_field');
-        else $value = sanitize_text_field($value);
+        else $value = sanitize_text_field(urldecode($value));
 
         return $value;
     }
@@ -266,7 +266,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
-        $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+        $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         $output .= '</div>';
 
         return $output;
@@ -305,7 +305,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         {
             $current = $this->current($name, explode(',', $default));
 
-            $output .= '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'[]" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" multiple>';
+            $output .= '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'[]" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" multiple>';
 
             $terms = $this->helper->get_terms($filter);
             foreach($terms as $key=>$term)
@@ -320,7 +320,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
         elseif($method === 'text-input')
         {
-            $output .= '<input class="'.esc_attr($key).'" type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+            $output .= '<input class="'.esc_attr($key).'" type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         }
         elseif($method === 'checkboxes')
         {
@@ -374,7 +374,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
-        $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+        $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         $output .= '</div>';
 
         return $output;
@@ -398,11 +398,11 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         if($method === 'number-input')
         {
-            $output .= '<input type="number" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+            $output .= '<input type="number" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         }
         elseif($method === 'dropdown')
         {
-            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'">';
+            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'">';
 
             $terms = $this->helper->get_terms($filter, true);
             foreach($terms as $key=>$term) $output .= '<option value="'.esc_attr($term).'" '.($current == $term ? 'selected="selected"' : '').'>'.esc_html($term).'</option>';
@@ -419,14 +419,14 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $name = 'sf-'.$key.'-grq';
             $current = $this->current($name, $default);
 
-            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'">';
+            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'">';
 
             $i = $min;
             while($i <= $max)
             {
                 $decimals = (floor($i) == $i) ? 0 : 2;
 
-                $output .= '<option value="'.esc_attr($i).'" '.(($current == (string) $i) ? 'selected="selected"' : '').'>'.($th_separator ? number_format($i, $decimals, '.', ',') : $i).'+</option>';
+                $output .= '<option value="'.esc_attr($i).'" '.(($current == (string) $i) ? 'selected="selected"' : '').'>'.($th_separator ? number_format_i18n($i, $decimals) : $i).'+</option>';
                 $i += $increment;
             }
 
@@ -456,7 +456,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         if($method === 'dropdown')
         {
-            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'">';
+            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'">';
             $output .= '<option value="">'.esc_html__($placeholder, 'listdom').'</option>';
 
             $terms = $this->helper->get_terms($filter, true);
@@ -469,7 +469,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $name = 'sf-'.$key.'-in';
             $current = $this->current($name, explode(',', $default));
 
-            $output .= '<select name="'.esc_attr($name).'[]" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" multiple>';
+            $output .= '<select name="'.esc_attr($name).'[]" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" multiple>';
 
             $terms = $this->helper->get_terms($filter, true);
             foreach($terms as $key=>$term) $output .= '<option value="'.esc_attr($term).'" '.(in_array($term, $current) ? 'selected="selected"' : '').'>'.esc_html($term).'</option>';
@@ -478,7 +478,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
         elseif($method === 'text-input')
         {
-            $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+            $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         }
         elseif($method === 'checkboxes')
         {
@@ -528,14 +528,14 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $name = 'sf-att-'.$key.'-grq';
             $current = $this->current($name, $min_default);
 
-            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($min_placeholder, 'listdom').'">';
+            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($min_placeholder, 'listdom').'">';
 
             $i = $min;
             while($i <= $max)
             {
                 $decimals = (floor($i) == $i) ? 0 : 2;
 
-                $output .= '<option value="'.esc_attr($i).'" '.(($current == (string) $i) ? 'selected="selected"' : '').'>'.($th_separator ? number_format($i, $decimals, '.', ',') : $i).'+</option>';
+                $output .= '<option value="'.esc_attr($i).'" '.(($current == (string) $i) ? 'selected="selected"' : '').'>'.($th_separator ? number_format_i18n($i, $decimals) : $i).'+</option>';
                 $i += $increment;
             }
 
@@ -550,8 +550,8 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $max_current = $this->current($max_name, $max_default);
 
             $output .= '<div class="lsd-search-mm-input">';
-            $output .= '<input type="text" name="'.esc_attr($min_name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($min_placeholder, 'listdom').'" value="'.esc_attr($min_current).'">';
-            $output .= '<input type="text" name="'.esc_attr($max_name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($max_placeholder, 'listdom').'" value="'.esc_attr($max_current).'">';
+            $output .= '<input type="text" name="'.esc_attr($min_name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($min_placeholder, 'listdom').'" value="'.esc_attr($min_current).'">';
+            $output .= '<input type="text" name="'.esc_attr($max_name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($max_placeholder, 'listdom').'" value="'.esc_attr($max_current).'">';
             $output .= '</div>';
         }
 
@@ -580,7 +580,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $name = 'sf-att-'.$key.'-eq';
             $current = $this->current($name, $default);
 
-            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'">';
+            $output .= '<select name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'">';
 
             $output .= '<option value="">'.esc_html__('Any', 'listdom').'</option>';
             $output .= '<option value="1" '.(($current == 1) ? 'selected="selected"' : '').'>'.esc_html__('$', 'listdom').'</option>';
@@ -606,14 +606,14 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $name = 'sf-att-'.$key.'-lk';
 
         $default = isset($filter['default_value']) ? $filter['default_value'] : '';
-        $current = $this->current($name, $default);
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
 
         if($method === 'text-input')
         {
-            $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+            $current = $this->current($name, $default);
+            $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         }
         elseif($method === 'radius')
         {
@@ -621,10 +621,65 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $current = $this->current($name, $default);
 
             // Radius
+            $radius_name = 'sf-circle-radius';
             $radius = isset($filter['radius']) ? $filter['radius'] : '';
+            $radius_current = $this->current($radius_name, $radius);
 
-            $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
-            $output .= '<input type="hidden" name="sf-circle-radius" value="'.esc_attr($radius).'">';
+            // Display Radius Field
+            $radius_display = isset($filter['radius_display']) ? $filter['radius_display'] : 0;
+            if($radius_display) $output .= '<div class="lsd-radius-search-double-fields">';
+
+            $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+            $output .= '<input type="'.($radius_display ? 'number' : 'hidden').'" name="'.esc_attr($radius_name).'" value="'.esc_attr($radius_current).'" min="0" step="100" placeholder="'.esc_attr__('Meters', 'listdom').'">';
+
+            // Display Radius Field
+            if($radius_display) $output .= '</div>';
+        }
+        elseif($method === 'radius-dropdown')
+        {
+            $name = 'sf-circle-center';
+            $current = $this->current($name, $default);
+
+            // Radius
+            $radius_values_str = isset($filter['radius_values']) ? $filter['radius_values'] : '';
+            if(trim($radius_values_str, ', ') === '') $radius_values_str = '100,200,500,1000,2000,5000,10000';
+
+            // Display Unit
+            $radius_display_unit = isset($filter['radius_display_unit']) ? $filter['radius_display_unit'] : 'm';
+
+            $radius_values = explode(',', trim($radius_values_str, ', '));
+
+            $radius_name = 'sf-circle-radius';
+            $radius = (isset($radius_values[0]) ? $radius_values[0] : NULL);
+            $radius_current = $this->current($radius_name, $radius);
+
+            $output .= '<div class="lsd-radius-search-double-fields">';
+            $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+
+            $output .= '<select name="'.esc_attr($radius_name).'" placeholder="'.esc_attr__('Meters', 'listdom').'">';
+            foreach($radius_values as $radius_value)
+            {
+                $decimals = (floor($radius_value) == $radius_value) ? 0 : 2;
+
+                $display_value = $radius_value;
+                $display_suffix = '';
+
+                if($radius_display_unit === 'km')
+                {
+                    $display_value = $display_value / 1000;
+                    $display_suffix = esc_html__('KM', 'listdom');
+                }
+                elseif($radius_display_unit === 'mile')
+                {
+                    $display_value = $display_value / 1609;
+                    $display_suffix = esc_html__('Miles', 'listdom');
+                }
+
+                $output .= '<option value="'.esc_attr($radius_value).'" '.selected($radius_value, $radius_current, false).'>'.esc_html(number_format_i18n($display_value, $decimals)).(trim($display_suffix) ? ' '.$display_suffix : '').'</option>';
+            }
+
+            $output .= '</select>';
+            $output .= '</div>';
         }
 
         $output .= '</div>';
@@ -657,7 +712,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
-        $output .= '<input type="text" class="lsd-date-range-picker" data-format="'.strtoupper(esc_attr($format)).'" data-periods="'.htmlspecialchars(json_encode($months), ENT_QUOTES, 'UTF-8').'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+        $output .= '<input type="text" class="lsd-date-range-picker" data-format="'.strtoupper(esc_attr($format)).'" data-periods="'.htmlspecialchars(json_encode($months), ENT_QUOTES, 'UTF-8').'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
         $output .= '</div>';
 
         return $output;

@@ -26,7 +26,7 @@ class LSD_Socials_Linkedin extends LSD_Socials
     public function share($post_id)
     {
         $url = get_the_permalink($post_id);
-        return '<a class="lsd-share-linkedin" href="https://www.linkedin.com/shareArticle?mini=true&url='.esc_attr($url).'" onclick="window.open(this.href, \'\', \'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=500\'); return false;" target="_blank" title="'.esc_attr__('Linkedin', 'listdom').'">
+        return '<a class="lsd-share-linkedin" href="https://www.linkedin.com/shareArticle?mini=true&url='.esc_attr(urlencode($url)).'" onclick="window.open(this.href, \'\', \'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=500\'); return false;" target="_blank" title="'.esc_attr__('Linkedin', 'listdom').'">
             <i class="lsd-icon fab fa-linkedin-in"></i>
         </a>';
     }

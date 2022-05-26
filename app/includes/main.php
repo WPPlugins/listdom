@@ -36,7 +36,7 @@ class LSD_Main extends LSD_Base
 
     public function geopoint($address)
     {
-        $address = urlencode($address);
+        $address = urlencode(apply_filters('lsd_geopoint_address', $address));
 
         // Listdom Settings
         $settings = LSD_Options::settings();
@@ -225,6 +225,14 @@ class LSD_Main extends LSD_Base
         $last_name = implode(' ', $ex);
 
         return array($first_name, $last_name);
+    }
+
+    public function is_geo_request()
+    {
+        $vars = array_merge($_GET, $_POST);
+
+        $sf = (isset($vars['sf']) and is_array($vars['sf'])) ? $vars['sf'] : array();
+        return (isset($sf['min_latitude'], $sf['max_latitude'], $sf['min_longitude'], $sf['max_longitude']));
     }
 }
 

@@ -36,6 +36,7 @@ class LSD_Skins extends LSD_Base
     public $style;
     public $default_style;
     public $load_more = false;
+    public $pagination = 'loadmore';
     public $display_labels = false;
     public $display_image = true;
     public $display_share_buttons = false;
@@ -121,6 +122,7 @@ class LSD_Skins extends LSD_Base
         $this->style = (isset($this->skin_options['style']) and $this->skin_options['style']) ? sanitize_text_field($this->skin_options['style']) : $this->default_style;
         $this->display_image = ($this->isLite() or !isset($this->skin_options['display_image']) or (isset($this->skin_options['display_image']) and $this->skin_options['display_image'])) ? true : false;
         $this->load_more = (isset($this->skin_options['load_more']) and $this->skin_options['load_more']) ? true : false;
+        $this->pagination = (isset($this->skin_options['pagination']) ? $this->skin_options['pagination'] : (!$this->load_more ? 'disabled' : 'loadmore'));
         $this->display_labels = (isset($this->skin_options['display_labels']) and $this->skin_options['display_labels']) ? true : false;
         $this->display_share_buttons = (isset($this->skin_options['display_share_buttons']) and $this->skin_options['display_share_buttons']) ? true : false;
         $this->columns = (isset($this->skin_options['columns']) and $this->skin_options['columns']) ? sanitize_text_field($this->skin_options['columns']) : 1;
@@ -624,7 +626,9 @@ class LSD_Skins extends LSD_Base
     public function get_search_module()
     {
         global $post;
-        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.((is_singular() and $post and isset($post->ID)) ? $post->ID : '').'" shortcode="'.$this->id.'" ajax="'.$this->sm_ajax.'"]');
+
+        $shortcode_id = (isset($this->atts['id']) ? (int) $this->atts['id'] : $this->id);
+        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.((is_singular() and $post and isset($post->ID)) ? $post->ID : '').'" shortcode="'.$shortcode_id.'" ajax="'.$this->sm_ajax.'"]');
     }
 
     public function get_sortbar()
@@ -636,12 +640,26 @@ class LSD_Skins extends LSD_Base
         return ob_get_clean();
     }
 
+    public function get_pagination()
+    {
+        if($this->found_listings <= $this->limit and !$this->sm_ajax) return '';
+
+        if($this->pagination === 'loadmore') return $this->get_loadmore_button();
+        elseif($this->pagination === 'scroll') return $this->get_scroll_pagination();
+        else return '';
+    }
+
     public function get_loadmore_button()
     {
-        if(!$this->load_more or ($this->load_more and $this->found_listings <= $this->limit and !$this->sm_ajax)) return '';
-
         ob_start();
-        include lsd_template('elements/loadmore.php');
+        include lsd_template('paginations/loadmore.php');
+        return ob_get_clean();
+    }
+
+    public function get_scroll_pagination()
+    {
+        ob_start();
+        include lsd_template('paginations/scroll.php');
         return ob_get_clean();
     }
 

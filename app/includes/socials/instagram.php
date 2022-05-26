@@ -23,11 +23,6 @@ class LSD_Socials_Instagram extends LSD_Socials
         $this->label = esc_html__('Instagram', 'listdom');
 	}
 
-    public function share($post_id)
-    {
-        return '';
-    }
-
     public function icon($url)
     {
         return '<a class="lsd-share-instagram" href="'.esc_url($url).'" target="_blank">

@@ -34,6 +34,20 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $this->details_page_options = LSD_Options::details_page();
 	}
 
+    public function hooks()
+    {
+        add_filter('the_content', array($this, 'filter_content'));
+        add_filter('lsd_ptype_listing_supports', array($this, 'add_comments_support'));
+        add_filter('template_include', array($this, 'template'));
+    }
+
+    public function unhook()
+    {
+        remove_filter('the_content', array($this, 'filter_content'));
+        remove_filter('lsd_ptype_listing_supports', array($this, 'add_comments_support'));
+        remove_filter('template_include', array($this, 'template'));
+	}
+
     public static function preview()
     {
         // Self Object
@@ -128,6 +142,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
     {
         // It's not singular page of listing
         if(!is_singular($this->PT)) return $content;
+
+        // Body Started?
+        if(!LSD_LifeCycle::isBodyStarted()) return $content;
 
         global $post;
         if($post->post_type != $this->PT) return $content;

@@ -45,7 +45,7 @@ if(!is_array($raw)) $raw = array();
                     'for'=>'lsd_listing_atributes'.$attribute->term_id,
                     'title'=>$attribute->name
                 )); ?>
-                <?php if($required): ?><span class="lsd-required">*</span><?php endif; ?>
+                <?php if($required) echo ' '.LSD_Base::REQ_HTML ?>
             </div>
             <?php endif; ?>
             <div class="lsd-col-<?php echo ($type != 'separator' ? '9' : '12'); ?>">

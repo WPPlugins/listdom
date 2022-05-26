@@ -137,7 +137,7 @@ class LSD_Search_Helper extends LSD_Base
         $name = isset($args['name']) ? $args['name'] : 'sf-'.$key;
         $current = isset($args['current']) ? $args['current'] : NULL;
 
-        $output = '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_html__($placeholder, 'listdom').'">';
+        $output = '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'">';
         $output .= '<option value="">'.esc_html__($placeholder, 'listdom').'</option>';
         $output .= $this->dropdown_options($filter, 0, $current, 0);
         $output .= '</select>';
@@ -232,7 +232,7 @@ class LSD_Search_Helper extends LSD_Base
             $level_terms = (isset($hierarchy[$l]) and is_array($hierarchy[$l])) ? $hierarchy[$l] : array();
             $placeholder = isset($placeholders[($l-1)]) ? $placeholders[($l-1)] : $placeholders[0];
 
-            $output .= '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'" id="'.esc_attr($id.'_'.$l).'" placeholder="'.esc_html__($placeholder, 'listdom').'" data-level="'.esc_attr($l).'">';
+            $output .= '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'" id="'.esc_attr($id.'_'.$l).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" data-level="'.esc_attr($l).'">';
             $output .= '<option value="">'.esc_html__($placeholder, 'listdom').'</option>';
 
             foreach($level_terms as $level_term) $output .= '<option class="lsd-option lsd-parent-'.esc_attr($level_term->parent).'" value="'.esc_attr($level_term->term_id).'" '.(($current == $level_term->term_id or in_array($level_term->term_id, $current_parents)) ? 'selected="selected"' : '').'>'.esc_html($level_term->name).'</option>';

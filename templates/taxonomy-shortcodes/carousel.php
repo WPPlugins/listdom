@@ -41,7 +41,7 @@ jQuery(document).on("ready", function()
     <?php if(!count($this->terms)): ?>
         <?php echo LSD_Base::alert(esc_html__('No item found!', 'listdom'), 'warning'); ?>
     <?php else: ?>
-    <div id="lsd_terms_carousel_<?php echo $this->id; ?>" class="lsd-owl-carousel">
+    <div id="lsd_terms_carousel_<?php echo esc_attr($this->id); ?>" class="lsd-owl-carousel">
         <?php foreach($this->terms as $term): $icon = LSD_Taxonomies::icon($term->term_id); $color = get_term_meta($term->term_id, 'lsd_color', true); ?>
         <div class="lsd-term-carousel-item">
 			<div class="lsd-term-carousel-item-wrapper">
@@ -49,7 +49,7 @@ jQuery(document).on("ready", function()
 
 					<div class="lsd-term-circle" style="background-color: <?php echo esc_attr(LSD_Color::lighter($color, 80)); ?>;">
 						<?php if(trim($icon)): ?>
-						<div class="lsd-icon-wrapper" style="color: <?php echo esc_attr($color); ?>;"><?php echo $icon; ?></div>
+						<div class="lsd-icon-wrapper" style="color: <?php echo esc_attr($color); ?>;"><?php echo LSD_Kses::element($icon); ?></div>
 						<?php endif; ?>
 					</div>
 

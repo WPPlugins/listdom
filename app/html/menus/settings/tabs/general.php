@@ -2,6 +2,10 @@
 // no direct access
 defined('ABSPATH') or die();
 
+// Dashboard
+$dashboard = new LSD_Dashboard();
+
+// Settings
 $settings = LSD_Options::settings();
 ?>
 <div class="lsd-settings-wrap">
@@ -28,12 +32,12 @@ $settings = LSD_Options::settings();
                         'id' => 'lsd_settings_datepicker_format',
                         'name' => 'lsd[datepicker_format]',
                         'options' => array(
-                            'yyyy-mm-dd' => esc_html(current_time('Y-m-d').' '.esc_html__('(Y-m-d)', 'mec')),
-                            'dd-mm-yyyy' => esc_html(current_time('d-m-Y').' '.esc_html__('(d-m-Y)', 'mec')),
-                            'yyyy/mm/dd' => esc_html(current_time('Y/m/d').' '.esc_html__('(Y/m/d)', 'mec')),
-                            'dd/mm/yyyy' => esc_html(current_time('d/m/Y').' '.esc_html__('(d/m/Y)', 'mec')),
-                            'yyyy.mm.dd' => esc_html(current_time('Y.m.d').' '.esc_html__('(Y.m.d)', 'mec')),
-                            'dd.mm.yyyy' => esc_html(current_time('d.m.Y').' '.esc_html__('(d.m.Y)', 'mec')),
+                            'yyyy-mm-dd' => esc_html(current_time('Y-m-d').' '.esc_html__('(Y-m-d)', 'listdom')),
+                            'dd-mm-yyyy' => esc_html(current_time('d-m-Y').' '.esc_html__('(d-m-Y)', 'listdom')),
+                            'yyyy/mm/dd' => esc_html(current_time('Y/m/d').' '.esc_html__('(Y/m/d)', 'listdom')),
+                            'dd/mm/yyyy' => esc_html(current_time('d/m/Y').' '.esc_html__('(d/m/Y)', 'listdom')),
+                            'yyyy.mm.dd' => esc_html(current_time('Y.m.d').' '.esc_html__('(Y.m.d)', 'listdom')),
+                            'dd.mm.yyyy' => esc_html(current_time('d.m.Y').' '.esc_html__('(d.m.Y)', 'listdom')),
                         ),
                         'value' => (isset($settings['datepicker_format']) ? $settings['datepicker_format'] : 'yyyy-mm-dd')
                     )); ?>
@@ -428,8 +432,25 @@ $settings = LSD_Options::settings();
                 </div>
             </div>
 
+            <h3 class="lsd-mb-4"><?php esc_html_e('Required Fields', 'listdom'); ?></h3>
+            <div class="lsd-form-row">
+                <div class="lsd-col-12">
+                    <ul class="lsd-boxed-list">
+                        <?php foreach($dashboard->fields() as $f => $field): ?>
+                        <li class="lsd-d-inline-block">
+                            <label class="<?php echo ((isset($field['always_enabled']) and $field['always_enabled']) ? 'lsd-always-enabled' : ''); ?>">
+                                <input type="hidden" name="lsd[submission_fields][<?php echo esc_attr($f); ?>][required]" value="0">
+                                <input type="checkbox" name="lsd[submission_fields][<?php echo esc_attr($f); ?>][required]" value="1" <?php echo (((isset($settings['submission_fields']) and isset($settings['submission_fields'][$f]) and $settings['submission_fields'][$f]['required'] == 1) or (isset($field['always_enabled']) and $field['always_enabled'])) ? 'checked' : ''); ?> <?php echo ((isset($field['always_enabled']) and $field['always_enabled']) ? 'disabled' : ''); ?>>
+                                <?php echo esc_html($field['label']); ?>
+                            </label>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            </div>
+
             <h3 class="lsd-mb-4"><?php esc_html_e('Modules', 'listdom'); ?></h3>
-            <?php $dashboard = new LSD_Dashboard(); foreach($dashboard->modules() as $module): ?>
+            <?php foreach($dashboard->modules() as $module): ?>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label(array(
                     'title' => $module['label'],
@@ -440,7 +461,7 @@ $settings = LSD_Options::settings();
                         <label for="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_1"><?php esc_html_e('Enabled', 'listdom'); ?></label>
                         <input type="radio" name="lsd[submission_module][<?php echo esc_attr($module['key']); ?>]" value="2" id="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_2" <?php echo ((isset($settings['submission_module']) and isset($settings['submission_module'][$module['key']]) and $settings['submission_module'][$module['key']] == 2) ? 'checked="checked"' : ''); ?>>
                         <label for="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_2"><?php esc_html_e('Editor + Admin', 'listdom'); ?></label>
-                        <input type="radio" name="lsd[submission_module][<?php echo esc_attr($module['key']); ?>]" value="0" id="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_0" <?php echo ((isset($settings['submission_module']) and isset($settings['submission_module'][$module['key']]) and !$settings['submission_module'][$module['key']]) ? 'checked="checked"' : ''); ?>>
+                        <input type="radio" name="lsd[submission_module][<?php echo esc_attr($module['key']); ?>]" value="0" id="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_0" <?php echo ((isset($settings['submission_module']) and (!isset($settings['submission_module'][$module['key']]) or (isset($settings['submission_module'][$module['key']]) and !$settings['submission_module'][$module['key']]))) ? 'checked="checked"' : ''); ?>>
                         <label for="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_0"><?php esc_html_e('Disabled', 'listdom'); ?></label>
                     </div>
                 </div>

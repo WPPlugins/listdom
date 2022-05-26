@@ -79,7 +79,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' <span class="lsd-required">*</span>', array($this, 'metabox_cateory'), LSD_Base::PTYPE_LISTING, 'side', 'low');
+        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' '.LSD_Base::REQ_HTML, array($this, 'metabox_cateory'), LSD_Base::PTYPE_LISTING, 'side', 'low');
     }
 
     public function metabox_cateory($post)

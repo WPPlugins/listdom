@@ -195,6 +195,7 @@ class LSD_Search_Builder extends LSD_Base
         {
             $methods['taxonomy']['hierarchical'] = esc_html__('Hierarchical Dropdowns', 'listdom');
             $methods['address']['radius'] = esc_html__('Radius Search', 'listdom');
+            $methods['address']['radius-dropdown'] = esc_html__('Radius Search (Dropdown)', 'listdom');
         }
 
         // Apply Filters

@@ -15,7 +15,8 @@ jQuery(document).ready(function()
     jQuery("#lsd_skin'.$this->id.'").listdomGridSkin(
     {
         id: "'.$this->id.'",
-        load_more: '.($this->load_more ? 'true' : 'false').',
+        load_more: '.($this->pagination === 'loadmore' ? 'true' : 'false').',
+        infinite_scroll: '.($this->pagination === 'scroll' ? 'true' : 'false').',
         ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
         atts: "'.http_build_query(array('atts'=>$this->atts), '', '&').'",
         next_page: "'.$this->next_page.'",
@@ -63,7 +64,7 @@ jQuery(document).ready(function()
         </div>
     </div>
 
-    <?php echo LSD_Kses::element($this->get_loadmore_button()); ?>
+    <?php echo LSD_Kses::element($this->get_pagination()); ?>
 
     <?php
     /**
