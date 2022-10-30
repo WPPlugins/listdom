@@ -12,8 +12,8 @@ if(!class_exists('LSD_Shortcodes_TaxonomyCloud')):
  */
 class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
 {
-    protected $atts = array();
-    protected $terms = array();
+    protected $atts = [];
+    protected $terms = [];
 
     /**
 	 * Constructor method
@@ -25,10 +25,10 @@ class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
 
     public function init()
     {
-        add_shortcode('listdom_cloud', array($this, 'output'));
+        add_shortcode('listdom_cloud', [$this, 'output']);
     }
 
-    public function output($atts = array())
+    public function output($atts = [])
     {
         // Listdom Pre Shortcode
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom_cloud');
@@ -51,7 +51,7 @@ class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
         // Taxonomy
         $TX = isset($this->atts['taxonomy']) ? $this->atts['taxonomy'] : LSD_Base::TAX_TAG;
 
-        $args = array();
+        $args = [];
 
         // Hide Empty
         $args['hide_empty'] = isset($this->atts['hide_empty']) ? $this->atts['hide_empty'] : false;

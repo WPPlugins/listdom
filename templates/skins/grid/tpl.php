@@ -17,8 +17,8 @@ jQuery(document).ready(function()
         id: "'.$this->id.'",
         load_more: '.($this->pagination === 'loadmore' ? 'true' : 'false').',
         infinite_scroll: '.($this->pagination === 'scroll' ? 'true' : 'false').',
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
-        atts: "'.http_build_query(array('atts'=>$this->atts), '', '&').'",
+        ajax_url: "'.admin_url('admin-ajax.php', null).'",
+        atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
         next_page: "'.$this->next_page.'",
         limit: "'.$this->limit.'",
     });
@@ -36,8 +36,7 @@ jQuery(document).ready(function()
     if($this->map_provider and isset($this->skin_options['map_position']) and $this->skin_options['map_position'] == 'top')
     {
         echo '<div class="lsd-grid-view-top-wrapper">';
-        echo lsd_map($this->search(array('posts_per_page'=>$this->skin_options['maplimit'])), array
-        (
+        echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
             'provider'=>$this->map_provider,
             'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
             'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
@@ -49,7 +48,7 @@ jQuery(document).ready(function()
             'mapsearch'=>$this->mapsearch,
             'autoGPS'=>$this->autoGPS,
             'max_bounds'=>$this->maxBounds,
-        ));
+        ]);
         echo '</div>';
     }
     ?>
@@ -73,8 +72,7 @@ jQuery(document).ready(function()
     if($this->map_provider and isset($this->skin_options['map_position']) and $this->skin_options['map_position'] == 'bottom')
     {
         echo '<div class="lsd-grid-view-bottom-wrapper">';
-        echo lsd_map($this->search(array('posts_per_page'=>$this->skin_options['maplimit'])), array
-        (
+        echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
             'provider'=>$this->map_provider,
             'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
             'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
@@ -86,7 +84,7 @@ jQuery(document).ready(function()
             'mapsearch'=>$this->mapsearch,
             'autoGPS'=>$this->autoGPS,
             'max_bounds'=>$this->maxBounds,
-        ));
+        ]);
         echo '</div>';
     }
     ?>

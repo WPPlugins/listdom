@@ -2,7 +2,7 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$terms = wp_get_post_terms($post_id, LSD_Base::TAX_FEATURE, array());
+$terms = wp_get_post_terms($post_id, LSD_Base::TAX_FEATURE, []);
 if(!count($terms)) return '';
 ?>
 <ul>

@@ -26,7 +26,7 @@ class LSD_Element_Image extends LSD_Element
         $this->label = esc_html__('Featured Image', 'listdom');
 	}
 
-    public function get($size, $post_id = NULL)
+    public function get($size, $post_id = null)
     {
         if(is_null($post_id))
         {
@@ -37,10 +37,19 @@ class LSD_Element_Image extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/featured-image.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+                'size' => $size,
+                'method' => 'get',
+            ]
+        );
     }
 
-    public function cover($size = array(350, 220), $post_id = NULL)
+    public function cover($size = [350, 220], $post_id = null)
     {
         if(is_null($post_id))
         {
@@ -51,7 +60,39 @@ class LSD_Element_Image extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/cover-image.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+                'size' => $size,
+                'method' => 'cover',
+            ]
+        );
+    }
+
+    public function slider($size = [350, 220], $post_id = null)
+    {
+        if(is_null($post_id))
+        {
+            global $post;
+            $post_id = $post->ID;
+        }
+
+        // Generate output
+        ob_start();
+        include lsd_template('elements/image-slider.php');
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+                'size' => $size,
+                'method' => 'slider',
+            ]
+        );
     }
 }
 

@@ -26,7 +26,7 @@ class LSD_Element_Attributes extends LSD_Element
         $this->label = esc_html__('Attributes', 'listdom');
 	}
 
-    public function get($post_id = NULL, $show_icons = 0)
+    public function get($post_id = null, $show_icons = 0)
     {
         // Disabled in Lite
         if($this->isLite()) return false;
@@ -40,10 +40,18 @@ class LSD_Element_Attributes extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/attributes.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+                'show_icons' => $show_icons,
+            ]
+        );
     }
 
-    public function form($data = array())
+    public function form($data = [])
     {
         // Disabled in Lite
         if($this->isLite()) return '<div class="lsd-form-row">

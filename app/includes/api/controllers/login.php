@@ -24,8 +24,8 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
     {
         $vars = $request->get_params();
 
-        $username = isset($vars['username']) ? base64_decode($vars['username']) : NULL;
-        $password = isset($vars['password']) ? base64_decode($vars['password']) : NULL;
+        $username = isset($vars['username']) ? base64_decode($vars['username']) : null;
+        $password = isset($vars['password']) ? base64_decode($vars['password']) : null;
 
         // Login
         $response = wp_signon(array(
@@ -69,13 +69,12 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
         $key = $request->get_param('key');
 
         // Search Users
-        $users = get_users(array
-        (
+        $users = get_users([
             'meta_key' => 'lsd_login',
             'meta_value' => $key,
             'number' => 1,
             'count_total' => false
-        ));
+        ]);
 
         // User
         $user = reset($users);

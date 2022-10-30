@@ -20,7 +20,7 @@ class LSD_User extends LSD_Base
         parent::__construct();
 	}
 
-    public static function register($user_login, $user_email, $password = NULL)
+    public static function register($user_login, $user_email, $password = null)
     {
         // Password
         if(!$password) $password = wp_generate_password(12);
@@ -49,7 +49,7 @@ class LSD_User extends LSD_Base
         else
         {
             /** This filter is documented in wp-includes/user.php */
-            $illegal_user_logins = (array) apply_filters('illegal_user_logins', array());
+            $illegal_user_logins = (array) apply_filters('illegal_user_logins', []);
             if(in_array(strtolower($sanitized_user_login), array_map('strtolower', $illegal_user_logins), true)) $errors->add('invalid_username', __('<strong>Error</strong>: Sorry, that username is not allowed.'));
         }
 

@@ -26,7 +26,7 @@ class LSD_Element_Infowindow extends LSD_Element
         $this->label = esc_html__('Infowindow', 'listdom');
 	}
 
-	public function get($post_id = NULL)
+	public function get($post_id = null)
     {
         if(is_null($post_id))
         {
@@ -37,7 +37,14 @@ class LSD_Element_Infowindow extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/infowindow.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 }
 

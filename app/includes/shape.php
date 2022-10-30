@@ -20,7 +20,7 @@ class LSD_Shape extends LSD_Base
         parent::__construct();
 	}
 
-    public static function get(Array $args = array())
+    public static function get(Array $args = [])
     {
         if(!count($args)) return false;
 
@@ -35,7 +35,7 @@ class LSD_Shape extends LSD_Base
         if(!count($boundaries)) return false;
 
         // Shape Data
-        $shape = array();
+        $shape = [];
         $shape['type'] = $type;
 
         switch($type)
@@ -83,9 +83,9 @@ class LSD_Shape extends LSD_Base
 
     public static function toBoundaries($paths)
     {
-        if(!trim($paths)) return array();
+        if(!trim($paths)) return [];
 
-        $boundaries = array();
+        $boundaries = [];
 
         $ex1 = explode(')', trim($paths, ', '));
         foreach($ex1 as $value)
@@ -108,8 +108,8 @@ class LSD_Shape extends LSD_Base
     {
         $points = explode('),', $string);
 
-        $first_point = NULL;
-        $polygon = array();
+        $first_point = null;
+        $polygon = [];
 
         foreach($points as $point)
         {

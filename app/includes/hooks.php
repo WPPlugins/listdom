@@ -73,13 +73,13 @@ class LSD_Hooks extends LSD_Base
         if(!$sf) return $atts;
 
         // Target Shortcode
-        $shortcode = (isset($_GET['sf-shortcode']) and trim($_GET['sf-shortcode'])) ? sanitize_text_field($_GET['sf-shortcode']) : NULL;
+        $shortcode = (isset($_GET['sf-shortcode']) and trim($_GET['sf-shortcode'])) ? sanitize_text_field($_GET['sf-shortcode']) : null;
 
         // Validate the Shortcode
         if($shortcode and (!isset($atts['id']) or (isset($atts['id']) and $atts['id'] != $shortcode))) return $atts;
 
         // Set the Filter Array
-        if(!isset($atts['lsd_filter'])) $atts['lsd_filter'] = array();
+        if(!isset($atts['lsd_filter'])) $atts['lsd_filter'] = [];
 
         // Keyword
         if(isset($sf['s']) and trim($sf['s']) != '')
@@ -141,7 +141,7 @@ class LSD_Hooks extends LSD_Base
         if(isset($sf['period']) and is_array($sf['period']) and count($sf['period']))
         {
             // Inquiry Key
-            if(!isset($atts['lsd_filter']['inquiry'])) $atts['lsd_filter']['inquiry'] = array();
+            if(!isset($atts['lsd_filter']['inquiry'])) $atts['lsd_filter']['inquiry'] = [];
 
             $atts['lsd_filter']['inquiry']['period'] = $sf['period'];
         }
@@ -150,7 +150,7 @@ class LSD_Hooks extends LSD_Base
         if((isset($sf['adults']) and trim($sf['adults'])) or (isset($sf['children']) and trim($sf['children'])))
         {
             // Inquiry Key
-            if(!isset($atts['lsd_filter']['inquiry'])) $atts['lsd_filter']['inquiry'] = array();
+            if(!isset($atts['lsd_filter']['inquiry'])) $atts['lsd_filter']['inquiry'] = [];
 
             if(isset($sf['adults']) and trim($sf['adults'])) $atts['lsd_filter']['inquiry']['adults'] = $sf['adults'];
             if(isset($sf['children']) and trim($sf['children'])) $atts['lsd_filter']['inquiry']['children'] = $sf['children'];
@@ -194,7 +194,7 @@ class LSD_Hooks extends LSD_Base
         // Include the function
         if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
 
-        $files = (isset($_FILES['files']) and is_array($_FILES['files'])) ? $_FILES['files'] : array();
+        $files = (isset($_FILES['files']) and is_array($_FILES['files'])) ? $_FILES['files'] : [];
 
         // No files
         if(!count($files)) $this->response(array('success' => 0, 'message' => esc_html__('Please upload a file!', 'listdom')));
@@ -203,7 +203,7 @@ class LSD_Hooks extends LSD_Base
         $allowed = array('jpeg', 'jpg', 'png', 'webp', 'pdf', 'zip', 'gif');
 
         $success = 0;
-        $data = array();
+        $data = [];
 
         $count = count($files['name']);
         for($i = 0; $i < $count; $i++)

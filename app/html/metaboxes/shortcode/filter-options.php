@@ -26,15 +26,14 @@ $walker = new LSD_Walker_Taxonomy();
                 <p class="description"><?php esc_html_e("Leave the options if you don't want to filter listings by category. Then it will show all listings from all categories.", 'listdom'); ?></p>
                 <ul class="lsd-categories">
                     <?php
-                    wp_terms_checklist(0, array
-                    (
-                        'descendants_and_self'=>0,
-                        'taxonomy'=>LSD_Base::TAX_CATEGORY,
-                        'selected_cats'=>(isset($options[LSD_Base::TAX_CATEGORY]) ? $options[LSD_Base::TAX_CATEGORY] : array()),
-                        'popular_cats'=>false,
-                        'checked_ontop'=>false,
-                        'walker'=>$walker
-                    ));
+                    wp_terms_checklist(0, [
+                        'descendants_and_self' => 0,
+                        'taxonomy' => LSD_Base::TAX_CATEGORY,
+                        'selected_cats' => (isset($options[LSD_Base::TAX_CATEGORY]) ? $options[LSD_Base::TAX_CATEGORY] : []),
+                        'popular_cats' => false,
+                        'checked_ontop' => false,
+                        'walker' => $walker
+                    ]);
                     ?>
                 </ul>
             </div>
@@ -57,15 +56,14 @@ $walker = new LSD_Walker_Taxonomy();
                 <p class="description"><?php esc_html_e("Leave all locations unchecked if you don't want to filter listings by their location.", 'listdom'); ?></p>
                 <ul class="lsd-locations">
                     <?php
-                    wp_terms_checklist(0, array
-                    (
-                        'descendants_and_self'=>0,
-                        'taxonomy'=>LSD_Base::TAX_LOCATION,
-                        'selected_cats'=>(isset($options[LSD_Base::TAX_LOCATION]) ? $options[LSD_Base::TAX_LOCATION] : array()),
-                        'popular_cats'=>false,
-                        'checked_ontop'=>false,
-                        'walker'=>$walker
-                    ));
+                    wp_terms_checklist(0, [
+                        'descendants_and_self' => 0,
+                        'taxonomy' => LSD_Base::TAX_LOCATION,
+                        'selected_cats' => (isset($options[LSD_Base::TAX_LOCATION]) ? $options[LSD_Base::TAX_LOCATION] : []),
+                        'popular_cats' => false,
+                        'checked_ontop' => false,
+                        'walker' => $walker
+                    ]);
                     ?>
                 </ul>
             </div>
@@ -107,15 +105,14 @@ $walker = new LSD_Walker_Taxonomy();
                 <p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by features.", 'listdom'); ?></p>
                 <ul class="lsd-features">
                     <?php
-                    wp_terms_checklist(0, array
-                    (
-                        'descendants_and_self'=>0,
-                        'taxonomy'=>LSD_Base::TAX_FEATURE,
-                        'selected_cats'=>(isset($options[LSD_Base::TAX_FEATURE]) ? $options[LSD_Base::TAX_FEATURE] : array()),
-                        'popular_cats'=>false,
-                        'checked_ontop'=>false,
-                        'walker'=>$walker
-                    ));
+                    wp_terms_checklist(0, [
+                        'descendants_and_self' => 0,
+                        'taxonomy' => LSD_Base::TAX_FEATURE,
+                        'selected_cats' => (isset($options[LSD_Base::TAX_FEATURE]) ? $options[LSD_Base::TAX_FEATURE] : []),
+                        'popular_cats' => false,
+                        'checked_ontop' => false,
+                        'walker' => $walker
+                    ]);
                     ?>
                 </ul>
             </div>
@@ -138,15 +135,14 @@ $walker = new LSD_Walker_Taxonomy();
                 <p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by labels.", 'listdom'); ?></p>
                 <ul class="lsd-features">
                     <?php
-                    wp_terms_checklist(0, array
-                    (
-                        'descendants_and_self'=>0,
-                        'taxonomy'=>LSD_Base::TAX_LABEL,
-                        'selected_cats'=>(isset($options[LSD_Base::TAX_LABEL]) ? $options[LSD_Base::TAX_LABEL] : array()),
-                        'popular_cats'=>false,
-                        'checked_ontop'=>false,
-                        'walker'=>$walker
-                    ));
+                    wp_terms_checklist(0, [
+                        'descendants_and_self' => 0,
+                        'taxonomy' => LSD_Base::TAX_LABEL,
+                        'selected_cats' => (isset($options[LSD_Base::TAX_LABEL]) ? $options[LSD_Base::TAX_LABEL] : []),
+                        'popular_cats' => false,
+                        'checked_ontop' => false,
+                        'walker' => $walker
+                    ]);
                     ?>
                 </ul>
             </div>
@@ -169,16 +165,15 @@ $walker = new LSD_Walker_Taxonomy();
                 <p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by authors.", 'listdom'); ?></p>
                 <ul class="lsd-authors">
                     <?php
-                    $authors = get_users(array
-                    (
-                        'role__not_in'=>array('subscriber','contributor'),
-                        'orderby'=>'post_count',
-                        'order'=>'DESC',
-                        'number'=>'-1',
-                        'fields'=>array('ID', 'display_name')
-                    ));
+                    $authors = get_users([
+                        'role__not_in' => ['subscriber','contributor'],
+                        'orderby' => 'post_count',
+                        'order' => 'DESC',
+                        'number' => '-1',
+                        'fields' => ['ID', 'display_name']
+                    ]);
 
-                    $selected_authors = (isset($options['authors']) ? $options['authors'] : array());
+                    $selected_authors = (isset($options['authors']) ? $options['authors'] : []);
                     foreach($authors as $author)
                     {
                         echo '<li><label><input id="in_lsd_author_'.esc_attr($author->ID).'" name="lsd[filter][authors][]" type="checkbox" value="'.esc_attr($author->ID).'" '.(in_array($author->ID, $selected_authors) ? 'checked="checked"' : '').' /> '.esc_html($author->display_name).'</label></li>';

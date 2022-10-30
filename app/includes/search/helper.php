@@ -38,7 +38,7 @@ class LSD_Search_Helper extends LSD_Base
 
     public function get_terms($filter, $numeric = false)
     {
-        $key = isset($filter['key']) ? $filter['key'] : NULL;
+        $key = isset($filter['key']) ? $filter['key'] : null;
 
         if(in_array($key, $this->taxonomies()))
         {
@@ -49,7 +49,7 @@ class LSD_Search_Helper extends LSD_Base
                 'order' => 'ASC',
             ));
 
-            $terms = array();
+            $terms = [];
             foreach($results as $result) $terms[$result->term_id] = $result->name;
 
             return $terms;
@@ -73,12 +73,12 @@ class LSD_Search_Helper extends LSD_Base
                 $results = explode(',', trim($values_str, ', '));
             }
 
-            $terms = array();
+            $terms = [];
             foreach($results as $result) $terms[$result] = $result;
 
             return $terms;
         }
-        else return array();
+        else return [];
     }
 
     public function get_term_id($taxonomy, $name)
@@ -127,15 +127,15 @@ class LSD_Search_Helper extends LSD_Base
         return array($field_column, $button_column);
     }
 
-    public function dropdown($filter, $args = array())
+    public function dropdown($filter, $args = [])
     {
         $key = isset($filter['key']) ? $filter['key'] : '';
         $title = isset($filter['title']) ? $filter['title'] : '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
-        $id = isset($args['id']) ? $args['id'] : NULL;
+        $id = isset($args['id']) ? $args['id'] : null;
         $name = isset($args['name']) ? $args['name'] : 'sf-'.$key;
-        $current = isset($args['current']) ? $args['current'] : NULL;
+        $current = isset($args['current']) ? $args['current'] : null;
 
         $output = '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'">';
         $output .= '<option value="">'.esc_html__($placeholder, 'listdom').'</option>';
@@ -145,16 +145,16 @@ class LSD_Search_Helper extends LSD_Base
         return $output;
     }
 
-    public function dropdown_options($filter, $parent = 0, $current = NULL, $level = 0)
+    public function dropdown_options($filter, $parent = 0, $current = null, $level = 0)
     {
-        $key = isset($filter['key']) ? $filter['key'] : NULL;
+        $key = isset($filter['key']) ? $filter['key'] : null;
 
         $all_terms = isset($filter['all_terms']) ? $filter['all_terms'] : 1;
-        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : array();
+        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : [];
 
         $terms = get_terms(array(
             'taxonomy' => $key,
-            'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : NULL),
+            'hide_empty' => (isset($filter['hide_empty']) ? $filter['hide_empty'] : null),
             'parent' => $parent,
             'orderby' => 'name',
             'order' => 'ASC',
@@ -181,7 +181,7 @@ class LSD_Search_Helper extends LSD_Base
         return $output;
     }
 
-    public function hierarchical($filter, $args = array())
+    public function hierarchical($filter, $args = [])
     {
         $key = isset($filter['key']) ? $filter['key'] : '';
         $title = isset($filter['title']) ? $filter['title'] : '';
@@ -189,16 +189,16 @@ class LSD_Search_Helper extends LSD_Base
         $placeholders = explode(',', $ph);
 
         $all_terms = isset($filter['all_terms']) ? $filter['all_terms'] : 1;
-        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : array();
+        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : [];
         $hide_empty = (isset($filter['hide_empty']) ? $filter['hide_empty'] : 0);
 
-        $id = isset($args['id']) ? $args['id'] : NULL;
+        $id = isset($args['id']) ? $args['id'] : null;
         $name = isset($args['name']) ? $args['name'] : 'sf-'.$key;
-        $current = isset($args['current']) ? $args['current'] : NULL;
+        $current = isset($args['current']) ? $args['current'] : null;
 
         $max_levels = 1;
-        $current_parents = ($current ? LSD_Taxonomies::parents(get_term($current)) : array());
-        $available_parents_for_childs = ($current ? array_merge($current_parents, array($current)) : array());
+        $current_parents = ($current ? LSD_Taxonomies::parents(get_term($current)) : []);
+        $available_parents_for_childs = ($current ? array_merge($current_parents, array($current)) : []);
 
         $terms = get_terms(array(
             'taxonomy' => $key,
@@ -207,7 +207,7 @@ class LSD_Search_Helper extends LSD_Base
             'order' => 'ASC',
         ));
 
-        $hierarchy = array();
+        $hierarchy = [];
         foreach($terms as $term)
         {
             // Term is not in the predefined terms
@@ -222,14 +222,14 @@ class LSD_Search_Helper extends LSD_Base
                 continue;
             }
 
-            if(!isset($hierarchy[$level])) $hierarchy[$level] = array();
+            if(!isset($hierarchy[$level])) $hierarchy[$level] = [];
             $hierarchy[$level][] = $term;
         }
 
         $output = '<div class="lsd-hierarchical-dropdowns" id="'.esc_attr($id).'_wrapper" data-for="'.esc_attr($key).'" data-id="'.esc_attr($id).'" data-max-levels="'.esc_attr($max_levels).'" data-name="'.esc_attr($name).'" data-hide-empty="'.esc_attr($hide_empty).'">';
         for($l = 1; $l <= $max_levels; $l++)
         {
-            $level_terms = (isset($hierarchy[$l]) and is_array($hierarchy[$l])) ? $hierarchy[$l] : array();
+            $level_terms = (isset($hierarchy[$l]) and is_array($hierarchy[$l])) ? $hierarchy[$l] : [];
             $placeholder = isset($placeholders[($l-1)]) ? $placeholders[($l-1)] : $placeholders[0];
 
             $output .= '<select class="'.esc_attr($key).'" name="'.esc_attr($name).'" id="'.esc_attr($id.'_'.$l).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" data-level="'.esc_attr($l).'">';

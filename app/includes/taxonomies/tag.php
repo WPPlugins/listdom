@@ -22,7 +22,7 @@ class LSD_Taxonomies_Tag extends LSD_Taxonomies
     
     public function init()
     {
-        add_action('init', array($this, 'register'));
+        add_action('init', [$this, 'register']);
     }
 
     public function register()

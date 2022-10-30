@@ -124,7 +124,7 @@ class LSD_Widgets_SimpleMap extends WP_Widget
 
     public function update($new_instance, $old_instance)
     {
-        $instance = array();
+        $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';
         $instance['address'] = isset($new_instance['address']) ? sanitize_text_field($new_instance['address']) : '';
         $instance['map_provider'] = isset($new_instance['map_provider']) ? sanitize_text_field($new_instance['map_provider']) : 'leaflet';

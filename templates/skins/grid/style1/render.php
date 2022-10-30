@@ -5,11 +5,11 @@ defined('ABSPATH') or die();
 /** @var LSD_Skins_Grid $this */
 
 // Featured Image Sizes
-$sizes = array(
-    2 => array(560, 430),
-    3 => array(325, 250),
-    4 => array(280, 215),
-);
+$sizes = [
+    2 => [560, 430],
+    3 => [325, 250],
+    4 => [280, 215],
+];
 
 $ids = $this->listings;
 ?>
@@ -20,11 +20,11 @@ $ids = $this->listings;
     <?php endif; ?>
 
     <div class="lsd-col-<?php echo (12 / $this->columns); ?>">
-        <div class="lsd-listing<?php if(!$this->display_image) echo " lsd-listing-no-image"; ?>" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
+        <div class="lsd-listing<?php if(!$this->display_image) echo " lsd-listing-no-image"; ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
 							
 			<?php if($this->display_image): ?>
 			<div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
-				<?php echo LSD_Kses::element($listing->get_cover_image($sizes[$this->columns])); ?>
+				<?php echo LSD_Kses::element($listing->get_image_module($this, $sizes[$this->columns])); ?>
 			</div>
 			<?php endif; ?>
 			

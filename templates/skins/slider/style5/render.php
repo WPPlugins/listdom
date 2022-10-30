@@ -8,9 +8,9 @@ $ids = $this->listings;
 ?>
 <div class="lsd-skin-<?php echo esc_attr($this->id); ?>-slider lsd-owl-carousel">
     <?php foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
-    <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
+    <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
 		<div class="lsd-listing-image">
-            <?php echo LSD_Kses::element($listing->get_cover_image(array(1100, 550))); ?>
+            <?php echo LSD_Kses::element($listing->get_cover_image([1100, 550])); ?>
 
 			<div class="lsd-listing-detail">
                 <div class="lsd-listing-detail-top">

@@ -8,8 +8,7 @@ defined('ABSPATH') or die();
 
     <?php if($this->sm_shortcode) echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <?php echo lsd_map($this->listings, array
-    (
+    <?php echo lsd_map($this->listings, [
         'provider'=>$this->map_provider,
         'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
         'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
@@ -21,6 +20,6 @@ defined('ABSPATH') or die();
         'mapsearch'=>$this->mapsearch,
         'autoGPS'=>$this->autoGPS,
         'max_bounds'=>$this->maxBounds,
-    ));
+    ]);
     ?>
 </div>

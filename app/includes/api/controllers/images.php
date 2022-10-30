@@ -48,8 +48,8 @@ class LSD_API_Controllers_Images extends LSD_API_Controller
 
         $vars = $request->get_file_params();
 
-        $image = (is_array($vars) and isset($vars['image'])) ? $vars['image'] : array();
-        $tmp = isset($image['tmp_name']) ? $image['tmp_name'] : NULL;
+        $image = (is_array($vars) and isset($vars['image'])) ? $vars['image'] : [];
+        $tmp = isset($image['tmp_name']) ? $image['tmp_name'] : null;
 
         // Image Not Found
         if(!$tmp) return $this->response(array(

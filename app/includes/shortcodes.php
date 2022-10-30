@@ -55,9 +55,9 @@ class LSD_Shortcodes extends LSD_Base
     {
     }
 
-    public function parse($post_id, $atts = array())
+    public function parse($post_id, $atts = [])
     {
-        $post_atts = array();
+        $post_atts = [];
         if($post_id) $post_atts = $this->get_post_meta($post_id);
 
         // Overwrite values passed directly from shortcode

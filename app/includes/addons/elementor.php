@@ -23,7 +23,7 @@ class LSD_Addons_Elementor extends LSD_Addons
     public function init()
     {
         // Register Widgets
-        add_action('elementor/widgets/widgets_registered', array($this, 'register_widgets'), 10);
+        add_action('elementor/widgets/register', array($this, 'register_widgets'), 10);
     }
 
     /**

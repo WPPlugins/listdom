@@ -20,7 +20,7 @@ $addons = $this->get();
         <div class="lsd-row">
             <?php foreach($addons as $addon): ?>
             <?php
-                $basename = ((isset($addon->basename) and trim($addon->basename)) ? $addon->basename : NULL);
+                $basename = ((isset($addon->basename) and trim($addon->basename)) ? $addon->basename : null);
                 if(!$basename) continue;
 
                 $installed = is_plugin_active($basename);

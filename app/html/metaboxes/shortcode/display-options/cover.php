@@ -2,7 +2,7 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$cover = isset($options['cover']) ? $options['cover'] : array();
+$cover = isset($options['cover']) ? $options['cover'] : [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>
@@ -35,7 +35,7 @@ $cover = isset($options['cover']) ? $options['cover'] : array();
         <?php echo LSD_Form::listings(array(
             'id' => 'lsd_display_options_skin_cover_listing',
             'name' => 'lsd[display][cover][listing]',
-            'value' => (isset($cover['listing']) ? $cover['listing'] : NULL),
+            'value' => (isset($cover['listing']) ? $cover['listing'] : null),
             'has_post_thumbnail' => true
         )); ?>
         <p class="description"><?php echo esc_html__("You can select only listings with featured image here!", 'listdom'); ?></p>
@@ -64,8 +64,7 @@ $cover = isset($options['cover']) ? $options['cover'] : array();
 </div>
 <?php else: ?>
 <div class="lsd-form-row">
-    <div class="lsd-col-2">
-    </div>
+    <div class="lsd-col-2"></div>
     <div class="lsd-col-6">
         <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Listing Link', 'listdom')); ?></p>
     </div>

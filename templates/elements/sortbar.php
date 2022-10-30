@@ -5,10 +5,10 @@ defined('ABSPATH') or die();
 /** @var LSD_Skins $this */
 
 // Get Sort Options
-$options = (isset($this->sorts['options']) and is_array($this->sorts['options'])) ? $this->sorts['options'] : array();
+$options = (isset($this->sorts['options']) and is_array($this->sorts['options'])) ? $this->sorts['options'] : [];
 
 // Filter Enabled Options
-$enableds = array();
+$enableds = [];
 foreach($options as $key=>$option)
 {
     $status = isset($option['status']) ? $option['status'] : 0;

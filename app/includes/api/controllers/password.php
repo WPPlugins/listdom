@@ -71,7 +71,7 @@ class LSD_API_Controllers_Password extends LSD_API_Controller
 
 	public function send($username)
     {
-        $user = NULL;
+        $user = null;
         $errors = new WP_Error();
 
         if(empty($username) or !is_string($username))

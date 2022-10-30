@@ -11,15 +11,15 @@ $settings = LSD_Options::settings();
 
 $latitude = isset($args['default_lt']) ? $args['default_lt'] : $settings['map_backend_lt'];
 $longitude = isset($args['default_ln']) ? $args['default_ln'] : $settings['map_backend_ln'];
-$style = isset($args['mapstyle']) ? $args['mapstyle'] : NULL;
+$style = isset($args['mapstyle']) ? $args['mapstyle'] : null;
 $zoomlevel = isset($args['zoomlevel']) ? $args['zoomlevel'] : 14;
 $gps_zl = isset($settings['map_gps_zl']) ? $settings['map_gps_zl'] : 13;
 $gps_zl_current = isset($settings['map_gps_zl_current']) ? $settings['map_gps_zl_current'] : 7;
-$canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : NULL;
-$atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
+$canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : null;
+$atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : [];
 $mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
 $gplaces = (isset($args['gplaces']) and $args['gplaces']) ? true : false;
-$max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : array();
+$max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : [];
 $access_token = LSD_Options::mapbox_token();
 
 // The Unique ID
@@ -44,10 +44,10 @@ jQuery(document).ready(function()
         latitude: "'.$latitude.'",
         longitude: "'.$longitude.'",
         id: '.$id.',
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
+        ajax_url: "'.admin_url('admin-ajax.php', null).'",
         zoom: '.$zoomlevel.',
         objects: '.json_encode($objects, JSON_NUMERIC_CHECK).',
-        args: "'.http_build_query(array('args'=>$args), '', '&').'",
+        args: "'.http_build_query(['args'=>$args], '', '&').'",
         richmarker: "",
         infobox: "",
         clustering: '.((isset($args['clustering']) and $args['clustering']) ? 'true' : 'false').',
@@ -59,7 +59,7 @@ jQuery(document).ready(function()
         stroke_color: "'.$settings['map_shape_stroke_color'].'",
         stroke_opacity: '.$settings['map_shape_stroke_opacity'].',
         stroke_weight: '.$settings['map_shape_stroke_weight'].',
-        atts: "'.http_build_query(array('atts'=>$atts), '', '&').'",
+        atts: "'.http_build_query(['atts'=>$atts], '', '&').'",
         mapsearch: '.($mapsearch ? 'true' : 'false').',
         gplaces: false,
         max_bounds: '.json_encode($max_bounds, JSON_NUMERIC_CHECK).',
@@ -69,7 +69,7 @@ jQuery(document).ready(function()
         },
         access_token: "'.$access_token.'",
         tileserver: '.apply_filters('lsd_leaflet_tileserver', '""').',
-        layers: '.json_encode(apply_filters('lsd_map_layers', array(), LSD_MP_LEAFLET), JSON_NUMERIC_CHECK).',
+        layers: '.json_encode(apply_filters('lsd_map_layers', [], LSD_MP_LEAFLET), JSON_NUMERIC_CHECK).',
     });
     
     // Listdom Maps

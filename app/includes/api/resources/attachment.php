@@ -30,7 +30,7 @@ class LSD_API_Resources_Attachment extends LSD_API_Resource
 
     public static function collection($ids)
     {
-        $items = array();
+        $items = [];
         foreach($ids as $id) $items[] = self::get($id);
 
         return $items;

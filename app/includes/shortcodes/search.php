@@ -43,10 +43,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
     public function init()
     {
-        add_shortcode('listdom-search', array($this, 'output'));
+        add_shortcode('listdom-search', [$this, 'output']);
     }
 
-    public function output($atts = array())
+    public function output($atts = [])
     {
         // Listdom Pre Shortcode
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom-search');
@@ -65,10 +65,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $this->atts = apply_filters('lsd_search_atts', $this->parse($this->id, $atts));
 
         // Filters
-        $this->filters = isset($this->atts['lsd_fields']) ? $this->atts['lsd_fields'] : array();
+        $this->filters = isset($this->atts['lsd_fields']) ? $this->atts['lsd_fields'] : [];
 
         // Form
-        $this->form = isset($this->atts['lsd_form']) ? $this->atts['lsd_form'] : array();
+        $this->form = isset($this->atts['lsd_form']) ? $this->atts['lsd_form'] : [];
 
         // Overwrite Form Options
         if(isset($this->atts['page']) and trim($this->atts['page'])) $this->form['page'] = $this->atts['page'];
@@ -88,7 +88,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
      * @param null $default
      * @return array|null|string
      */
-    public function current($key, $default = NULL)
+    public function current($key, $default = null)
     {
         $value = isset($_REQUEST[$key]) ? $_REQUEST[$key] : $default;
 
@@ -101,7 +101,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
     public function row($row)
     {
         $type = (isset($row['type']) and trim($row['type'])) ? $row['type'] : 'row';
-        $filters = (isset($row['filters']) and is_array($row['filters']) and count($row['filters'])) ? $row['filters'] : array();
+        $filters = (isset($row['filters']) and is_array($row['filters']) and count($row['filters'])) ? $row['filters'] : [];
         $buttons = (isset($row['buttons']) and $row['buttons']) ? true : false;
 
         $row = '';
@@ -137,7 +137,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         if(isset($this->form['shortcode']) and trim($this->form['shortcode'])) $buttons .= '<input type="hidden" name="sf-shortcode" value="'.esc_attr($this->form['shortcode']).'">';
 
         // Language Input
-        $lang = $this->current('lang', NULL);
+        $lang = $this->current('lang', null);
         if($lang) $buttons .= '<input type="hidden" name="lang" value="'.esc_attr($lang).'">';
 
         // Submit Button
@@ -194,7 +194,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
     {
         $output = '';
 
-        $key = isset($filter['key']) ? $filter['key'] : NULL;
+        $key = isset($filter['key']) ? $filter['key'] : null;
         if(!$key) return $output;
 
         $type = $this->helper->get_type_by_key($key);
@@ -280,7 +280,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
         $all_terms = isset($filter['all_terms']) ? $filter['all_terms'] : 1;
-        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : array();
+        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : [];
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key;
@@ -650,7 +650,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $radius_values = explode(',', trim($radius_values_str, ', '));
 
             $radius_name = 'sf-circle-radius';
-            $radius = (isset($radius_values[0]) ? $radius_values[0] : NULL);
+            $radius = (isset($radius_values[0]) ? $radius_values[0] : null);
             $radius_current = $this->current($radius_name, $radius);
 
             $output .= '<div class="lsd-radius-search-double-fields">';
@@ -707,7 +707,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $default = isset($filter['default_value']) ? $filter['default_value'] : '';
         $current = $this->current($name, $default);
 
-        $months = array();
+        $months = [];
         for($i = 0; $i <= 13; $i++) $months[] = LSD_Base::date(strtotime('+'.$i.' Months'), 'M Y');
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';

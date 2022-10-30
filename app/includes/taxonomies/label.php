@@ -22,7 +22,7 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
     
     public function init()
     {
-        add_action('init', array($this, 'register'));
+        add_action('init', [$this, 'register']);
 
         add_action(LSD_Base::TAX_LABEL.'_add_form_fields', array($this, 'add_form'));
         add_action(LSD_Base::TAX_LABEL.'_edit_form_fields', array($this, 'edit_form'));

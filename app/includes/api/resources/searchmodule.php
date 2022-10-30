@@ -35,15 +35,15 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
         $metas = $resource->get_post_meta($id);
 
         // Form Values
-        $form = (isset($metas['lsd_form']) and is_array($metas['lsd_form'])) ? $metas['lsd_form'] : array();
+        $form = (isset($metas['lsd_form']) and is_array($metas['lsd_form'])) ? $metas['lsd_form'] : [];
 
         // Fields
-        $raw = (isset($metas['lsd_fields']) and is_array($metas['lsd_fields'])) ? $metas['lsd_fields'] : array();
+        $raw = (isset($metas['lsd_fields']) and is_array($metas['lsd_fields'])) ? $metas['lsd_fields'] : [];
 
-        $fields = array();
+        $fields = [];
         foreach($raw as $r => $row)
         {
-            $filters = array();
+            $filters = [];
             if(isset($row['filters']) and is_array($row['filters']))
             {
                 foreach($row['filters'] as $k => $f)
@@ -52,7 +52,7 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
 
                     // Filter Params
                     $keys = array('sf-'.$f['key']);
-                    $values = array();
+                    $values = [];
 
                     $type = $helper->get_type_by_key($f['key']);
                     switch($type)
@@ -63,7 +63,7 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
 
                             $controller = new LSD_API_Controllers_Taxonomies();
 
-                            $terms = $controller->hierarchy($f['key'], 0, (isset($f['hide_empty']) ? $f['hide_empty'] : NULL));
+                            $terms = $controller->hierarchy($f['key'], 0, (isset($f['hide_empty']) ? $f['hide_empty'] : null));
                             $values = LSD_API_Resources_Taxonomy::collection($terms);
 
                             break;
@@ -132,9 +132,9 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
                 'title' => get_the_title($search),
                 'status' => $search->post_status,
                 'form' => array(
-                    'style' => (isset($form['style']) ? $form['style'] : NULL),
-                    'page' => ((isset($form['page']) and trim($form['page'])) ? get_permalink($form['page']) : NULL),
-                    'shortcode' => (isset($form['shortcode']) ? $form['shortcode'] : NULL),
+                    'style' => (isset($form['style']) ? $form['style'] : null),
+                    'page' => ((isset($form['page']) and trim($form['page'])) ? get_permalink($form['page']) : null),
+                    'shortcode' => (isset($form['shortcode']) ? $form['shortcode'] : null),
                 ),
                 'fields' => $fields,
             )
@@ -143,7 +143,7 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
 
     public static function collection($ids)
     {
-        $items = array();
+        $items = [];
         foreach($ids as $id) $items[] = self::get($id);
 
         return $items;

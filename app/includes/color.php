@@ -20,7 +20,7 @@ class LSD_Color extends LSD_Base
         parent::__construct();
 	}
 
-    public static function text_color($bg_color = NULL)
+    public static function text_color($bg_color = null)
     {
         // Get Main BG color
         if(is_null($bg_color))

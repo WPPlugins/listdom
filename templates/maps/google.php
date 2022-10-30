@@ -14,20 +14,20 @@ $settings = LSD_Options::settings();
 
 $latitude = isset($args['default_lt']) ? $args['default_lt'] : $settings['map_backend_lt'];
 $longitude = isset($args['default_ln']) ? $args['default_ln'] : $settings['map_backend_ln'];
-$style = isset($args['mapstyle']) ? $args['mapstyle'] : NULL;
+$style = isset($args['mapstyle']) ? $args['mapstyle'] : null;
 $zoomlevel = isset($args['zoomlevel']) ? $args['zoomlevel'] : 14;
-$canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : NULL;
-$atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
+$canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : null;
+$atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : [];
 $mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
 $autoGPS = (isset($args['autoGPS']) and $args['autoGPS']) ? true : false;
 $gps_zl = isset($settings['map_gps_zl']) ? $settings['map_gps_zl'] : 13;
 $gps_zl_current = isset($settings['map_gps_zl_current']) ? $settings['map_gps_zl_current'] : 7;
-$max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : array();
+$max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : [];
 $gplaces = (isset($args['gplaces']) and $args['gplaces']) ? true : false;
 $direction = (isset($args['direction']) and $args['direction']) ? true : false;
 
 // Map Controles
-$mapcontrols = isset($args['mapcontrols']) ? $args['mapcontrols'] : array();
+$mapcontrols = isset($args['mapcontrols']) ? $args['mapcontrols'] : [];
 if(!is_array($mapcontrols) or (is_array($mapcontrols) and !count($mapcontrols))) $mapcontrols = LSD_Options::defaults('mapcontrols');
 
 // The Unique ID
@@ -54,10 +54,10 @@ jQuery(document).ready(function()
             latitude: "'.$latitude.'",
             longitude: "'.$longitude.'",
             id: '.$id.',
-            ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
+            ajax_url: "'.admin_url('admin-ajax.php', null).'",
             zoom: '.$zoomlevel.',
             objects: '.json_encode($objects, JSON_NUMERIC_CHECK).',
-            args: "'.http_build_query(array('args'=>$args), '', '&').'",
+            args: "'.http_build_query(['args'=>$args], '', '&').'",
             richmarker: "'.$assets->lsd_asset_url('packages/richmarker/richmarker.min.js').'",
             infobox: "'.$assets->lsd_asset_url('js/infobox.min.js').'",
             clustering: '.((isset($args['clustering']) and $args['clustering']) ? '"'.$assets->lsd_asset_url('packages/clusterer/markerclusterer.min.js').'"' : 'false').',
@@ -69,7 +69,7 @@ jQuery(document).ready(function()
             stroke_color: "'.$settings['map_shape_stroke_color'].'",
             stroke_opacity: '.$settings['map_shape_stroke_opacity'].',
             stroke_weight: '.$settings['map_shape_stroke_weight'].',
-            atts: "'.http_build_query(array('atts'=>$atts), '', '&').'",
+            atts: "'.http_build_query(['atts'=>$atts], '', '&').'",
             mapsearch: '.($mapsearch ? 'true' : 'false').',
             autoGPS: '.($autoGPS ? 'true' : 'false').',
             geo_request: '.($main->is_geo_request() ? 'true' : 'false').',
@@ -79,7 +79,7 @@ jQuery(document).ready(function()
             },
             max_bounds: '.json_encode($max_bounds, JSON_NUMERIC_CHECK).',
             gplaces: '.($gplaces ? 'true' : 'false').',
-            layers: '.json_encode(apply_filters('lsd_map_layers', array(), LSD_MP_GOOGLE), JSON_NUMERIC_CHECK).',
+            layers: '.json_encode(apply_filters('lsd_map_layers', [], LSD_MP_GOOGLE), JSON_NUMERIC_CHECK).',
             direction:
             {
                 status: '.($direction ? 'true' : 'false').',

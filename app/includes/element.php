@@ -32,7 +32,7 @@ class LSD_Element extends LSD_Base
         $this->settings = LSD_Options::settings();
 	}
 
-    public function form($data = array())
+    public function form($data = [])
     {
         // Third Party Fields
         ob_start();
@@ -87,6 +87,21 @@ class LSD_Element extends LSD_Base
         if(!class_exists($element)) return apply_filters('lsd_addon_elements', false, $key);
 
         return new $element();
+    }
+
+    /**
+     * @param string $content
+     * @param LSD_Element $element
+     * @param array $args
+     * @return mixed|void
+     */
+    final protected function content($content, $element, $args = [])
+    {
+        // Hook Name
+        $hook = strtolower(get_called_class()).'_content'; // e.g. lsd_element_address_content
+
+        // Filter the Results
+        return apply_filters($hook, $content, $element, $args);
     }
 }
 

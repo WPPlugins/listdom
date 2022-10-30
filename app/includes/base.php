@@ -36,7 +36,7 @@ class LSD_Base
     {
 	}
 
-    public function include_html_file($file = NULL, $args = array())
+    public function include_html_file($file = null, $args = [])
     {
         // File is empty
         if(!trim($file)) return esc_html__('HTML file is empty!', 'listdom');
@@ -110,15 +110,19 @@ class LSD_Base
 
     public function current_ip()
     {
-        return (isset($_SERVER["REMOTE_ADDR"]) ? $_SERVER["REMOTE_ADDR"] : '');
+        if(isset($_SERVER['HTTP_TRUE_CLIENT_IP']) and trim($_SERVER['HTTP_TRUE_CLIENT_IP'])) $ip = $_SERVER['HTTP_TRUE_CLIENT_IP'];
+        elseif(isset($_SERVER['HTTP_CLIENT_IP']) and trim($_SERVER['HTTP_CLIENT_IP'])) $ip = $_SERVER['HTTP_CLIENT_IP'];
+        else $ip = $_SERVER['REMOTE_ADDR'];
+
+        return $ip;
     }
 
     public function get_post_meta($post_id)
     {
         $raw_data = get_post_meta($post_id, '', true);
 
-        $data = array();
-        foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : NULL;
+        $data = [];
+        foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : null;
 
         return $data;
     }
@@ -127,8 +131,8 @@ class LSD_Base
     {
         $raw_data = get_term_meta($term_id, '', true);
 
-        $data = array();
-        foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : NULL;
+        $data = [];
+        foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : null;
 
         return $data;
     }
@@ -137,8 +141,8 @@ class LSD_Base
     {
         $raw_data = get_user_meta($user_id, '', true);
 
-        $data = array();
-        foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : NULL;
+        $data = [];
+        foreach($raw_data as $key=>$val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : null;
 
         return $data;
     }
@@ -219,7 +223,7 @@ class LSD_Base
         return $result;
     }
 
-    public static function get_text_color($bg_color = NULL)
+    public static function get_text_color($bg_color = null)
     {
         return LSD_Color::text_color($bg_color);
     }
@@ -229,14 +233,14 @@ class LSD_Base
         return LSD_Color::text_class($color);
     }
 
-    public function get_sf($default = array())
+    public function get_sf($default = [])
     {
         $vars = array_merge($_GET, $_POST);
 
         // Sanitization
         array_walk_recursive($vars, 'sanitize_text_field');
 
-        $sf = array();
+        $sf = [];
         foreach($vars as $key=>$value)
         {
             if(strpos($key, 'sf-') === false) continue;
@@ -246,7 +250,7 @@ class LSD_Base
             // Attribute
             if(strpos($parameter, 'att-') !== false)
             {
-                if(!isset($sf['attributes'])) $sf['attributes'] = array();
+                if(!isset($sf['attributes'])) $sf['attributes'] = [];
 
                 $parameter = substr($parameter, 4);
                 if(strpos($parameter, 'price-bt-') !== false)
@@ -259,7 +263,7 @@ class LSD_Base
             // Radius
             elseif(strpos($parameter, 'circle-') !== false)
             {
-                if(!isset($sf['circle'])) $sf['circle'] = array();
+                if(!isset($sf['circle'])) $sf['circle'] = [];
 
                 $parameter = substr($parameter, 7);
                 $sf['circle'][$parameter] = sanitize_text_field($value);
@@ -290,7 +294,7 @@ class LSD_Base
             {
                 if(in_array($parameter, array('label', 'location', 'tag', 'category', 'feature'))) $parameter = 'listdom-'.$parameter;
 
-                $values = array();
+                $values = [];
                 if(is_array($value))
                 {
                     foreach($value as $term)
@@ -350,7 +354,7 @@ class LSD_Base
         else return sprintf(esc_html__("You're using %s of listdom. You should upgrade to %s now to enjoy all features of listdom!", 'listdom'), '<strong>'.esc_html__('Lite Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
     }
 
-    public static function missFeatureMessage($feature = NULL, $multiple = false)
+    public static function missFeatureMessage($feature = null, $multiple = false)
     {
         if($multiple) return sprintf(esc_html__('%s are not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
         else return sprintf(esc_html__('%s is not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
@@ -363,7 +367,7 @@ class LSD_Base
 
     public static function addons()
     {
-        return apply_filters('lsd_addons', array());
+        return apply_filters('lsd_addons', []);
     }
 
     public static function getShortcodes($minified = false)
@@ -373,7 +377,7 @@ class LSD_Base
 
         if($minified)
         {
-            $rendered = array();
+            $rendered = [];
             foreach($shortcodes as $shortcode) $rendered[] = array('id' => $shortcode->ID, 'title' => $shortcode->post_title);
 
             return $rendered;
@@ -384,7 +388,7 @@ class LSD_Base
 
     public static function isPastFromInstallationTime($seconds = 86400)
     {
-        $installation_time = get_option('lsd_installation_time', NULL);
+        $installation_time = get_option('lsd_installation_time', null);
         if(!$installation_time) return false;
 
         return ($installation_time + $seconds) < time();
@@ -446,7 +450,7 @@ class LSD_Base
         $taxonomy = isset($args['taxonomy']) ? $args['taxonomy'] : LSD_Base::TAX_CATEGORY;
         $hide_empty = isset($args['hide_empty']) ? (boolean) $args['hide_empty'] : false;
         $parent = isset($args['parent']) ? $args['parent'] : 0;
-        $current = isset($args['current']) ? $args['current'] : array();
+        $current = isset($args['current']) ? $args['current'] : [];
         $name = isset($args['name']) ? $args['name'] : 'lsd_tax';
         $id_prefix = isset($args['id_prefix']) ? $args['id_prefix'] : '';
 
@@ -501,7 +505,7 @@ class LSD_Base
 
     public static function indexify($array)
     {
-        $trimmed = array();
+        $trimmed = [];
         foreach($array as $key => $value)
         {
             if(is_numeric($key)) $trimmed[$key] = $value;
@@ -510,7 +514,7 @@ class LSD_Base
         return $trimmed;
     }
 
-    public static function getPostStatusLabel($status, $override = array())
+    public static function getPostStatusLabel($status, $override = [])
     {
         // Return From Provided Labels
         if(isset($override[$status])) return $override[$status];
@@ -547,7 +551,7 @@ class LSD_Base
         return LSD_Base::date_format().' '.LSD_Base::time_format();
     }
 
-    public static function date($time, $format = NULL)
+    public static function date($time, $format = null)
     {
         if(!is_numeric($time)) $time = strtotime($time);
         if(is_null($format)) $format = LSD_Base::date_format();
@@ -556,7 +560,7 @@ class LSD_Base
         else return date($format, $time);
     }
 
-    public static function time($time, $format = NULL)
+    public static function time($time, $format = null)
     {
         if(!is_numeric($time)) $time = strtotime($time);
         if(is_null($format)) $format = LSD_Base::time_format();
@@ -565,7 +569,7 @@ class LSD_Base
         else return date($format, $time);
     }
 
-    public static function datetime($time, $format = NULL)
+    public static function datetime($time, $format = null)
     {
         if(!is_numeric($time)) $time = strtotime($time);
         if(is_null($format)) $format = LSD_Base::datetime_format();
@@ -829,8 +833,7 @@ class LSD_Base
 
 	public static function get_font_icons()
     {
-        return array
-        (
+        return [
             'fas fa-glass-martini'                      => 'f000',
             'fa fa-music'                               => 'f001',
             'fa fa-search'                              => 'f002',
@@ -1642,7 +1645,7 @@ class LSD_Base
 			'fas fa-cookie' => 'f563',
 			'fas fa-cookie-bite' => 'f564',
 			'fas fa-copy' => 'f0c5',
-        );
+        ];
     }
 
     public static function get_map_styles()
@@ -1707,7 +1710,7 @@ class LSD_Base
         );
     }
 
-    public function response(Array $response)
+    public function response(array $response)
     {
         echo json_encode($response, JSON_NUMERIC_CHECK);
         exit;
@@ -1717,6 +1720,9 @@ class LSD_Base
     {
         $path = LSD_LOG_DIR.'debug.log';
         if(LSD_File::exists($path) and !$append) LSD_File::delete($path);
+
+        // Convert to String
+        if(is_array($message) or is_object($message)) $message = print_r($message, true);
 
         if($append) LSD_File::append($path, $message."\n\n");
         else LSD_File::write($path, $message."\n\n");

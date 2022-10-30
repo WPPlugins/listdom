@@ -2,7 +2,7 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$masonry = isset($options['masonry']) ? $options['masonry'] : array();
+$masonry = isset($options['masonry']) ? $options['masonry'] : [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>
@@ -47,20 +47,6 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
 </div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"><?php echo LSD_Form::label(array(
-        'title' => esc_html__('Listings Per Row', 'listdom'),
-        'for' => 'lsd_display_options_skin_masonry_columns',
-    )); ?></div>
-    <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
-            'id' => 'lsd_display_options_skin_masonry_columns',
-            'name' => 'lsd[display][masonry][columns]',
-            'options' => array('2'=>2, '3'=>3, '4'=>4, '6'=>6),
-            'value' => (isset($masonry['columns']) ? $masonry['columns'] : '3')
-        )); ?>
-    </div>
-</div>
-<div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
         'title' => esc_html__('Limit', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_limit',
     )); ?></div>
@@ -71,6 +57,35 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
             'value' => (isset($masonry['limit']) ? $masonry['limit'] : '12')
         )); ?>
         <p class="description"><?php echo sprintf(esc_html__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
+    </div>
+</div>
+<div class="lsd-form-row">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('List View', 'listdom'),
+        'for' => 'lsd_display_options_skin_masonry_list_view',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::switcher(array(
+            'id' => 'lsd_display_options_skin_masonry_list_view',
+            'name' => 'lsd[display][masonry][list_view]',
+            'value' => isset($masonry['list_view']) ? $masonry['list_view'] : '0',
+            'toggle' => '#lsd_display_options_skin_masonry_listing_per_row_option'
+        )); ?>
+        <p class="description"><?php esc_html_e("Display listings in list view.", 'listdom'); ?></p>
+    </div>
+</div>
+<div class="lsd-form-row <?php echo (isset($masonry['list_view']) and $masonry['list_view']) ? 'lsd-util-hide' : ''; ?>" id="lsd_display_options_skin_masonry_listing_per_row_option">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Listings Per Row', 'listdom'),
+        'for' => 'lsd_display_options_skin_masonry_columns',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select(array(
+            'id' => 'lsd_display_options_skin_masonry_columns',
+            'name' => 'lsd[display][masonry][columns]',
+            'options' => array('2'=>2, '3'=>3, '4'=>4, '6'=>6),
+            'value' => (isset($masonry['columns']) ? $masonry['columns'] : '3')
+        )); ?>
     </div>
 </div>
 
@@ -103,15 +118,33 @@ $masonry = isset($options['masonry']) ? $options['masonry'] : array();
         <?php echo LSD_Form::switcher(array(
             'id' => 'lsd_display_options_skin_masonry_display_image',
             'name' => 'lsd[display][masonry][display_image]',
-            'value' => (isset($masonry['display_image']) ? $masonry['display_image'] : '1')
+            'value' => (isset($masonry['display_image']) ? $masonry['display_image'] : '1'),
+            'toggle' => '#lsd_display_options_skin_masonry_image_method'
         )); ?>
         <p class="description"><?php esc_html_e("Display listing image.", 'listdom'); ?></p>
     </div>
 </div>
+<div class="lsd-form-row <?php echo (isset($masonry['display_image']) and $masonry['display_image']) ? '' : 'lsd-util-hide'; ?>" id="lsd_display_options_skin_masonry_image_method">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Image Method', 'listdom'),
+        'for' => 'lsd_display_options_skin_masonry_image_method',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select([
+            'id' => 'lsd_display_options_skin_masonry_image_method',
+            'name' => 'lsd[display][masonry][image_method]',
+            'options' => [
+                'cover' => esc_html__('Cover', 'listdom'),
+                'slider' => esc_html__('Slider', 'listdom'),
+            ],
+            'value' => isset($masonry['image_method']) ? $masonry['image_method'] : 'cover'
+        ]); ?>
+        <p class="description"><?php esc_html_e("Cover shows only featured image but slider shows all gallery images.", 'listdom'); ?></p>
+    </div>
+</div>
 <?php else: ?>
 <div class="lsd-form-row">
-    <div class="lsd-col-2">
-    </div>
+    <div class="lsd-col-2"></div>
     <div class="lsd-col-6">
         <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Listing Link & Display Image', 'listdom'), true); ?></p>
     </div>

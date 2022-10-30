@@ -27,7 +27,7 @@ class LSD_API_Resources_Embed extends LSD_API_Resource
 
     public static function collection($embeds)
     {
-        $items = array();
+        $items = [];
         foreach($embeds as $embed) $items[] = self::get($embed);
 
         return $items;

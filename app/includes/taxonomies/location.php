@@ -22,15 +22,15 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
     
     public function init()
     {
-        add_action('init', array($this, 'register'));
+        add_action('init', [$this, 'register']);
 
         add_action(LSD_Base::TAX_LOCATION.'_add_form_fields', array($this, 'add_form'));
         add_action(LSD_Base::TAX_LOCATION.'_edit_form_fields', array($this, 'edit_form'));
         add_action('created_'.LSD_Base::TAX_LOCATION, array($this, 'save_metadata'));
         add_action('edited_'.LSD_Base::TAX_LOCATION, array($this, 'save_metadata'));
 
-        add_filter('manage_edit-'.LSD_Base::TAX_LOCATION.'_columns', array($this, 'filter_columns'));
-        add_filter('manage_'.LSD_Base::TAX_LOCATION.'_custom_column', array($this, 'filter_columns_content'), 10, 3);
+        add_filter('manage_edit-'.LSD_Base::TAX_LOCATION.'_columns', [$this, 'filter_columns']);
+        add_filter('manage_'.LSD_Base::TAX_LOCATION.'_custom_column', [$this, 'filter_columns_content'], 10, 3);
         add_filter('manage_edit-'.LSD_Base::TAX_LOCATION.'_sortable_columns', array($this, 'filter_sortable_columns'));
     }
 
@@ -129,9 +129,9 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
 
     public function filter_columns($columns)
     {
-        $name = isset($columns['name']) ? $columns['name'] : NULL;
-        $slug = isset($columns['slug']) ? $columns['slug'] : NULL;
-        $posts = isset($columns['posts']) ? $columns['posts'] : NULL;
+        $name = isset($columns['name']) ? $columns['name'] : null;
+        $slug = isset($columns['slug']) ? $columns['slug'] : null;
+        $posts = isset($columns['posts']) ? $columns['posts'] : null;
 
         unset($columns['name']);
         unset($columns['description']);

@@ -23,13 +23,13 @@ class LSD_API_Resources_Availability extends LSD_API_Resource
     public static function get($id)
     {
         $availability = get_post_meta($id, 'lsd_ava', true);
-        if(!is_array($availability)) return NULL;
+        if(!is_array($availability)) return null;
 
-        $rendered = array();
+        $rendered = [];
         foreach(LSD_Main::get_weekdays() as $weekday)
         {
             $daycode = $weekday['code'];
-            $hours = NULL;
+            $hours = null;
             $off = 0;
 
             if(isset($availability[$daycode]) and isset($availability[$daycode]['off']) and $availability[$daycode]['off'])
@@ -51,7 +51,7 @@ class LSD_API_Resources_Availability extends LSD_API_Resource
 
     public static function collection($ids)
     {
-        $items = array();
+        $items = [];
         foreach($ids as $id) $items[] = self::get($id);
 
         return $items;

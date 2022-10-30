@@ -21,13 +21,13 @@ $day = $this->day ? $this->day : current_time('N');
 ?>
 <?php 
 	/** One Day **/ if($this->oneday): 
-	$today = isset($availability[$day]) ? $availability[$day] : array(); 
+	$today = isset($availability[$day]) ? $availability[$day] : []; 
 	$isoffday = (isset($today['off']) and $today['off']);
 ?>
 <div class="lsd-ava-one-day<?php if($isoffday) echo " lsd-ava-one-day-off" ?>">
     <?php if($isoffday or (isset($today['hours']) and trim($today['hours']))): ?>
     <i class="lsd-icon far fa-calendar-alt" aria-hidden="true"></i>
-    <span class="lsd-ava-hour"><?php echo ($isoffday ? esc_html__('Off', 'listdom') : esc_html($today['hours'])); ?></span>
+    <span class="lsd-ava-hour"><?php echo $isoffday ? esc_html__('Off', 'listdom') : LSD_Kses::element($today['hours']); ?></span>
     <?php endif; ?>
 </div>
 <?php /** Weekly **/ else: ?>
@@ -44,7 +44,7 @@ $day = $this->day ? $this->day : current_time('N');
 						<?php if(isset($availability[$daycode]) and isset($availability[$daycode]['off']) and $availability[$daycode]['off']): ?>
 							<?php esc_html_e('Off', 'listdom'); ?>
 						<?php elseif(isset($availability[$daycode]) and isset($availability[$daycode]['hours'])): ?>
-							<span <?php echo lsd_schema()->openingHours(); ?>><?php echo esc_html($availability[$daycode]['hours']); ?></span>
+							<span <?php echo lsd_schema()->openingHours(); ?>><?php echo LSD_Kses::element($availability[$daycode]['hours']); ?></span>
 						<?php endif; ?>
 					</div>
 				</div>

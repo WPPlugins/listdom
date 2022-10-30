@@ -18,14 +18,14 @@ jQuery(document).ready(function()
     jQuery("#lsd_skin'.$this->id.'").listdomMasonrySkin(
     {
         id: "'.$this->id.'",
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
-        atts: "'.http_build_query(array('atts'=>$this->atts), '', '&').'",
+        ajax_url: "'.admin_url('admin-ajax.php', null).'",
+        atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
         rtl: '.(is_rtl() ? 'true' : 'false').',
     });
 });
 </script>');
 ?>
-<div class="lsd-masonry-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>">
+<div class="lsd-masonry-view-wrapper <?php echo esc_attr($this->html_class); ?> <?php echo $this->list_view ? 'lsd-masonry-view-list-view' : ''; ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>">
 
     <?php if($this->sm_shortcode and $this->sm_position == 'top') echo LSD_Kses::form($this->get_search_module()); ?>
 

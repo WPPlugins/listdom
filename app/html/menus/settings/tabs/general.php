@@ -346,7 +346,7 @@ $settings = LSD_Options::settings();
                 <div class="lsd-col-4">
                     <?php echo LSD_Form::pages(array(
                         'id' => 'lsd_settings_submission_page',
-                        'value' => (isset($settings['submission_page']) ? $settings['submission_page'] : NULL),
+                        'value' => (isset($settings['submission_page']) ? $settings['submission_page'] : null),
                         'name' => 'lsd[submission_page]',
                         'show_empty' => true,
                     )); ?>

@@ -62,9 +62,9 @@ class LSD_Plugin_Hooks
 	 */
 	protected function __construct()
     {
-        register_activation_hook(LSD_BASENAME, array($this, 'activate'));
-		register_deactivation_hook(LSD_BASENAME, array($this, 'deactivate'));
-		register_uninstall_hook(LSD_BASENAME, array('LSD_Plugin_Hooks', 'uninstall'));
+        register_activation_hook(LSD_BASENAME, [$this, 'activate']);
+		register_deactivation_hook(LSD_BASENAME, [$this, 'deactivate']);
+		register_uninstall_hook(LSD_BASENAME, ['LSD_Plugin_Hooks', 'uninstall']);
         
         // Main Class
         $this->main = new LSD_Main();

@@ -30,7 +30,7 @@ class LSD_Element_Features extends LSD_Element
         $this->show_icons = $show_icons;
 	}
 
-    public function get($post_id = NULL)
+    public function get($post_id = null)
     {
         if(is_null($post_id))
         {
@@ -41,7 +41,14 @@ class LSD_Element_Features extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/features/list.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 
     public function text($post_id, $separator = '/')
@@ -61,7 +68,7 @@ class LSD_Element_Features extends LSD_Element
         return ob_get_clean();
     }
 
-    public function form($data = array())
+    public function form($data = [])
     {
         // Third Party Fields
         ob_start();

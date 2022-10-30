@@ -98,7 +98,7 @@ class LSD_Widgets_TaxonomyCloud extends WP_Widget
 
     public function update($new_instance, $old_instance)
     {
-        $instance = array();
+        $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';
         $instance['taxonomy'] = isset($new_instance['taxonomy']) ? sanitize_text_field($new_instance['taxonomy']) : LSD_Base::TAX_TAG;
         $instance['show_count'] = isset($new_instance['show_count']) ? (int) $new_instance['show_count'] : 0;

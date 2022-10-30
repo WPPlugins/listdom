@@ -27,9 +27,9 @@ class LSD_API_Resources_Attribute extends LSD_API_Resource
         $category = $entity->get_data_category();
 
         $values = get_post_meta($id, 'lsd_attributes', true);
-        if(!is_array($values)) $values = array();
+        if(!is_array($values)) $values = [];
 
-        $attributes = array();
+        $attributes = [];
         foreach($values as $attribute_id => $value)
         {
             // Term
@@ -41,7 +41,11 @@ class LSD_API_Resources_Attribute extends LSD_API_Resource
 
             // Get specific categories
             $categories = get_term_meta($term->term_id, 'lsd_categories', true);
-            if($all_categories) $categories = array();
+            if($all_categories) $categories = [];
+
+            // Attribute Data
+            $type = get_term_meta($term->term_id, 'lsd_field_type', true);
+            $values = get_term_meta($term->term_id, 'lsd_values', true);
 
             // This attribute is not specified for listing category
             if(!$all_categories and (count($categories) and !isset($categories[$category->term_id]))) continue;
@@ -50,6 +54,8 @@ class LSD_API_Resources_Attribute extends LSD_API_Resource
                 'id' => $attribute_id,
                 'name' => $term->name,
                 'value' => $value,
+                'type' => $type,
+                'values' => $values,
             );
         }
 

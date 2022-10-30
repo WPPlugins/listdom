@@ -30,52 +30,50 @@ class LSD_PTypes_Notification extends LSD_PTypes
     
     public function init()
     {
-        add_action('init', array($this, 'register_post_type'));
+        add_action('init', [$this, 'register_post_type']);
 
-        add_filter('manage_'.$this->PT.'_posts_columns', array($this, 'filter_columns'));
-        add_action('manage_'.$this->PT.'_posts_custom_column', array($this, 'filter_columns_content'), 10, 2);
+        add_filter('manage_'.$this->PT.'_posts_columns', [$this, 'filter_columns']);
+        add_action('manage_'.$this->PT.'_posts_custom_column', [$this, 'filter_columns_content'], 10, 2);
 
-        add_action('add_meta_boxes', array($this, 'register_metaboxes'), 10, 2);
-        add_action('save_post', array($this, 'save'), 10, 2);
+        add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
+        add_action('save_post', [$this, 'save'], 10, 2);
     }
     
     public function register_post_type()
     {
-        $args = array(
-            'labels'=>array
-            (
-                'name'=>esc_html__('Notifications', 'listdom'),
-                'singular_name'=>esc_html__('Notification', 'listdom'),
-                'add_new'=>esc_html__('Add Notification', 'listdom'),
-                'add_new_item'=>esc_html__('Add New Notification', 'listdom'),
-                'edit_item'=>esc_html__('Edit Notification', 'listdom'),
-                'new_item'=>esc_html__('New Notification', 'listdom'),
-                'view_item'=>esc_html__('View Notification', 'listdom'),
-                'view_items'=>esc_html__('View Notifications', 'listdom'),
-                'search_items'=>esc_html__('Search Notifications', 'listdom'),
-                'not_found'=>esc_html__('No notifications found!', 'listdom'),
-                'not_found_in_trash'=>esc_html__('No notifications found in Trash!', 'listdom'),
-                'all_items'=>esc_html__('All Notifications', 'listdom'),
-                'archives'=>esc_html__('Notification Archives', 'listdom'),
-            ),
-            'public'=>false,
-            'has_archive'=>false,
-            'show_ui'=>true,
-            'show_in_menu'=>false,
-            'show_in_rest'=>false,
-            'supports'=>array('title'),
-            'capabilities'=>array
-            (
-                'edit_post'=>'manage_options',
-                'read_post'=>'manage_options',
-                'delete_post'=>'manage_options',
-                'edit_posts'=>'manage_options',
-                'edit_others_posts'=>'manage_options',
-                'delete_posts'=>'manage_options',
-                'publish_posts'=>'manage_options',
-                'read_private_posts'=>'manage_options'
-            ),
-        );
+        $args = [
+            'labels' => [
+                'name' => esc_html__('Notifications', 'listdom'),
+                'singular_name' => esc_html__('Notification', 'listdom'),
+                'add_new' => esc_html__('Add Notification', 'listdom'),
+                'add_new_item' => esc_html__('Add New Notification', 'listdom'),
+                'edit_item' => esc_html__('Edit Notification', 'listdom'),
+                'new_item' => esc_html__('New Notification', 'listdom'),
+                'view_item' => esc_html__('View Notification', 'listdom'),
+                'view_items' => esc_html__('View Notifications', 'listdom'),
+                'search_items' => esc_html__('Search Notifications', 'listdom'),
+                'not_found' => esc_html__('No notifications found!', 'listdom'),
+                'not_found_in_trash' => esc_html__('No notifications found in Trash!', 'listdom'),
+                'all_items' => esc_html__('All Notifications', 'listdom'),
+                'archives' => esc_html__('Notification Archives', 'listdom'),
+            ],
+            'public' => false,
+            'has_archive' => false,
+            'show_ui' => true,
+            'show_in_menu' => false,
+            'show_in_rest' => false,
+            'supports' => ['title'],
+            'capabilities' => [
+                'edit_post' => 'manage_options',
+                'read_post' => 'manage_options',
+                'delete_post' => 'manage_options',
+                'edit_posts' => 'manage_options',
+                'edit_others_posts' => 'manage_options',
+                'delete_posts' => 'manage_options',
+                'publish_posts' => 'manage_options',
+                'read_private_posts' => 'manage_options'
+            ],
+        ];
 
         register_post_type($this->PT, apply_filters('lsd_ptype_notification_args', $args));
     }
@@ -140,7 +138,7 @@ class LSD_PTypes_Notification extends LSD_PTypes
         if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
 
         // Get Listdom Data
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');

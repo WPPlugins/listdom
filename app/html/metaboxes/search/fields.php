@@ -3,7 +3,7 @@
 defined('ABSPATH') or die();
 
 $meta_fields = get_post_meta($post->ID, 'lsd_fields', true);
-if(!is_array($meta_fields)) $meta_fields = array();
+if(!is_array($meta_fields)) $meta_fields = [];
 
 // Add a default row
 if(!count($meta_fields)) $meta_fields[] = array('type'=>'row', 'buttons'=>1);
@@ -21,7 +21,7 @@ jQuery(document).ready(function()
 {
     jQuery(".lsd-search-fields-metabox").listdomSearchBuilder(
     {
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'"
+        ajax_url: "'.admin_url('admin-ajax.php', null).'"
     });
 });
 </script>');

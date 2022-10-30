@@ -7,7 +7,7 @@ defined('ABSPATH') or die();
 $ids = $this->listings;
 ?>
 <?php foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
-	<tr class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
+	<tr class="lsd-listing" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
 		<td>
 			<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
                 <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>

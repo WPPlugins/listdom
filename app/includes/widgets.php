@@ -22,7 +22,7 @@ class LSD_Widgets extends LSD_Base
     
     public function init()
     {
-        add_action('widgets_init', array($this, 'register'));
+        add_action('widgets_init', [$this, 'register']);
     }
 
     public function register()

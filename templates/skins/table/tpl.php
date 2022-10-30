@@ -17,8 +17,8 @@ jQuery(document).ready(function()
         id: "'.$this->id.'",
         load_more: '.($this->pagination === 'loadmore' ? 'true' : 'false').',
         infinite_scroll: '.($this->pagination === 'scroll' ? 'true' : 'false').',
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
-        atts: "'.http_build_query(array('atts'=>$this->atts), '', '&').'",
+        ajax_url: "'.admin_url('admin-ajax.php', null).'",
+        atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
         next_page: "'.$this->next_page.'",
         limit: "'.$this->limit.'",
     });

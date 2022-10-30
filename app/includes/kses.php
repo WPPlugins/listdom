@@ -12,11 +12,11 @@ if(!class_exists('LSD_Kses')):
  */
 class LSD_Kses extends LSD_Base
 {
-    static $allowed_html_form = NULL;
-    static $allowed_html_element = NULL;
-    static $allowed_html_rich = NULL;
-    static $allowed_html_embed = NULL;
-    static $allowed_html_page = NULL;
+    static $allowed_html_form = null;
+    static $allowed_html_element = null;
+    static $allowed_html_rich = null;
+    static $allowed_html_embed = null;
+    static $allowed_html_page = null;
     static $allowed_attrs = array(
         'data-*' => 1,
         'aria-*' => 1,
@@ -138,7 +138,7 @@ class LSD_Kses extends LSD_Base
     {
         if(is_null(self::$allowed_html_embed))
         {
-            self::$allowed_html_embed = apply_filters('lsd_kses_tags', array(), 'embed');
+            self::$allowed_html_embed = apply_filters('lsd_kses_tags', [], 'embed');
         }
 
         return wp_kses($html, self::$allowed_html_embed);

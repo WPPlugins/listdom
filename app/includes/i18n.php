@@ -23,7 +23,7 @@ class LSD_i18n extends LSD_Base
     public function init()
     {
         // Register Language Files
-        add_action('plugins_loaded', array($this, 'load_languages'));
+        add_action('plugins_loaded', [$this, 'load_languages']);
 	}
 
     public function load_languages()
@@ -67,7 +67,7 @@ class LSD_i18n extends LSD_Base
         if(class_exists('SitePress'))
         {
             global $sitepress;
-            $langs = array();
+            $langs = [];
 
             $languages = $sitepress->get_active_languages();
             foreach($languages as $language) $langs[] = $language['code'];
@@ -76,7 +76,7 @@ class LSD_i18n extends LSD_Base
         }
         // Polylang
         else if(function_exists('pll_languages_list')) return pll_languages_list();
-        else return array();
+        else return [];
     }
 }
 

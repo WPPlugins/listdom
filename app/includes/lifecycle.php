@@ -24,17 +24,23 @@ class LSD_LifeCycle extends LSD_Base
 
     public function init()
     {
-        add_filter('body_class', array($this, 'bodyStarted'));
+        add_filter('body_class', array($this, 'setTrueByFilter'));
         add_action('wp_body_open', function()
         {
             self::$body_started = true;
         });
     }
 
-    public function bodyStarted($classes)
+    public function setTrueByFilter($to_filter)
     {
         self::$body_started = true;
-        return $classes;
+        return $to_filter;
+    }
+
+    public function setFalseByFilter($to_filter)
+    {
+        self::$body_started = false;
+        return $to_filter;
     }
 
     public static function isBodyStarted()

@@ -49,26 +49,26 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function save_settings()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Get Listdom options
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
         // Get current Listdom options
-        $current = get_option('lsd_settings', array());
-        if(is_string($current) and trim($current) == '') $current = array();
+        $current = get_option('lsd_settings', []);
+        if(is_string($current) and trim($current) == '') $current = [];
 
         // Merge new options with previous options
         $final = array_merge($current, $lsd);
@@ -85,26 +85,26 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function save_slugs()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Get Listdom options
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Sanitization
         foreach($lsd as $key=>$slug) $lsd[$key] = sanitize_title($slug);
 
         // Get current Listdom options
-        $current = get_option('lsd_settings', array());
-        if(is_string($current) and trim($current) == '') $current = array();
+        $current = get_option('lsd_settings', []);
+        if(is_string($current) and trim($current) == '') $current = [];
 
         // Merge new options with previous options
         $final = array_merge($current, $lsd);
@@ -121,19 +121,19 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function save_socials()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_socials_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_socials_form')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Get Listdom options
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
@@ -147,26 +147,26 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function save_styles()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Get Listdom options
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
         // Get current Listdom options
-        $current = get_option('lsd_styles', array());
-        if(is_string($current) and trim($current) == '') $current = array();
+        $current = get_option('lsd_styles', []);
+        if(is_string($current) and trim($current) == '') $current = [];
 
         // Merge new options with previous options
         $final = array_merge($current, $lsd);
@@ -180,19 +180,19 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function save_details_page()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_settings_form')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Get Listdom options
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
@@ -210,8 +210,8 @@ class LSD_Menus_Settings extends LSD_Menus
         update_option('lsd_details_page_pattern', trim($pattern));
 
         // Get current Listdom options
-        $current = get_option('lsd_details_page', array());
-        if(is_string($current) and trim($current) == '') $current = array();
+        $current = get_option('lsd_details_page', []);
+        if(is_string($current) and trim($current) == '') $current = [];
 
         // Merge new options with previous options
         $final = array_merge($current, $lsd);
@@ -225,19 +225,19 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function save_addons()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_addons_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_addons_form')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Get Listdom options
-        $lsd = isset($_POST['addons']) ? $_POST['addons'] : array();
+        $lsd = isset($_POST['addons']) ? $_POST['addons'] : [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
@@ -251,16 +251,16 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function token_add()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_api_add_token')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_api_add_token')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Get API Options
         $api = LSD_Options::api();
@@ -277,22 +277,22 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function token_remove()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_api_remove_token')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_api_remove_token')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Index
-        $i = isset($_POST['i']) ? $_POST['i'] : NULL;
+        $i = isset($_POST['i']) ? $_POST['i'] : null;
 
         // Invalid Index
-        if(trim($i) == '') $this->response(array('success'=>0, 'code'=>'INVALID_INDEX'));
+        if(trim($i) == '') $this->response(array('success' => 0, 'code' => 'INVALID_INDEX'));
 
         // Get API Options
         $api = LSD_Options::api();
@@ -309,19 +309,19 @@ class LSD_Menus_Settings extends LSD_Menus
 
     public function save_api()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : NULL;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success'=>0, 'code'=>'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_api_form')) $this->response(array('success'=>0, 'code'=>'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_api_form')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
 
         // Current User is not Permitted
-        if(!current_user_can('manage_options')) $this->response(array('success'=>0, 'code'=>'NO_ACCESS'));
+        if(!current_user_can('manage_options')) $this->response(array('success' => 0, 'code' => 'NO_ACCESS'));
 
         // Get API options
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');

@@ -62,7 +62,7 @@ class LSD_Taxonomies extends LSD_Base
 
     public function redirect()
     {
-        $url = NULL;
+        $url = null;
 
         foreach($this->taxonomies() as $tax)
         {
@@ -191,20 +191,18 @@ class LSD_Taxonomies extends LSD_Base
         }
 
         $LSD = new LSD_Shortcodes_Listdom();
-        echo LSD_Kses::page($LSD->output(array
-        (
+        echo LSD_Kses::page($LSD->output([
             'id'=>$shortcode_id
-        ), array
-        (
+        ], [
             'lsd_filter'=>$filter
-        )));
+        ]));
     }
 
     public static function id($term, $taxonomy)
     {
         if(is_array($term))
         {
-            $ids = array();
+            $ids = [];
             foreach($term as $t)
             {
                 $term = get_term_by('name', $t, $taxonomy);
@@ -224,7 +222,7 @@ class LSD_Taxonomies extends LSD_Base
     {
         if(is_array($term))
         {
-            $names = array();
+            $names = [];
             foreach($term as $t)
             {
                 $term = get_term_by('term_id', $t, $taxonomy);
@@ -236,11 +234,11 @@ class LSD_Taxonomies extends LSD_Base
         else
         {
             $term = get_term_by('term_id', $term, $taxonomy);
-            return $term ? $term->name : NULL;
+            return $term ? $term->name : null;
         }
     }
 
-    public static function parents($term, $current = array())
+    public static function parents($term, $current = [])
     {
         if($term->parent)
         {

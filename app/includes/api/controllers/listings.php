@@ -53,7 +53,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
     {
         $vars = $request->get_params();
 
-        $tax = (isset($vars['taxonomies']) and is_array($vars['taxonomies'])) ? $vars['taxonomies'] : array();
+        $tax = (isset($vars['taxonomies']) and is_array($vars['taxonomies'])) ? $vars['taxonomies'] : [];
         $post_title = isset($vars['title']) ? sanitize_text_field($vars['title']) : '';
         $post_content = isset($vars['content']) ? $vars['content'] : '';
 
@@ -67,6 +67,10 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
         $status = 'pending';
         if(current_user_can('publish_posts')) $status = 'publish';
 
+        // Filter Listing Status
+        $status = apply_filters('lsd_default_listing_status', $status, $vars);
+        $status = apply_filters('lsd_api_listing_status', $status, $vars);
+
         // Create New Listing
         $post = array('post_title'=>$post_title, 'post_content'=>$post_content, 'post_type'=>LSD_Base::PTYPE_LISTING, 'post_status'=>$status);
         $id = wp_insert_post($post);
@@ -76,15 +80,15 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
         wp_set_post_terms($id, $tags, LSD_Base::TAX_TAG);
 
         // Locations
-        $locations = (isset($tax[LSD_Base::TAX_LOCATION]) and is_array($tax[LSD_Base::TAX_LOCATION])) ? $tax[LSD_Base::TAX_LOCATION] : array();
+        $locations = (isset($tax[LSD_Base::TAX_LOCATION]) and is_array($tax[LSD_Base::TAX_LOCATION])) ? $tax[LSD_Base::TAX_LOCATION] : [];
         wp_set_post_terms($id, $locations, LSD_Base::TAX_LOCATION);
 
         // Features
-        $features = (isset($tax[LSD_Base::TAX_FEATURE]) and is_array($tax[LSD_Base::TAX_FEATURE])) ? $tax[LSD_Base::TAX_FEATURE] : array();
+        $features = (isset($tax[LSD_Base::TAX_FEATURE]) and is_array($tax[LSD_Base::TAX_FEATURE])) ? $tax[LSD_Base::TAX_FEATURE] : [];
         wp_set_post_terms($id, LSD_Taxonomies::name($features, LSD_Base::TAX_FEATURE), LSD_Base::TAX_FEATURE);
 
         // Labels
-        $labels = (isset($tax[LSD_Base::TAX_LABEL]) and is_array($tax[LSD_Base::TAX_LABEL])) ? $tax[LSD_Base::TAX_LABEL] : array();
+        $labels = (isset($tax[LSD_Base::TAX_LABEL]) and is_array($tax[LSD_Base::TAX_LABEL])) ? $tax[LSD_Base::TAX_LABEL] : [];
         wp_set_post_terms($id, LSD_Taxonomies::name($labels, LSD_Base::TAX_LABEL), LSD_Base::TAX_LABEL);
 
         // Featured Image
@@ -92,7 +96,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
         set_post_thumbnail($id, $featured_image);
 
         // Publish Listing
-        if($status == 'publish' and get_post_status($id) != 'published') wp_publish_post($id);
+        if($status === 'publish' and get_post_status($id) !== 'published') wp_publish_post($id);
 
         // Sanitization
         array_walk_recursive($vars, 'sanitize_text_field');
@@ -101,9 +105,8 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
         $entity = new LSD_Entity_Listing($id);
         $entity->save($vars, true);
 
-        $message = '';
-        if($status == 'pending') $message = esc_html__('The listing submitted. It will publish as soon as possible.', 'listdom');
-        elseif($status == 'publish') $message = esc_html__('The listing published.', 'listdom');
+        if($status === 'publish') $message = esc_html__('The listing published.', 'listdom');
+        else $message = esc_html__('The listing submitted. It will publish as soon as possible.', 'listdom');
 
         // Trigger Action
         do_action('lsd_api_listing_created', $id, $request);
@@ -140,7 +143,7 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
 
         $vars = $request->get_params();
 
-        $tax = (isset($vars['taxonomies']) and is_array($vars['taxonomies'])) ? $vars['taxonomies'] : array();
+        $tax = (isset($vars['taxonomies']) and is_array($vars['taxonomies'])) ? $vars['taxonomies'] : [];
         $post_title = isset($vars['title']) ? sanitize_text_field($vars['title']) : '';
         $post_content = isset($vars['content']) ? $vars['content'] : '';
 
@@ -157,15 +160,15 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
         wp_set_post_terms($id, $tags, LSD_Base::TAX_TAG);
 
         // Locations
-        $locations = (isset($tax[LSD_Base::TAX_LOCATION]) and is_array($tax[LSD_Base::TAX_LOCATION])) ? $tax[LSD_Base::TAX_LOCATION] : array();
+        $locations = (isset($tax[LSD_Base::TAX_LOCATION]) and is_array($tax[LSD_Base::TAX_LOCATION])) ? $tax[LSD_Base::TAX_LOCATION] : [];
         wp_set_post_terms($id, $locations, LSD_Base::TAX_LOCATION);
 
         // Features
-        $features = (isset($tax[LSD_Base::TAX_FEATURE]) and is_array($tax[LSD_Base::TAX_FEATURE])) ? $tax[LSD_Base::TAX_FEATURE] : array();
+        $features = (isset($tax[LSD_Base::TAX_FEATURE]) and is_array($tax[LSD_Base::TAX_FEATURE])) ? $tax[LSD_Base::TAX_FEATURE] : [];
         wp_set_post_terms($id, LSD_Taxonomies::name($features, LSD_Base::TAX_FEATURE), LSD_Base::TAX_FEATURE);
 
         // Labels
-        $labels = (isset($tax[LSD_Base::TAX_LABEL]) and is_array($tax[LSD_Base::TAX_LABEL])) ? $tax[LSD_Base::TAX_LABEL] : array();
+        $labels = (isset($tax[LSD_Base::TAX_LABEL]) and is_array($tax[LSD_Base::TAX_LABEL])) ? $tax[LSD_Base::TAX_LABEL] : [];
         wp_set_post_terms($id, LSD_Taxonomies::name($labels, LSD_Base::TAX_LABEL), LSD_Base::TAX_LABEL);
 
         // Featured Image

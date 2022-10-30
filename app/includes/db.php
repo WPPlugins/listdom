@@ -46,7 +46,6 @@ class LSD_db extends LSD_Base
 		
         // Run the query and return the result
 		return $database->query($query);
-		
 	}
     
     /**
@@ -131,18 +130,8 @@ class LSD_db extends LSD_Base
 		$database = $this->get_DBO();
 		
 		if($selects != '*' and !is_array($selects)) return $database->get_var($query);
-		elseif($return_object)
-		{
-			return $database->get_row($query);
-		}
-		elseif(!$return_object)
-		{
-			return $database->get_row($query, ARRAY_A);
-		}
-		else
-		{
-			return $database->get_row($query);
-		}
+		elseif($return_object) return $database->get_row($query);
+		else return $database->get_row($query, ARRAY_A);
 	}
 	
     /**
@@ -163,8 +152,8 @@ class LSD_db extends LSD_Base
     
     /**
      * Returns WordPres DB Object
-     * @global object $wpdb
-     * @return object
+     * @global wpdb $wpdb
+     * @return wpdb
      */
 	public function get_DBO()
 	{

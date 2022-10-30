@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.6
-Tested up to: 6.0
-Stable tag: 2.4.0
+Tested up to: 6.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,14 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 2.5.0 =
+* [ADDON] Released Network addon!
+* [ADDON] Released Ads addon!
+* [PRO] Added ability to display image slider in archive shortcodes instead of featured image.
+* Improved the listing translations.
+* Improved the compatibility with some third party plugins including page builder plugins.
+* Fixed some issues in multilingual websites.
 
 = 2.4.0 =
 * [PRO] Added an ability to manage required fields for frontend submission.

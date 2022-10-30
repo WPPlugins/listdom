@@ -5,7 +5,7 @@ defined('ABSPATH') or die();
 /** @var LSD_PTypes_Listing_Single $this */
 
 // Element Options
-$elements = isset($this->details_page_options['elements']) ? $this->details_page_options['elements'] : array();
+$elements = isset($this->details_page_options['elements']) ? $this->details_page_options['elements'] : [];
 
 $title = (isset($elements['title']) and isset($elements['title']['enabled']) and $elements['title']['enabled']) ? $this->title() : '';
 $price = (isset($elements['price']) and isset($elements['price']['enabled']) and $elements['price']['enabled']) ? $this->price() : '';
@@ -48,6 +48,9 @@ $availability = (isset($elements['availability']) and isset($elements['availabil
 		<?php if($tags) echo LSD_Kses::element($tags); ?>
 			
 		<?php if($content) echo LSD_Kses::element($content); ?>
+
+        {ads}
+
         <?php if($embeds) echo LSD_Kses::rich($embeds); ?>
 		<?php if($attributes) echo LSD_Kses::element($attributes); ?>
 		

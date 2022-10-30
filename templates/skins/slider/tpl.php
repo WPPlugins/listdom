@@ -15,8 +15,8 @@ jQuery(document).ready(function()
     jQuery("#lsd_skin'.$this->id.'").listdomSliderSkin(
     {
         id: "'.$this->id.'",
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
-        atts: "'.http_build_query(array('atts'=>$this->atts), '', '&').'",
+        ajax_url: "'.admin_url('admin-ajax.php', null).'",
+        atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
         items: 1,
         loop: true,
         autoplay: true,

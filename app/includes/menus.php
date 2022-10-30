@@ -46,15 +46,15 @@ class LSD_Menus extends LSD_Base
     public function register_menus()
     {
         add_menu_page(esc_html__('Listdom', 'listdom'), esc_html__('Listdom', 'listdom'), 'manage_options', 'listdom', array($this->dashboard, 'output'), 'dashicons-location', 26);
-        add_submenu_page('listdom', esc_html__('Shortcodes', 'listdom'), esc_html__('Shortcodes', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE, NULL, 2);
-        add_submenu_page('listdom', esc_html__('Search Builder', 'listdom'), esc_html__('Search Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH, NULL, 3);
-        add_submenu_page('listdom', esc_html__('Notifications', 'listdom'), esc_html__('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION, NULL, 4);
+        add_submenu_page('listdom', esc_html__('Shortcodes', 'listdom'), esc_html__('Shortcodes', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE, null, 2);
+        add_submenu_page('listdom', esc_html__('Search Builder', 'listdom'), esc_html__('Search Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH, null, 3);
+        add_submenu_page('listdom', esc_html__('Notifications', 'listdom'), esc_html__('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION, null, 4);
         add_submenu_page('listdom', esc_html__('Settings', 'listdom'), esc_html__('Settings', 'listdom'), 'manage_options', 'listdom-settings', array($this->settings, 'output'), 5);
         add_submenu_page('listdom', esc_html__('Import / Export', 'listdom'), esc_html__('Import / Export', 'listdom'), 'manage_options', 'listdom-ix', array($this->ix, 'output'), 6);
         add_submenu_page('listdom', esc_html__('Addons', 'listdom'), '<span style="color: #ffd700; font-weight: bold;">'.esc_html__('Addons', 'listdom').'</span>', 'manage_options', 'listdom-addons', array($this->addons, 'output'), 6);
 
-        add_submenu_page('listdom', esc_html__('Documentation', 'listdom'), esc_html__('Documentation', 'listdom'), 'manage_options', 'https://totalery.com/listdom/documentation/', NULL, 30);
-        add_submenu_page('listdom', esc_html__('Support', 'listdom'), esc_html__('Support', 'listdom'), 'manage_options', 'https://totalery.com/support/', NULL, 31);
+        add_submenu_page('listdom', esc_html__('Documentation', 'listdom'), esc_html__('Documentation', 'listdom'), 'manage_options', 'https://totalery.com/listdom/documentation/', null, 30);
+        add_submenu_page('listdom', esc_html__('Support', 'listdom'), esc_html__('Support', 'listdom'), 'manage_options', 'https://totalery.com/support/', null, 31);
     }
 
     public function mainmenu_selection($parent_file)
@@ -86,14 +86,14 @@ class LSD_Menus extends LSD_Base
         global $menu;
         if(!is_array($menu)) return false;
 
-        $sep = NULL;
-        $do_start = NULL;
-        $start = NULL;
-        $end = NULL;
-        $do_end = NULL;
+        $sep = null;
+        $do_start = null;
+        $start = null;
+        $end = null;
+        $do_end = null;
 
         $i = 0;
-        $previous = NULL;
+        $previous = null;
         foreach($menu as $m)
         {
             // Next menu of end is separator so we don't need to add separator again

@@ -22,10 +22,10 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
 
     public function init()
     {
-        add_shortcode('listdom_simplemap', array($this, 'output'));
+        add_shortcode('listdom_simplemap', [$this, 'output']);
     }
 
-    public function output($atts = array())
+    public function output($atts = [])
     {
         // Listdom Pre Shortcode
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom_simplemap');
@@ -58,40 +58,37 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
         $id = LSD_id::get((isset($atts['id']) ? $atts['id'] : mt_rand(100, 999)));
         $icon = isset($atts['icon']) ? $atts['icon'] : $assets->lsd_asset_url('img/markers/blue.png');
 
-        return lsd_map(array(), array
-        (
-            'provider'=>$map_provider,
-            'clustering'=>false,
-            'mapstyle'=>$style,
-            'zoomlevel'=>$zoomlevel,
-            'id'=>$id,
-            'onclick'=>'infowindow',
-            'mapcontrols'=>array(
-                'zoom'=>'RIGHT_BOTTOM',
-                'maptype'=>'TOP_LEFT',
-                'streetview'=>'RIGHT_BOTTOM',
-                'draw'=>'0',
-                'gps'=>'0',
-                'scale'=>'0',
-                'fullscreen'=>'1',
-            ),
-            'objects'=>array
-            (
-                array(
-                    'type'=>'marker',
-                    'latitude'=>$lat,
-                    'longitude'=>$lng,
-                    'marker'=>'<img src="'.esc_url($icon).'" />',
-                    'infowindow'=>'<div class="lsd-infowindow-container">'.esc_html($title).'</div>',
-                    'onclick'=>'infowindow',
-                    'lsd'=>array
-                    (
-                        'x_offset'=>(isset($atts['x_offset']) ? $atts['x_offset'] : 0),
-                        'y_offset'=>(isset($atts['y_offset']) ? $atts['y_offset'] : -40),
-                    )
-                )
-            )
-        ));
+        return lsd_map([], [
+            'provider' => $map_provider,
+            'clustering' => false,
+            'mapstyle' => $style,
+            'zoomlevel' => $zoomlevel,
+            'id' => $id,
+            'onclick' => 'infowindow',
+            'mapcontrols' => [
+                'zoom' => 'RIGHT_BOTTOM',
+                'maptype' => 'TOP_LEFT',
+                'streetview' => 'RIGHT_BOTTOM',
+                'draw' => '0',
+                'gps' => '0',
+                'scale' => '0',
+                'fullscreen' => '1',
+            ],
+            'objects' => [
+                [
+                    'type' => 'marker',
+                    'latitude' => $lat,
+                    'longitude' => $lng,
+                    'marker' => '<img src="'.esc_url($icon).'" />',
+                    'infowindow' => '<div class="lsd-infowindow-container">'.esc_html($title).'</div>',
+                    'onclick' => 'infowindow',
+                    'lsd' => [
+                        'x_offset' => (isset($atts['x_offset']) ? $atts['x_offset'] : 0),
+                        'y_offset' => (isset($atts['y_offset']) ? $atts['y_offset'] : -40),
+                    ]
+                ]
+            ]
+        ]);
     }
 }
 

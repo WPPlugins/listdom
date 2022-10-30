@@ -42,7 +42,7 @@ class LSD_API extends LSD_Base
     public function language()
     {
         // Requested Language
-        $locale = (isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? $_SERVER['HTTP_ACCEPT_LANGUAGE'] : NULL);
+        $locale = (isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? $_SERVER['HTTP_ACCEPT_LANGUAGE'] : null);
 
         if(!$locale) return;
 

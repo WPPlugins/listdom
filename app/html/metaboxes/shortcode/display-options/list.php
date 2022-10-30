@@ -2,7 +2,7 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$list = isset($options['list']) ? $options['list'] : array();
+$list = isset($options['list']) ? $options['list'] : [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>
@@ -220,15 +220,33 @@ $list = isset($options['list']) ? $options['list'] : array();
         <?php echo LSD_Form::switcher(array(
             'id' => 'lsd_display_options_skin_list_display_image',
             'name' => 'lsd[display][list][display_image]',
-            'value' => (isset($list['display_image']) ? $list['display_image'] : '1')
+            'value' => (isset($list['display_image']) ? $list['display_image'] : '1'),
+            'toggle' => '#lsd_display_options_skin_list_image_method'
         )); ?>
         <p class="description"><?php esc_html_e("Display listing image.", 'listdom'); ?></p>
     </div>
 </div>
+<div class="lsd-form-row <?php echo (isset($list['display_image']) and $list['display_image']) ? '' : 'lsd-util-hide'; ?>" id="lsd_display_options_skin_list_image_method">
+    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        'title' => esc_html__('Image Method', 'listdom'),
+        'for' => 'lsd_display_options_skin_list_image_method',
+    )); ?></div>
+    <div class="lsd-col-6">
+        <?php echo LSD_Form::select([
+            'id' => 'lsd_display_options_skin_list_image_method',
+            'name' => 'lsd[display][list][image_method]',
+            'options' => [
+                'cover' => esc_html__('Cover', 'listdom'),
+                'slider' => esc_html__('Slider', 'listdom'),
+            ],
+            'value' => isset($list['image_method']) ? $list['image_method'] : 'cover'
+        ]); ?>
+        <p class="description"><?php esc_html_e("Cover shows only featured image but slider shows all gallery images.", 'listdom'); ?></p>
+    </div>
+</div>
 <?php else: ?>
 <div class="lsd-form-row">
-    <div class="lsd-col-2">
-    </div>
+    <div class="lsd-col-2"></div>
     <div class="lsd-col-6">
         <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Listing Link & Display Image', 'listdom'), true); ?></p>
     </div>

@@ -19,7 +19,7 @@ class LSD_Walker_Taxonomy extends Walker_Category_Checklist
     {
 	}
 
-    public function start_el(&$output, $category, $depth = 0, $args = array(), $id = 0)
+    public function start_el(&$output, $category, $depth = 0, $args = [], $id = 0)
     {
         if(empty($args['taxonomy'])) $taxonomy = 'category';
         else $taxonomy = $args['taxonomy'];
@@ -27,10 +27,10 @@ class LSD_Walker_Taxonomy extends Walker_Category_Checklist
         if($taxonomy == 'category') $name = 'post_category';
         else $name = 'lsd[filter]['.$taxonomy.']';
 
-        $args['popular_cats'] = empty($args['popular_cats']) ? array() : $args['popular_cats'];
+        $args['popular_cats'] = empty($args['popular_cats']) ? [] : $args['popular_cats'];
         $class = in_array($category->term_id, $args['popular_cats']) ? ' class="popular-category"' : '';
 
-        $args['selected_cats'] = empty($args['selected_cats']) ? array() : $args['selected_cats'];
+        $args['selected_cats'] = empty($args['selected_cats']) ? [] : $args['selected_cats'];
 
         if(!empty($args['list_only']))
         {

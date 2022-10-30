@@ -37,7 +37,7 @@ class LSD_Ajax extends LSD_Base
 
     public function search()
     {
-        $args = (isset($_POST['args']) and is_array($_POST['args'])) ? $_POST['args'] : array();
+        $args = (isset($_POST['args']) and is_array($_POST['args'])) ? $_POST['args'] : [];
 
         // Get From Request
         if(!count($args)) $args = $_POST;
@@ -45,7 +45,7 @@ class LSD_Ajax extends LSD_Base
         // Sanitization
         array_walk_recursive($args, 'sanitize_text_field');
 
-        $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : array();
+        $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : [];
 
         // Listdom Shortcode
         $LSD = new LSD_Shortcodes_Listdom();
@@ -90,10 +90,10 @@ class LSD_Ajax extends LSD_Base
     public function autosuggest()
     {
         // Check if security nonce is set
-        if(!isset($_REQUEST['_wpnonce'])) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is required.", 'listdom')));
+        if(!isset($_REQUEST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__("Security nonce is required.", 'listdom')));
 
         // Verify that the nonce is valid
-        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_autosuggest')) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is invalid.", 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_autosuggest')) $this->response(array('success' => 0, 'message' => esc_html__("Security nonce is invalid.", 'listdom')));
 
         $term = isset($_REQUEST['term']) ? sanitize_text_field($_REQUEST['term']) : '';
         $source = isset($_REQUEST['source']) ? sanitize_text_field($_REQUEST['source']) : '';
@@ -142,10 +142,10 @@ class LSD_Ajax extends LSD_Base
     public function terms()
     {
         // Check if security nonce is set
-        if(!isset($_REQUEST['_wpnonce'])) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is required.", 'listdom')));
+        if(!isset($_REQUEST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__("Security nonce is required.", 'listdom')));
 
         // Verify that the nonce is valid
-        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_search_form')) $this->response(array('success'=>0, 'message'=>esc_html__("Security nonce is invalid.", 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_search_form')) $this->response(array('success' => 0, 'message' => esc_html__("Security nonce is invalid.", 'listdom')));
 
         // Taxonomy
         $taxonomy = (isset($_REQUEST['taxonomy']) ? $_REQUEST['taxonomy'] : LSD_Base::TAX_LOCATION);
@@ -160,7 +160,7 @@ class LSD_Ajax extends LSD_Base
             'order' => 'ASC',
         ));
 
-        $items = array();
+        $items = [];
         foreach($terms as $term)
         {
             $items[] = array(

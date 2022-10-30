@@ -34,7 +34,14 @@ class LSD_Element_Remark extends LSD_Element
             $post_id = $post->ID;
         }
 
-        return get_post_meta($post_id, 'lsd_remark', true);
+        // Generate output
+        return $this->content(
+            get_post_meta($post_id, 'lsd_remark', true),
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 }
 

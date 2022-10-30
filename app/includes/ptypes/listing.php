@@ -34,18 +34,18 @@ class LSD_PTypes_Listing extends LSD_PTypes
     
     public function init()
     {
-        add_action('init', array($this, 'register_post_type'));
+        add_action('init', [$this, 'register_post_type']);
 
-        add_filter('manage_'.$this->PT.'_posts_columns', array($this, 'filter_columns'));
-        add_action('manage_'.$this->PT.'_posts_custom_column', array($this, 'filter_columns_content'), 10, 2);
+        add_filter('manage_'.$this->PT.'_posts_columns', [$this, 'filter_columns']);
+        add_action('manage_'.$this->PT.'_posts_custom_column', [$this, 'filter_columns_content'], 10, 2);
 
         // Search Options
-        add_action('restrict_manage_posts', array($this, 'add_filters'));
+        add_action('restrict_manage_posts', [$this, 'add_filters']);
         add_filter('posts_join', array($this, 'filters_join'));
         add_filter('posts_where', array($this, 'filters_where'));
 
-        add_action('add_meta_boxes', array($this, 'register_metaboxes'), 10, 2);
-        add_action('save_post', array($this, 'save'), 10, 2);
+        add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
+        add_action('save_post', [$this, 'save'], 10, 2);
         add_filter('post_type_link', array($this, 'filter_link'), 10, 2);
 
         // Delete
@@ -65,42 +65,44 @@ class LSD_PTypes_Listing extends LSD_PTypes
         // Avada Builder Integration
         add_action('awb_remove_third_party_the_content_changes', array($single, 'unhook'));
         add_action('awb_readd_third_party_the_content_changes', array($single, 'hooks'));
+
+        // WPML Duplicate
+        add_action('icl_make_duplicate', array($this, 'icl_duplicate'), 10, 4);
+        add_action('icl_pro_translation_saved', array($this, 'wpml_pro_translation_saved'), 10, 3);
     }
     
     public function register_post_type()
     {
         $supports = apply_filters('lsd_ptype_listing_supports', array('title', 'editor', 'thumbnail', 'author'));
 
-        $args = array(
-            'labels'=>array
-            (
-                'name'=>esc_html__('Listings', 'listdom'),
-                'singular_name'=>esc_html__('Listing', 'listdom'),
-                'add_new'=>esc_html__('Add Listing', 'listdom'),
-                'add_new_item'=>esc_html__('Add New Listing', 'listdom'),
-                'edit_item'=>esc_html__('Edit Listing', 'listdom'),
-                'new_item'=>esc_html__('New Listing', 'listdom'),
-                'view_item'=>esc_html__('View Listing', 'listdom'),
-                'view_items'=>esc_html__('View Listings', 'listdom'),
-                'search_items'=>esc_html__('Search Listings', 'listdom'),
-                'not_found'=>esc_html__('No listings found!', 'listdom'),
-                'not_found_in_trash'=>esc_html__('No listings found in Trash!', 'listdom'),
-                'all_items'=>esc_html__('All Listings', 'listdom'),
-                'archives'=>esc_html__('Listing Archives', 'listdom'),
-            ),
-            'public'=>true,
-            'show_ui'=>true,
-            'show_in_menu'=>true,
-            'show_in_rest'=>false,
-            'supports'=>$supports,
-            'rewrite'=>array
-            (
-                'slug'=>LSD_Options::slug(),
-                'ep_mask'=>LSD_Base::EP_LISTING
-            ),
-            'menu_icon'=>'dashicons-media-text',
-            'menu_position'=>27,
-        );
+        $args = [
+            'labels' => [
+                'name' => esc_html__('Listings', 'listdom'),
+                'singular_name' => esc_html__('Listing', 'listdom'),
+                'add_new' => esc_html__('Add Listing', 'listdom'),
+                'add_new_item' => esc_html__('Add New Listing', 'listdom'),
+                'edit_item' => esc_html__('Edit Listing', 'listdom'),
+                'new_item' => esc_html__('New Listing', 'listdom'),
+                'view_item' => esc_html__('View Listing', 'listdom'),
+                'view_items' => esc_html__('View Listings', 'listdom'),
+                'search_items' => esc_html__('Search Listings', 'listdom'),
+                'not_found' => esc_html__('No listings found!', 'listdom'),
+                'not_found_in_trash' => esc_html__('No listings found in Trash!', 'listdom'),
+                'all_items' => esc_html__('All Listings', 'listdom'),
+                'archives' => esc_html__('Listing Archives', 'listdom'),
+            ],
+            'public' => true,
+            'show_ui' => true,
+            'show_in_menu' => true,
+            'show_in_rest' => false,
+            'supports' => $supports,
+            'rewrite' => [
+                'slug' => LSD_Options::slug(),
+                'ep_mask' => LSD_Base::EP_LISTING
+            ],
+            'menu_icon' => 'dashicons-media-text',
+            'menu_position' => 27,
+        ];
 
         register_post_type($this->PT, apply_filters('lsd_ptype_listing_args', $args));
     }
@@ -173,7 +175,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
         if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
 
         // Get Listdom Data
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Gallery
         if(isset($lsd['_gallery']) and is_array($lsd['_gallery']))
@@ -306,6 +308,44 @@ class LSD_PTypes_Listing extends LSD_PTypes
         }
 
         return $where;
+    }
+
+    public function icl_duplicate($master_post_id, $lang, $post, $id)
+    {
+        $master = get_post($master_post_id);
+        $target = get_post($id);
+
+        if($master->post_type != $this->PT) return;
+        if($target->post_type != $this->PT) return;
+
+        $primary_category_id = get_post_meta($master_post_id, 'lsd_primary_category', true);
+        $target_category_id = apply_filters('wpml_object_id', $primary_category_id, LSD_Base::TAX_CATEGORY, true, $lang);
+
+        update_post_meta($id, 'lsd_primary_category', $target_category_id);
+    }
+
+    public function wpml_pro_translation_saved($new_post_id, $fields, $job)
+    {
+        /** @var TranslationManagement $iclTranslationManagement */
+        global $iclTranslationManagement;
+
+        $master_post_id = NULL;
+        if(is_object($job) and $iclTranslationManagement)
+        {
+            $element_type_prefix = $iclTranslationManagement->get_element_type_prefix_from_job($job);
+            $original_post = $iclTranslationManagement->get_post($job->original_doc_id, $element_type_prefix);
+
+            if($original_post) $master_post_id = $original_post->ID;
+        }
+
+        if(!$master_post_id) return;
+
+        // Target Language
+        $lang_options = apply_filters('wpml_post_language_details', NULL, $new_post_id);
+        $lang = (is_array($lang_options) and isset($lang_options['language_code'])) ? $lang_options['language_code'] : '';
+
+        // Duplicate Content
+        $this->icl_duplicate($master_post_id, $lang, (new stdClass()), $new_post_id);
     }
 }
 

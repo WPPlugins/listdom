@@ -9,11 +9,11 @@ defined('ABSPATH') or die();
         <div class="lsd-form-row lsd-mt-4">
             <div class="lsd-col-12">
                 <?php LSD_Form::nonce('lsd_dummy_data_form'); ?>
-                <?php echo LSD_Form::submit(array(
+                <?php echo LSD_Form::submit([
                     'label' => esc_html__('Import Dummy Data', 'listdom'),
                     'id' => 'lsd_dummy_data_save_button',
                     'class' => 'button button-primary button-hero'
-                )); ?>
+                ]); ?>
             </div>
         </div>
         <div class="lsd-util-hide" id="lsd_success_message">

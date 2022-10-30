@@ -8,7 +8,7 @@ $ids = $this->listings;
 ?>
 <?php foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
 
-    <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
+    <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
         <div class="lsd-listing-image">
             <?php echo LSD_Kses::element($listing->get_featured_image()); ?>
 

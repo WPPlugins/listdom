@@ -17,15 +17,15 @@ defined('ABSPATH') or die();
     <form id="lsd_ix_listdom_import_form" class="lsd-mt-4" enctype="multipart/form-data">
         <div class="lsd-form-row">
             <div class="lsd-col-4">
-                <?php echo LSD_Form::file(array(
+                <?php echo LSD_Form::file([
                     'id' => 'lsd_ix_listdom_import_file_input',
-                )); ?>
+                ]); ?>
             </div>
             <div class="lsd-col-1 lsd-text-left">
-                <?php echo LSD_Form::hidden(array(
+                <?php echo LSD_Form::hidden([
                     'id' => 'lsd_ix_listdom_import_file',
                     'name' => 'ix[file]',
-                )); ?>
+                ]); ?>
                 <?php LSD_Form::nonce('lsd_ix_listdom_import'); ?>
                 <button type="submit" id="lsd_ix_listdom_import_submit" class="button button-primary" disabled><?php esc_html_e('Import', 'listdom'); ?></button>
             </div>

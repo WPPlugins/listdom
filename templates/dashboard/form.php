@@ -21,7 +21,7 @@ jQuery(document).ready(function()
 {
     jQuery("#lsd_dashboard").listdomDashboardForm(
     {
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
+        ajax_url: "'.admin_url('admin-ajax.php', null).'",
         page: '.json_encode($this->page).',
         nonce: "'.wp_create_nonce('lsd_dashboard').'"
     });
@@ -46,7 +46,7 @@ jQuery(document).ready(function()
 							</div>
 
 							<div class="lsd-dashboard-editor">
-								<?php wp_editor((isset($this->post->post_content) ? $this->post->post_content : ''), 'lsd_dashboard_content', array('textarea_name'=>'lsd[content]')); ?>
+								<?php wp_editor((isset($this->post->post_content) ? $this->post->post_content : ''), 'lsd_dashboard_content', ['textarea_name'=>'lsd[content]']); ?>
 							</div>
 
 							<?php if($this->is_enabled('address')): ?>
@@ -130,16 +130,16 @@ jQuery(document).ready(function()
                             <h4><?php esc_html_e('Category', 'listdom'); ?><?php $this->required_html('listing_category'); ?></h4>
                             <div>
                                 <?php
-                                    echo LSD_Dashboard_Terms::category(array(
+                                    echo LSD_Dashboard_Terms::category([
                                         'taxonomy' => LSD_Base::TAX_CATEGORY,
                                         'hide_empty' => 0,
                                         'orderby' => 'name',
                                         'order' => 'ASC',
-                                        'selected' => ($category and isset($category->term_id)) ? $category->term_id : NULL,
+                                        'selected' => ($category and isset($category->term_id)) ? $category->term_id : null,
                                         'hierarchical' => 0,
                                         'id' => 'lsd_listing_category',
                                         'name' => 'lsd[listing_category]'
-                                    ));
+                                    ]);
 
                                     // Additional Categories
                                     do_action('lsd_after_primary_category', $this->post, $this);
@@ -151,7 +151,7 @@ jQuery(document).ready(function()
                         <div class="lsd-dashboard-box lsd-dashboard-locations">
                             <h4><?php esc_html_e('Locations', 'listdom'); ?><?php $this->required_html(LSD_Base::TAX_LOCATION); ?></h4>
                             <?php
-                            echo LSD_Dashboard_Terms::locations(array(
+                            echo LSD_Dashboard_Terms::locations([
                                 'taxonomy' => LSD_Base::TAX_LOCATION,
                                 'parent' => 0,
                                 'level' => 0,
@@ -160,7 +160,7 @@ jQuery(document).ready(function()
                                 'order' => 'ASC',
                                 'post_id' => $this->post->ID,
                                 'name' => 'tax_input['.LSD_Base::TAX_LOCATION.']'
-                            ));
+                            ]);
                             ?>
                         </div>
                         <?php endif; ?>
@@ -182,7 +182,7 @@ jQuery(document).ready(function()
                         <div class="lsd-dashboard-box lsd-dashboard-features">
                             <h4><?php esc_html_e('Features', 'listdom'); ?><?php $this->required_html(LSD_Base::TAX_FEATURE); ?></h4>
                             <?php
-                            echo LSD_Dashboard_Terms::features(array(
+                            echo LSD_Dashboard_Terms::features([
                                 'taxonomy' => LSD_Base::TAX_FEATURE,
                                 'parent' => 0,
                                 'level' => 0,
@@ -191,7 +191,7 @@ jQuery(document).ready(function()
                                 'order' => 'ASC',
                                 'post_id' => $this->post->ID,
                                 'name' => 'tax_input['.LSD_Base::TAX_FEATURE.']'
-                            ));
+                            ]);
                             ?>
                         </div>
                         <?php endif; ?>
@@ -200,7 +200,7 @@ jQuery(document).ready(function()
                         <div class="lsd-dashboard-box lsd-dashboard-labels" id="lsd-dashboard-labels">
                             <h4><?php esc_html_e('Labels', 'listdom'); ?><?php $this->required_html(LSD_Base::TAX_LABEL); ?></h4>
                             <?php
-                            echo LSD_Dashboard_Terms::labels(array(
+                            echo LSD_Dashboard_Terms::labels([
                                 'taxonomy' => LSD_Base::TAX_LABEL,
                                 'parent' => 0,
                                 'level' => 0,
@@ -209,7 +209,7 @@ jQuery(document).ready(function()
                                 'order' => 'ASC',
                                 'post_id' => $this->post->ID,
                                 'name' => 'tax_input['.LSD_Base::TAX_LABEL.']'
-                            ));
+                            ]);
                             ?>
                         </div>
                         <?php endif; ?>

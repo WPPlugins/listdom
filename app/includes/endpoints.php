@@ -22,7 +22,7 @@ class LSD_Endpoints extends LSD_Base
     
     public function init()
     {
-        add_action('init', array($this, 'register'), 20);
+        add_action('init', [$this, 'register'], 20);
     }
 
     public function register()
@@ -34,7 +34,7 @@ class LSD_Endpoints extends LSD_Base
         foreach($endpoints as $endpoint) add_rewrite_endpoint($endpoint, LSD_Base::EP_LISTING);
     }
 
-    public static function is($endpoint = NULL)
+    public static function is($endpoint = null)
     {
         $response = false;
 

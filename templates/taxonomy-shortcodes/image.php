@@ -11,17 +11,16 @@ if(!is_numeric($max_grid) or (is_numeric($max_grid) and ($max_grid > 8 or $max_g
 // Border Radius
 $border_radius = (isset($this->atts['border_radius']) and $this->atts['border_radius']) ? true : false;
 
-$image_sizes = array
-(
-    '1'=>array(500, 300),
-    '2'=>array(500, 500),
-    '3'=>array(400, 400),
-    '4'=>array(300, 300),
-    '5'=>array(300, 300),
-    '6'=>array(300, 200),
-    '7'=>array(300, 200),
-    '8'=>array(300, 200),
-);
+$image_sizes = [
+    '1' => [500, 300],
+    '2' => [500, 500],
+    '3' => [400, 400],
+    '4' => [300, 300],
+    '5' => [300, 300],
+    '6' => [300, 200],
+    '7' => [300, 200],
+    '8' => [300, 200],
+];
 ?>
 <div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-image lsd-font-m <?php echo ($border_radius ? 'lsd-border-radius' : ''); ?>">
     <?php if(!count($this->terms)): ?>

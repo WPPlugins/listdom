@@ -47,7 +47,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
         $owner_email = get_the_author_meta('user_email', $owner_id);
 
         // Results
-        $mails = array();
+        $mails = [];
 
         $notifications = $this->get('lsd_new_listing');
         foreach($notifications as $notification)
@@ -67,7 +67,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             $bcc = trim(get_post_meta($notification->ID, 'lsd_bcc', true), ', ');
 
             // Specific Placeholders
-            foreach(array('content', 'subject') as $item)
+            foreach(['content', 'subject'] as $item)
             {
                 $$item = str_replace('#owner_name#', $owner_name, $$item);
                 $$item = str_replace('#owner_email#', $owner_email, $$item);
@@ -99,7 +99,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
         $status = get_post_status_object($previous);
 
         // Results
-        $mails = array();
+        $mails = [];
 
         $notifications = $this->get('lsd_listing_status_changed');
         foreach($notifications as $notification)
@@ -119,7 +119,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             $bcc = trim(get_post_meta($notification->ID, 'lsd_bcc', true), ', ');
 
             // Specific Placeholders
-            foreach(array('content', 'subject') as $item)
+            foreach(['content', 'subject'] as $item)
             {
                 $$item = str_replace('#previous_status#', (isset($status->label) ? $status->label : ''), $$item);
                 $$item = str_replace('#owner_name#', $owner_name, $$item);
@@ -147,7 +147,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
 
     public function form($args, $hook)
     {
-        $listing_id = isset($args['post_id']) ? $args['post_id'] : NULL;
+        $listing_id = isset($args['post_id']) ? $args['post_id'] : null;
         $owner_id = get_post_field('post_author', $listing_id);
 
         $name = isset($args['name']) ? $args['name'] : '';
@@ -156,7 +156,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
         $message = isset($args['message']) ? $args['message'] : '';
 
         // Results
-        $mails = array();
+        $mails = [];
 
         $notifications = $this->get($hook);
         foreach($notifications as $notification)
@@ -180,7 +180,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             $bcc = trim(get_post_meta($notification->ID, 'lsd_bcc', true), ', ');
 
             // Specific Placeholders
-            foreach(array('content', 'subject') as $item)
+            foreach(['content', 'subject'] as $item)
             {
                 $$item = str_replace('#name#', $name, $$item);
                 $$item = str_replace('#email#', $email, $$item);

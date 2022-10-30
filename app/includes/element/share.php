@@ -22,7 +22,7 @@ class LSD_Element_Share extends LSD_Element
      * @param array $args
      * @param string $layout
 	 */
-	public function __construct($layout = 'full', $args = array())
+	public function __construct($layout = 'full', $args = [])
     {
         // Call the parent constructor
         parent::__construct();
@@ -32,7 +32,7 @@ class LSD_Element_Share extends LSD_Element
         $this->args = $args;
 	}
 
-	public function get($post_id = NULL)
+	public function get($post_id = null)
     {
         if(is_null($post_id))
         {
@@ -43,7 +43,14 @@ class LSD_Element_Share extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/share.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 }
 

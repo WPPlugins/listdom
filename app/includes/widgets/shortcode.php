@@ -75,7 +75,7 @@ class LSD_Widgets_Shortcode extends WP_Widget
 
     public function update($new_instance, $old_instance)
     {
-        $instance = array();
+        $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';
         $instance['shortcode_id'] = isset($new_instance['shortcode_id']) ? (int) $new_instance['shortcode_id'] : 0;
 

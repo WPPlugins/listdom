@@ -2,7 +2,7 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$singlemap = isset($options['singlemap']) ? $options['singlemap'] : array();
+$singlemap = isset($options['singlemap']) ? $options['singlemap'] : [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>

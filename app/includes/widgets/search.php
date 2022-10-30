@@ -63,7 +63,7 @@ class LSD_Widgets_Search extends WP_Widget
             '.LSD_Form::searches(array(
                 'id' => $this->get_field_id('search_id'),
                 'name' => $this->get_field_name('search_id'),
-                'value' => (isset($instance['search_id']) and $instance['search_id']) ? $instance['search_id'] : NULL,
+                'value' => (isset($instance['search_id']) and $instance['search_id']) ? $instance['search_id'] : null,
                 'class' => 'widefat',
             )).'
         </p>';
@@ -73,7 +73,7 @@ class LSD_Widgets_Search extends WP_Widget
 
     public function update($new_instance, $old_instance)
     {
-        $instance = array();
+        $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';
         $instance['search_id'] = isset($new_instance['search_id']) ? (int) $new_instance['search_id'] : '';
 

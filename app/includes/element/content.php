@@ -37,16 +37,23 @@ class LSD_Element_Content extends LSD_Element
         $content = get_the_excerpt($post_id);
 
         // Post Content
-        if(trim($content) == 0)
-        {
-            $content = apply_filters('the_content', get_post_field('post_content', $post_id));
-            $content = str_replace(']]>', ']]&gt;', $content);
-        }
+        if(trim($content) == 0) $content = strip_shortcodes(get_post_field('post_content', $post_id));
 
         $words = explode(' ', strip_tags($content));
         $excerpt = array_slice($words, 0, $limit);
 
-        return implode(' ', $excerpt).(count($words) > $limit ? ' ...' : '').((count($words) > $limit and $read_more) ? ' <a href="'.get_the_permalink($post_id).'" class="lsd-excerpt-read-more lsd-color-m-txt">['.esc_html__('More', 'listdom').']</a>' : '');
+        $HTML = implode(' ', $excerpt).(count($words) > $limit ? ' ...' : '').((count($words) > $limit and $read_more) ? ' <a href="'.get_the_permalink($post_id).'" class="lsd-excerpt-read-more lsd-color-m-txt">['.esc_html__('More', 'listdom').']</a>' : '');
+
+        return $this->content(
+            $HTML,
+            $this,
+            [
+                'post_id' => $post_id,
+                'limit' => $limit,
+                'read_more' => $read_more,
+                'method' => 'excerpt'
+            ]
+        );
     }
 }
 

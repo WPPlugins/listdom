@@ -2,23 +2,25 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var array $params */
+
 $width = isset($params['width']) ? $params['width'] : 200;
 $height = isset($params['height']) ? $params['height'] : 200;
 $lightbox = (!isset($params['lightbox']) or (isset($params['lightbox']) and $params['lightbox'])) ? true : false;
 
 $gallery = get_post_meta($post_id, 'lsd_gallery', true);
-if(!is_array($gallery)) $gallery = array();
+if(!is_array($gallery)) $gallery = [];
 
 // There is no Gallery!
 if(!count($gallery)) return '';
 
 $imageItemProp = 'itemprop="http://schema.org/image"';
 ?>
-<div class="lsd-image-gallery <?php echo ($lightbox ? 'lsd-image-lightbox' : ''); ?>" <?php echo lsd_schema()->scope()->type('http://schema.org/ImageGallery', NULL); ?>>
+<div class="lsd-image-gallery <?php echo ($lightbox ? 'lsd-image-lightbox' : ''); ?>" <?php echo lsd_schema()->scope()->type('http://schema.org/ImageGallery', null); ?>>
     <?php
         foreach($gallery as $id)
         {
-            $thumb = wp_get_attachment_image_src($id, array($width, $height));
+            $thumb = wp_get_attachment_image_src($id, [$width, $height]);
             $full = wp_get_attachment_image_src($id, 'full');
 
             if(!$thumb or !$full) continue;

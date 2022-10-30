@@ -38,7 +38,7 @@ class LSD_Element_Title extends LSD_Element
         $words = explode(' ', $title);
         $count = count($words);
 
-        if($count == 1) return $title;
+        if($count == 1) $output = $title;
         else
         {
             $t = '';
@@ -52,8 +52,16 @@ class LSD_Element_Title extends LSD_Element
                 $i++;
             }
 
-            return trim($t, ' ');
+            $output = trim($t, ' ');
         }
+
+        return $this->content(
+            $output,
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 }
 

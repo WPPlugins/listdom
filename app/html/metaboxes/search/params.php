@@ -18,7 +18,7 @@ $radius_display_unit = isset($data['radius_display_unit']) ? $data['radius_displ
 $radius_display = isset($data['radius_display']) ? $data['radius_display'] : 0;
 $hide_empty = isset($data['hide_empty']) ? $data['hide_empty'] : 1;
 $display_all_terms = isset($data['all_terms']) ? $data['all_terms'] : 1;
-$terms = (isset($data['terms']) and is_array($data['terms'])) ? $data['terms'] : array();
+$terms = (isset($data['terms']) and is_array($data['terms'])) ? $data['terms'] : [];
 
 $min = isset($data['min']) ? $data['min'] : 0;
 $max = isset($data['max']) ? $data['max'] : 100;

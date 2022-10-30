@@ -177,7 +177,7 @@ class LSD_Dummy extends LSD_Base
                 update_term_meta($result['term_id'], 'lsd_index', $attribute['index']);
                 update_term_meta($result['term_id'], 'lsd_values', $attribute['values']);
                 update_term_meta($result['term_id'], 'lsd_all_categories', 1);
-                update_term_meta($result['term_id'], 'lsd_categories', array());
+                update_term_meta($result['term_id'], 'lsd_categories', []);
             }
         }
 
@@ -203,7 +203,7 @@ class LSD_Dummy extends LSD_Base
                             'display_share_buttons' => 1,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -229,7 +229,7 @@ class LSD_Dummy extends LSD_Base
                             'display_share_buttons' => 1,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -248,7 +248,7 @@ class LSD_Dummy extends LSD_Base
                             'maplimit' => 300,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -275,7 +275,7 @@ class LSD_Dummy extends LSD_Base
                             'display_share_buttons' => 1,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -302,7 +302,7 @@ class LSD_Dummy extends LSD_Base
                             'display_share_buttons' => 1,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -319,7 +319,7 @@ class LSD_Dummy extends LSD_Base
                             'load_more' => 1,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -339,7 +339,7 @@ class LSD_Dummy extends LSD_Base
                             'display_share_buttons' => 1,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -358,7 +358,7 @@ class LSD_Dummy extends LSD_Base
                             'display_share_buttons' => 1,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -374,7 +374,7 @@ class LSD_Dummy extends LSD_Base
                             'limit' => 8,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )
@@ -387,10 +387,10 @@ class LSD_Dummy extends LSD_Base
                         'skin' => 'cover',
                         'cover' => array(
                             'style' => 'style1',
-                            'listing' => NULL,
+                            'listing' => null,
                         )
                     ),
-                    'lsd_filter'=>array(),
+                    'lsd_filter'=>[],
                     'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
                     'lsd_sorts'=>LSD_Options::defaults('sorts')
                 )

@@ -22,7 +22,7 @@ class LSD_Element_Owner extends LSD_Element
      * @param array $args
      * @param string $layout
 	 */
-	public function __construct($layout = 'details', $args = array())
+	public function __construct($layout = 'details', $args = [])
     {
         // Call the parent constructor
         parent::__construct();
@@ -32,7 +32,7 @@ class LSD_Element_Owner extends LSD_Element
         $this->args = $args;
 	}
 
-    public function get($post_id = NULL)
+    public function get($post_id = null)
     {
         if(is_null($post_id))
         {
@@ -43,10 +43,17 @@ class LSD_Element_Owner extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/owner.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 
-    public function form($data = array())
+    public function form($data = [])
     {
         // Third Party Fields
         ob_start();
@@ -78,53 +85,48 @@ class LSD_Element_Owner extends LSD_Element
                 </div>
                 <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_display_tel">'.esc_html__('Tel', 'listdom').'</label>
-                    '.LSD_Form::switcher(array
-                    (
-                        'id'=>'lsd_elements_'.esc_attr($this->key).'_display_tel',
-                        'name'=>'lsd[elements]['.esc_attr($this->key).'][display_tel]',
-                        'options'=>array('1'=>esc_html__('Yes', 'listdom'), '0'=>esc_html__('No', 'listdom')),
-                        'value'=>(isset($data['display_tel']) ? $data['display_tel'] : 1),
-                    )).'
+                    '.LSD_Form::switcher([
+                        'id' => 'lsd_elements_'.esc_attr($this->key).'_display_tel',
+                        'name' => 'lsd[elements]['.esc_attr($this->key).'][display_tel]',
+                        'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
+                        'value' => (isset($data['display_tel']) ? $data['display_tel'] : 1),
+                    ]).'
                 </div>
                 <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_display_email">'.esc_html__('Email', 'listdom').'</label>
-                    '.LSD_Form::switcher(array
-                    (
-                        'id'=>'lsd_elements_'.esc_attr($this->key).'_display_email',
-                        'name'=>'lsd[elements]['.esc_attr($this->key).'][display_email]',
-                        'options'=>array('1'=>esc_html__('Yes', 'listdom'), '0'=>esc_html__('No', 'listdom')),
-                        'value'=>(isset($data['display_email']) ? $data['display_email'] : 1),
-                    )).'
+                    '.LSD_Form::switcher([
+                        'id' => 'lsd_elements_'.esc_attr($this->key).'_display_email',
+                        'name' => 'lsd[elements]['.esc_attr($this->key).'][display_email]',
+                        'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
+                        'value' => (isset($data['display_email']) ? $data['display_email'] : 1),
+                    ]).'
                 </div>
                 <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_display_mobile">'.esc_html__('Mobile', 'listdom').'</label>
-                    '.LSD_Form::switcher(array
-                    (
-                        'id'=>'lsd_elements_'.esc_attr($this->key).'_display_mobile',
-                        'name'=>'lsd[elements]['.esc_attr($this->key).'][display_mobile]',
-                        'options'=>array('1'=>esc_html__('Yes', 'listdom'), '0'=>esc_html__('No', 'listdom')),
-                        'value'=>(isset($data['display_mobile']) ? $data['display_mobile'] : 1),
-                    )).'
+                    '.LSD_Form::switcher([
+                        'id' => 'lsd_elements_'.esc_attr($this->key).'_display_mobile',
+                        'name' => 'lsd[elements]['.esc_attr($this->key).'][display_mobile]',
+                        'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
+                        'value' => (isset($data['display_mobile']) ? $data['display_mobile'] : 1),
+                    ]).'
                 </div>
                 <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_display_website">'.esc_html__('Website', 'listdom').'</label>
-                    '.LSD_Form::switcher(array
-                    (
-                        'id'=>'lsd_elements_'.esc_attr($this->key).'_display_website',
-                        'name'=>'lsd[elements]['.esc_attr($this->key).'][display_website]',
-                        'options'=>array('1'=>esc_html__('Yes', 'listdom'), '0'=>esc_html__('No', 'listdom')),
-                        'value'=>(isset($data['display_website']) ? $data['display_website'] : 0),
-                    )).'
+                    '.LSD_Form::switcher([
+                        'id' => 'lsd_elements_'.esc_attr($this->key).'_display_website',
+                        'name' => 'lsd[elements]['.esc_attr($this->key).'][display_website]',
+                        'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
+                        'value' => (isset($data['display_website']) ? $data['display_website'] : 0),
+                    ]).'
                 </div>
                 <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_display_fax">'.esc_html__('Fax', 'listdom').'</label>
-                    '.LSD_Form::switcher(array
-                    (
-                        'id'=>'lsd_elements_'.esc_attr($this->key).'_display_fax',
-                        'name'=>'lsd[elements]['.esc_attr($this->key).'][display_fax]',
-                        'options'=>array('1'=>esc_html__('Yes', 'listdom'), '0'=>esc_html__('No', 'listdom')),
-                        'value'=>(isset($data['display_fax']) ? $data['display_fax'] : 1),
-                    )).'
+                    '.LSD_Form::switcher([
+                        'id' => 'lsd_elements_'.esc_attr($this->key).'_display_fax',
+                        'name' => 'lsd[elements]['.esc_attr($this->key).'][display_fax]',
+                        'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
+                        'value' => (isset($data['display_fax']) ? $data['display_fax'] : 1),
+                    ]).'
                 </div>
             </div>
             '.$additional.'

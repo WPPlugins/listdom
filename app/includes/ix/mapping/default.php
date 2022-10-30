@@ -21,51 +21,51 @@ class LSD_IX_Mapping_Default
 
     public function date($args)
     {
-        echo LSD_Form::input(array(
+        echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_'.$args['key'].'_default',
-        ), 'date');
+        ], 'date');
 	}
 
     public function text($args)
     {
-        echo LSD_Form::text(array(
+        echo LSD_Form::text([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_'.$args['key'].'_default',
-        ));
+        ]);
     }
 
     public function number($args)
     {
-        echo LSD_Form::input(array(
+        echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_'.$args['key'].'_default',
-        ), 'number');
+        ], 'number');
     }
 
     public function email($args)
     {
-        echo LSD_Form::input(array(
+        echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_'.$args['key'].'_default',
-        ), 'email');
+        ], 'email');
     }
 
     public function url($args)
     {
-        echo LSD_Form::input(array(
+        echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_'.$args['key'].'_default',
-        ), 'url');
+        ], 'url');
     }
 
     public function currency($args)
     {
-        echo LSD_Form::currency(array(
+        echo LSD_Form::currency([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_'.$args['key'].'_default',
             'show_empty' => true,
-        ));
+        ]);
     }
 }
 

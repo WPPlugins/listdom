@@ -35,7 +35,7 @@ class LSD_Element_Categories extends LSD_Element
         $this->color_method = $color_method;
 	}
 
-    public function get($post_id = NULL)
+    public function get($post_id = null)
     {
         if(is_null($post_id))
         {
@@ -54,14 +54,21 @@ class LSD_Element_Categories extends LSD_Element
         else
         {
             // Get All Categories
-            $categories = wp_get_post_terms($post_id, LSD_Base::TAX_CATEGORY, array());
+            $categories = wp_get_post_terms($post_id, LSD_Base::TAX_CATEGORY, []);
             if(!count($categories)) return '';
         }
 
         // Generate output
         ob_start();
         include lsd_template('elements/categories.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 
     public static function styles($category_id, $method = 'bg')

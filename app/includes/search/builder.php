@@ -27,9 +27,9 @@ class LSD_Search_Builder extends LSD_Base
         $this->helper = new LSD_Search_Helper();
 	}
 
-    public function getAvailableFields($existingFields = array())
+    public function getAvailableFields($existingFields = [])
     {
-        $existings = array();
+        $existings = [];
         foreach($existingFields as $row)
         {
             if(!isset($row['filters'])) continue;
@@ -40,7 +40,7 @@ class LSD_Search_Builder extends LSD_Base
             }
         }
 
-        $fields = array();
+        $fields = [];
 
         // Text Search
         if(!in_array('s', $existings)) $fields[] = array(
@@ -201,7 +201,7 @@ class LSD_Search_Builder extends LSD_Base
         // Apply Filters
         $methods = apply_filters('lsd_search_field_methods', $methods);
 
-        return isset($methods[$type]) ? $methods[$type] : array();
+        return isset($methods[$type]) ? $methods[$type] : [];
 	}
 
     public function params($key, $data, $index)
@@ -210,33 +210,29 @@ class LSD_Search_Builder extends LSD_Base
         $methods = $this->getFieldMethods($type);
 
         // Generate output
-        return $this->include_html_file('metaboxes/search/params.php', array
-        (
+        return $this->include_html_file('metaboxes/search/params.php', [
             'return_output' => true,
-            'parameters' => array
-            (
+            'parameters' => [
                 'key' => $key,
                 'data' => $data,
                 'type' => $type,
                 'i' => $index,
                 'methods' => $methods,
                 'helper' => $this->helper,
-            )
-        ));
+            ]
+        ]);
 	}
 
     public function row($row, $index)
     {
         // Generate output
-        return $this->include_html_file('metaboxes/search/row.php', array
-        (
+        return $this->include_html_file('metaboxes/search/row.php', [
             'return_output' => true,
-            'parameters' => array
-            (
+            'parameters' => [
                 'row' => $row,
                 'i' => $index,
-            )
-        ));
+            ]
+        ]);
     }
 }
 

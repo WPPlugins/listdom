@@ -10,24 +10,24 @@ $purchase_code = get_option('lsd_purchase_code', '');
         <form id="lsd_activation_form">
             <h3><?php esc_html_e('Activation', 'listdom'); ?></h3>
             <div class="lsd-form-row">
-                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                <div class="lsd-col-2"><?php echo LSD_Form::label([
                     'title' => esc_html__('Purchase Code', 'listdom'),
                     'for' => 'lsd_activation_purchase_code',
-                )); ?></div>
+                ]); ?></div>
                 <div class="lsd-col-4">
-                    <?php echo LSD_Form::text(array(
+                    <?php echo LSD_Form::text([
                         'id' => 'lsd_activation_purchase_code',
                         'name' => 'purchase_code',
                         'value' => $purchase_code
-                    )); ?>
+                    ]); ?>
                     <p class="description"><?php esc_html_e("Purchase code is required for auto update and customer service!", 'listdom'); ?></p>
                 </div>
                 <div class="lsd-col-1 lsd-text-right">
                     <?php LSD_Form::nonce('lsd_activation_form'); ?>
-                    <?php echo LSD_Form::submit(array(
+                    <?php echo LSD_Form::submit([
                         'label' => esc_html__('Activate', 'listdom'),
                         'id' => 'lsd_activation_save_button'
-                    )); ?>
+                    ]); ?>
                 </div>
             </div>
             <div class="lsd-form-row">

@@ -22,16 +22,16 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
     
     public function init()
     {
-        add_action('init', array($this, 'register'));
-        add_action('add_meta_boxes', array($this, 'register_metaboxes'), 5, 2);
+        add_action('init', [$this, 'register']);
+        add_action('add_meta_boxes', [$this, 'register_metaboxes'], 5, 2);
 
         add_action(LSD_Base::TAX_CATEGORY.'_add_form_fields', array($this, 'add_form'));
         add_action(LSD_Base::TAX_CATEGORY.'_edit_form_fields', array($this, 'edit_form'));
         add_action('created_'.LSD_Base::TAX_CATEGORY, array($this, 'save_metadata'));
         add_action('edited_'.LSD_Base::TAX_CATEGORY, array($this, 'save_metadata'));
 
-        add_filter('manage_edit-'.LSD_Base::TAX_CATEGORY.'_columns', array($this, 'filter_columns'));
-        add_filter('manage_'.LSD_Base::TAX_CATEGORY.'_custom_column', array($this, 'filter_columns_content'), 10, 3);
+        add_filter('manage_edit-'.LSD_Base::TAX_CATEGORY.'_columns', [$this, 'filter_columns']);
+        add_filter('manage_'.LSD_Base::TAX_CATEGORY.'_custom_column', [$this, 'filter_columns_content'], 10, 3);
         add_filter('manage_edit-'.LSD_Base::TAX_CATEGORY.'_sortable_columns', array($this, 'filter_sortable_columns'));
     }
 
@@ -91,23 +91,22 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         LSD_Form::nonce('lsd_listing_cpt', '_lsdnonce');
 
         echo '<p>'.esc_html__('Please select primary category.', 'listdom').'</p>';
-        echo wp_dropdown_categories(array
-        (
+        echo wp_dropdown_categories([
             'echo' => 0,
             'hide_empty' => 0,
             'name' => 'lsd[listing_category]',
             'id' => 'lsd_listing_category',
             'taxonomy' => LSD_Base::TAX_CATEGORY,
             'show_option_none' => '-----',
-            'selected' => ($category ? $category->term_id : NULL),
+            'selected' => ($category ? $category->term_id : null),
             'class' => 'widefat',
-            'hierarchical'=>1,
+            'hierarchical' => 1,
             'orderby' => 'name',
             'order' => 'ASC',
-        ));
+        ]);
 
         // Additional Categories
-        do_action('lsd_after_primary_category', $post, NULL);
+        do_action('lsd_after_primary_category', $post, null);
     }
 
     public function add_form()
@@ -251,9 +250,9 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
     public function filter_columns($columns)
     {
-        $name = isset($columns['name']) ? $columns['name'] : NULL;
-        $slug = isset($columns['slug']) ? $columns['slug'] : NULL;
-        $posts = isset($columns['posts']) ? $columns['posts'] : NULL;
+        $name = isset($columns['name']) ? $columns['name'] : null;
+        $slug = isset($columns['slug']) ? $columns['slug'] : null;
+        $posts = isset($columns['posts']) ? $columns['posts'] : null;
 
         unset($columns['name']);
         unset($columns['description']);

@@ -21,7 +21,7 @@ class LSD_id
      * All IDs that are loaded
      * @var array
      */
-    protected static $IDs = array();
+    protected static $IDs = [];
 
     /**
      * Main LSD_id Instance.

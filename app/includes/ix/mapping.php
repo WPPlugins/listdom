@@ -220,7 +220,7 @@ class LSD_IX_Mapping extends LSD_IX
         $ex = explode('.', $file);
         $extension = strtolower(end($ex));
 
-        $fields = array();
+        $fields = [];
         switch($extension)
         {
             case 'csv':
@@ -230,7 +230,7 @@ class LSD_IX_Mapping extends LSD_IX
 
                 while(($row = fgetcsv($fh, 0, $delimiter)) !== false)
                 {
-                    $fields = array();
+                    $fields = [];
                     foreach($row as $k => $v) $fields[$k] = utf8_encode($this->unbom($v));
 
                     break;
@@ -248,11 +248,11 @@ class LSD_IX_Mapping extends LSD_IX
 
     public function map(Array $raw, Array $mappings)
     {
-        $mapped = array();
+        $mapped = [];
         foreach($mappings as $key => $mapping)
         {
-            $field = (isset($mapping['map']) and trim($mapping['map']) != '') ? $mapping['map'] : NULL;
-            $default = (isset($mapping['default']) and trim($mapping['default']) != '') ? $mapping['default'] : NULL;
+            $field = (isset($mapping['map']) and trim($mapping['map']) != '') ? $mapping['map'] : null;
+            $default = (isset($mapping['default']) and trim($mapping['default']) != '') ? $mapping['default'] : null;
 
             // Not Mapped
             if(is_null($field) and is_null($default)) continue;

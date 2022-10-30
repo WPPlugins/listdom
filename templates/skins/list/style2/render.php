@@ -13,11 +13,11 @@ $ids = $this->listings;
     <?php endif; ?>
 
     <div class="lsd-col-<?php echo (12 / $this->columns); ?>">
-        <div class="lsd-listing<?php if(!$this->display_image) echo " lsd-listing-no-image"; ?>" <?php echo lsd_schema()->scope()->type(NULL, $listing->get_data_category()); ?>>
+        <div class="lsd-listing<?php if(!$this->display_image) echo " lsd-listing-no-image"; ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
 
             <?php if($this->display_image): ?>
             <div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
-                <?php echo LSD_Kses::element($listing->get_cover_image()); ?>
+                <?php echo LSD_Kses::element($listing->get_image_module($this)); ?>
             </div>
             <?php endif; ?>
 

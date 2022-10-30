@@ -3,7 +3,7 @@
 defined('ABSPATH') or die();
 
 $form = get_post_meta($post->ID, 'lsd_form', true);
-if(!is_array($form)) $form = array();
+if(!is_array($form)) $form = [];
 ?>
 <div class="lsd-metabox lsd-search-form-metabox">
     <div class="lsd-row">
@@ -15,7 +15,7 @@ if(!is_array($form)) $form = array();
             <?php echo LSD_Form::select(array(
                 'id' => 'lsd_search_form_style',
                 'name' => 'lsd[form][style]',
-                'value' => (isset($form['style']) and $form['style']) ? $form['style'] : NULL,
+                'value' => (isset($form['style']) and $form['style']) ? $form['style'] : null,
                 'options' => array('default' => esc_html__('Default', 'listdom'), 'sidebar' => esc_html__('Sidebar', 'listdom'), 'float' => esc_html__('Float', 'listdom')),
                 'class' => 'widefat',
             )); ?>
@@ -30,7 +30,7 @@ if(!is_array($form)) $form = array();
             <?php echo LSD_Form::pages(array(
                 'id' => 'lsd_search_form_results_page',
                 'name' => 'lsd[form][page]',
-                'value' => (isset($form['page']) and $form['page']) ? $form['page'] : NULL,
+                'value' => (isset($form['page']) and $form['page']) ? $form['page'] : null,
                 'class' => 'widefat',
                 'show_empty' => true,
             )); ?>
@@ -46,7 +46,7 @@ if(!is_array($form)) $form = array();
             <?php echo LSD_Form::shortcodes(array(
                 'id' => 'lsd_search_form_shortcode',
                 'name' => 'lsd[form][shortcode]',
-                'value' => (isset($form['shortcode']) and $form['shortcode']) ? $form['shortcode'] : NULL,
+                'value' => (isset($form['shortcode']) and $form['shortcode']) ? $form['shortcode'] : null,
                 'class' => 'widefat',
                 'only_archive_skins' => true,
                 'show_empty' => true,

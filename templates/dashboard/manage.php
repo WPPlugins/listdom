@@ -11,7 +11,7 @@ jQuery(document).ready(function()
 {
     jQuery("#lsd_dashboard").listdomDashboard(
     {
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
+        ajax_url: "'.admin_url('admin-ajax.php', null).'",
         page: '.json_encode($this->page).',
         nonce: "'.wp_create_nonce('lsd_dashboard').'"
     });
@@ -35,14 +35,14 @@ jQuery(document).ready(function()
                     </ul>
 
                     <div class="pagination lsd-pagination">
-                        <?php echo paginate_links(array(
+                        <?php echo paginate_links([
                             'base' => str_replace($this->limit, '%#%', esc_url(get_pagenum_link($this->limit))),
                             'format' => '?paged=%#%',
                             'current' => max(1, get_query_var('paged')),
                             'total' => $this->q->max_num_pages,
                             'type' => 'list',
                             'prev_next' => true,
-                        )); ?>
+                        ]); ?>
                     </div>
 
                     <?php else: echo LSD_Base::alert(sprintf(esc_html__("No listing found! %s your first listing now.", 'listdom'), '<a href="'.esc_url($this->get_form_link()).'">'.esc_html__('Add', 'listdom').'</a>'), 'info'); ?>

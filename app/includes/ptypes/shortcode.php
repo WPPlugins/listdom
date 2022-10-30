@@ -26,52 +26,50 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
     
     public function init()
     {
-        add_action('init', array($this, 'register_post_type'));
+        add_action('init', [$this, 'register_post_type']);
 
-        add_filter('manage_'.$this->PT.'_posts_columns', array($this, 'filter_columns'));
-        add_action('manage_'.$this->PT.'_posts_custom_column', array($this, 'filter_columns_content'), 10, 2);
+        add_filter('manage_'.$this->PT.'_posts_columns', [$this, 'filter_columns']);
+        add_action('manage_'.$this->PT.'_posts_custom_column', [$this, 'filter_columns_content'], 10, 2);
 
-        add_action('add_meta_boxes', array($this, 'register_meta_boxes'), 10, 2);
-        add_action('save_post', array($this, 'save'), 10, 2);
+        add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
+        add_action('save_post', [$this, 'save'], 10, 2);
     }
     
     public function register_post_type()
     {
-        $args = array(
-            'labels'=>array
-            (
-                'name'=>esc_html__('Shortcodes', 'listdom'),
-                'singular_name'=>esc_html__('Shortcode', 'listdom'),
-                'add_new'=>esc_html__('Add Shortcode', 'listdom'),
-                'add_new_item'=>esc_html__('Add New Shortcode', 'listdom'),
-                'edit_item'=>esc_html__('Edit Shortcode', 'listdom'),
-                'new_item'=>esc_html__('New Shortcode', 'listdom'),
-                'view_item'=>esc_html__('View Shortcode', 'listdom'),
-                'view_items'=>esc_html__('View Shortcodes', 'listdom'),
-                'search_items'=>esc_html__('Search Shortcodes', 'listdom'),
-                'not_found'=>esc_html__('No shortcodes found!', 'listdom'),
-                'not_found_in_trash'=>esc_html__('No shortcodes found in Trash!', 'listdom'),
-                'all_items'=>esc_html__('All Shortcodes', 'listdom'),
-                'archives'=>esc_html__('Shortcode Archives', 'listdom'),
-            ),
-            'public'=>false,
-            'has_archive'=>false,
-            'show_ui'=>true,
-            'show_in_menu'=>false,
-            'show_in_rest'=>false,
-            'supports'=>array('title'),
-            'capabilities'=>array
-            (
-                'edit_post'=>'manage_options',
-                'read_post'=>'manage_options',
-                'delete_post'=>'manage_options',
-                'edit_posts'=>'manage_options',
-                'edit_others_posts'=>'manage_options',
-                'delete_posts'=>'manage_options',
-                'publish_posts'=>'manage_options',
-                'read_private_posts'=>'manage_options'
-            ),
-        );
+        $args = [
+            'labels' => [
+                'name' => esc_html__('Shortcodes', 'listdom'),
+                'singular_name' => esc_html__('Shortcode', 'listdom'),
+                'add_new' => esc_html__('Add Shortcode', 'listdom'),
+                'add_new_item' => esc_html__('Add New Shortcode', 'listdom'),
+                'edit_item' => esc_html__('Edit Shortcode', 'listdom'),
+                'new_item' => esc_html__('New Shortcode', 'listdom'),
+                'view_item' => esc_html__('View Shortcode', 'listdom'),
+                'view_items' => esc_html__('View Shortcodes', 'listdom'),
+                'search_items' => esc_html__('Search Shortcodes', 'listdom'),
+                'not_found' => esc_html__('No shortcodes found!', 'listdom'),
+                'not_found_in_trash' => esc_html__('No shortcodes found in Trash!', 'listdom'),
+                'all_items' => esc_html__('All Shortcodes', 'listdom'),
+                'archives' => esc_html__('Shortcode Archives', 'listdom'),
+            ],
+            'public' => false,
+            'has_archive' => false,
+            'show_ui' => true,
+            'show_in_menu' => false,
+            'show_in_rest' => false,
+            'supports' => ['title'],
+            'capabilities' => [
+                'edit_post' => 'manage_options',
+                'read_post' => 'manage_options',
+                'delete_post' => 'manage_options',
+                'edit_posts' => 'manage_options',
+                'edit_others_posts' => 'manage_options',
+                'delete_posts' => 'manage_options',
+                'publish_posts' => 'manage_options',
+                'read_private_posts' => 'manage_options'
+            ],
+        ];
 
         register_post_type($this->PT, apply_filters('lsd_ptype_shortcode_args', $args));
     }
@@ -102,7 +100,7 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         }
     }
 
-    public function register_meta_boxes()
+    public function register_metaboxes()
     {
         add_meta_box('lsd_metabox_shortcode', esc_html__('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side', 'default');
         add_meta_box('lsd_metabox_search', esc_html__('Search', 'listdom'), array($this, 'metabox_search'), $this->PT, 'side', 'default');
@@ -170,32 +168,32 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
 
         // Get Listdom Data
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : array();
+        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
         // Display Options
-        $display = isset($lsd['display']) ? $lsd['display'] : array();
+        $display = isset($lsd['display']) ? $lsd['display'] : [];
         update_post_meta($post_id, 'lsd_display', $display);
 
         // Search Options
-        $search = isset($lsd['search']) ? $lsd['search'] : array();
+        $search = isset($lsd['search']) ? $lsd['search'] : [];
         update_post_meta($post_id, 'lsd_search', $search);
 
         // Skin
         update_post_meta($post_id, 'lsd_skin', (isset($display['skin']) ? $display['skin'] : ''));
 
         // Filter Options
-        $filter = isset($lsd['filter']) ? $lsd['filter'] : array();
+        $filter = isset($lsd['filter']) ? $lsd['filter'] : [];
         update_post_meta($post_id, 'lsd_filter', $filter);
 
         // Map Control Options
-        $mapcontrols = isset($lsd['mapcontrols']) ? $lsd['mapcontrols'] : array();
+        $mapcontrols = isset($lsd['mapcontrols']) ? $lsd['mapcontrols'] : [];
         update_post_meta($post_id, 'lsd_mapcontrols', $mapcontrols);
 
         // Sort Options
-        $sorts = isset($lsd['sorts']) ? $lsd['sorts'] : array();
+        $sorts = isset($lsd['sorts']) ? $lsd['sorts'] : [];
         update_post_meta($post_id, 'lsd_sorts', $sorts);
     }
 }

@@ -75,7 +75,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $single;
 	}
 
-    public function bootstrap($post, $content = NULL)
+    public function bootstrap($post, $content = null)
     {
         // Single Page Pattern
         $this->pattern = LSD_Options::details_page_pattern();
@@ -84,7 +84,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if($this->isPro() and isset($this->details_page_options['general']['displ']) and $this->details_page_options['general']['displ'])
         {
             $displ = get_post_meta($post->ID, 'lsd_displ', true);
-            if(!is_array($displ)) $displ = array();
+            if(!is_array($displ)) $displ = [];
 
             $this->details_page_options['general']['style'] = isset($displ['style']) ? $displ['style'] : $this->details_page_options['general']['style'];
             if(isset($displ['elements']) and is_array($displ['elements']) and count($displ['elements']))
@@ -125,7 +125,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
         if(is_single() and get_post_type() == LSD_Base::PTYPE_LISTING)
         {
-            $theme_template = (isset($this->details_page_options['general']) and isset($this->details_page_options['general']['theme_template']) and trim($this->details_page_options['general']['theme_template'])) ? $this->details_page_options['general']['theme_template'] : NULL;
+            $theme_template = (isset($this->details_page_options['general']) and isset($this->details_page_options['general']['theme_template']) and trim($this->details_page_options['general']['theme_template'])) ? $this->details_page_options['general']['theme_template'] : null;
             if($theme_template)
             {
                 $located_template = locate_template($theme_template);
@@ -365,6 +365,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Build and Return
         $output = (new LSD_Builders())->single($this)->build($this->style);
 
+        // Add Filter
+        add_filter('the_content', array($this, 'filter_content'));
+
         // Wrap the content
         return $this->wrapper($output);
     }
@@ -374,7 +377,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Style Wrapper Class
         $style = (is_numeric($this->style) ? 'builder' : $this->style);
 
-		$schema = lsd_schema()->scope()->type(NULL, $this->entity->get_data_category());
+		$schema = lsd_schema()->scope()->type(null, $this->entity->get_data_category());
         $rendered = '<div class="lsd-single-page-wrapper lsd-font-m lsd-single-'.$style.'" '.$schema.'>'.$content.'</div>';
 
         // Remove remained placeholders
@@ -518,7 +521,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Don't show anything when there is no remark!
         if(!trim($remark)) return '';
 
-		$schema = lsd_schema()->scope()->type('http://schema.org/UserComments', NULL);
+		$schema = lsd_schema()->scope()->type('http://schema.org/UserComments', null);
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-remark" '.$schema.'>';
         if($this->details_page_options['elements']['remark']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Owner Message', 'listdom').'</h2>';
@@ -546,21 +549,19 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function map()
     {
-        $map = $this->entity->get_map(array
-        (
-            'provider'=>(isset($this->details_page_options['elements']['map']['map_provider']) ? $this->details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
-            'style'=>(isset($this->details_page_options['elements']['map']['style']) ? $this->details_page_options['elements']['map']['style'] : NULL),
-            'gplaces'=>(isset($this->details_page_options['elements']['map']['gplaces']) ? $this->details_page_options['elements']['map']['gplaces'] : 0),
-            'mapcontrols'=>array
-            (
-                'zoom'=>(isset($this->details_page_options['elements']['map']['control_zoom']) ? $this->details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
-                'maptype'=>(isset($this->details_page_options['elements']['map']['control_maptype']) ? $this->details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
-                'streetview'=>(isset($this->details_page_options['elements']['map']['control_streetview']) ? $this->details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
-                'scale'=>(isset($this->details_page_options['elements']['map']['control_scale']) ? $this->details_page_options['elements']['map']['control_scale'] : '0'),
-                'fullscreen'=>(isset($this->details_page_options['elements']['map']['control_fullscreen']) ? $this->details_page_options['elements']['map']['control_fullscreen'] : '1'),
-            ),
+        $map = $this->entity->get_map([
+            'provider' => (isset($this->details_page_options['elements']['map']['map_provider']) ? $this->details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
+            'style' => (isset($this->details_page_options['elements']['map']['style']) ? $this->details_page_options['elements']['map']['style'] : null),
+            'gplaces' => (isset($this->details_page_options['elements']['map']['gplaces']) ? $this->details_page_options['elements']['map']['gplaces'] : 0),
+            'mapcontrols' => [
+                'zoom' => (isset($this->details_page_options['elements']['map']['control_zoom']) ? $this->details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
+                'maptype' => (isset($this->details_page_options['elements']['map']['control_maptype']) ? $this->details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
+                'streetview' => (isset($this->details_page_options['elements']['map']['control_streetview']) ? $this->details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
+                'scale' => (isset($this->details_page_options['elements']['map']['control_scale']) ? $this->details_page_options['elements']['map']['control_scale'] : '0'),
+                'fullscreen' => (isset($this->details_page_options['elements']['map']['control_fullscreen']) ? $this->details_page_options['elements']['map']['control_fullscreen'] : '1'),
+            ],
             'args' => $this->details_page_options['elements']['map']
-        ));
+        ]);
 
         // Don't show anything when there is no Map!
         if(!trim($map)) return '';

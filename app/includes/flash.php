@@ -25,7 +25,7 @@ class LSD_Flash extends LSD_Base
         $classes = array('error', 'info', 'success', 'warning');
         if(!in_array($class, $classes)) $class = 'info';
 
-        $flash_messages = maybe_unserialize(get_option('lsd_flash_messages', array()));
+        $flash_messages = maybe_unserialize(get_option('lsd_flash_messages', []));
         $flash_messages[$class][] = $message;
 
         update_option('lsd_flash_messages', $flash_messages);

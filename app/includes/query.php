@@ -29,7 +29,7 @@ class LSD_Query extends LSD_Base
         elseif($id == 'class') $field = 'lsd_price_class';
         else $field = 'lsd_attribute_'.$id;
 
-        $query = array();
+        $query = [];
         switch($type)
         {
             case 'eq':

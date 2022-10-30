@@ -33,29 +33,27 @@ class LSD_Addons_VC extends LSD_Addons
     {
         $shortcodes = get_posts(array('post_type'=>LSD_Base::PTYPE_SHORTCODE, 'posts_per_page'=>'-1', 'meta_query'=>array(array('key'=>'lsd_skin', 'value'=>array('singlemap', 'grid', 'list', 'listgrid'), 'compare'=>'IN'))));
 
-        $options = array();
+        $options = [];
         foreach($shortcodes as $shortcode) $options[$shortcode->post_title] = $shortcode->ID;
 
-        vc_map(array
-        (
-            'name'=>esc_html__('Listdom', 'listdom'),
-            'base'=>'listdom',
-            'class'=>'',
-            'controls'=>'full',
-            'category'=>esc_html__('Content', 'listdom'),
-            'params'=>array
-            (
-                array(
-                    'type'=>'dropdown',
-                    'holder'=>'div',
-                    'class'=>'',
-                    'heading'=>esc_html__('Shortcode', 'listdom'),
-                    'param_name'=>'id',
-                    'value'=>$options,
-                    'description'=>esc_html__("Select one of predefined shortcodes.", 'listdom')
-                )
-            )
-        ));
+        vc_map([
+            'name' => esc_html__('Listdom', 'listdom'),
+            'base' => 'listdom',
+            'class' => '',
+            'controls' => 'full',
+            'category' => esc_html__('Content', 'listdom'),
+            'params' => [
+                [
+                    'type' => 'dropdown',
+                    'holder' => 'div',
+                    'class' => '',
+                    'heading' => esc_html__('Shortcode', 'listdom'),
+                    'param_name' => 'id',
+                    'value' => $options,
+                    'description' => esc_html__("Select one of predefined shortcodes.", 'listdom')
+                ]
+            ]
+        ]);
     }
 }
 

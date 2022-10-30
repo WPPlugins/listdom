@@ -25,7 +25,7 @@ class LSD_Folder extends LSD_Base
         // Path doesn't exists
         if(!self::exists($path)) return false;
 
-        $files = array();
+        $files = [];
         if($handle = opendir($path))
         {
             while(false !== ($entry = readdir($handle)))

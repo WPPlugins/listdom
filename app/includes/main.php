@@ -53,7 +53,7 @@ class LSD_Main extends LSD_Base
         ));
 
         $data = json_decode($JSON, true);
-        $place = isset($data[0]) ? $data[0] : NULL;
+        $place = isset($data[0]) ? $data[0] : null;
 
         if((isset($place['lat']) and $place['lat']) and (isset($place['lon']) and $place['lon'])) return array($place['lat'], $place['lon']);
 
@@ -65,7 +65,7 @@ class LSD_Main extends LSD_Base
         ));
 
         $data = json_decode($JSON, true);
-        $geopoint = isset($data['results'][0]) ? $data['results'][0]['geometry']['location'] : NULL;
+        $geopoint = isset($data['results'][0]) ? $data['results'][0]['geometry']['location'] : null;
 
         if((isset($geopoint['lat']) and $geopoint['lat']) and (isset($geopoint['lng']) and $geopoint['lng'])) return array($geopoint['lat'], $geopoint['lng']);
 
@@ -77,7 +77,7 @@ class LSD_Main extends LSD_Base
         ));
 
         $data = json_decode($JSON, true);
-        $geopoint = isset($data['results'][0]) ? $data['results'][0]['geometry']['location'] : NULL;
+        $geopoint = isset($data['results'][0]) ? $data['results'][0]['geometry']['location'] : null;
 
         if((isset($geopoint['lat']) and $geopoint['lat']) and (isset($geopoint['lng']) and $geopoint['lng'])) return array($geopoint['lat'], $geopoint['lng']);
         else return array(0, 0);
@@ -126,13 +126,13 @@ class LSD_Main extends LSD_Base
         $settings = LSD_Options::settings();
 
         // Recaptcha is not enabled!
-        if(!isset($settings['grecaptcha_status']) or (isset($settings['grecaptcha_status']) and !$settings['grecaptcha_status'])) return NULL;
+        if(!isset($settings['grecaptcha_status']) or (isset($settings['grecaptcha_status']) and !$settings['grecaptcha_status'])) return null;
 
         // Site Key
-        $sitekey = (isset($settings['grecaptcha_sitekey']) and trim($settings['grecaptcha_sitekey'])) ? $settings['grecaptcha_sitekey'] : NULL;
+        $sitekey = (isset($settings['grecaptcha_sitekey']) and trim($settings['grecaptcha_sitekey'])) ? $settings['grecaptcha_sitekey'] : null;
 
         // Site key is empty!
-        if(!$sitekey) return NULL;
+        if(!$sitekey) return null;
 
         // Include JS Library
         $assets = new LSD_Assets();
@@ -141,7 +141,7 @@ class LSD_Main extends LSD_Base
         return '<div class="g-recaptcha" data-sitekey="'.esc_attr($sitekey).'"></div>';
     }
 
-    public static function grecaptcha_check($g_recaptcha_response, $remote_ip = NULL)
+    public static function grecaptcha_check($g_recaptcha_response, $remote_ip = null)
     {
         // Listdom Options
         $settings = LSD_Options::settings();
@@ -150,7 +150,7 @@ class LSD_Main extends LSD_Base
         if(!isset($settings['grecaptcha_status']) or (isset($settings['grecaptcha_status']) and !$settings['grecaptcha_status'])) return true;
 
         // Secret Key
-        $secretkey = (isset($settings['grecaptcha_secretkey']) and trim($settings['grecaptcha_secretkey'])) ? $settings['grecaptcha_secretkey'] : NULL;
+        $secretkey = (isset($settings['grecaptcha_secretkey']) and trim($settings['grecaptcha_secretkey'])) ? $settings['grecaptcha_secretkey'] : null;
 
         // Secret key is empty!
         if(!$secretkey) return false;
@@ -173,7 +173,7 @@ class LSD_Main extends LSD_Base
         else return false;
     }
 
-    public static function download($url, $args = array())
+    public static function download($url, $args = [])
     {
         return wp_remote_retrieve_body(wp_remote_get($url, $args));
     }
@@ -231,7 +231,7 @@ class LSD_Main extends LSD_Base
     {
         $vars = array_merge($_GET, $_POST);
 
-        $sf = (isset($vars['sf']) and is_array($vars['sf'])) ? $vars['sf'] : array();
+        $sf = (isset($vars['sf']) and is_array($vars['sf'])) ? $vars['sf'] : [];
         return (isset($sf['min_latitude'], $sf['max_latitude'], $sf['min_longitude'], $sf['max_longitude']));
     }
 }

@@ -15,6 +15,7 @@ class LSD_Skins_Masonry extends LSD_Skins
     public $skin = 'masonry';
     public $default_style = 'style1';
     public $filter_by = LSD_Base::TAX_CATEGORY;
+    public $list_view = false;
 
     /**
      * Constructor method
@@ -32,16 +33,18 @@ class LSD_Skins_Masonry extends LSD_Skins
     {
         // Masonry Filter Option
         $this->filter_by = isset($this->skin_options['filter_by']) ? $this->skin_options['filter_by'] : LSD_Base::TAX_CATEGORY;
+
+        // List View
+        $this->list_view = isset($this->skin_options['list_view']) ? (boolean) $this->skin_options['list_view'] : false;
     }
 
     public function filters()
     {
         $output = '<div class="lsd-masonry-filters"><a href="#" class="lsd-selected" data-filter="*">'.esc_html__('All', 'listdom').'<div class="lsd-border lsd-color-m-bg"></div></a>';
-        $terms = get_terms($this->filter_by, array
-        (
+        $terms = get_terms($this->filter_by, [
             'hide_empty' => true,
             'include' => ((isset($this->atts[$this->filter_by]) and trim($this->atts[$this->filter_by])) ? $this->atts[$this->filter_by] : ''),
-        ));
+        ]);
 
         foreach($terms as $term)
         {
@@ -58,10 +61,9 @@ class LSD_Skins_Masonry extends LSD_Skins
     public function filters_classes($id)
     {
         $output = '';
-        $terms = wp_get_post_terms($id, $this->filter_by, array
-        (
+        $terms = wp_get_post_terms($id, $this->filter_by, [
             'hide_empty' => true,
-        ));
+        ]);
 
         foreach($terms as $term) $output .= ' lsd-t'.esc_attr($term->term_id);
         return trim($output);

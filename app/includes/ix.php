@@ -30,7 +30,7 @@ class LSD_IX extends LSD_Base
             'posts_per_page'=>'-1',
         ));
 
-        $data = array();
+        $data = [];
         foreach($listings as $listing)
         {
             // Force to Array
@@ -109,7 +109,7 @@ class LSD_IX extends LSD_Base
 
     public function collection($listings)
     {
-        $ids = array();
+        $ids = [];
         foreach($listings as $listing)
         {
             $ids[] = $this->save($listing);
@@ -125,7 +125,7 @@ class LSD_IX extends LSD_Base
             'post_content' => (isset($listing['post_content']) ? $listing['post_content'] : ''),
             'post_type' => LSD_Base::PTYPE_LISTING,
             'post_status' => (isset($listing['post_status']) ? $listing['post_status'] : 'publish'),
-            'post_date' => (isset($listing['post_date']) ? date('Y-m-d', strtotime($listing['post_date'])) : NULL),
+            'post_date' => (isset($listing['post_date']) ? date('Y-m-d', strtotime($listing['post_date'])) : null),
             'post_password' => (isset($listing['post_password']) ? $listing['post_password'] : ''),
         );
 
@@ -162,10 +162,10 @@ class LSD_IX extends LSD_Base
         $post_id = wp_insert_post($post);
 
         // Import Taxonomies
-        $taxonomies = (isset($listing['taxonomies']) and is_array($listing['taxonomies'])) ? $listing['taxonomies'] : array();
+        $taxonomies = (isset($listing['taxonomies']) and is_array($listing['taxonomies'])) ? $listing['taxonomies'] : [];
         foreach($taxonomies as $taxonomy => $terms)
         {
-            $t = array();
+            $t = [];
             foreach($terms as $term)
             {
                 $exists = term_exists($term['name'], $taxonomy);
@@ -214,7 +214,7 @@ class LSD_IX extends LSD_Base
         }
 
         // Import Gallery
-        $gallery = array();
+        $gallery = [];
         if(isset($listing['gallery']) and is_array($listing['gallery']) and count($listing['gallery']))
         {
             foreach($listing['gallery'] as $image)
@@ -225,12 +225,12 @@ class LSD_IX extends LSD_Base
         }
 
         // Import Attributes
-        $attributes = array();
+        $attributes = [];
         if(isset($listing['attributes']) and is_array($listing['attributes']) and count($listing['attributes']))
         {
             foreach($listing['attributes'] as $attribute)
             {
-                $term = isset($attribute['term']) ? $attribute['term'] : array();
+                $term = isset($attribute['term']) ? $attribute['term'] : [];
                 if(!is_array($term) or (is_array($term) and !count($term))) continue;
 
                 $exists = term_exists($term['name'], LSD_Base::TAX_ATTRIBUTE);
@@ -266,15 +266,15 @@ class LSD_IX extends LSD_Base
         }
 
         // Metas
-        $metas = (isset($listing['meta']) and is_array($listing['meta'])) ? $listing['meta'] : array();
+        $metas = (isset($listing['meta']) and is_array($listing['meta'])) ? $listing['meta'] : [];
 
         // Prepare Data
         $data = array(
-            'listing_category' => NULL,
+            'listing_category' => null,
             'object_type' => (isset($metas['lsd_object_type']) ? $metas['lsd_object_type'] : 'marker'),
             'zoomlevel' => (isset($metas['lsd_zoomlevel']) ? $metas['lsd_zoomlevel'] : 6),
-            'latitude' => (isset($metas['lsd_latitude']) ? $metas['lsd_latitude'] : NULL),
-            'longitude' => (isset($metas['lsd_longitude']) ? $metas['lsd_longitude'] : NULL),
+            'latitude' => (isset($metas['lsd_latitude']) ? $metas['lsd_latitude'] : null),
+            'longitude' => (isset($metas['lsd_longitude']) ? $metas['lsd_longitude'] : null),
             'address' => (isset($metas['lsd_address']) ? $metas['lsd_address'] : ''),
             'shape_type' => (isset($metas['lsd_shape_type']) ? $metas['lsd_shape_type'] : ''),
             'shape_paths' => (isset($metas['lsd_shape_paths']) ? $metas['lsd_shape_paths'] : ''),
@@ -285,12 +285,12 @@ class LSD_IX extends LSD_Base
             'price_max' => (isset($metas['lsd_price_max']) ? $metas['lsd_price_max'] : 0),
             'price_after' => (isset($metas['lsd_price_after']) ? $metas['lsd_price_after'] : ''),
             'currency' => (isset($metas['lsd_currency']) ? $metas['lsd_currency'] : 'USD'),
-            'ava' => (isset($metas['lsd_ava']) ? $metas['lsd_ava'] : array()),
+            'ava' => (isset($metas['lsd_ava']) ? $metas['lsd_ava'] : []),
             'email' => (isset($metas['lsd_email']) ? $metas['lsd_email'] : ''),
             'phone' => (isset($metas['lsd_phone']) ? $metas['lsd_phone'] : ''),
             'website' => (isset($metas['lsd_website']) ? $metas['lsd_website'] : ''),
             'remark' => (isset($metas['lsd_remark']) ? $metas['lsd_remark'] : ''),
-            'displ' => (isset($metas['lsd_displ']) ? $metas['lsd_displ'] : array()),
+            'displ' => (isset($metas['lsd_displ']) ? $metas['lsd_displ'] : []),
             'gallery' => $gallery,
         );
 
@@ -315,10 +315,10 @@ class LSD_IX extends LSD_Base
 
     public function get_attributes($post_id)
     {
-        $attributes = array();
+        $attributes = [];
 
         $values = get_post_meta($post_id, 'lsd_attributes', true);
-        if(!is_array($values)) $values = array();
+        if(!is_array($values)) $values = [];
 
         foreach($values as $id => $value)
         {
@@ -346,7 +346,7 @@ class LSD_IX extends LSD_Base
 
     public function get_taxonomies($post_id)
     {
-        $taxonomies = array();
+        $taxonomies = [];
 
         foreach(array(
             LSD_Base::TAX_CATEGORY,
@@ -359,7 +359,7 @@ class LSD_IX extends LSD_Base
             $terms = get_the_terms($post_id, $taxonomy);
             if($terms and !is_wp_error($terms))
             {
-                $t = array();
+                $t = [];
                 foreach($terms as $term)
                 {
                     // Force to Array
@@ -399,9 +399,9 @@ class LSD_IX extends LSD_Base
     public function get_gallery($post_id)
     {
         $value = get_post_meta($post_id, 'lsd_gallery', true);
-        if(!is_array($value)) $value = array();
+        if(!is_array($value)) $value = [];
 
-        $gallery = array();
+        $gallery = [];
         foreach($value as $attachment_id)
         {
             $image = wp_get_attachment_url($attachment_id);
@@ -423,10 +423,15 @@ class LSD_IX extends LSD_Base
 
     public function attach_by_buffer($buffer, $name)
     {
-        $upload = wp_upload_bits($name, NULL, $buffer);
+        // Media Libraries
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/media.php';
+
+        $upload = wp_upload_bits($name, null, $buffer);
 
         $file = $upload['file'];
-        $wp_filetype = wp_check_filetype($file, NULL);
+        $wp_filetype = wp_check_filetype($file, null);
         $attachment = array(
             'post_mime_type' => $wp_filetype['type'],
             'post_title' => sanitize_file_name($file),

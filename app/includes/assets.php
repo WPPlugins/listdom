@@ -16,8 +16,8 @@ class LSD_Assets extends LSD_Base
      * @static
      * @var array
      */
-    public static $params = array();
-    public $settings = array();
+    public static $params = [];
+    public $settings = [];
 
     /**
 	 * Constructor method
@@ -64,7 +64,7 @@ class LSD_Assets extends LSD_Base
         ));
 
         // Include Listdom frontend CSS file
-        wp_enqueue_style('lsd-frontend', $this->lsd_asset_url('css/frontend.css'), array(), $this->version());
+        wp_enqueue_style('lsd-frontend', $this->lsd_asset_url('css/frontend.css'), [], $this->version());
 
         // RTL Style
         if(is_rtl()) wp_enqueue_style('lsd-frontend-rtl', $this->lsd_asset_url('css/frontend-rtl.css'), array('lsd-frontend'), $this->version());
@@ -84,6 +84,9 @@ class LSD_Assets extends LSD_Base
 		
 		// Include Select2
         $this->select2();
+
+        // Include lightslider
+        $this->lightslider();
     }
     
     public function admin()
@@ -101,7 +104,7 @@ class LSD_Assets extends LSD_Base
         ));
 
         // Include Listdom backend CSS file
-        wp_enqueue_style('lsd-backend', $this->lsd_asset_url('css/backend.css'), array(), $this->version());
+        wp_enqueue_style('lsd-backend', $this->lsd_asset_url('css/backend.css'), [], $this->version());
 
         // WordPress Media
         $this->media();
@@ -134,11 +137,11 @@ class LSD_Assets extends LSD_Base
         if(isset($this->settings['fontawesome_status']) and !$this->settings['fontawesome_status']) return false;
 
         // Include the font icons
-        wp_enqueue_style('fontawesome', $this->lsd_asset_url('packages/font-awesome/css/font-awesome.min.css'), array(), LSD_Assets::version());
+        wp_enqueue_style('fontawesome', $this->lsd_asset_url('packages/font-awesome/css/font-awesome.min.css'), [], LSD_Assets::version());
         return true;
     }
 
-    public function owl($deps = array())
+    public function owl($deps = [])
     {
         // Scripts
         wp_enqueue_script('owl', $this->lsd_asset_url('packages/owl-carousel/owl.carousel.min.js'), $deps, LSD_Assets::version());
@@ -147,7 +150,7 @@ class LSD_Assets extends LSD_Base
     public function isotope()
     {
         // Scripts
-        wp_enqueue_script('isotope', $this->lsd_asset_url('packages/isotope/isotope.pkgd.min.js'), array(), LSD_Assets::version());
+        wp_enqueue_script('isotope', $this->lsd_asset_url('packages/isotope/isotope.pkgd.min.js'), [], LSD_Assets::version());
     }
 
     public function grecaptcha()
@@ -159,7 +162,7 @@ class LSD_Assets extends LSD_Base
     public function iconpicker()
     {
         // Include the iconpicker JS file
-        wp_enqueue_script('jquery-fonticonpicker', $this->lsd_asset_url('packages/font-iconpicker/jquery.fonticonpicker.min.js'), array(), LSD_Assets::version());
+        wp_enqueue_script('jquery-fonticonpicker', $this->lsd_asset_url('packages/font-iconpicker/jquery.fonticonpicker.min.js'), [], LSD_Assets::version());
     }
 
     public function colorpicker()
@@ -171,15 +174,26 @@ class LSD_Assets extends LSD_Base
         wp_enqueue_style('wp-color-picker');
     }
 
+    public static function lightslider()
+    {
+        $base = new LSD_Base();
+
+        // Include Select2 JavaScript file
+        wp_enqueue_script('lightslider', $base->lsd_asset_url('packages/lightslider/js/lightslider.js'), [], LSD_Assets::version());
+
+        // Include Select2 CSS file
+        wp_enqueue_style('lightslider', $base->lsd_asset_url('packages/lightslider/css/lightslider.css'), [], LSD_Assets::version());
+    }
+
     public static function select2()
     {
         $base = new LSD_Base();
 
         // Include Select2 JavaScript file
-        wp_enqueue_script('select2', $base->lsd_asset_url('packages/select2/select2.full.min.js'), array(), LSD_Assets::version());
+        wp_enqueue_script('select2', $base->lsd_asset_url('packages/select2/select2.full.min.js'), [], LSD_Assets::version());
 
         // Include Select2 CSS file
-        wp_enqueue_style('select2', $base->lsd_asset_url('packages/select2/select2.min.css'), array(), LSD_Assets::version());
+        wp_enqueue_style('select2', $base->lsd_asset_url('packages/select2/select2.min.css'), [], LSD_Assets::version());
     }
 	
 	public static function lightbox()
@@ -187,12 +201,12 @@ class LSD_Assets extends LSD_Base
         $base = new LSD_Base();
 
         // Simple Lightbox
-		wp_enqueue_script('simplelightbox', $base->lsd_asset_url('packages/simplelightbox/simple-lightbox.jquery.min.js'), array(), LSD_Assets::version());
-		wp_enqueue_style('simplelightbox', $base->lsd_asset_url('packages/simplelightbox/simple-lightbox.min.css'), array(), LSD_Assets::version());
+		wp_enqueue_script('simplelightbox', $base->lsd_asset_url('packages/simplelightbox/simple-lightbox.jquery.min.js'), [], LSD_Assets::version());
+		wp_enqueue_style('simplelightbox', $base->lsd_asset_url('packages/simplelightbox/simple-lightbox.min.css'), [], LSD_Assets::version());
 
 		// Featherlight
-        wp_enqueue_script('featherlight', $base->lsd_asset_url('packages/featherlight/fl.min.js'), array(), LSD_Assets::version());
-        wp_enqueue_style('featherlight', $base->lsd_asset_url('packages/featherlight/fl.min.css'), array(), LSD_Assets::version());
+        wp_enqueue_script('featherlight', $base->lsd_asset_url('packages/featherlight/fl.min.js'), [], LSD_Assets::version());
+        wp_enqueue_style('featherlight', $base->lsd_asset_url('packages/featherlight/fl.min.css'), [], LSD_Assets::version());
     }
 
     public static function media()
@@ -204,7 +218,7 @@ class LSD_Assets extends LSD_Base
     public function moment()
     {
         // Include Moment JavaScript file
-        wp_enqueue_script('moment', $this->lsd_asset_url('packages/moment/moment.min.js'), array(), LSD_Assets::version());
+        wp_enqueue_script('moment', $this->lsd_asset_url('packages/moment/moment.min.js'), [], LSD_Assets::version());
     }
 
     public function daterangepicker()
@@ -221,7 +235,7 @@ class LSD_Assets extends LSD_Base
         $base = new LSD_Base();
 
         // Dependencies
-        $dependencies = array();
+        $dependencies = [];
 
         if(is_admin()) $dependencies[] = 'lsd-backend';
         else $dependencies[] = 'lsd-frontend';
@@ -248,13 +262,13 @@ class LSD_Assets extends LSD_Base
         $base = new LSD_Base();
 
         // Dependencies
-        $dependencies = array();
+        $dependencies = [];
 
         if(is_admin()) $dependencies[] = 'lsd-backend';
         else $dependencies[] = 'lsd-frontend';
 
         // Enqueue the CSS
-        wp_enqueue_style('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.css'), array(), LSD_Assets::version());
+        wp_enqueue_style('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.css'), [], LSD_Assets::version());
 
         // Enqueue the JS API
         wp_enqueue_script('leaflet', $base->lsd_asset_url('packages/leaflet/leaflet.js'), $dependencies, LSD_Assets::version());
@@ -265,7 +279,7 @@ class LSD_Assets extends LSD_Base
             $dependencies[] = 'leaflet';
 
             // Enqueue the CSS
-            wp_enqueue_style('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.css'), array(), LSD_Assets::version());
+            wp_enqueue_style('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.css'), [], LSD_Assets::version());
 
             // Enqueue the JS API
             wp_enqueue_script('leaflet-draw', $base->lsd_asset_url('packages/leaflet/leaflet.draw.js'), $dependencies, LSD_Assets::version());
@@ -293,7 +307,7 @@ class LSD_Assets extends LSD_Base
         if(!$gm_include) return false;
 
         // Dependencies
-        $dependencies = array();
+        $dependencies = [];
 
         if(is_admin()) $dependencies[] = 'lsd-backend';
         else $dependencies[] = 'lsd-frontend';
@@ -328,16 +342,27 @@ class LSD_Assets extends LSD_Base
         return self::params($string, 'footer');
     }
 
-    public static function params($string, $key = 'footer')
+    public static function params($param, $key = 'footer')
     {
-        $string = (string) $string;
-        if(trim($string) == '') return;
+        // Closure
+        if($param instanceof Closure)
+        {
+            ob_start();
+            call_user_func($param);
+            $param = ob_get_clean();
+        }
+
+        $key = (string) $key;
+        $param = (string) $param;
+
+        // Invalid Key & Param
+        if(trim($param) === '' or trim($key) === '') return;
 
         // Register the key for removing PHP notices
-        if(!isset(self::$params[$key])) self::$params[$key] = array();
+        if(!isset(self::$params[$key])) self::$params[$key] = [];
 
         // Add it to the params
-        array_push(self::$params[$key], $string);
+        array_push(self::$params[$key], $param);
     }
 
     public function load_footer()

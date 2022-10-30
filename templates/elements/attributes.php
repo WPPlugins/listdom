@@ -4,7 +4,7 @@ defined('ABSPATH') or die();
 
 $post_attributes = get_post_meta($post_id, 'lsd_attributes', true);
 
-if(!is_array($post_attributes)) $post_attributes = array();
+if(!is_array($post_attributes)) $post_attributes = [];
 if(!count($post_attributes)) return '';
 
 $taxonomy = new LSD_Taxonomies_Attribute();
@@ -14,7 +14,7 @@ $terms = $taxonomy->get_terms();
 $entity = new LSD_Entity_Listing($post_id);
 $category = $entity->get_data_category();
 
-$attributes = array();
+$attributes = [];
 foreach($terms as $term)
 {
     // Get all category status
@@ -23,7 +23,7 @@ foreach($terms as $term)
 
     // Get specific categories
     $categories = get_term_meta($term->term_id, 'lsd_categories', true);
-    if($all_categories) $categories = array();
+    if($all_categories) $categories = [];
 
     // This attribute is not specified for listing category
     if(!$all_categories and (count($categories) and $category and isset($category->term_id) and !isset($categories[$category->term_id]))) continue;

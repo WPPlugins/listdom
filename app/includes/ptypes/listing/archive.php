@@ -33,14 +33,14 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
         remove_action('lsd_listings', array($this, 'do_listings'), 10);
     }
     
-    public function render_map_objects($post_ids = array(), $args = array())
+    public function render_map_objects($post_ids = [], $args = [])
     {
         if(!is_array($post_ids)) return false;
 
         // Marker onclick method
         $onclick = (isset($args['onclick']) ? sanitize_text_field($args['onclick']) : 'infowindow');
 
-        $objects = array();
+        $objects = [];
         foreach($post_ids as $post_id)
         {
             $object_type = get_post_meta($post_id, 'lsd_object_type', true);
@@ -49,7 +49,7 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
 
             if($object_type == 'marker')
             {
-                $object = array();
+                $object = [];
                 $object['type'] = 'marker';
                 $object['marker'] = $entity->get_marker();
             }
@@ -66,7 +66,7 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
                     'radius' => $shape_radius,
                 ));
 
-                $object['marker'] = NULL;
+                $object['marker'] = null;
                 $object['fill_color'] = $entity->get_shape_fill_color();
                 $object['fill_opacity'] = $entity->get_shape_fill_opacity();
                 $object['stroke_color'] = $entity->get_shape_stroke_color();
@@ -75,15 +75,15 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
             }
 
             $object['id'] = $post_id;
-            $object['infowindow'] = ($onclick === 'infowindow' ? $entity->get_infowindow() : NULL);
+            $object['infowindow'] = ($onclick === 'infowindow' ? $entity->get_infowindow() : null);
             $object['latitude'] = get_post_meta($post_id, 'lsd_latitude', true);
             $object['longitude'] = get_post_meta($post_id, 'lsd_longitude', true);
             $object['onclick'] = $onclick;
-            $object['link'] = ($onclick === 'redirect' ? get_the_permalink($post_id) : NULL);
-            $object['raw'] = ($onclick === 'lightbox' ? trim(get_the_permalink($post_id), '/ ').'/raw' : NULL);
+            $object['link'] = ($onclick === 'redirect' ? get_the_permalink($post_id) : null);
+            $object['raw'] = ($onclick === 'lightbox' ? trim(get_the_permalink($post_id), '/ ').'/raw' : null);
 
             // It's required
-            $object['lsd'] = array();
+            $object['lsd'] = [];
 
             $objects[] = $object;
         }
@@ -91,7 +91,7 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
         return $objects;
     }
 
-    public function do_listings($ids = array(), $column = 'lsd-col-12', $columns = NULL)
+    public function do_listings($ids = [], $column = 'lsd-col-12', $columns = null)
     {
         include lsd_template('listings.php');
     }

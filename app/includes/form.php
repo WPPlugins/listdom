@@ -20,7 +20,7 @@ class LSD_Form extends LSD_Base
         parent::__construct();
 	}
 
-    public static function label($args = array())
+    public static function label($args = [])
     {
         if(!count($args)) return false;
 
@@ -28,55 +28,55 @@ class LSD_Form extends LSD_Base
         return '<label for="'.(isset($args['for']) ? esc_attr($args['for']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'">'.esc_html($args['title']).($required ? ' '.LSD_Base::REQ_HTML : '').'</label>';
     }
 
-    public static function text($args = array())
+    public static function text($args = [])
     {
         if(!count($args)) return false;
         return self::input($args, 'text');
     }
 
-    public static function number($args = array())
+    public static function number($args = [])
     {
         if(!count($args)) return false;
         return self::input($args, 'number');
     }
 
-    public static function url($args = array())
+    public static function url($args = [])
     {
         if(!count($args)) return false;
         return self::input($args, 'url');
     }
 
-    public static function tel($args = array())
+    public static function tel($args = [])
     {
         if(!count($args)) return false;
         return self::input($args, 'tel');
     }
 
-    public static function email($args = array())
+    public static function email($args = [])
     {
         if(!count($args)) return false;
         return self::input($args, 'email');
     }
 
-    public static function datepicker($args = array())
+    public static function datepicker($args = [])
     {
         if(!count($args)) return false;
         return self::input($args, 'date');
     }
 
-    public static function checkbox($args = array())
+    public static function checkbox($args = [])
     {
         if(!count($args)) return false;
         return self::input($args, 'checkbox');
     }
 
-    public static function separator($args = array())
+    public static function separator($args = [])
     {
         if(!count($args)) return false;
         return '<div class="lsd-separator">'.(isset($args['label']) ? esc_html($args['label']) : '').'</div>';
     }
 
-    public static function input($args = array(), $type = 'text')
+    public static function input($args = [], $type = 'text')
     {
         if(!count($args)) return false;
 
@@ -90,7 +90,7 @@ class LSD_Form extends LSD_Base
         return '<input type="'.esc_attr($type).'" name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" value="'.(isset($args['value']) ? esc_attr($args['value']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" '.trim($attributes).' '.($required ? 'required' : '').'>';
     }
 
-    public static function select($args = array())
+    public static function select($args = [])
     {
         if(!count($args)) return false;
 
@@ -118,7 +118,7 @@ class LSD_Form extends LSD_Base
         </select>';
     }
 
-    public static function checkboxes($args = array())
+    public static function checkboxes($args = [])
     {
         if(!count($args)) return false;
 
@@ -137,7 +137,7 @@ class LSD_Form extends LSD_Base
         return '<ul class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'">'.$checkboxes.'</ul>';
     }
 
-    public static function switcher($args = array())
+    public static function switcher($args = [])
     {
         if(!count($args)) return false;
 
@@ -151,7 +151,7 @@ class LSD_Form extends LSD_Base
         </label>';
     }
 
-    public static function textarea($args = array())
+    public static function textarea($args = [])
     {
         if(!count($args)) return false;
 
@@ -159,7 +159,7 @@ class LSD_Form extends LSD_Base
         return '<textarea name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" rows="'.(isset($args['rows']) ? esc_attr($args['rows']) : '').'" '.($required ? 'required' : '').'>'.(isset($args['value']) ? esc_textarea(stripslashes($args['value'])) : '').'</textarea>';
     }
 
-    public static function editor($args = array())
+    public static function editor($args = [])
     {
         if(!count($args)) return false;
 
@@ -169,12 +169,14 @@ class LSD_Form extends LSD_Base
         $name = (isset($args['name']) ? esc_attr($args['name']) : '');
         $args['textarea_name'] = $name;
 
+        $args['textarea_rows'] = (isset($args['rows']) ? (int) $args['rows'] : 10);
+
         ob_start();
         wp_editor($value, $id, $args);
         return ob_get_clean();
     }
 
-    public static function iconpicker($args = array())
+    public static function iconpicker($args = [])
     {
         if(!count($args)) return false;
 
@@ -307,16 +309,15 @@ class LSD_Form extends LSD_Base
         if(!count($args)) return false;
 
         $options = '';
-        $q = array('post_type'=>LSD_Base::PTYPE_LISTING, 'posts_per_page'=>'-1');
+        $q = ['post_type' => LSD_Base::PTYPE_LISTING, 'posts_per_page' => '-1'];
 
         // Only Posts with Featured Image
         if(isset($args['has_post_thumbnail']) and $args['has_post_thumbnail'])
         {
-            $q['meta_query'] = array(array
-            (
+            $q['meta_query'] = [[
                 'key' => '_thumbnail_id',
                 'compare' => 'EXISTS'
-            ));
+            ]];
         }
 
         // Get Listings
@@ -335,7 +336,7 @@ class LSD_Form extends LSD_Base
         </select>';
     }
 
-    public static function providers($args = array())
+    public static function providers($args = [])
     {
         // Get Available Map Providers
         $args['options'] = LSD_Map_Provider::get_providers();
@@ -350,7 +351,7 @@ class LSD_Form extends LSD_Base
         return self::select($args);
     }
 
-    public static function taxonomy($taxonomy, $args = array())
+    public static function taxonomy($taxonomy, $args = [])
     {
         // Get Terms
         $terms = get_terms(array(
@@ -360,7 +361,7 @@ class LSD_Form extends LSD_Base
             'hide_empty' => (isset($args['hide_empty']) ? $args['hide_empty'] : false),
         ));
 
-        $options = array();
+        $options = [];
         foreach($terms as $term) $options[$term->term_id] = $term->name;
 
         // Options
@@ -370,20 +371,20 @@ class LSD_Form extends LSD_Base
         return self::select($args);
     }
 
-    public static function hidden($args = array())
+    public static function hidden($args = [])
     {
         if(!count($args)) return false;
         return self::input($args, 'hidden');
     }
 
-    public static function pages($args = array())
+    public static function pages($args = [])
     {
         if(!count($args)) return false;
 
         // Get WordPress Pages
         $pages = get_pages();
 
-        $options = array();
+        $options = [];
         foreach($pages as $page) $options[$page->ID] = $page->post_title;
 
         $args['options'] = $options;
@@ -392,7 +393,7 @@ class LSD_Form extends LSD_Base
         return self::select($args);
     }
 
-    public static function wc($args = array())
+    public static function wc($args = [])
     {
         if(!count($args)) return false;
 
@@ -403,7 +404,7 @@ class LSD_Form extends LSD_Base
             'order' => 'ASC',
         ));
 
-        $options = array();
+        $options = [];
         foreach($products as $product) $options[$product->get_id()] = $product->get_title();
 
         $args['options'] = $options;
@@ -436,7 +437,7 @@ class LSD_Form extends LSD_Base
         </select>';
     }
 
-    public static function file($args = array())
+    public static function file($args = [])
     {
         if(!count($args)) return false;
         return LSD_Form::input($args, 'file');
@@ -532,11 +533,11 @@ class LSD_Form extends LSD_Base
         $input_id = (isset($args['input_id']) and trim($args['input_id'])) ? $args['input_id'] : '';
         $suggestions = (isset($args['suggestions']) and trim($args['suggestions'])) ? $args['suggestions'] : 'lsd_autosuggest_sugestions';
         $min = (isset($args['min-characters']) and is_numeric($args['min-characters'])) ? (int) $args['min-characters'] : 3;
-        $max_items = (isset($args['max_items']) and is_numeric($args['max_items']) and $args['max_items'] > 0) ? (int) $args['max_items'] : NULL;
+        $max_items = (isset($args['max_items']) and is_numeric($args['max_items']) and $args['max_items'] > 0) ? (int) $args['max_items'] : null;
         $nonce = wp_create_nonce('lsd_autosuggest');
 
         $source = (isset($args['source']) and trim($args['source'])) ? $args['source'] : '';
-        $values = (isset($args['values']) and is_array($args['values'])) ? $args['values'] : array();
+        $values = (isset($args['values']) and is_array($args['values'])) ? $args['values'] : [];
 
         $current = '';
         foreach($values as $value)
@@ -574,7 +575,7 @@ class LSD_Form extends LSD_Base
         return $output;
     }
 
-    public static function timepicker($args, $method = NULL)
+    public static function timepicker($args, $method = null)
     {
         if(!count($args)) return false;
 
@@ -586,7 +587,7 @@ class LSD_Form extends LSD_Base
         }
 
         // Current Value
-        $value = isset($args['value']) ? $args['value'] : array();
+        $value = isset($args['value']) ? $args['value'] : [];
         $hour = isset($value['hour']) ? $value['hour'] : 8;
         $minute = isset($value['minute']) ? $value['minute'] : 0;
 
@@ -668,6 +669,22 @@ class LSD_Form extends LSD_Base
         </div>';
     }
 
+    public static function apis($args = [])
+    {
+        if(!count($args)) return false;
+
+        // Get API Token
+        $APIs = LSD_Options::api();
+
+        $options = [];
+        foreach($APIs['tokens'] as $token) $options[$token['key']] = $token['name'];
+
+        $args['options'] = $options;
+
+        // Dropdown Field
+        return self::select($args);
+    }
+
     public static function franchise($args)
     {
         if(!count($args)) return false;
@@ -680,7 +697,7 @@ class LSD_Form extends LSD_Base
 
     protected static function franchiseOptions($args, $parent = 0, $prefix = '')
     {
-        $tax_query = array();
+        $tax_query = [];
         if(isset($args['category']) and trim($args['category']))
         {
             $tax_query[] = array(
@@ -690,17 +707,16 @@ class LSD_Form extends LSD_Base
         }
 
         // Get Listings
-        $listings = get_posts(array(
+        $listings = get_posts([
             'post_type' => LSD_Base::PTYPE_LISTING,
             'posts_per_page' => -1,
-            'exclude' => (isset($args['exclude']) ? $args['exclude'] : array()),
-            'meta_query' => array(array
-            (
+            'exclude' => (isset($args['exclude']) ? $args['exclude'] : []),
+            'meta_query' => [[
                 'key' => 'lsd_parent',
                 'value' => $parent
-            )),
+            ]],
             'tax_query' => $tax_query
-        ));
+        ]);
 
         $options = '';
         foreach($listings as $listing)
@@ -714,7 +730,7 @@ class LSD_Form extends LSD_Base
         return $options;
     }
 
-    public static function submit($args = array())
+    public static function submit($args = [])
     {
         return '<button type="submit" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'button button-primary').'">'.esc_html($args['label']).'</button>';
     }

@@ -40,22 +40,20 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         $details_page_options = LSD_Options::details_page();
 
         $entity = new LSD_Entity_Listing($listing);
-        $map = $entity->get_map(array
-        (
+        $map = $entity->get_map([
             'provider' => (isset($details_page_options['elements']['map']['map_provider']) ? $details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
-            'style' => (isset($details_page_options['elements']['map']['style']) ? $details_page_options['elements']['map']['style'] : NULL),
+            'style' => (isset($details_page_options['elements']['map']['style']) ? $details_page_options['elements']['map']['style'] : null),
             'gplaces' => (isset($details_page_options['elements']['map']['gplaces']) ? $details_page_options['elements']['map']['gplaces'] : 0),
-            'mapcontrols' => array
-            (
+            'mapcontrols' => [
                 'zoom' => (isset($details_page_options['elements']['map']['control_zoom']) ? $details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
                 'maptype' => (isset($details_page_options['elements']['map']['control_maptype']) ? $details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
                 'streetview' => (isset($details_page_options['elements']['map']['control_streetview']) ? $details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
                 'scale' => 0,
                 'fullscreen' => 0,
-            ),
+            ],
             'args' => $details_page_options['elements']['map'],
             'onclick' => 'none',
-        ));
+        ]);
 
         // Include Map Assets
         LSD_Assets::map();
@@ -111,7 +109,7 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         $skin = new LSD_Skins_List();
 
         // Start the skin
-        $skin->start(array());
+        $skin->start([]);
         $skin->after_start();
 
         // Generate the Query

@@ -2,7 +2,7 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$slider = isset($options['slider']) ? $options['slider'] : array();
+$slider = isset($options['slider']) ? $options['slider'] : [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>
@@ -62,8 +62,7 @@ $slider = isset($options['slider']) ? $options['slider'] : array();
 </div>
 <?php else: ?>
 <div class="lsd-form-row">
-    <div class="lsd-col-2">
-    </div>
+    <div class="lsd-col-2"></div>
     <div class="lsd-col-6">
         <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Listing Link', 'listdom')); ?></p>
     </div>

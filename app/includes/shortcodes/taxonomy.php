@@ -14,10 +14,10 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
 {
     protected $TX;
     protected $id;
-    protected $atts = array();
-    protected $terms = array();
+    protected $atts = [];
+    protected $terms = [];
     protected $default_style = 'clean';
-    protected $valid_styles = array();
+    protected $valid_styles = [];
     protected $columns = 1;
     protected $hierarchical = false;
 
@@ -36,7 +36,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
     {
     }
 
-    public function output($atts = array())
+    public function output($atts = [])
     {
         // Listdom Pre Shortcode
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom-tax-terms');
@@ -46,7 +46,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         if(!trim($this->TX)) return $this->alert(esc_html__('Taxonomy is invalid!', 'listdom'), 'warning');
 
         // Shortcode attributes
-        $this->atts = is_array($atts) ? $atts : array();
+        $this->atts = is_array($atts) ? $atts : [];
 
         // Shortcode Style
         $style = isset($this->atts['style']) ? $this->atts['style'] : $this->default_style;
@@ -64,7 +64,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         $this->hierarchical = (isset($this->atts['hierarchical']) and $this->atts['hierarchical']) ? true : false;
 
         // Parent
-        $parent = ($this->hierarchical ? ((isset($this->atts['parent']) and trim($this->atts['parent']) != '') ? $this->atts['parent'] : 0) : NULL);
+        $parent = ($this->hierarchical ? ((isset($this->atts['parent']) and trim($this->atts['parent']) != '') ? $this->atts['parent'] : 0) : null);
 
         // Terms
         $this->terms = $this->get_terms($parent);
@@ -93,9 +93,9 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         return $output;
     }
 
-    public function get_terms($parent = NULL)
+    public function get_terms($parent = null)
     {
-        $args = array();
+        $args = [];
 
         // Hide Empty
         $args['hide_empty'] = isset($this->atts['hide_empty']) ? $this->atts['hide_empty'] : false;

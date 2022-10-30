@@ -25,17 +25,17 @@ class LSD_Skins_Table extends LSD_Skins
 
     public function init()
     {
-        add_action('wp_ajax_lsd_table_load_more', array($this, 'filter'));
-        add_action('wp_ajax_nopriv_lsd_table_load_more', array($this, 'filter'));
+        add_action('wp_ajax_lsd_table_load_more', [$this, 'filter']);
+        add_action('wp_ajax_nopriv_lsd_table_load_more', [$this, 'filter']);
 
-        add_action('wp_ajax_lsd_table_sort', array($this, 'filter'));
-        add_action('wp_ajax_nopriv_lsd_table_sort', array($this, 'filter'));
+        add_action('wp_ajax_lsd_table_sort', [$this, 'filter']);
+        add_action('wp_ajax_nopriv_lsd_table_sort', [$this, 'filter']);
     }
 
     public function filter()
     {
         // Get attributes
-        $atts = isset($_POST['atts']) ? $_POST['atts'] : array();
+        $atts = isset($_POST['atts']) ? $_POST['atts'] : [];
 
         // Sanitization
         array_walk_recursive($atts, 'sanitize_text_field');
@@ -56,7 +56,7 @@ class LSD_Skins_Table extends LSD_Skins
         // Generate the output
         $output = $this->listings_html();
 
-        $response = array('success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings, 'seed'=>(isset($this->atts['seed']) ? $this->atts['seed'] : NULL));
+        $response = array('success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings, 'seed'=>(isset($this->atts['seed']) ? $this->atts['seed'] : null));
         $this->response($response);
     }
 }

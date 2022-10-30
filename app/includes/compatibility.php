@@ -13,10 +13,10 @@ if(!class_exists('LSD_Compatibility')):
 class LSD_Compatibility extends LSD_Base
 {
     public $tx_html_tag = '';
-    public $tx_title_status = NULL;
+    public $tx_title_status = null;
     public $tx_html_id = '';
-    public $tx_html_class = array();
-    public $body_classes = array();
+    public $tx_html_class = [];
+    public $body_classes = [];
 
     /**
 	 * Constructor method

@@ -33,7 +33,7 @@ class LSD_Payload extends LSD_Base
      */
     public static function get($key)
     {
-        return isset(self::$vars[$key]) ? self::$vars[$key] : NULL;
+        return isset(self::$vars[$key]) ? self::$vars[$key] : null;
     }
 
     public static function remove($key)

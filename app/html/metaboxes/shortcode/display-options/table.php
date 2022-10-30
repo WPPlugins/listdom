@@ -2,7 +2,7 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$table = isset($options['table']) ? $options['table'] : array();
+$table = isset($options['table']) ? $options['table'] : [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>
@@ -82,8 +82,7 @@ $table = isset($options['table']) ? $options['table'] : array();
 </div>
 <?php else: ?>
 <div class="lsd-form-row">
-    <div class="lsd-col-2">
-    </div>
+    <div class="lsd-col-2"></div>
     <div class="lsd-col-6">
         <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Listing Link', 'listdom')); ?></p>
     </div>

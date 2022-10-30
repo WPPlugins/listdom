@@ -24,10 +24,10 @@ $link = get_post_meta($post->ID, 'lsd_link', true);
 $remark = get_post_meta($post->ID, 'lsd_remark', true);
 
 $gallery = get_post_meta($post->ID, 'lsd_gallery', true);
-if(!is_array($gallery)) $gallery = array();
+if(!is_array($gallery)) $gallery = [];
 
 $embeds = get_post_meta($post->ID, 'lsd_embeds', true);
-if(!is_array($embeds)) $embeds = array();
+if(!is_array($embeds)) $embeds = [];
 
 // Approval
 $guest_email = get_post_meta($post->ID, 'lsd_guest_email', true);
@@ -255,14 +255,13 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <?php endif; ?>
         <div class="lsd-form-row">
-            <div class="lsd-col-3">
-            </div>
+            <div class="lsd-col-3"></div>
             <div class="lsd-col-9">
                 <ul id="lsd_listing_gallery" class="lsd-listing-gallery lsd-sortable">
                     <?php foreach($gallery as $id): $image = wp_get_attachment_image_src($id, array(160, 160)); if(!$image) continue; ?>
                     <li data-id="<?php echo esc_attr($id); ?>">
                         <input type="hidden" name="lsd[_gallery][]" value="<?php echo esc_attr($id); ?>">
-                        <img src="<?php echo esc_url($image[0]); ?>" />
+                        <img src="<?php echo esc_url($image[0]); ?>" alt="<?php echo esc_attr($id); ?>" />
                         <div class="lsd-gallery-actions"><i class="lsd-icon fas fa-trash-alt lsd-remove-gallery-single-button"></i> <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i></div>
                     </li>
                     <?php endforeach; ?>
@@ -283,8 +282,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
             </div>
         </div>
         <div class="lsd-form-row">
-            <div class="lsd-col-3">
-            </div>
+            <div class="lsd-col-3"></div>
             <div class="lsd-col-9">
                 <ul id="lsd_listing_embeds" class="lsd-listing-embeds lsd-sortable">
                     <?php $i = 0; foreach($embeds as $embed): ?>

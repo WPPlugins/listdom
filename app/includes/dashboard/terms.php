@@ -39,7 +39,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         if($method == 'dropdown')
         {
             $args['multiple'] = true;
-            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : array();
+            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : [];
 			$args['class'] = 'lsd-select-multiple';
 
             $output = LSD_Dashboard_Terms::dropdown($args);
@@ -61,7 +61,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         if($method == 'dropdown')
         {
             $args['multiple'] = true;
-            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : array();
+            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : [];
 			$args['class'] = 'lsd-select-multiple';
 			
             $output = LSD_Dashboard_Terms::dropdown($args);
@@ -80,7 +80,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         return apply_filters('lsd_dashboard_labels_options', $output, $args);
     }
 
-    public static function checkboxes($args, $selecteds = NULL)
+    public static function checkboxes($args, $selecteds = null)
     {
         $a = $args;
         foreach(array('id', 'name', 'post_id', 'class') as $key) if(isset($a[$key])) unset($a[$key]);
@@ -90,7 +90,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         $pre = isset($args['pre']) ? $args['pre'] : '-';
 
         // Current Values
-        if(is_null($selecteds)) $selecteds = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : array();
+        if(is_null($selecteds)) $selecteds = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : [];
 
         // Available Terms
         $terms = self::terms($a);
@@ -121,7 +121,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         return $output;
     }
 
-    public static function dropdown($args = array())
+    public static function dropdown($args = [])
     {
         $a = $args;
         foreach(array('id', 'name', 'selected', 'class') as $key) if(isset($a[$key])) unset($a[$key]);
@@ -143,7 +143,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         return $output;
     }
 
-    public static function options($args, $parent = 0, $selected = NULL, $level = 0)
+    public static function options($args, $parent = 0, $selected = null, $level = 0)
     {
         $args['parent'] = $parent;
         $terms = self::terms($args);
@@ -166,7 +166,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         return $output;
     }
 
-    public static function terms($args = array())
+    public static function terms($args = [])
     {
         // Get Terms
         $terms = get_terms($args);

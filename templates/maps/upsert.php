@@ -21,11 +21,11 @@ $shape_paths = get_post_meta($this->id, 'lsd_shape_paths', true);
 $shape_radius = get_post_meta($this->id, 'lsd_shape_radius', true);
 
 // Get Shape
-$shape = LSD_Shape::get(array(
+$shape = LSD_Shape::get([
     'type' => $shape_type,
     'paths' => $shape_paths,
     'radius' => $shape_radius,
-));
+]);
 ?>
 <div class="lsd-dashboard lsd-dashboard-form">
     <div class="lsd-dashboard-right-box lsd-dashboard-address">

@@ -24,9 +24,9 @@ class LSD_API_Controllers_Register extends LSD_API_Controller
     {
         $vars = $request->get_params();
 
-        $name = isset($vars['name']) ? base64_decode($vars['name']) : NULL;
-        $email = isset($vars['email']) ? base64_decode($vars['email']) : NULL;
-        $password = isset($vars['password']) ? base64_decode($vars['password']) : NULL;
+        $name = isset($vars['name']) ? base64_decode($vars['name']) : null;
+        $email = isset($vars['email']) ? base64_decode($vars['email']) : null;
+        $password = isset($vars['password']) ? base64_decode($vars['password']) : null;
 
         // Required Data
         if(trim($email) == '' or trim($password) == '') return new WP_Error('email_password_required', esc_html__('Email and Password are required!', 'listdom'));

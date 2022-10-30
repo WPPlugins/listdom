@@ -56,7 +56,7 @@ class LSD_API_Controller extends LSD_API
 
     public function perform(WP_REST_Request $request)
     {
-        $response = new WP_REST_Response(array('success' => 1));
+        $response = new WP_REST_Response(['success' => 1]);
         $response->set_status(200);
 
         return $response;
@@ -84,9 +84,9 @@ class LSD_API_Controller extends LSD_API
         return true;
     }
 
-    public function response(Array $response)
+    public function response(array $response)
     {
-        $data = isset($response['data']) ? $response['data'] : array();
+        $data = isset($response['data']) ? $response['data'] : [];
         $status = isset($response['status']) ? $response['status'] : 200;
 
         $wp = new WP_REST_Response($data);

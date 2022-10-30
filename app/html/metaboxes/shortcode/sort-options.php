@@ -35,7 +35,7 @@ else
         </div>
     </div>
     <div class="lsd-sortable <?php echo ((isset($sorts['display']) and $sorts['display']) ? '' : 'lsd-util-hide'); ?>" id="lsd_sort_options_toggle">
-        <?php foreach($options as $key=>$option): $base = (isset($base_options[$key])) ? $base_options[$key] : array(); $status = isset($option['status']) ? $option['status'] : $base['status']; ?>
+        <?php foreach($options as $key=>$option): $base = (isset($base_options[$key])) ? $base_options[$key] : []; $status = isset($option['status']) ? $option['status'] : $base['status']; ?>
         <div class="lsd-metabox-sort-option lsd-mt-4" id="lsd-sort-options-<?php echo esc_attr($key); ?>">
             <div class="lsd-form-row">
                 <div class="lsd-col-1 lsd-cursor-move lsd-text-left">

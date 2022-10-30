@@ -17,8 +17,8 @@ jQuery(document).ready(function()
         id: "'.$this->id.'",
         load_more: '.($this->pagination === 'loadmore' ? 'true' : 'false').',
         infinite_scroll: '.($this->pagination === 'scroll' ? 'true' : 'false').',
-        ajax_url: "'.admin_url('admin-ajax.php', NULL).'",
-        atts: "'.http_build_query(array('atts'=>$this->atts), '', '&').'",
+        ajax_url: "'.admin_url('admin-ajax.php', null).'",
+        atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
         next_page: "'.$this->next_page.'",
         limit: "'.$this->limit.'",
         view: "'.$this->default_view.'",
@@ -39,8 +39,7 @@ jQuery(document).ready(function()
 
     <div class="lsd-row">
         <div class="lsd-halfmap-view-map-section-wrapper lsd-col-6">
-            <?php echo lsd_map($this->search(array('posts_per_page'=>$this->map_limit)), array
-            (
+            <?php echo lsd_map($this->search(['posts_per_page'=>$this->map_limit]), [
                 'provider'=>$this->map_provider,
                 'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
                 'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
@@ -53,7 +52,7 @@ jQuery(document).ready(function()
                 'mapsearch'=>$this->mapsearch,
                 'autoGPS'=>$this->autoGPS,
                 'max_bounds'=>$this->maxBounds,
-            )); ?>
+            ]); ?>
         </div>
 
         <div class="lsd-halfmap-view-list-section-wrapper lsd-col-6">

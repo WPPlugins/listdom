@@ -26,7 +26,7 @@ class LSD_Element_Embed extends LSD_Element
         $this->label = esc_html__('Embed', 'listdom');
 	}
 
-	public function get($post_id = NULL)
+	public function get($post_id = null)
     {
         // Disabled in Lite
         if($this->isLite()) return false;
@@ -40,10 +40,17 @@ class LSD_Element_Embed extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/embeds.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 
-    public function form($data = array())
+    public function form($data = [])
     {
         // Disabled in Lite
         if($this->isLite()) return '<div class="lsd-form-row">

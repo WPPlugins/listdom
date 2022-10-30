@@ -6,7 +6,7 @@ $taxonomy = new LSD_Taxonomies_Attribute();
 $attributes = $taxonomy->get_terms();
 
 $raw = get_post_meta($post->ID, 'lsd_attributes', true);
-if(!is_array($raw)) $raw = array();
+if(!is_array($raw)) $raw = [];
 ?>
 <div class="lsd-metabox lsd-metabox-attributes lsd-listing-module-attributes">
     <?php if(!count($attributes)): ?>
@@ -22,13 +22,13 @@ if(!is_array($raw)) $raw = array();
 
             // Get specific categories
             $categories = get_term_meta($attribute->term_id, 'lsd_categories', true);
-            if($all_categories) $categories = array();
+            if($all_categories) $categories = [];
 
             // Generate category specific class
             $categories_class = $all_categories ? 'lsd-category-specific-all' : '';
             foreach($categories as $category=>$status) $categories_class .= ' lsd-category-specific-'.esc_attr($category);
 
-            $options = array();
+            $options = [];
             $options_str = get_term_meta($attribute->term_id, 'lsd_values', true);
             foreach(explode(',', trim($options_str, ', ')) as $option) $options[$option] = $option;
 

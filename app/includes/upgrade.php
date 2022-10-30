@@ -62,13 +62,12 @@ class LSD_Upgrade extends LSD_Base
     private function v121()
     {
         // Contact Notification
-        $post_id = wp_insert_post(array
-        (
+        $post_id = wp_insert_post([
             'post_type' => LSD_Base::PTYPE_NOTIFICATION,
             'post_status' => 'publish',
             'post_title' => 'New Contact By #name#!',
             'post_content' => '',
-        ));
+        ]);
 
         update_post_meta($post_id, 'lsd_hook', 'lsd_contact_owner');
         update_post_meta($post_id, 'lsd_original_to', 1);
@@ -88,13 +87,12 @@ class LSD_Upgrade extends LSD_Base
         #site_name#');
 
         // New Listing Notification
-        $post_id = wp_insert_post(array
-        (
+        $post_id = wp_insert_post([
             'post_type' => LSD_Base::PTYPE_NOTIFICATION,
             'post_status' => 'draft',
             'post_title' => 'New Listing Added!',
             'post_content' => '',
-        ));
+        ]);
 
         update_post_meta($post_id, 'lsd_hook', 'lsd_new_listing');
         update_post_meta($post_id, 'lsd_original_to', 1);
@@ -487,7 +485,7 @@ class LSD_Upgrade extends LSD_Base
         foreach($listings as $listing)
         {
             $category = LSD_Entity_Listing::get_primary_category($listing->ID);
-            add_post_meta($listing->ID, 'lsd_primary_category', ($category ? $category->term_id : NULL), true);
+            add_post_meta($listing->ID, 'lsd_primary_category', ($category ? $category->term_id : null), true);
         }
     }
 
@@ -505,13 +503,12 @@ class LSD_Upgrade extends LSD_Base
     private function v200()
     {
         // Listing Status Notification
-        $post_id = wp_insert_post(array
-        (
+        $post_id = wp_insert_post([
             'post_type' => LSD_Base::PTYPE_NOTIFICATION,
             'post_status' => 'draft',
             'post_title' => 'Listing Status Changed!',
             'post_content' => '',
-        ));
+        ]);
 
         update_post_meta($post_id, 'lsd_hook', 'lsd_listing_status_changed');
         update_post_meta($post_id, 'lsd_original_to', 1);
@@ -529,13 +526,12 @@ class LSD_Upgrade extends LSD_Base
         #site_name#');
 
         // Report Abuse Notification
-        $post_id = wp_insert_post(array
-        (
+        $post_id = wp_insert_post([
             'post_type' => LSD_Base::PTYPE_NOTIFICATION,
             'post_status' => 'publish',
             'post_title' => 'Abuse Report',
             'post_content' => '',
-        ));
+        ]);
 
         update_post_meta($post_id, 'lsd_hook', 'lsd_listing_report_abuse');
         update_post_meta($post_id, 'lsd_original_to', 1);

@@ -26,7 +26,7 @@ class LSD_Element_Gallery extends LSD_Element
         $this->label = esc_html__('Image Gallery', 'listdom');
 	}
 
-    public function get($params = array(), $post_id = NULL)
+    public function get($params = [], $post_id = null)
     {
         if(is_null($post_id))
         {
@@ -37,10 +37,18 @@ class LSD_Element_Gallery extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/gallery.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+                'params' => $params,
+            ]
+        );
     }
 
-    public function form($data = array())
+    public function form($data = [])
     {
         // Third Party Fields
         ob_start();
@@ -72,17 +80,15 @@ class LSD_Element_Gallery extends LSD_Element
                 </div>
                 <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_lightbox">'.esc_html__('Lightbox', 'listdom').'</label>
-                    '.LSD_Form::select(array
-                    (
-                        'id'=>'lsd_elements_'.esc_attr($this->key).'_lightbox',
-                        'name'=>'lsd[elements]['.esc_attr($this->key).'][lightbox]',
-                        'value'=>(isset($data['lightbox']) ? $data['lightbox'] : 1),
-                        'options'=>array
-                        (
+                    '.LSD_Form::select([
+                        'id' => 'lsd_elements_'.esc_attr($this->key).'_lightbox',
+                        'name' => 'lsd[elements]['.esc_attr($this->key).'][lightbox]',
+                        'value' => (isset($data['lightbox']) ? $data['lightbox'] : 1),
+                        'options' => [
                             '1' => esc_html__('Enabled', 'listdom'),
                             '0' => esc_html__('Disabled', 'listdom')
-                        )
-                    )).'
+                        ]
+                    ]).'
                 </div>
             </div>
             '.$additional.'

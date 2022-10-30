@@ -12,7 +12,7 @@ if(!class_exists('LSD_Shortcodes_Terms')):
  */
 class LSD_Shortcodes_Terms extends LSD_Shortcodes
 {
-    protected $atts = array();
+    protected $atts = [];
 
     /**
 	 * Constructor method
@@ -24,10 +24,10 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
 
     public function init()
     {
-        add_shortcode('listdom_terms', array($this, 'output'));
+        add_shortcode('listdom_terms', [$this, 'output']);
     }
 
-    public function output($atts = array())
+    public function output($atts = [])
     {
         // Listdom Pre Shortcode
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom_terms');

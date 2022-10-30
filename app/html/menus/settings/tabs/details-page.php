@@ -5,7 +5,7 @@ defined('ABSPATH') or die();
 $details_page = LSD_Options::details_page();
 $styles = LSD_Styles::details();
 
-$templates = array();
+$templates = [];
 $templates[''] = esc_html__('Default Layout', 'listdom');
 foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
 ?>

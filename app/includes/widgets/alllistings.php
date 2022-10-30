@@ -43,28 +43,27 @@ class LSD_Widgets_Alllistings extends WP_Widget
 
         // Print the skin output
         $shortcode = new LSD_Shortcodes_Listdom();
-        echo LSD_Kses::page($shortcode->skin('singlemap', array
-        (
-            'lsd_display'=>array(
-                'singlemap'=>array(
-                    'map_provider'=>$map_provider,
-                    'limit'=>$limit,
-                    'style'=>$style,
-                    'clustering'=>$clustering
-                )
-            ),
-            'lsd_mapcontrols'=>array(
-                'zoom'=>'RIGHT_BOTTOM',
-                'maptype'=>'TOP_LEFT',
-                'streetview'=>'RIGHT_BOTTOM',
-                'draw'=>'0',
-                'gps'=>'0',
-                'scale'=>'0',
-                'fullscreen'=>'1',
-            ),
-            'html_class'=>'lsd-widget lsd-alllistings-widget',
-            'widget'=>true
-        )));
+        echo LSD_Kses::page($shortcode->skin('singlemap', [
+            'lsd_display' => [
+                'singlemap' => [
+                    'map_provider' => $map_provider,
+                    'limit' => $limit,
+                    'style' => $style,
+                    'clustering' => $clustering
+                ]
+            ],
+            'lsd_mapcontrols' => [
+                'zoom' => 'RIGHT_BOTTOM',
+                'maptype' => 'TOP_LEFT',
+                'streetview' => 'RIGHT_BOTTOM',
+                'draw' => '0',
+                'gps' => '0',
+                'scale' => '0',
+                'fullscreen' => '1',
+            ],
+            'html_class' => 'lsd-widget lsd-alllistings-widget',
+            'widget' => true
+        ]));
 
         // After Widget
         echo (isset($args['after_widget']) ? $args['after_widget'] : '');
@@ -122,7 +121,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
 
     public function update($new_instance, $old_instance)
     {
-        $instance = array();
+        $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';
         $instance['map_provider'] = isset($new_instance['map_provider']) ? sanitize_text_field($new_instance['map_provider']) : 'leaflet';
         $instance['style'] = isset($new_instance['style']) ? sanitize_text_field($new_instance['style']) : '';

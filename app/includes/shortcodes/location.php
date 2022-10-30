@@ -28,7 +28,7 @@ class LSD_Shortcodes_Location extends LSD_Shortcodes_Taxonomy
 
     public function init()
     {
-        add_shortcode('listdom_location', array($this, 'output'));
+        add_shortcode('listdom_location', [$this, 'output']);
 	}
 }
 

@@ -65,7 +65,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
         {
             $values = explode(',', trim($metas['lsd_values'], ', '));
 
-            $rendered = array();
+            $rendered = [];
             foreach($values as $value)
             {
                 $rendered[] = array(
@@ -82,7 +82,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
 
     public static function collection($terms)
     {
-        $items = array();
+        $items = [];
 
         $i = 0;
         foreach($terms as $term)
@@ -134,7 +134,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
 
     public static function listing($id)
     {
-        $taxonomies = array();
+        $taxonomies = [];
         foreach(array(
             LSD_Base::TAX_CATEGORY,
             LSD_Base::TAX_LABEL,
@@ -146,7 +146,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
             $terms = get_the_terms($id, $taxonomy);
             if($terms and !is_wp_error($terms))
             {
-                $t = array();
+                $t = [];
                 foreach($terms as $term) $t[] = self::minify($term->term_id);
 
                 $taxonomies[$taxonomy] = $t;

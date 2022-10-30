@@ -22,10 +22,10 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
 
     public function init()
     {
-        add_shortcode('listdom', array($this, 'output'));
+        add_shortcode('listdom', [$this, 'output']);
     }
 
-    public function output($atts = array(), $override = array())
+    public function output($atts = [], $override = [])
     {
         $shortcode_id = isset($atts['id']) ? (int) $atts['id'] : 0;
 

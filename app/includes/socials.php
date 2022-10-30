@@ -43,7 +43,7 @@ class LSD_Socials extends LSD_Base
      * @param array $options
      * @return bool|object
      */
-    public function get($network, $options = NULL)
+    public function get($network, $options = null)
     {
         $class = 'LSD_Socials_'.ucfirst($network);
 
@@ -69,7 +69,7 @@ class LSD_Socials extends LSD_Base
 
     public function option($name)
     {
-        return isset($this->option[$name]) ? $this->option[$name] : NULL;
+        return isset($this->option[$name]) ? $this->option[$name] : null;
     }
 
     public function share($post_id)
@@ -131,7 +131,7 @@ class LSD_Socials extends LSD_Base
      * @param WP_Post $listing
      * @param LSD_Shortcodes_Dashboard $dashboard
      */
-    public function listing_form($listing, $dashboard = NULL)
+    public function listing_form($listing, $dashboard = null)
     {
         $networks = LSD_Options::socials();
         foreach($networks as $network=>$values)
@@ -162,7 +162,7 @@ class LSD_Socials extends LSD_Base
     public function listing_save($listing, $data)
     {
         // Social Data
-        $data = (isset($data['sc']) and is_array($data['sc'])) ? $data['sc'] : array();
+        $data = (isset($data['sc']) and is_array($data['sc'])) ? $data['sc'] : [];
 
         $networks = LSD_Options::socials();
         foreach($networks as $network=>$values)

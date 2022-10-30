@@ -97,7 +97,7 @@ class LSD_API_Controllers_Taxonomies extends LSD_API_Controller
             'order' => $order,
         ));
 
-        $ids = array();
+        $ids = [];
 
         // Return Empty
         if(is_wp_error($terms)) return $ids;

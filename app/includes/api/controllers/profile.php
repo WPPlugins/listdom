@@ -42,17 +42,17 @@ class LSD_API_Controllers_Profile extends LSD_API_Controller
     {
         $vars = $request->get_params();
 
-        $first_name = isset($vars['first_name']) ? $vars['first_name'] : NULL;
-        $last_name = isset($vars['last_name']) ? $vars['last_name'] : NULL;
-        $description = isset($vars['description']) ? $vars['description'] : NULL;
-        $phone = isset($vars['phone']) ? $vars['phone'] : NULL;
-        $mobile = isset($vars['mobile']) ? $vars['mobile'] : NULL;
-        $fax = isset($vars['fax']) ? $vars['fax'] : NULL;
-        $job_title = isset($vars['job_title']) ? $vars['job_title'] : NULL;
-        $linkedin = isset($vars['linkedin']) ? $vars['linkedin'] : NULL;
-        $twitter = isset($vars['twitter']) ? $vars['twitter'] : NULL;
-        $facebook = isset($vars['facebook']) ? $vars['facebook'] : NULL;
-        $pinterest = isset($vars['pinterest']) ? $vars['pinterest'] : NULL;
+        $first_name = isset($vars['first_name']) ? $vars['first_name'] : null;
+        $last_name = isset($vars['last_name']) ? $vars['last_name'] : null;
+        $description = isset($vars['description']) ? $vars['description'] : null;
+        $phone = isset($vars['phone']) ? $vars['phone'] : null;
+        $mobile = isset($vars['mobile']) ? $vars['mobile'] : null;
+        $fax = isset($vars['fax']) ? $vars['fax'] : null;
+        $job_title = isset($vars['job_title']) ? $vars['job_title'] : null;
+        $linkedin = isset($vars['linkedin']) ? $vars['linkedin'] : null;
+        $twitter = isset($vars['twitter']) ? $vars['twitter'] : null;
+        $facebook = isset($vars['facebook']) ? $vars['facebook'] : null;
+        $pinterest = isset($vars['pinterest']) ? $vars['pinterest'] : null;
 
         // Current User ID
         $user_id = get_current_user_id();

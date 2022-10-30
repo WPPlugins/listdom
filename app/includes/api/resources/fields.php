@@ -191,7 +191,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         // Price
         if(self::is_enabled('price'))
         {
-            $currencies = array();
+            $currencies = [];
             foreach(LSD_Base::get_currencies() as $symbol=>$currency) $currencies[$currency] = $symbol;
 
             $form['price'] = array(
@@ -231,7 +231,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         // Availability
         if(self::is_enabled('availability'))
         {
-            $ava_fields = array();
+            $ava_fields = [];
             foreach(LSD_Main::get_weekdays() as $weekday)
             {
                 $daycode = $weekday['code'];
@@ -364,7 +364,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
             $t = new LSD_Taxonomies_Attribute();
             $terms = $t->get_terms();
 
-            $attributes = array();
+            $attributes = [];
             foreach($terms as $term)
             {
                 $type = get_term_meta($term->term_id, 'lsd_field_type', true);
@@ -376,9 +376,9 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
 
                 // Get specific categories
                 $categories = get_term_meta($term->term_id, 'lsd_categories', true);
-                if($all_categories or !is_array($categories)) $categories = array();
+                if($all_categories or !is_array($categories)) $categories = [];
 
-                $values = array();
+                $values = [];
                 $values_str = get_term_meta($term->term_id, 'lsd_values', true);
                 if(trim($values_str)) foreach(explode(',', trim($values_str, ', ')) as $value) $values[$value] = $value;
 

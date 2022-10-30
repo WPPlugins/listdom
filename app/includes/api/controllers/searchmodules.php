@@ -27,7 +27,7 @@ class LSD_API_Controllers_SearchModules extends LSD_API_Controller
             'posts_per_page' => '-1'
         ));
 
-        $ids = array();
+        $ids = [];
         foreach($searches as $search) $ids[] = $search->ID;
 
         // Response

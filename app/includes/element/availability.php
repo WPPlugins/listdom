@@ -15,14 +15,14 @@ class LSD_Element_Availability extends LSD_Element
     public $key = 'availability';
     public $label;
     public $oneday = false;
-    public $day = NULL;
+    public $day = null;
 
     /**
 	 * Constructor method
      * @param boolean $oneday
      * @param integer $day
 	 */
-	public function __construct($oneday = false, $day = NULL)
+	public function __construct($oneday = false, $day = null)
     {
         // Call the parent constructor
         parent::__construct();
@@ -32,7 +32,7 @@ class LSD_Element_Availability extends LSD_Element
         $this->day = $day;
 	}
 
-	public function get($post_id = NULL)
+	public function get($post_id = null)
     {
         if(is_null($post_id))
         {
@@ -43,7 +43,14 @@ class LSD_Element_Availability extends LSD_Element
         // Generate output
         ob_start();
         include lsd_template('elements/availability.php');
-        return ob_get_clean();
+
+        return $this->content(
+            ob_get_clean(),
+            $this,
+            [
+                'post_id' => $post_id,
+            ]
+        );
     }
 }
 

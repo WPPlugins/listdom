@@ -38,14 +38,14 @@ class LSD_Schema extends LSD_Base
         $this->pro = $this->isPro();
 
         // Schema
-        $this->schema = array();
+        $this->schema = [];
     }
 
     public function __toString()
     {
         $string = trim(implode(' ', $this->schema));
 
-        $this->schema = array();
+        $this->schema = [];
         return $string;
     }
 
@@ -60,7 +60,7 @@ class LSD_Schema extends LSD_Base
      * @param WP_Term $category
      * @return $this
      */
-    public function type($type = NULL, $category = NULL)
+    public function type($type = null, $category = null)
     {
         if($this->pro)
         {

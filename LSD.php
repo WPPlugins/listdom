@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '2.4.0';
+	public $version = '2.5.0';
     
     /**
 	 * The single instance of the class.
@@ -73,7 +73,7 @@ final class Listdom
         $this->define_constants();
         
         // Auto Loader
-        spl_autoload_register(array($this, 'autoload'));
+        spl_autoload_register([$this, 'autoload']);
         
         // Initialize the Listdom
         $this->init();
@@ -266,7 +266,7 @@ final class Listdom
         // It's not a Listdom Class
         if($class_ex[0] != 'lsd') return;
         
-        // Drop 'LSD'
+        // Drop Class Prefix
         $class_path = array_slice($class_ex, 1);
         
         // Create Class File Path

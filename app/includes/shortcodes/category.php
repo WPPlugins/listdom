@@ -28,7 +28,7 @@ class LSD_Shortcodes_Category extends LSD_Shortcodes_Taxonomy
 
     public function init()
     {
-        add_shortcode('listdom_category', array($this, 'output'));
+        add_shortcode('listdom_category', [$this, 'output']);
 	}
 }
 

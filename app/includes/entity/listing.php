@@ -19,7 +19,7 @@ class LSD_Entity_Listing extends LSD_Entity
 	 * Constructor method
      * @param $post int|object
 	 */
-	public function __construct($post = NULL)
+	public function __construct($post = null)
     {
         // Call Parent Constructor
         parent::__construct();
@@ -28,10 +28,13 @@ class LSD_Entity_Listing extends LSD_Entity
         $this->post = get_post($post);
 	}
 
-	public function save(Array $data = array(), $trigger_actions = true)
+	public function save(Array $data = [], $trigger_actions = true)
     {
-        $category = isset($data['listing_category']) ? sanitize_text_field($data['listing_category']) : NULL;
-        $term = $category ? get_term_by('term_id', $category, LSD_Base::TAX_CATEGORY) : NULL;
+        // Edit Locked?
+        if(get_post_meta($this->post->ID, 'lsd_lock_edit', true)) return;
+
+        $category = isset($data['listing_category']) ? sanitize_text_field($data['listing_category']) : null;
+        $term = $category ? get_term_by('term_id', $category, LSD_Base::TAX_CATEGORY) : null;
 
         // Listdom DB
         $db = new LSD_db();
@@ -74,15 +77,15 @@ class LSD_Entity_Listing extends LSD_Entity
         else $db->q("UPDATE `#__lsd_data` SET `latitude`='".$lat."', `longitude`='".$lng."' WHERE `id`='".esc_sql($this->post->ID)."'");
 
         // Update Point Field
-        $db->q("UPDATE `#__lsd_data` SET `point`=Point(`latitude`, `longitude`)");
+        $db->q("UPDATE `#__lsd_data` SET `point`=Point(`latitude`, `longitude`) WHERE `id`='".esc_sql($this->post->ID)."'");
 
         // Shape
-        update_post_meta($this->post->ID, 'lsd_shape_type', (isset($data['shape_type']) ? sanitize_text_field($data['shape_type']) : ''));
-        update_post_meta($this->post->ID, 'lsd_shape_paths', (isset($data['shape_paths']) ? sanitize_text_field($data['shape_paths']) : ''));
-        update_post_meta($this->post->ID, 'lsd_shape_radius', (isset($data['shape_radius']) ? sanitize_text_field($data['shape_radius']) : ''));
+        update_post_meta($this->post->ID, 'lsd_shape_type', isset($data['shape_type']) ? sanitize_text_field($data['shape_type']) : '');
+        update_post_meta($this->post->ID, 'lsd_shape_paths', isset($data['shape_paths']) ? sanitize_text_field($data['shape_paths']) : '');
+        update_post_meta($this->post->ID, 'lsd_shape_radius', isset($data['shape_radius']) ? sanitize_text_field($data['shape_radius']) : '');
 
         // Attributes
-        $attributes = isset($data['attributes']) ? $data['attributes'] : array();
+        $attributes = isset($data['attributes']) ? $data['attributes'] : [];
         update_post_meta($this->post->ID, 'lsd_attributes', $attributes);
 
         // Save attributes one by one
@@ -102,7 +105,7 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_currency', (isset($data['currency']) ? sanitize_text_field($data['currency']) : 'USD'));
 
         // Availability
-        update_post_meta($this->post->ID, 'lsd_ava', (isset($data['ava']) ? $data['ava'] : array()));
+        update_post_meta($this->post->ID, 'lsd_ava', (isset($data['ava']) ? $data['ava'] : []));
 
         // Contact Details
         update_post_meta($this->post->ID, 'lsd_email', (isset($data['email']) ? sanitize_email($data['email']) : ''));
@@ -114,13 +117,13 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_remark', (isset($data['remark']) ? $data['remark'] : ''));
 
         // Display Options
-        update_post_meta($this->post->ID, 'lsd_displ', (isset($data['displ']) ? $data['displ'] : array()));
+        update_post_meta($this->post->ID, 'lsd_displ', (isset($data['displ']) ? $data['displ'] : []));
 
         // Gallery
-        update_post_meta($this->post->ID, 'lsd_gallery', (isset($data['gallery']) ? array_map('sanitize_text_field', $data['gallery']) : array()));
+        update_post_meta($this->post->ID, 'lsd_gallery', (isset($data['gallery']) ? array_map('sanitize_text_field', $data['gallery']) : []));
 
         // Embeds
-        update_post_meta($this->post->ID, 'lsd_embeds', ((isset($data['embeds']) and is_array($data['embeds'])) ? $this->indexify($data['embeds']) : array()));
+        update_post_meta($this->post->ID, 'lsd_embeds', ((isset($data['embeds']) and is_array($data['embeds'])) ? $this->indexify($data['embeds']) : []));
 
         // Guest Data
         if(isset($data['guest_email']))
@@ -140,7 +143,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $guest_email = get_post_meta($this->post->ID, 'lsd_guest_email', true);
         if(is_email($guest_email) and (($guest_registration and get_post_status($this->post->ID) === 'publish') or ($guest_registration === 'submission' and !$data_id)))
         {
-            $user_id = NULL;
+            $user_id = null;
             $exists = email_exists($guest_email);
 
             if($exists) $user_id = $exists;
@@ -159,12 +162,12 @@ class LSD_Entity_Listing extends LSD_Entity
                         list($first_name, $last_name) = LSD_Main::get_name_parts($full_name);
 
                         // Update User
-                        wp_update_user(array(
+                        wp_update_user([
                             'ID' => $user_id,
                             'first_name' => $first_name,
                             'last_name' => $last_name,
                             'display_name' => trim($first_name.' '.$last_name),
-                        ));
+                        ]);
                     }
                 }
             }
@@ -230,7 +233,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID, $show_icons);
     }
 
-    public function get_map($args = array())
+    public function get_map($args = [])
     {
         $element = new LSD_Element_Map();
         return $element->get($this->post->ID, $args);
@@ -242,13 +245,30 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($size, $this->post->ID);
     }
 
-    public function get_cover_image($size = array(390, 260))
+    public function get_cover_image($size = [390, 260])
     {
         $element = new LSD_Element_Image();
         return $element->cover($size, $this->post->ID);
     }
 
-    public function get_gallery($params = array())
+    public function get_image_slider($size = [390, 260])
+    {
+        $element = new LSD_Element_Image();
+        return $element->slider($size, $this->post->ID);
+    }
+
+    /**
+     * @param LSD_Skins $shortcode
+     * @param array $size
+     * @return false|string
+     */
+    public function get_image_module($shortcode, $size = [390, 260])
+    {
+        if($shortcode->image_method === 'slider') return $this->get_image_slider($size);
+        else return $this->get_cover_image($size);
+    }
+
+    public function get_gallery($params = [])
     {
         $element = new LSD_Element_Gallery();
         return $element->get($params, $this->post->ID);
@@ -313,7 +333,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return '<span title="'.esc_attr($label).'">'.$tag.'</span>';
     }
 
-    public function get_availability($oneday = false, $day = NULL)
+    public function get_availability($oneday = false, $day = null)
     {
         $element = new LSD_Element_Availability($oneday, $day);
         return $element->get($this->post->ID);
@@ -335,7 +355,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return '<i class="lsd-icon fa fa-envelope" aria-hidden="true"></i> '.esc_html($email);
     }
 
-    public function get_owner($layout = 'details', $args = array())
+    public function get_owner($layout = 'details', $args = [])
     {
         $element = new LSD_Element_Owner($layout, $args);
         return $element->get($this->post->ID);
@@ -353,7 +373,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_share_buttons($layout = 'archive', $args = array())
+    public function get_share_buttons($layout = 'archive', $args = [])
     {
         $element = new LSD_Element_Share($layout, $args);
         return $element->get($this->post->ID);
@@ -407,8 +427,8 @@ class LSD_Entity_Listing extends LSD_Entity
         }
 
         // Get the First Category
-        $terms = wp_get_post_terms($listing_id, LSD_Base::TAX_CATEGORY, array());
-        if(!count($terms)) return NULL;
+        $terms = wp_get_post_terms($listing_id, LSD_Base::TAX_CATEGORY, []);
+        if(!count($terms)) return null;
 
         return $terms[0];
     }
@@ -515,7 +535,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $contacts;
     }
 
-    public function is($key = NULL)
+    public function is($key = null)
     {
         // Status
         $status = false;
@@ -537,15 +557,14 @@ class LSD_Entity_Listing extends LSD_Entity
     public function get_children($limit = -1)
     {
         // Get Childs
-        return get_posts(array(
+        return get_posts([
             'post_type' => LSD_Base::PTYPE_LISTING,
             'posts_per_page' => $limit,
-            'meta_query' => array(array
-            (
+            'meta_query' => [[
                 'key' => 'lsd_parent',
                 'value' => $this->post->ID
-            ))
-        ));
+            ]]
+        ]);
     }
 
     public function has_child()

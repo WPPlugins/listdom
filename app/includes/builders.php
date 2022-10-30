@@ -54,7 +54,7 @@ class LSD_Builders extends LSD_Base
     public function content($template_id)
     {
         // Template Content
-        $content = get_the_content(NULL, false, $template_id);
+        $content = get_the_content(null, false, $template_id);
 
         // Apply Filters
         $content = apply_filters('the_content', $content);

@@ -18,7 +18,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
     public $subject;
     public $content;
     public $id = 0;
-    public $listing_id = NULL;
+    public $listing_id = null;
 
     /**
 	 * Constructor method
@@ -98,7 +98,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         return 'text/html';
     }
 
-    public function render($listing_id = NULL)
+    public function render($listing_id = null)
     {
         // Listing ID
         $this->listing_id = $listing_id;
@@ -126,7 +126,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         {
             $listing = get_post($this->listing_id);
             $status = get_post_status_object($listing->post_status);
-            $publish_date = get_the_date(NULL, $listing);
+            $publish_date = get_the_date(null, $listing);
             $listing_title = get_the_title($listing);
         }
 
@@ -162,7 +162,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
 
     private function headers()
     {
-        $headers = array();
+        $headers = [];
 
         // Content Type
         $headers[] = 'Content-Type: text/html; charset=UTF-8';
@@ -179,7 +179,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
 
     private function attachments()
     {
-        $attachments = array();
+        $attachments = [];
 
         // Apply Filters
         return apply_filters('lsd_email_attachments', $attachments);

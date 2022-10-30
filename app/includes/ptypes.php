@@ -48,7 +48,10 @@ class LSD_PTypes extends LSD_Base
         
         // Item found
         if($count > 0) return;
-        
+
+        // Hide Table
+        LSD_Assets::footer('<style>.wp-list-table, .subsubsub, .tablenav.top{display: none}</style>');
+
         echo '<div class="lsd-blank-state">';
 
         switch($post_type)
