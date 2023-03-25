@@ -12,6 +12,7 @@ $networks = LSD_Options::socials();
             <h3><?php esc_html_e('Social Networks', 'listdom'); ?></h3>
             <div class="lsd-form-row lsd-mb-3">
                 <div class="lsd-col-2"></div>
+                <div class="lsd-col-1"></div>
                 <div class="lsd-col-1"><?php esc_html_e('Profile', 'listdom'); ?></div>
                 <div class="lsd-col-1"><?php esc_html_e('Archive', 'listdom'); ?></div>
                 <div class="lsd-col-1"><?php esc_html_e('Details', 'listdom'); ?></div>
@@ -27,6 +28,7 @@ $networks = LSD_Options::socials();
                         <strong><?php echo esc_html($obj->label()); ?></strong>
                         <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][key]" value="<?php echo esc_attr($obj->key()); ?>">
                     </div>
+                    <div class="lsd-col-1"></div>
                     <div class="lsd-col-1">
                         <label class="lsd-switch">
                             <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][profile]" value="0">

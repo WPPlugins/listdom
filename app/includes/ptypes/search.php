@@ -159,7 +159,7 @@ class LSD_PTypes_Search extends LSD_PTypes
     {
         $i = isset($_POST['i']) ? sanitize_text_field($_POST['i']) : 1;
         $key = isset($_POST['key']) ? sanitize_text_field($_POST['key']) : null;
-        $title = isset($_POST['title']) ? sanitize_text_field($_POST['title']) : null;
+        $title = isset($_POST['title']) ? trim(sanitize_text_field($_POST['title'])) : null;
 
         $builder = new LSD_Search_Builder();
         $html = $builder->params($key, array('title'=>$title), $i);

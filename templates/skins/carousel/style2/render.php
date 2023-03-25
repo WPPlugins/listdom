@@ -46,7 +46,6 @@ $ids = $this->listings;
                 </div>
 				
 				<div class="lsd-listing-bottom-bar">
-                  
 					<?php if($this->display_share_buttons): ?>
 						<div class="lsd-listing-share">
 							<?php echo LSD_Kses::element($listing->get_share_buttons('archive')); ?>
@@ -56,7 +55,6 @@ $ids = $this->listings;
 					<div class="lsd-listing-locations">
 						<?php echo LSD_Kses::element($listing->get_locations()); ?>
 					</div>
-				
                 </div>
 				
             </div>

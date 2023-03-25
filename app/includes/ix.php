@@ -158,6 +158,9 @@ class LSD_IX extends LSD_Base
             }
         }
 
+        // Add-ons and Third Party Applications
+        $post = apply_filters('lsd_ix_before_upsert', $post, $listing);
+
         // Insert / Update Post
         $post_id = wp_insert_post($post);
 

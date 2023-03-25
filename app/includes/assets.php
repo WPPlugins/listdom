@@ -318,6 +318,17 @@ class LSD_Assets extends LSD_Base
         return true;
     }
 
+    public static function print()
+    {
+        $base = new LSD_Base();
+
+        // Enqueue Print JS
+        wp_enqueue_script('lsd-print', $base->lsd_asset_url('js/print.min.js'), [], LSD_Assets::version(), true);
+
+        // Enqueue Print CSS
+        wp_enqueue_style('lsd-print', $base->lsd_asset_url('css/print.css'), [], LSD_Assets::version(), 'print');
+    }
+
     public function async_googlemaps($tag, $handle)
     {
         if('googlemaps' !== $handle and 'richmarker-script' !== $handle) return $tag;

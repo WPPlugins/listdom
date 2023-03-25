@@ -35,6 +35,8 @@ $ids = $this->listings;
                     <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
                 </h3>
 
+                <?php do_action('lsd_skins_after_content', $this, $listing); ?>
+
                 <?php if($address = $listing->get_address(false)): ?>
                 <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
                     <?php echo LSD_Kses::element($address); ?>

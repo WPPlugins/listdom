@@ -29,7 +29,7 @@ jQuery(document).ready(function()
 <div class="lsd-metabox lsd-search-fields-metabox">
     <div class="lsd-search-top-guide lsd-mt-4">
         <div class="lsd-alert lsd-info">
-            <ul>
+            <ul class="lsd-m-0">
                 <li><?php esc_html_e("You can create as many row as you like and put any amount of fields into each row.", 'listdom'); ?></li>
                 <li><?php esc_html_e('Drag the fields from "Available Fields" section into rows.', 'listdom'); ?></li>
                 <li><?php echo sprintf(esc_html__('To put some fields in %s section you can put a "More Options" row above of them.', 'listdom'), '<strong>'.esc_html__("More Options", 'listdom').'</strong>'); ?></li>
@@ -69,7 +69,12 @@ jQuery(document).ready(function()
                 <h3><?php esc_html_e('Available Fields', 'listdom'); ?></h3>
                 <div id="lsd_search_available_fields">
                     <?php foreach($fields as $field): ?>
-                    <div class="lsd-search-field" id="lsd_search_available_fields_<?php echo esc_attr($field['key']); ?>" data-key="<?php echo esc_attr($field['key']); ?>"><?php echo esc_html($field['title']); ?></div>
+                    <div class="lsd-search-field" id="lsd_search_available_fields_<?php echo esc_attr($field['key']); ?>" data-key="<?php echo esc_attr($field['key']); ?>">
+                        <strong><?php echo esc_html($field['title']); ?></strong>
+                        <?php if(isset($field['description'])): ?>
+                        <p class="description lsd-mb-0"><?php echo esc_html($field['description']); ?></p>
+                        <?php endif; ?>
+                    </div>
                     <?php endforeach; ?>
                 </div>
             </div>

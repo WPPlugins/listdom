@@ -252,6 +252,15 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return apply_filters('lsd_search_filter_field', $output, $filter, $this);
     }
 
+    public function make_checklist_list($items)
+    {
+        $return = '<ul>';
+        foreach($items as $item) $return .= '<li>' . (is_array($item) ? $this->make_checklist_list($item) : $item) . '</li>';
+
+        $return .= '</ul>';
+        return $return;
+    }
+
     public function field_textsearch($filter)
     {
         $key = isset($filter['key']) ? $filter['key'] : '';
@@ -270,6 +279,26 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $output .= '</div>';
 
         return $output;
+    }
+
+    public function field_taxonomy_hierarchy($name, $current, $all_terms, $predefined_terms, $terms, $render_type)
+    {
+        $render = '<ul class="lsd-hierarchy-list">';
+        foreach($terms as $key=>$term)
+        {
+            // Term is not in the predefined terms
+            if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$key])) continue;
+
+            $render .= '<li ' . ($term['children'] ? ' class="children"' : '') . '>';
+
+            if($render_type === 'checkboxes') $render .= '<label><input type="checkbox" class="'.esc_attr($key).'" name="'.esc_attr($name).'[]" value="'.esc_attr($key).'" '.(in_array($key, $current) ? 'checked="checked"' : '').'>'.esc_html($term["name"]).'</label>';
+            if($term['children']) $render .= $this->field_taxonomy_hierarchy($name, $current, $all_terms, $predefined_terms, $term['children'], $render_type);
+
+            $render .= '</li>';
+        }
+
+        $render .= '</ul>';
+        return $render;
     }
 
     public function field_taxonomy($filter)
@@ -325,15 +354,12 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         elseif($method === 'checkboxes')
         {
             $current = $this->current($name, explode(',', $default));
+            $terms = $this->helper->get_terms($filter, false, true);
 
-            $terms = $this->helper->get_terms($filter);
-            foreach($terms as $key=>$term)
-            {
-                // Term is not in the predefined terms
-                if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$key])) continue;
+            // Required for the AJAX search to work
+            $output .= '<input type="hidden" name="'.esc_attr($name).'[]">';
 
-                $output .= '<label><input type="checkbox" class="'.esc_attr($key).'" name="'.esc_attr($name).'[]" value="'.esc_attr($key).'" '.(in_array($key, $current) ? 'checked="checked"' : '').'>'.esc_html($term).'</label>';
-            }
+            $output .= $this->field_taxonomy_hierarchy($name, $current, $all_terms, $predefined_terms, $terms, 'checkboxes');
         }
         elseif($method === 'radio')
         {

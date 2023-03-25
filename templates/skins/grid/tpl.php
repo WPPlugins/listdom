@@ -25,67 +25,71 @@ jQuery(document).ready(function()
 });
 </script>');
 ?>
-<div class="lsd-grid-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>">
+<div class="lsd-grid-view-wrapper <?php if($this->sm_shortcode) echo 'lsd-search-position-' . esc_attr($this->sm_position); ?> <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>">
 
-    <?php if($this->sm_shortcode and $this->sm_position == 'top') echo LSD_Kses::form($this->get_search_module()); ?>
+    <?php if($this->sm_shortcode and in_array($this->sm_position, ['top', 'left', 'right'])) echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <?php
-    /**
-     * Top Position of Grid View
-     */
-    if($this->map_provider and isset($this->skin_options['map_position']) and $this->skin_options['map_position'] == 'top')
-    {
-        echo '<div class="lsd-grid-view-top-wrapper">';
-        echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
-            'provider'=>$this->map_provider,
-            'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
-            'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
-            'mapstyle'=>(isset($this->skin_options['mapstyle']) ? $this->skin_options['mapstyle'] : ''),
-            'id'=>$this->id,
-            'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
-            'mapcontrols'=>$this->mapcontrols,
-            'atts'=>$this->atts,
-            'mapsearch'=>$this->mapsearch,
-            'autoGPS'=>$this->autoGPS,
-            'max_bounds'=>$this->maxBounds,
-        ]);
-        echo '</div>';
-    }
-    ?>
+    <div class="lsd-list-wrapper">
+        <?php
+        /**
+         * Top Position of Grid View
+         */
+        if($this->map_provider and isset($this->skin_options['map_position']) and $this->skin_options['map_position'] == 'top')
+        {
+            echo '<div class="lsd-grid-view-top-wrapper">';
+            echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
+                'provider'=>$this->map_provider,
+                'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
+                'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
+                'mapstyle'=>(isset($this->skin_options['mapstyle']) ? $this->skin_options['mapstyle'] : ''),
+                'id'=>$this->id,
+                'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
+                'mapcontrols'=>$this->mapcontrols,
+                'atts'=>$this->atts,
+                'mapsearch'=>$this->mapsearch,
+                'autoGPS'=>$this->autoGPS,
+                'max_bounds'=>$this->maxBounds,
+            ]);
+            echo '</div>';
+        }
+        ?>
 
-    <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
+        <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <?php echo LSD_Kses::form($this->get_sortbar()); ?>
+        <?php echo LSD_Kses::form($this->get_sortbar()); ?>
 
-    <div class="lsd-grid-view-listings-wrapper lsd-viewstyle-grid">
-        <div class="lsd-listing-wrapper">
-            <?php echo LSD_Kses::page($listings_html); ?>
+        <div class="lsd-grid-view-listings-wrapper lsd-viewstyle-grid">
+            <div class="lsd-listing-wrapper">
+                <?php echo LSD_Kses::page($listings_html); ?>
+            </div>
         </div>
+
+        <?php echo LSD_Kses::element($this->get_pagination()); ?>
+
+        <?php
+        /**
+         * Bottom Position of Grid View
+         */
+        if($this->map_provider and isset($this->skin_options['map_position']) and $this->skin_options['map_position'] == 'bottom')
+        {
+            echo '<div class="lsd-grid-view-bottom-wrapper">';
+            echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
+                'provider'=>$this->map_provider,
+                'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
+                'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
+                'mapstyle'=>(isset($this->skin_options['mapstyle']) ? $this->skin_options['mapstyle'] : ''),
+                'id'=>$this->id,
+                'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
+                'mapcontrols'=>$this->mapcontrols,
+                'atts'=>$this->atts,
+                'mapsearch'=>$this->mapsearch,
+                'autoGPS'=>$this->autoGPS,
+                'max_bounds'=>$this->maxBounds,
+            ]);
+            echo '</div>';
+        }
+        ?>
     </div>
-
-    <?php echo LSD_Kses::element($this->get_pagination()); ?>
-
-    <?php
-    /**
-     * Bottom Position of Grid View
-     */
-    if($this->map_provider and isset($this->skin_options['map_position']) and $this->skin_options['map_position'] == 'bottom')
-    {
-        echo '<div class="lsd-grid-view-bottom-wrapper">';
-        echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
-            'provider'=>$this->map_provider,
-            'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
-            'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
-            'mapstyle'=>(isset($this->skin_options['mapstyle']) ? $this->skin_options['mapstyle'] : ''),
-            'id'=>$this->id,
-            'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
-            'mapcontrols'=>$this->mapcontrols,
-            'atts'=>$this->atts,
-            'mapsearch'=>$this->mapsearch,
-            'autoGPS'=>$this->autoGPS,
-            'max_bounds'=>$this->maxBounds,
-        ]);
-        echo '</div>';
-    }
-    ?>
+    
+    <?php if($this->sm_shortcode and ($this->sm_position == 'bottom')) echo LSD_Kses::form($this->get_search_module()); ?>
 </div>

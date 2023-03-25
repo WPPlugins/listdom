@@ -55,6 +55,8 @@ foreach($ids as $id)
                 <?php echo LSD_Kses::element($listing->get_excerpt(10, false)); ?>
             </p>
 
+            <?php do_action('lsd_skins_after_content', $this, $listing); ?>
+
             <div class="lsd-listing-bottom-bar">
                 <?php echo LSD_Kses::element($listing->get_rate_stars('summary')); ?>
 
@@ -63,7 +65,6 @@ foreach($ids as $id)
                     <?php echo LSD_Kses::element($address); ?>
                 </div>
                 <?php endif; ?>
-
             </div>
 
         </div>

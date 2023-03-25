@@ -98,7 +98,7 @@ class LSD_Socials extends LSD_Base
     public function profile_form($user)
     {
         $networks = LSD_Options::socials();
-        foreach($networks as $network=>$values)
+        foreach($networks as $network => $values)
         {
             $obj = $this->get($network, $values);
 
@@ -115,7 +115,7 @@ class LSD_Socials extends LSD_Base
     public function profile_save($user_id)
     {
         $networks = LSD_Options::socials();
-        foreach($networks as $network=>$values)
+        foreach($networks as $network => $values)
         {
             $obj = $this->get($network, $values);
 
@@ -134,7 +134,7 @@ class LSD_Socials extends LSD_Base
     public function listing_form($listing, $dashboard = null)
     {
         $networks = LSD_Options::socials();
-        foreach($networks as $network=>$values)
+        foreach($networks as $network => $values)
         {
             $obj = $this->get($network, $values);
 
@@ -165,7 +165,7 @@ class LSD_Socials extends LSD_Base
         $data = (isset($data['sc']) and is_array($data['sc'])) ? $data['sc'] : [];
 
         $networks = LSD_Options::socials();
-        foreach($networks as $network=>$values)
+        foreach($networks as $network => $values)
         {
             $obj = $this->get($network, $values);
 

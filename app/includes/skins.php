@@ -124,7 +124,7 @@ class LSD_Skins extends LSD_Base
         $this->display_image = ($this->isLite() or !isset($this->skin_options['display_image']) or (isset($this->skin_options['display_image']) and $this->skin_options['display_image'])) ? true : false;
         $this->image_method = (isset($this->skin_options['image_method']) and $this->skin_options['image_method']) ? $this->skin_options['image_method'] : 'cover';
         $this->load_more = (isset($this->skin_options['load_more']) and $this->skin_options['load_more']) ? true : false;
-        $this->pagination = (isset($this->skin_options['pagination']) ? $this->skin_options['pagination'] : (!$this->load_more ? 'disabled' : 'loadmore'));
+        $this->pagination = isset($this->skin_options['pagination']) ? $this->skin_options['pagination'] : (!$this->load_more ? 'disabled' : 'loadmore');
         $this->display_labels = (isset($this->skin_options['display_labels']) and $this->skin_options['display_labels']) ? true : false;
         $this->display_share_buttons = (isset($this->skin_options['display_share_buttons']) and $this->skin_options['display_share_buttons']) ? true : false;
         $this->columns = (isset($this->skin_options['columns']) and $this->skin_options['columns']) ? sanitize_text_field($this->skin_options['columns']) : 1;
@@ -572,7 +572,14 @@ class LSD_Skins extends LSD_Base
 
     public function setLimit($type = 'listings', $limit = null)
     {
-        if(!$limit) $this->args['posts_per_page'] = ($type == 'map' ? sanitize_text_field($this->skin_options['maplimit']) : sanitize_text_field($this->skin_options['limit']));
+        if(!$limit)
+        {
+            if($type === 'map' and isset($this->skin_options['maplimit'])) $skin_limit = $this->skin_options['maplimit'];
+            elseif(isset($this->skin_options['limit'])) $skin_limit = $this->skin_options['maplimit'];
+            else $skin_limit = 300;
+
+            $this->args['posts_per_page'] = $skin_limit;
+        }
         else $this->args['posts_per_page'] = $limit;
     }
 

@@ -36,6 +36,8 @@ foreach($ids as $id)
             <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
                 <?php echo LSD_Kses::element($listing->get_address(false)); ?>
             </div>
+
+            <?php do_action('lsd_skins_after_content', $this, $listing); ?>
             
 			<div class="lsd-listing-contact-info lsd-viewstyle-grid-only">
 				<?php echo LSD_Kses::element($listing->get_contact_info()); ?>

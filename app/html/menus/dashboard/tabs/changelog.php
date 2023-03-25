@@ -3,6 +3,21 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v2.6.0 <span>March 25th, 2023</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Added telegram to the social options.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Added left, right, and bottom positions for the search in the shortcode.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Added Hierarchy structure to the checkbox field of the search form builder.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Fixed an issue related to the empty values.', 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v2.5.0 <span>October 30th, 2022</span></h2>
     <ul class="lsd-changelog">
         <li>

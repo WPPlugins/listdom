@@ -94,16 +94,6 @@ class LSD_API_Controller extends LSD_API
 
         return $wp;
 	}
-
-    public function iframe($body)
-    {
-        $class = 'lsd-iframe-page';
-
-        // Generate output
-        ob_start();
-        include lsd_template('iframe.php');
-        return ob_get_clean();
-    }
 }
 
 endif;

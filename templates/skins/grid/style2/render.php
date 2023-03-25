@@ -34,6 +34,8 @@ $ids = $this->listings;
                 <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
                     <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
                 </h3>
+
+                <?php do_action('lsd_skins_after_content', $this, $listing); ?>
 				
 				<div class="lsd-listing-price-categories">
 				

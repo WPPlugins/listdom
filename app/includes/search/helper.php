@@ -36,7 +36,25 @@ class LSD_Search_Helper extends LSD_Base
         else return 'textsearch';
     }
 
-    public function get_terms($filter, $numeric = false)
+    public function get_terms_hierarchy(array &$elements, $parent_id = 0)
+    {
+        $branch = array();
+        foreach($elements as $key => $element)
+        {
+            if($element['parent'] == $parent_id)
+            {
+                $children = $this->get_terms_hierarchy($elements, $key);
+                if($children) $element['children'] = $children;
+
+                $branch[$key] = $element;
+                unset($elements[$key]);
+            }
+        }
+
+        return $branch;
+    }
+
+    public function get_terms($filter, $numeric = false, $hierarchy = false)
     {
         $key = isset($filter['key']) ? $filter['key'] : null;
 
@@ -50,9 +68,9 @@ class LSD_Search_Helper extends LSD_Base
             ));
 
             $terms = [];
-            foreach($results as $result) $terms[$result->term_id] = $result->name;
+            foreach($results as $result) $terms[$result->term_id] = $hierarchy ? ['name' => $result->name, 'parent' => $result->parent] : $result->name;
 
-            return $terms;
+            return $hierarchy ? $this->get_terms_hierarchy($terms) : $terms;
         }
         elseif(strpos($key, 'att') !== false)
         {

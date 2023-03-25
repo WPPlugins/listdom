@@ -40,6 +40,8 @@ $ids = $this->listings;
 				<p class="lsd-listing-content lsd-viewstyle-list-only" <?php echo lsd_schema()->description(); ?>>
                     <?php echo LSD_Kses::element($listing->get_excerpt(12)); ?>
                 </p>
+
+                <?php do_action('lsd_skins_after_content', $this, $listing); ?>
 				
 				<div class="lsd-listing-price-categories">
 				
@@ -60,7 +62,6 @@ $ids = $this->listings;
 					</div>
 				
 				<div class="lsd-listing-bottom-bar">
-                  
 					<?php if($this->display_share_buttons): ?>
 						<div class="lsd-listing-share">
 							<?php echo LSD_Kses::element($listing->get_share_buttons('archive')); ?>
@@ -70,7 +71,6 @@ $ids = $this->listings;
 					<div class="lsd-listing-locations">
 						<?php echo LSD_Kses::element($listing->get_locations()); ?>
 					</div>
-					
                 </div>
 				
             </div>

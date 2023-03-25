@@ -59,8 +59,9 @@ $ids = $this->listings;
                     <?php echo LSD_Kses::element($listing->get_excerpt(12, false)); ?>
                 </p>
 
-                <div class="lsd-listing-bottom-bar">
+                <?php do_action('lsd_skins_after_content', $this, $listing); ?>
 
+                <div class="lsd-listing-bottom-bar">
 					<?php echo LSD_Kses::element($listing->get_rate_stars('summary')); ?>
 
                     <?php if($address = $listing->get_address(true)): ?>
@@ -68,7 +69,6 @@ $ids = $this->listings;
                         <?php echo LSD_Kses::element($address); ?>
                     </div>
                     <?php endif; ?>
-
                 </div>
 				
             </div>

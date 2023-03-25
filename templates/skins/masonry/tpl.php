@@ -25,18 +25,21 @@ jQuery(document).ready(function()
 });
 </script>');
 ?>
-<div class="lsd-masonry-view-wrapper <?php echo esc_attr($this->html_class); ?> <?php echo $this->list_view ? 'lsd-masonry-view-list-view' : ''; ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>">
+<div class="lsd-masonry-view-wrapper <?php if($this->sm_shortcode) echo 'lsd-search-position-' . esc_attr($this->sm_position); ?> <?php echo esc_attr($this->html_class); ?> <?php echo $this->list_view ? 'lsd-masonry-view-list-view' : ''; ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>">
 
-    <?php if($this->sm_shortcode and $this->sm_position == 'top') echo LSD_Kses::form($this->get_search_module()); ?>
+    <?php if($this->sm_shortcode and in_array($this->sm_position, ['top', 'left', 'right'])) echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <?php if(trim($this->filter_by)) echo LSD_Kses::element($this->filters()); ?>
+    <div class="lsd-list-wrapper">
+        <?php if(trim($this->filter_by)) echo LSD_Kses::element($this->filters()); ?>
 
-    <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
+        <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <div class="lsd-masonry-view-listings-wrapper">
-        <div class="lsd-listing-wrapper lsd-row">
-            <?php echo LSD_Kses::page($listings_html); ?>
+        <div class="lsd-masonry-view-listings-wrapper">
+            <div class="lsd-listing-wrapper lsd-row">
+                <?php echo LSD_Kses::page($listings_html); ?>
+            </div>
         </div>
     </div>
 
+    <?php if($this->sm_shortcode and ($this->sm_position == 'bottom')) echo LSD_Kses::form($this->get_search_module()); ?>
 </div>

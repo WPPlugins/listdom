@@ -43,7 +43,6 @@ $ids = $this->listings;
 					<div class="lsd-listing-price" <?php echo lsd_schema()->priceRange(); ?>>
 						<?php echo LSD_Kses::element($listing->get_price()); ?>
 					</div>
-					
 				</div>
 				
 			</div>

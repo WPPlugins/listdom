@@ -33,6 +33,8 @@ foreach($ids as $id)
 			<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
                 <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
 			</h3>
+
+            <?php do_action('lsd_skins_after_content', $this, $listing); ?>
 			
 			<div class="lsd-listing-price-categories">
 			
@@ -53,7 +55,6 @@ foreach($ids as $id)
 				</div>
 			
 			<div class="lsd-listing-bottom-bar">
-			  
 				<?php if($this->display_share_buttons): ?>
 					<div class="lsd-listing-share">
 						<?php echo LSD_Kses::element($listing->get_share_buttons('archive')); ?>
@@ -63,7 +64,6 @@ foreach($ids as $id)
 				<div class="lsd-listing-locations">
 					<?php echo LSD_Kses::element($listing->get_locations()); ?>
 				</div>
-				
 			</div>
 			
 		</div>

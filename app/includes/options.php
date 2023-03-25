@@ -165,7 +165,14 @@ class LSD_Options extends LSD_Base
                         'archive_share' => 0,
                         'single_share' => 0,
                         'listing' => 1,
-                    ]
+                    ],
+                    'telegram' => [
+                        'key' => 'telegram',
+                        'profile' => 1,
+                        'archive_share' => 0,
+                        'single_share' => 0,
+                        'listing' => 1,
+                    ],
                 ];
 
                 break;

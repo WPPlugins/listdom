@@ -1,6 +1,7 @@
 <?php
 // no direct access
 defined('ABSPATH') or die();
+/** @var LSD_Skins $this */
 ?>
 <div class="lsd-load-more-wrapper">
     <div class="lsd-load-more">

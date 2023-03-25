@@ -47,6 +47,7 @@ class LSD_Upgrade extends LSD_Base
         if(version_compare($version, '2.0.0', '<')) $this->v200();
         if(version_compare($version, '2.2.0', '<')) $this->v220();
         if(version_compare($version, '2.4.0', '<')) $this->v240();
+        if(version_compare($version, '2.5.1', '<')) $this->v251();
     }
 
     private function socials()
@@ -557,6 +558,11 @@ class LSD_Upgrade extends LSD_Base
     }
 
     private function v240()
+    {
+        $this->socials();
+    }
+
+    private function v251()
     {
         $this->socials();
     }

@@ -28,7 +28,7 @@ class LSD_Element_Content extends LSD_Element
 
     public function get($content)
     {
-        return $content;
+        return apply_filters('lsd_content_element_get_content', $content);
     }
 
     public function excerpt($post_id, $limit = 15, $read_more = false)

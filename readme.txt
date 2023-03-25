@@ -4,8 +4,8 @@ Donate link: https://totalery.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 5.6
-Tested up to: 6.1
-Stable tag: 2.5.0
+Tested up to: 6.2
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,12 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 12. Advanced Configuration Options
 
 == Changelog ==
+
+= 2.6.0 =
+* Added telegram to the social options.
+* Added left, right, and bottom positions for the search in the shortcode.
+* Added Hierarchy structure to the checkbox field of the search form builder.
+* Fixed an issue related to the empty values.
 
 = 2.5.0 =
 * [ADDON] Released Network addon!

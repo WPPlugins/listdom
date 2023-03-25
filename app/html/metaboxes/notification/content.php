@@ -32,7 +32,7 @@ $content = get_post_meta($post->ID, 'lsd_content', true);
     </div>
     <div class="lsd-notification-guide lsd-mt-4 lsd-mb-4">
         <div class="lsd-alert lsd-info">
-            <ul>
+            <ul class="lsd-m-0">
                 <li><?php esc_html_e("Notification title will be used as email subject.", 'listdom'); ?></li>
                 <li><?php esc_html_e("Please assign your notification to the correct hook otherwise it won't work as expected!", 'listdom'); ?></li>
                 <li><?php echo sprintf(esc_html__('You can use %s of right side to insert dynamic data into the notification content and subject.', 'listdom'), '<strong>'.esc_html__("#placeholders#", 'listdom').'</strong>'); ?></li>

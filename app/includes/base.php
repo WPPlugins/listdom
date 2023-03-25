@@ -299,6 +299,8 @@ class LSD_Base
                 {
                     foreach($value as $term)
                     {
+                        if(trim($term) === '') continue;
+
                         if(is_numeric($term)) $values[] = sanitize_text_field($term);
                         else $values[] = LSD_Taxonomies::id(sanitize_text_field($term), $parameter);
                     }
@@ -1708,6 +1710,16 @@ class LSD_Base
             '#009e96',
             '#2b93ff',
         );
+    }
+
+    public function iframe($body)
+    {
+        $class = 'lsd-iframe-page';
+
+        // Generate output
+        ob_start();
+        include lsd_template('iframe.php');
+        return ob_get_clean();
     }
 
     public function response(array $response)
