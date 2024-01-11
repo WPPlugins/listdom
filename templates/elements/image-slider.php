@@ -28,7 +28,7 @@ $gallery = array_unique($gallery);
         ?>
         <li>
             <?php if(in_array($listing_link_method, ['normal', 'blank'])): ?>
-            <a href="<?php echo esc_url(get_the_permalink($post_id)); ?>" <?php echo ($listing_link_method === 'blank' ? 'target="_blank"' : ''); ?> <?php echo lsd_schema()->url()->scope()->type('http://schema.org/ImageObject'); ?>>
+            <a href="<?php echo esc_url(get_the_permalink($post_id)); ?>" <?php echo ($listing_link_method === 'blank' ? 'target="_blank"' : ''); ?> <?php echo lsd_schema()->url()->scope()->type('https://schema.org/ImageObject'); ?>>
                 <?php echo LSD_Kses::element($image); ?>
             </a>
             <?php else: echo LSD_Kses::element($image); ?>

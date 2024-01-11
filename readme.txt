@@ -1,11 +1,11 @@
 === Listdom - Advanced Directory and Listing Plugin ===
-Contributors: totalery
-Donate link: https://totalery.com/
+Contributors: webilia
+Donate link: https://webilia.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
-Requires PHP: 5.6
-Tested up to: 6.2
-Stable tag: 2.6.0
+Requires PHP: 7.0
+Tested up to: 6.4.2
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,33 +15,32 @@ Listdom is the king of WordPress directory and listing plugins that allows you t
 
 [youtube https://www.youtube.com/watch?v=OGVQGCUOaZ0]
 
-Listdom is a powerful WordPress directory and listing plugin which is a free tool to create listing, directory and classifieds websites with modern and simple tools. Listdom has more than 80 different skins and views which are responsive, mobile-friendly, and free. Also it has so many features which cannot find all of them in a free plugin and one package. Using Listdom listing plugin is as simple as WordPress and it is following all standards that this CMS has, On the other hand it is fully compatible with other plugins that follow WordPress rules.
+Listdom is a powerful WordPress directory and listing plugin which is a free tool to create listing, directory and classifieds websites with modern and simple tools. Listdom has more than 80 different skins and views which are responsive, mobile-friendly, and free. Also, it has so many features which cannot find all of them in a free plugin and one package. Using Listdom listing plugin is as simple as WordPress, and it is following all standards that this CMS has, On the other hand it is fully compatible with other plugins that follow WordPress rules.
 
-*   [Demo](https://totalery.com/listdom/)
-*   [Documentation](https://totalery.com/listdom/documentation/)
-*   [Support](https://totalery.com/support/)
-*   [Features](https://totalery.com/listdom/features/)
-*   [Live Chat](https://totalery.com/)
+✅ [Demo](https://demo.webilia.com/listdom/)
+✅ [Documentation](https://webilia.com/docs/)
+✅ [Support](https://webilia.com/support/)
+✅ [Live Chat](https://Webilia.com/)
 
-**WordPress Listing Plugin**
+👉 **WordPress Listing Plugin**
 
-[Listdom](https://totalery.com/listdom/) has been developed according to latest best practices, design patterns, trending design methods and technologies. We are offering all the advanced [features](https://totalery.com/listdom/features/) that a directory and listing plugin need in [Listdom Pro](https://totalery.com/listdom/), our pro and lite version has so many features which you can use to create listing, directory and classifieds website as you want.
+[Listdom](https://webilia.com/directory-classified/) has been developed according to latest best practices, design patterns, trending design methods and technologies. We are offering all the advanced [features](https://webilia.com/directory-classified/) that a directory and listing plugin need in [Listdom Pro](https://webilia.com/directory-classified/), our pro and lite version has so many features which you can use to create listing, directory and classifieds website as you want.
 Listdom Lite offers you everything that you need to create amazing listings and show them in more than 80 different ways.
 
-As you know, WordPress does not have any built-in feature that you create a listing and directory website, so Listdom is here to help you to create a website as you wish. Listdom is an amazing plugin which allows you to create your website so simple and it is compatible with WordPress and all plugins that follow WordPress standards. Listdom is compatible with all themes and you do not need to have extra CSS for that.
+As you know, WordPress does not have any built-in feature that you create a listing and directory website, so Listdom is here to help you to create a website as you wish. Listdom is an amazing plugin which allows you to create your website so simple, and it is compatible with WordPress and all plugins that follow WordPress standards. Listdom is compatible with all themes, and you do not need to have extra CSS for that.
 
 **Amazing Documentation and Support**
 
-Listdom has an amazing documentation which explains everything about this powerful WordPress listing plugin. We are explaining the features step by step and you can see everything here.
-Also we have Support and Live Chat which you can contact us and we will address everything as soon as possible.
+Listdom has an amazing documentation which explains everything about this powerful WordPress listing plugin. We are explaining the features step by step, and you can see everything here.
+Also, we have Support and Live Chat which you can contact us, and we will address everything as soon as possible.
 
-Demo Link: [https://totalery.com/listdom/](https://totalery.com/listdom/)
-Support: [https://totalery.com/support/](https://totalery.com/support/)
-Live Chat: [https://totalery.com/](https://totalery.com/)
+Demo Link: [https://demo.webilia.com/listdom/](https://demo.webilia.com/listdom/)
+Support: [https://webilia.com/support/](https://webilia.com/support/)
+Live Chat: [https://webilia.com/](https://webilia.com/)
 
-Here you can have a look on some of [Listdom features](https://totalery.com/listdom/features/)!
+Here you can have a look on some of Listdom features:
 
-**Developer Features**
+👉 **Developer Features**
 
 *   Full developers friendly
 *   Support changing archive page and single page structure in the active them
@@ -50,38 +49,38 @@ Here you can have a look on some of [Listdom features](https://totalery.com/list
 *   Define different filters for shortcodes to show different views
 *   Ability to fire custom functions using WordPress actions API
 
-**Key Features**
+👉 **Key Features**
 
-*   Different skins including [list](https://totalery.com/listdom/demo/list-view/style-1-listing-first/), [grid](https://totalery.com/listdom/demo/grid-view/style-1-listing-first/), [masonry](https://totalery.com/listdom/demo/masonry-view/style-1-categories/), [single map](https://totalery.com/listdom/demo/single-map/default/), [halfmap](https://totalery.com/listdom/demo/half-map-split-view/style-1-right-map/), [carousel](https://totalery.com/listdom/demo/carousel/style-1/), [slider](https://totalery.com/listdom/demo/slider/style-1/) and many more!
-*   [Listing Frontend Submission](https://totalery.com/listdom/demo/frontend-listing-manager/frontend-dashboard/) [PRO]
+*   Different skins including [list](https://demo.webilia.com/listdom/list-view/style-1-of-list-view-listing-first/), [grid](https://demo.webilia.com/listdom/grid-view/style-1-listing-first-grid-view/), [masonry](https://demo.webilia.com/listdom/masonry-view/masonry-view-style-1-categories/), [single map](https://demo.webilia.com/listdom/single-map/default-map-style/), [halfmap](https://demo.webilia.com/listdom/half-map-split-view/style-1-half-map-right-map/), [carousel](https://demo.webilia.com/listdom/carousel-view/style-1-carousel-view/), [slider](https://demo.webilia.com/listdom/listdom-slider/slider-style-1/) and many more!
+*   [Listing Frontend Submission](https://demo.webilia.com/listdom/dashboard/) [PRO]
 *   Listing Owner Module
 *   Contact Owner
 *   Social Share Module
-*   [Advanced Price Module](https://totalery.com/listdom/documentation/setting-up-listing/price-options/)
-*   [Image Gallery Module](https://totalery.com/listdom/documentation/setting-up-listing/gallery/)
-*   [Listing Contact Information](https://totalery.com/listdom/documentation/setting-up-listing/contact-details/)
-*   [Advanced Availability Time Module](https://totalery.com/listdom/documentation/setting-up-listing/work-hours/)
-*   [Nice Remark Module](https://totalery.com/listdom/documentation/setting-up-listing/remark/)
-*   [Custom Fields](https://totalery.com/listdom/documentation/setup-features/attributes/) [PRO]
-*   [Location Tools](https://totalery.com/listdom/documentation/setup-features/locations/)
-*   [Powerful Shortcodes Generator](https://totalery.com/listdom/documentation/setting-up-shortcodes/make-advanced-shortcodes/)
-*   [Advanced Map Search Feature](https://totalery.com/listdom/demo/grid-view/style-1-map-first/) [PRO]
-*   [Draw Tools on Map for Search](https://totalery.com/listdom/demo/list-view/style-1-map-first/) [PRO]
-*   [Map GPS Search](https://totalery.com/listdom/demo/listgrid-view/style-1-map-first/) [PRO]
+*   [Advanced Price Module](https://webilia.com/docs/listdom/setting-up-listing/price-options)
+*   [Image Gallery Module](https://webilia.com/docs/listdom/setting-up-listing/gellery)
+*   [Listing Contact Information](https://webilia.com/docs/listdom/setting-up-listing/contact-details)
+*   [Advanced Availability Time Module](https://webilia.com/docs/listdom/setting-up-listing/work-hours)
+*   [Nice Remark Module](https://webilia.com/docs/listdom/setting-up-listing/remark)
+*   [Custom Fields](https://webilia.com/docs/listdom/setup-features/attributes) [PRO]
+*   [Location Tools](https://webilia.com/docs/listdom/setup-features/locations)
+*   [Powerful Shortcodes Generator](https://webilia.com/docs/listdom/setting-up-shortcodes/make-advanced-shortcodes)
+*   [Advanced Map Search Feature](https://demo.webilia.com/listdom/grid-view/style-1-map-first-grid-view/) [PRO]
+*   [Draw Tools on Map for Search](https://demo.webilia.com/listdom/list-view/style-1-of-list-view-map-first/) [PRO]
+*   [Map GPS Search](https://demo.webilia.com/listdom/list-grid-view/style-1-of-gridlist-map-first/) [PRO]
 *   Sort Module on All Applicable Skins
 *   Ability to Change Default Sort Parameters
-*   [Easy Auto Updates](https://totalery.com/listdom/documentation/installation/how-to-auto-update-plugin/)
-*   [Advanced Configuration Options](https://totalery.com/listdom/documentation/settings/general/)
-*   [Google Recaptcha](https://totalery.com/listdom/documentation/settings/general/)
-*   Advanced [Label](https://totalery.com/listdom/documentation/setup-features/labels/) and [Tagging](https://totalery.com/listdom/documentation/setup-features/tags/) System for Listings
-*   [Google Maps](https://totalery.com/listdom/demo/single-map/facebook/)
-*   [OpenStreetMap](https://totalery.com/listdom/demo/openstreetmap-free/) [PRO]
+*   [Easy Auto Updates](https://webilia.com/docs/listdom/installation/how-to-auto-update-plugin)
+*   [Advanced Configuration Options](https://webilia.com/docs/listdom/settings/general-settings)
+*   [Google Recaptcha](https://webilia.com/docs/listdom/settings/general-settings)
+*   Advanced [Label](https://webilia.com/docs/listdom/setup-features/labels) and [Tagging](https://webilia.com/docs/listdom/setup-features/tags) System for Listings
+*   [Google Maps](https://demo.webilia.com/listdom/single-map/facebook-map-style/)
+*   [OpenStreetMap](https://demo.webilia.com/listdom/single-map/openstreetmap-free-free-map/) [PRO]
 *   Advanced Marker Clustering
 *   Color Manager
-*   [Custom Styles](https://totalery.com/listdom/documentation/settings/custom-styles/)
-*   [Friendly Slug Manager](https://totalery.com/listdom/documentation/settings/slugs/)
-*   [Ability to Override Archive Page](https://totalery.com/listdom/documentation/settings/archive-pages/)
-*   [Ability to Change Style and Modules per Listing](https://totalery.com/listdom/documentation/settings/details-page/) [PRO]
+*   [Custom Styles](https://webilia.com/docs/listdom/settings/custom-styles-classifieds)
+*   [Friendly Slug Manager](https://webilia.com/docs/listdom/settings/slugs)
+*   [Ability to Override Archive Page](https://webilia.com/docs/listdom/settings/archive-pages-classifieds)
+*   [Ability to Change Style and Modules per Listing](https://webilia.com/docs/listdom/settings/details-page) [PRO]
 *   Translation Ready
 *   Multilingual Ready
 *   Page Builders Compatibility
@@ -90,47 +89,50 @@ Here you can have a look on some of [Listdom features](https://totalery.com/list
 *   SEO Plugins Compatibility
 *   Block Editor Compatibility
 *   WPML Compatible
-*   [Claim Feature](https://totalery.com/listdom/documentation/addons/claim-addon/) [ADDON]
-*   [Topup Listings](https://totalery.com/listdom/documentation/addons/top-up-addon/) [ADDON]
-*   [Bookmarks Listings](https://totalery.com/listdom/documentation/addons/favorite-addon/) [ADDON]
-*   [CSV Importer](https://totalery.com/listdom/documentation/addons/csv-importer/) [ADDON]
-*   [Android / iOS Mobile Application](https://totalery.com/listdom/documentation/addons/android-ios-app-addon/) [ADDON]
-*   [Rank Addon](https://totalery.com/listdom/documentation/addons/rank-addon/) [ADDON]
-*   [Rate and Reviews](https://totalery.com/listdom/documentation/addons/reviews-addon/) [ADDON]
-*   [Subscriptions](https://totalery.com/listdom/documentation/addons/subscriptions-addon/) [ADDON]
-*   [Labelize](https://totalery.com/listdom/documentation/addons/labelize-addon/) [ADDON]
-*   [Advanced Map](https://totalery.com/listdom/documentation/addons/advanced-map/) [ADDON]
+*   [Claim Feature](https://webilia.com/docs/listdom/addons-documentation/claim-addon-documentation) [ADDON]
+*   [Topup Listings](https://webilia.com/docs/listdom/addons-documentation/top-up-addon-documentation) [ADDON]
+*   [Bookmarks Listings](https://webilia.com/docs/listdom/addons-documentation/favorite-addon-documentation) [ADDON]
+*   [CSV Importer](https://webilia.com/docs/listdom/addons-documentation/csv-importer-documentation) [ADDON]
+*   [Rank Addon](https://webilia.com/docs/listdom/addons-documentation/rank-addon-documentation) [ADDON]
+*   [Rate and Reviews](https://webilia.com/docs/listdom/addons-documentation/reviews-addon-documentation) [ADDON]
+*   [Subscriptions](https://webilia.com/docs/listdom/addons-documentation/subscriptions-addon-documentation) [ADDON]
+*   [Labelize](https://webilia.com/docs/listdom/addons-documentation/labelize-addon-documentation) [ADDON]
+*   [Advanced Map](https://webilia.com/docs/listdom/addons-documentation/advanced-map) [ADDON]
+
+👉 Official Facebook Page: [Follow on Facebook](https://www.facebook.com/webilia)
+👉 Official X Account: [Follow on X](https://twitter.com/Webilia_Inc)
+👉 Official LinkedIn: [Follow on Linkedin](https://www.linkedin.com/company/webilia)
 
 **Display Features**
 
-*	[Half Map / Split View](https://totalery.com/listdom/demo/half-map-split-view/)
-*	[List + Grid View](https://totalery.com/listdom/demo/listgrid-view/)
-*   [List Views](https://totalery.com/listdom/demo/list-view/)
-*   [Grid Views](https://totalery.com/listdom/demo/grid-view/)
-*   [Table views](https://totalery.com/listdom/demo/table-view/)
-*   [Masonry views](https://totalery.com/listdom/demo/masonry-view/)
-*   [Archive Pages](https://totalery.com/listdom/demo/archive-pages/)
+*	[Half Map / Split View](https://demo.webilia.com/listdom/half-map-split-view/)
+*	[List + Grid View](https://demo.webilia.com/listdom/list-grid-view/)
+*   [List Views](https://demo.webilia.com/listdom/list-view/)
+*   [Grid Views](https://demo.webilia.com/listdom/grid-view/)
+*   [Table views](https://demo.webilia.com/listdom/table-view/)
+*   [Masonry views](https://demo.webilia.com/listdom/masonry-view/)
+*   [Archive Pages](https://demo.webilia.com/listdom/archive-pages/)
 *   Font Awesome icons
-*   [Define colors for the skins as you wish](https://totalery.com/listdom/documentation/settings/general/)
-*   [Use predefined colors](https://totalery.com/listdom/documentation/settings/general/)
-*   [Map views](https://totalery.com/listdom/demo/single-map/)
-*   [Mixed views](https://totalery.com/listdom/demo/multiple-shortcodes/)
-*   [Cover views](https://totalery.com/listdom/demo/covre-view/)
+*   [Define colors for the skins as you wish](https://webilia.com/docs/listdom/settings/general-settings)
+*   [Use predefined colors](https://webilia.com/docs/listdom/settings/general-settings)
+*   [Map views](https://demo.webilia.com/listdom/single-map/)
+*   [Mixed views](https://demo.webilia.com/listdom/shortcodes/multiple-shortcodes/)
+*   [Cover views](https://demo.webilia.com/listdom/cover-view/)
 *   Support different skins for views
-*   [Carousel Views](https://totalery.com/listdom/demo/carousel/)
-*   [Slider views](https://totalery.com/listdom/demo/slider/)
-*   Show listings on the [Google Maps](https://totalery.com/listdom/demo/half-map-split-view/style-2-right-map/) based on their location
+*   [Carousel Views](https://demo.webilia.com/listdom/carousel-view/)
+*   [Slider views](https://demo.webilia.com/listdom/listdom-slider/)
+*   Show listings on the [Google Maps](https://demo.webilia.com/listdom/half-map-split-view/style-2-half-map-right-map/) based on their location
 *   Custom color for settings
 *   Category filter option
 *   Location filter option
 *   Tags filter option
 *   Features filter option
 *   Author filter options
-*   [Search option](https://totalery.com/listdom/demo/search/)
+*   [Search option](https://demo.webilia.com/listdom/listing-directory-search/)
 
-**Upcoming Features!**
+👉 **Upcoming Features!**
 
-*   Listing Team
+*   Excel Import / Export
 *   Currency Management
 *   And many more ...
 
@@ -147,7 +149,7 @@ For installing Listdom please follow below steps:
 
 = Does Listdom have a feature to show listings on a map? =
 
-Absolutely! Listdom supports Google Maps! Also Listdom PRO includes OpenStreetMap too so you can use your desired map provider.
+Absolutely! Listdom supports Google Maps! Also, Listdom PRO includes OpenStreetMap too, so you can use your desired map provider.
 
 = Does Listdom support custom fields? =
 
@@ -155,11 +157,11 @@ Yes, of course! You're able to create your desired custom fields using Attribute
 
 = Is it possible to manage Listing details page modules? =
 
-Yes, using our advanced configuration options you're able to disable / enable the modules on listing details page and also you're able to change their positions if you're using Style 1.
+Yes, using our advanced configuration options you're able to disable / enable the modules on listing details page, and also you're able to change their positions if you're using Style 1.
 
 = Do I have to use Google Maps? it's a little expensive! =
 
-Listdom PRO supports free OpenStreetMap! Also it's possible to use both of them at once! For example in details page you can use Google Maps but in List, Grid and other skins you can use OpenStreetMap.
+Listdom PRO supports free OpenStreetMap! Also, it's possible to use both of them at once! For example in details page you can use Google Maps but in List, Grid and other skins you can use OpenStreetMap.
 
 = I like to use OpenStreetMap but with more beautiful tiles! What can I do? =
 
@@ -167,20 +169,26 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 
 == Screenshots ==
 
-1. Listing Details (Style 2)
-2. Listing Details (Style 1)
+1. Listing Details (Style 1)
+2. Listing Details (Style 2)
 3. Halfmap Skin
 4. Grid Skin
-5. Masonry Skin
+5. List Skin
 6. Table Skin
-7. List Skin
+7. Masonry Skin
 8. Cover Skin
-9. OpenStreetMap (Completely Free)
+9. Frontend dashboard
 10. Add / Edit Listing Page
 11. Powerful Shortcode Builder
 12. Advanced Configuration Options
+13. OpenStreetMap (Completely Free)
+14. Powerful Search Bars
 
 == Changelog ==
+
+= 3.0.0 =
+* Rebranded to Webilia.
+* Fixed some PHP issues.
 
 = 2.6.0 =
 * Added telegram to the social options.
@@ -200,7 +208,7 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 * [PRO] Added an ability to manage required fields for frontend submission.
 * [PRO] Added an ability to display radius field in search form.
 * [PRO] Added radius-dropdown method to radius search.
-* Added WhatsApp, tiktok, and youtube to the social networks.
+* Added WhatsApp, Tiktok, and YouTube to the social networks.
 * Added infinite scroll pagination method to list, grid, listgrid, halfmap and table skins.
 * Disabled auto GPS when a geo request is made by user.
 * Improved the interface of filter options in shortcode builder.
@@ -258,7 +266,7 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 * [ADDON] Released BuddyPress Integration addon!
 * [ADDON] Released KML addon!
 * Added price class feature.
-* Added an option to display human readable criteria to the search module.
+* Added an option to display human-readable criteria to the search module.
 * Added an option to change the currency position.
 * Added style 3 to list, grid, listgrid, and halfmap skins.
 * Added style 5 to carousel skin.
@@ -332,7 +340,7 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 * [ADDON] Released Mobile Application addon!
 * Added Listdom Restful API.
 * [PRO] Added embed code feature to submit videos, virtual tours etc. for certain listings!.
-* Fixed category hierarchy issue on attributes menu.
+* Fixed category hierarchy issue on attributes' menu.
 * Fixed a conflict between Listdom and Elementor.
 * Fixed some PHP notices.
 
@@ -350,9 +358,9 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 
 = 1.2.1 =
 * [PRO] Added hierarchical support for category taxonomy.
-* Added an dashboard notification system to manage the system emails.
+* Added a dashboard notification system to manage the system emails.
 * Added HTML marker to leaflet.
-* Improved leaflet clustering for polygon, rectangle and polylines.
+* Improved leaflet clustering for polygon, rectangle and poly-lines.
 * Fixed an issue in leaflet clustering.
 
 = 1.2.0 =

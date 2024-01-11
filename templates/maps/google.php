@@ -43,6 +43,8 @@ else
     $objects = $archive->render_map_objects($listings, $args);
 }
 
+if(count($objects) === 1 && $objects[0]["latitude"] === $latitude && $objects[0]["longitude"] === $longitude) return;
+
 // Add Google Maps JS codes to footer
 $assets->footer('<script>
 jQuery(document).ready(function()

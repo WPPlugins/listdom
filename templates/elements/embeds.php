@@ -10,8 +10,8 @@ if(!count($embeds)) return '';
 ?>
 <div class="lsd-embed-codes">
     <ul>
-        <?php foreach($embeds as $embed): if(!isset($embed['code']) or (isset($embed['code']) and !trim($embed['code']))) continue; ?>
-        <li <?php echo lsd_schema()->subjectOf(); ?> <?php echo lsd_schema()->scope()->type('http://schema.org/VideoObject', null); ?>>
+        <?php foreach($embeds as $embed): if(!isset($embed['code']) || !trim($embed['code'])) continue; ?>
+        <li <?php echo lsd_schema()->subjectOf(); ?> <?php echo lsd_schema()->scope()->type('https://schema.org/VideoObject', null); ?>>
 			<?php if(isset($embed['name']) and trim($embed['name'])): ?>
             <h2 class="lsd-single-page-section-title" <?php echo lsd_schema()->name(); ?> ><?php echo esc_html($embed['name']); ?></h2>
             <?php endif; ?>

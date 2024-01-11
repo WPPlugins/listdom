@@ -3,22 +3,23 @@
 defined('ABSPATH') or die();
 
 /** @var LSD_Element_Owner $this */
+/** @var int $post_id */
 
 $owner_id = get_post_field('post_author', $post_id);
-$display_tel = (!isset($this->args['display_tel']) or (isset($this->args['display_tel']) and $this->args['display_tel'])) ? true : false;
-$display_email = (!isset($this->args['display_email']) or (isset($this->args['display_email']) and $this->args['display_email'])) ? true : false;
-$display_mobile = (!isset($this->args['display_mobile']) or (isset($this->args['display_mobile']) and $this->args['display_mobile'])) ? true : false;
-$display_website = (isset($this->args['display_website']) and $this->args['display_website']) ? true : false;
-$display_fax = (!isset($this->args['display_fax']) or (isset($this->args['display_fax']) and $this->args['display_fax'])) ? true : false;
+$display_tel = !isset($this->args['display_tel']) || $this->args['display_tel'];
+$display_email = !isset($this->args['display_email']) || $this->args['display_email'];
+$display_mobile = !isset($this->args['display_mobile']) || $this->args['display_mobile'];
+$display_website = isset($this->args['display_website']) && $this->args['display_website'];
+$display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 ?>
-<?php if($this->layout == 'image-name'): $size = isset($this->args['size']) ? $this->args['size'] : 48; ?>
+<?php if($this->layout == 'image-name'): $size = $this->args['size'] ?? 48; ?>
 <div class="lsd-owner-image-name">
     <div class="lsd-owner-image" title="<?php echo esc_attr(get_the_author_meta('display_name', $owner_id)); ?>">
         <?php echo get_avatar($owner_id, $size); ?>
     </div>
 </div>
 <?php elseif($this->layout == 'details'): $user = get_user_meta($owner_id); ?>
-<div class="lsd-owner-details" <?php echo lsd_schema()->scope()->type('http://schema.org/Person', null); ?>>
+<div class="lsd-owner-details" <?php echo lsd_schema()->scope()->type('https://schema.org/Person', null); ?>>
 	<div class="lsd-owner-details-wrapper">
 		<div class="lsd-owner-information">
 			<div class="lsd-owner-first-part">	
@@ -47,7 +48,7 @@ $display_fax = (!isset($this->args['display_fax']) or (isset($this->args['displa
 						$obj = $SN->get($network, $values);
 
 						// Social Network is not Enabled
-						if(!$obj or ($obj and !$obj->option('profile'))) continue;
+						if(!$obj || !$obj->option('profile')) continue;
 
 						$link = (isset($user['lsd_'.$obj->key()][0]) and trim($user['lsd_'.$obj->key()][0])) ? $user['lsd_'.$obj->key()][0] : '';
 

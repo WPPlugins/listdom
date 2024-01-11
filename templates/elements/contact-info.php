@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var integer $post_id */
+
 $email = get_post_meta($post_id, 'lsd_email', true);
 $phone = get_post_meta($post_id, 'lsd_phone', true);
 $website = get_post_meta($post_id, 'lsd_website', true);
@@ -16,7 +18,7 @@ foreach($networks as $network=>$values)
     $obj = $SN->get($network, $values);
 
     // Social Network is not Enabled
-    if(!$obj or ($obj and !$obj->option('listing'))) continue;
+    if(!$obj || !$obj->option('listing')) continue;
 
     $link = get_post_meta($post_id, 'lsd_'.$obj->key(), true);
 

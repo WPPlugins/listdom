@@ -2,11 +2,13 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 // Sorts
 $sorts = get_post_meta($post->ID, 'lsd_sorts', true);
 
 // Apply default values
-if(!is_array($sorts) or (is_array($sorts) and !count($sorts))) $sorts = LSD_Options::defaults('sorts');
+if(!is_array($sorts) || !count($sorts)) $sorts = LSD_Options::defaults('sorts');
 
 // Available Options
 $options = $this->get_available_sort_options();

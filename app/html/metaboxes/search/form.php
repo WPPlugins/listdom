@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 $form = get_post_meta($post->ID, 'lsd_form', true);
 if(!is_array($form)) $form = [];
 ?>
@@ -46,7 +48,7 @@ if(!is_array($form)) $form = [];
             <?php echo LSD_Form::shortcodes(array(
                 'id' => 'lsd_search_form_shortcode',
                 'name' => 'lsd[form][shortcode]',
-                'value' => (isset($form['shortcode']) and $form['shortcode']) ? $form['shortcode'] : null,
+                'value' => isset($form['shortcode']) && $form['shortcode'] ? $form['shortcode'] : null,
                 'class' => 'widefat',
                 'only_archive_skins' => true,
                 'show_empty' => true,

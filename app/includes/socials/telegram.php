@@ -23,7 +23,7 @@ class LSD_Socials_Telegram extends LSD_Socials
         $this->label = esc_html__('Telegram', 'listdom');
 	}
 
-    public function share($post_id)
+    public function share($post_id): string
     {
         $url = get_the_permalink($post_id);
         $title = get_the_title($post_id);
@@ -33,7 +33,7 @@ class LSD_Socials_Telegram extends LSD_Socials
         </a>';
     }
 
-    public function icon($url)
+    public function icon($url): string
     {
         return '<a class="lsd-share-telegram" href="'.esc_url_raw($url).'" target="_blank">
             <i class="lsd-icon fab fa-telegram"></i>

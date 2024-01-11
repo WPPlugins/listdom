@@ -28,12 +28,12 @@ class LSD_Widgets_TaxonomyCloud extends WP_Widget
     public function widget($args, $instance)
     {
         // Before Widget
-        echo (isset($args['before_widget']) ? $args['before_widget'] : '');
+        echo ($args['before_widget'] ?? '');
 
         // Print the widget title
         if(!empty($instance['title']))
         {
-            echo (isset($args['before_title']) ? $args['before_title'] : '').apply_filters('widget_title', $instance['title']).(isset($args['after_title']) ? $args['after_title'] : '');
+            echo ($args['before_title'] ?? '').apply_filters('widget_title', $instance['title']).($args['after_title'] ?? '');
         }
 
         // Print the output
@@ -41,18 +41,18 @@ class LSD_Widgets_TaxonomyCloud extends WP_Widget
         echo LSD_Kses::page($shortcode->output($instance));
 
         // After Widget
-        echo (isset($args['after_widget']) ? $args['after_widget'] : '');
+        echo ($args['after_widget'] ?? '');
 	}
 
     public function form($instance)
     {
-        $taxonomies = array(
+        $taxonomies = [
             LSD_Base::TAX_TAG => esc_html__('Tags', 'listdom'),
             LSD_Base::TAX_CATEGORY => esc_html__('Categories', 'listdom'),
             LSD_Base::TAX_LOCATION => esc_html__('Locations', 'listdom'),
             LSD_Base::TAX_FEATURE => esc_html__('Features', 'listdom'),
             LSD_Base::TAX_LABEL => esc_html__('Labels', 'listdom'),
-        );
+        ];
 
         echo '<p class="lsd-widget-row">
             <label for="'.$this->get_field_id('title').'">'.esc_html__('Title', 'listdom').'</label>

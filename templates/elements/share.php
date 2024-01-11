@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var int $post_id */
+
 $networks = LSD_Options::socials();
 $SN = new LSD_Socials();
 ?>
@@ -16,7 +18,7 @@ $SN = new LSD_Socials();
                     $obj = $SN->get($network, $values);
 
                     // Social Network is not Enabled
-                    if(!$obj or ($obj and !$obj->option('archive_share'))) continue;
+                    if(!$obj || !$obj->option('archive_share')) continue;
 
                     $share = $obj->share($post_id);
                     if(!trim($share)) continue;
@@ -37,7 +39,7 @@ $SN = new LSD_Socials();
                     $obj = $SN->get($network, $values);
 
                     // Social Network is not Enabled
-                    if(!$obj or ($obj and !$obj->option('single_share'))) continue;
+                    if(!$obj || !$obj->option('single_share')) continue;
 
                     $share = $obj->share($post_id);
                     if(!trim($share)) continue;

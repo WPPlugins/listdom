@@ -30,20 +30,20 @@ class LSD_Socials extends LSD_Base
     public function init()
     {
         // Profile
-        add_action('lsd_social_networks_profile_form', array($this, 'profile_form'));
-        add_action('lsd_social_networks_profile_save', array($this, 'profile_save'));
+        add_action('lsd_social_networks_profile_form', [$this, 'profile_form']);
+        add_action('lsd_social_networks_profile_save', [$this, 'profile_save']);
 
         // Listing
-        add_action('lsd_social_networks_listing_form', array($this, 'listing_form'), 10, 2);
-        add_action('lsd_listing_saved', array($this, 'listing_save'), 10, 2);
+        add_action('lsd_social_networks_listing_form', [$this, 'listing_form'], 10, 2);
+        add_action('lsd_listing_saved', [$this, 'listing_save'], 10, 2);
     }
 
     /**
      * @param string $network
-     * @param array $options
+     * @param array|null $options
      * @return bool|object
      */
-    public function get($network, $options = null)
+    public function get(string $network, array $options = null)
     {
         $class = 'LSD_Socials_'.ucfirst($network);
 
@@ -69,28 +69,30 @@ class LSD_Socials extends LSD_Base
 
     public function option($name)
     {
-        return isset($this->option[$name]) ? $this->option[$name] : null;
+        return $this->option[$name] ?? null;
     }
 
-    public function share($post_id)
+    public function share($post_id): string
     {
+        return '';
     }
 
-    public function icon($link)
+    public function icon($url): string
     {
+        return '';
     }
 
-    public function owner($value)
-    {
-        return $this->icon($value);
-    }
-
-    public function listing($value)
+    public function owner($value): string
     {
         return $this->icon($value);
     }
 
-    public function get_input_type()
+    public function listing($value): string
+    {
+        return $this->icon($value);
+    }
+
+    public function get_input_type(): string
     {
         return 'url';
     }
@@ -103,7 +105,7 @@ class LSD_Socials extends LSD_Base
             $obj = $this->get($network, $values);
 
             // Social Network is not Enabled
-            if(!$obj or ($obj and !$obj->option('profile'))) continue;
+            if(!$obj || !$obj->option('profile')) continue;
 
             echo '<tr>';
             echo '<th><label for="lsd_'.$obj->key().'">'.$obj->label().'</label></th>';
@@ -120,7 +122,7 @@ class LSD_Socials extends LSD_Base
             $obj = $this->get($network, $values);
 
             // Social Network is not Enabled
-            if(!$obj or ($obj and !$obj->option('profile'))) continue;
+            if(!$obj || !$obj->option('profile')) continue;
 
             // Save
             update_user_meta($user_id, 'lsd_'.$obj->key(), sanitize_text_field($_POST['lsd_'.$obj->key()]));
@@ -139,7 +141,7 @@ class LSD_Socials extends LSD_Base
             $obj = $this->get($network, $values);
 
             // Social Network is not Enabled
-            if(!$obj or ($obj and !$obj->option('listing'))) continue;
+            if(!$obj || !$obj->option('listing')) continue;
 
             $type = $obj->get_input_type();
             $value = get_post_meta($listing->ID, 'lsd_'.$obj->key(), true);
@@ -170,7 +172,7 @@ class LSD_Socials extends LSD_Base
             $obj = $this->get($network, $values);
 
             // Social Network is not Enabled
-            if(!$obj or ($obj and !$obj->option('listing'))) continue;
+            if(!$obj || !$obj->option('listing')) continue;
 
             // URL is not Set
             if(!isset($data[$obj->key()])) continue;

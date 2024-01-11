@@ -2,14 +2,16 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 // Details Page Styles
 $styles = LSD_Styles::details();
 
 // Display Per Listing
 $displ = get_post_meta($post->ID, 'lsd_displ', true);
 
-$style = isset($displ['style']) ? $displ['style'] : $this->details_page_options['general']['style'];
-$elements = isset($displ['elements']) ? $displ['elements'] : $this->details_page_options['elements'];
+$style = $displ['style'] ?? $this->details_page_options['general']['style'];
+$elements = $displ['elements'] ?? $this->details_page_options['elements'];
 ?>
 <div class="lsd-metabox lsd-metabox-display">
     <div class="lsd-form-row">

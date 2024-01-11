@@ -3,27 +3,31 @@
 defined('ABSPATH') or die();
 
 /** @var LSD_Search_Helper $helper */
+/** @var string $key */
+/** @var int $i */
+/** @var string $type */
+/** @var array $methods */
 
-$title = isset($data['title']) ? $data['title'] : '';
+$title = $data['title'] ?? '';
 
-$placeholder = isset($data['placeholder']) ? $data['placeholder'] : '';
-$max_placeholder = isset($data['max_placeholder']) ? $data['max_placeholder'] : '';
+$placeholder = $data['placeholder'] ?? '';
+$max_placeholder = $data['max_placeholder'] ?? '';
 
-$default_value = isset($data['default_value']) ? $data['default_value'] : '';
-$max_default_value = isset($data['max_default_value']) ? $data['max_default_value'] : '';
+$default_value = $data['default_value'] ?? '';
+$max_default_value = $data['max_default_value'] ?? '';
 
-$radius = isset($data['radius']) ? $data['radius'] : 5000;
-$radius_values = isset($data['radius_values']) ? $data['radius_values'] : '';
-$radius_display_unit = isset($data['radius_display_unit']) ? $data['radius_display_unit'] : 'm';
-$radius_display = isset($data['radius_display']) ? $data['radius_display'] : 0;
-$hide_empty = isset($data['hide_empty']) ? $data['hide_empty'] : 1;
-$display_all_terms = isset($data['all_terms']) ? $data['all_terms'] : 1;
+$radius = $data['radius'] ?? 5000;
+$radius_values = $data['radius_values'] ?? '';
+$radius_display_unit = $data['radius_display_unit'] ?? 'm';
+$radius_display = $data['radius_display'] ?? 0;
+$hide_empty = $data['hide_empty'] ?? 1;
+$display_all_terms = $data['all_terms'] ?? 1;
 $terms = (isset($data['terms']) and is_array($data['terms'])) ? $data['terms'] : [];
 
-$min = isset($data['min']) ? $data['min'] : 0;
-$max = isset($data['max']) ? $data['max'] : 100;
-$increment = isset($data['increment']) ? $data['increment'] : 10;
-$th_separator = isset($data['th_separator']) ? $data['th_separator'] : 1;
+$min = $data['min'] ?? 0;
+$max = $data['max'] ?? 100;
+$increment = $data['increment'] ?? 10;
+$th_separator = $data['th_separator'] ?? 1;
 ?>
 <div class="lsd-search-field" id="lsd_search_field_<?php echo esc_attr($i); ?>_<?php echo esc_attr($key); ?>" data-row="<?php echo esc_attr($i); ?>" data-key="<?php echo esc_attr($key); ?>">
     <ul class="lsd-search-field-actions">
@@ -98,7 +102,7 @@ $th_separator = isset($data['th_separator']) ? $data['th_separator'] : 1;
             </div>
             <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-radius">
                 <label for="lsd_fields_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius_display"><?php esc_html_e('Display Radius Field', 'listdom'); ?></label>
-                <select class="widefat" name="lsd[fields][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][radius_display]">
+                <select class="widefat" name="lsd[fields][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][radius_display]" id="lsd_fields_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius_display">
                     <option value="1" <?php echo ($radius_display == 1 ? 'selected="selected"' : ''); ?>><?php echo esc_html__('Yes', 'listdom'); ?></option>
                     <option value="0" <?php echo ($radius_display == 0 ? 'selected="selected"' : ''); ?>><?php echo esc_html__('No', 'listdom'); ?></option>
                 </select>
@@ -114,7 +118,7 @@ $th_separator = isset($data['th_separator']) ? $data['th_separator'] : 1;
             </div>
             <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-dropdown-plus">
                 <label for="lsd_fields_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_th_separator"><?php esc_html_e('Thousands Separator', 'listdom'); ?></label>
-                <select class="widefat" name="lsd[fields][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][th_separator]" title="<?php esc_attr_e('Thousands Separator', 'listdom'); ?>">
+                <select class="widefat" name="lsd[fields][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][th_separator]" id="lsd_fields_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_th_separator">
                     <option value="1" <?php echo ($th_separator == 1 ? 'selected="selected"' : ''); ?>><?php echo esc_html__('Yes', 'listdom'); ?></option>
                     <option value="0" <?php echo ($th_separator == 0 ? 'selected="selected"' : ''); ?>><?php echo esc_html__('No', 'listdom'); ?></option>
                 </select>

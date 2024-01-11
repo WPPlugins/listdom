@@ -2,11 +2,13 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 // Sorts
 $sorts = get_post_meta($post->ID, 'lsd_sorts', true);
 
 // Apply default values
-if(!is_array($sorts) or (is_array($sorts) and !count($sorts))) $sorts = LSD_Options::defaults('sorts');
+if(!is_array($sorts) || !count($sorts)) $sorts = LSD_Options::defaults('sorts');
 
 // Available Options
 $base_options = $this->get_available_sort_options();
@@ -29,13 +31,13 @@ else
                     'id' => 'lsd_sort_options_status',
                     'toggle' => '#lsd_sort_options_toggle',
                     'name' => 'lsd[sorts][display]',
-                    'value' => (isset($sorts['display']) ? $sorts['display'] : '1')
+                    'value' => $sorts['display'] ?? '1'
                 )); ?>
             </div>
         </div>
     </div>
     <div class="lsd-sortable <?php echo ((isset($sorts['display']) and $sorts['display']) ? '' : 'lsd-util-hide'); ?>" id="lsd_sort_options_toggle">
-        <?php foreach($options as $key=>$option): $base = (isset($base_options[$key])) ? $base_options[$key] : []; $status = isset($option['status']) ? $option['status'] : $base['status']; ?>
+        <?php foreach($options as $key=>$option): $base = (isset($base_options[$key])) ? $base_options[$key] : []; $status = $option['status'] ?? $base['status']; ?>
         <div class="lsd-metabox-sort-option lsd-mt-4" id="lsd-sort-options-<?php echo esc_attr($key); ?>">
             <div class="lsd-form-row">
                 <div class="lsd-col-1 lsd-cursor-move lsd-text-left">
@@ -51,10 +53,10 @@ else
             <div class="lsd-form-row">
                 <div class="lsd-col-12">
                     <input type="hidden" name="lsd[sorts][options][<?php echo esc_attr($key); ?>][status]" value="<?php echo esc_attr($status); ?>" id="lsd-sort-options-<?php echo esc_attr($key); ?>-status">
-                    <input type="text" name="lsd[sorts][options][<?php echo esc_attr($key); ?>][name]" placeholder="<?php esc_attr_e('Name', 'listdom'); ?>" value="<?php echo (isset($option['name']) ? $option['name'] : $base['name']); ?>" <?php echo ($status ? '' : 'disabled="disabled"'); ?>>
+                    <input type="text" name="lsd[sorts][options][<?php echo esc_attr($key); ?>][name]" placeholder="<?php esc_attr_e('Name', 'listdom'); ?>" title="<?php esc_attr_e('Name', 'listdom'); ?>" value="<?php echo ($option['name'] ?? $base['name']); ?>" <?php echo ($status ? '' : 'disabled="disabled"'); ?>>
                     <select name="lsd[sorts][options][<?php echo esc_attr($key); ?>][order]" title="<?php esc_attr_e('Default Order', 'listdom'); ?>" <?php echo ($status ? '' : 'disabled="disabled"'); ?>>
-                        <option value="DESC" <?php echo ((isset($option['order']) ? $option['order'] : $base['order']) == 'DESC' ? 'selected="selected"' : ''); ?>><?php echo esc_html__('Descending', 'listdom'); ?></option>
-                        <option value="ASC" <?php echo ((isset($option['order']) ? $option['order'] : $base['order']) == 'ASC' ? 'selected="selected"' : ''); ?>><?php echo esc_html__('Ascending', 'listdom'); ?></option>
+                        <option value="DESC" <?php echo ($option['order'] ?? $base['order']) == 'DESC' ? 'selected="selected"' : ''; ?>><?php echo esc_html__('Descending', 'listdom'); ?></option>
+                        <option value="ASC" <?php echo ($option['order'] ?? $base['order']) == 'ASC' ? 'selected="selected"' : ''; ?>><?php echo esc_html__('Ascending', 'listdom'); ?></option>
                     </select>
                 </div>
             </div>

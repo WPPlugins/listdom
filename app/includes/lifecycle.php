@@ -13,6 +13,7 @@ if(!class_exists('LSD_LifeCycle')):
 class LSD_LifeCycle extends LSD_Base
 {
     public static $body_started = false;
+    public static $content_printed = false;
 
     /**
 	 * Constructor method
@@ -24,28 +25,41 @@ class LSD_LifeCycle extends LSD_Base
 
     public function init()
     {
-        add_filter('body_class', array($this, 'setTrueByFilter'));
+        add_filter('body_class', function($class)
+        {
+            self::setBodyStarted(true);
+            return $class;
+        });
+
         add_action('wp_body_open', function()
         {
             self::$body_started = true;
         });
+
+        if(function_exists('wp_is_block_theme') && wp_is_block_theme())
+        {
+            self::$body_started = true;
+        }
     }
 
-    public function setTrueByFilter($to_filter)
+    public static function setBodyStarted(bool $status)
     {
-        self::$body_started = true;
-        return $to_filter;
+        self::$body_started = $status;
     }
 
-    public function setFalseByFilter($to_filter)
+    public static function setContentPrinted(bool $status)
     {
-        self::$body_started = false;
-        return $to_filter;
+        self::$content_printed = $status;
     }
 
-    public static function isBodyStarted()
+    public static function isBodyStarted(): bool
     {
         return self::$body_started;
+    }
+
+    public static function isContentPrinted(): bool
+    {
+        return self::$content_printed;
     }
 }
 

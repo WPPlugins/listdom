@@ -31,7 +31,7 @@ class LSD_Form extends LSD_Base
     public static function text($args = [])
     {
         if(!count($args)) return false;
-        return self::input($args, 'text');
+        return self::input($args);
     }
 
     public static function number($args = [])
@@ -111,7 +111,7 @@ class LSD_Form extends LSD_Base
         }
 
         // Required
-        $required = (isset($args['required']) and $args['required']) ? true : false;
+        $required = isset($args['required']) && $args['required'];
 
         return '<select name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : '').'" '.trim($attributes).' '.($required ? 'required' : '').'>
             '.$options.'                       
@@ -129,7 +129,7 @@ class LSD_Form extends LSD_Base
         }
 
         // Required
-        $required = (isset($args['required']) and $args['required']) ? true : false;
+        $required = isset($args['required']) && $args['required'];
 
         $checkboxes = '';
         foreach($args['options'] as $value=>$label) $checkboxes .= '<li><label><input name="'.(isset($args['name']) ? esc_attr($args['name']) : '').'" type="checkbox" value="'.esc_attr($value).'" '.((isset($args['value']) and is_array($args['value']) and in_array($value, $args['value'])) ? 'checked="checked"' : '').' '.trim($attributes).' '.($required ? 'required' : '').'> '.esc_html($label).'</label></li>';
@@ -141,8 +141,8 @@ class LSD_Form extends LSD_Base
     {
         if(!count($args)) return false;
 
-        $toggle = isset($args['toggle']) ? true : false;
-        $toggle2 = isset($args['toggle2']) ? true : false;
+        $toggle = isset($args['toggle']);
+        $toggle2 = isset($args['toggle2']);
 
         return '<label class="lsd-switch">
             <input type="hidden" name="'.esc_attr($args['name']).'" value="0">
@@ -155,7 +155,7 @@ class LSD_Form extends LSD_Base
     {
         if(!count($args)) return false;
 
-        $required = (isset($args['required']) and $args['required']) ? true : false;
+        $required = isset($args['required']) && $args['required'];
         return '<textarea name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" placeholder="'.(isset($args['placeholder']) ? esc_attr($args['placeholder']) : '').'" rows="'.(isset($args['rows']) ? esc_attr($args['rows']) : '').'" '.($required ? 'required' : '').'>'.(isset($args['value']) ? esc_textarea(stripslashes($args['value'])) : '').'</textarea>';
     }
 
@@ -220,7 +220,7 @@ class LSD_Form extends LSD_Base
     {
         if(!count($args)) return false;
 
-        $image_id = isset($args['value']) ? $args['value'] : '';
+        $image_id = $args['value'] ?? '';
         $image = $image_id ? wp_get_attachment_image($image_id, array('400', '266')) : '';
 
         return '<div id="'.esc_attr($args['id']).'_img" class="lsd-imagepicker-image-placeholder lsd-mb-2">'.(trim($image) ? $image : '').'</div>
@@ -233,7 +233,7 @@ class LSD_Form extends LSD_Base
     {
         if(!count($args)) return false;
 
-        $file_id = isset($args['value']) ? $args['value'] : '';
+        $file_id = $args['value'] ?? '';
         $url = $file_id ? wp_get_attachment_url($file_id) : '';
 
         return '<div id="'.esc_attr($args['id']).'_file" class="lsd-filepicker-preview">'.(trim($url) ? '<a href="'.esc_url($url).'" target="_blank">'.$url.'</a>' : '').'</div>
@@ -356,9 +356,9 @@ class LSD_Form extends LSD_Base
         // Get Terms
         $terms = get_terms(array(
             'taxonomy' => $taxonomy,
-            'orderby' => (isset($args['orderby']) ? $args['orderby'] : 'name'),
-            'order' => (isset($args['order']) ? $args['order'] : 'ASC'),
-            'hide_empty' => (isset($args['hide_empty']) ? $args['hide_empty'] : false),
+            'orderby' => $args['orderby'] ?? 'name',
+            'order' => $args['order'] ?? 'ASC',
+            'hide_empty' => $args['hide_empty'] ?? false,
         ));
 
         $options = [];
@@ -451,7 +451,7 @@ class LSD_Form extends LSD_Base
         $currencies = LSD_Base::get_currencies();
 
         // Show Empty Option
-        if(isset($args['show_empty']) and $args['show_empty'])
+        if(isset($args['show_empty']) && $args['show_empty'])
         {
             $options .= '<option value="" '.((isset($args['value']) and esc_attr($args['value']) == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? esc_html($args['empty_label']) : '-----').'</option>';
         }
@@ -531,7 +531,7 @@ class LSD_Form extends LSD_Base
         $name = (isset($args['name']) and trim($args['name'])) ? $args['name'] : 'lsd[team]';
         $id = (isset($args['id']) and trim($args['id'])) ? $args['id'] : 'lsd_autosuggest_append';
         $input_id = (isset($args['input_id']) and trim($args['input_id'])) ? $args['input_id'] : '';
-        $suggestions = (isset($args['suggestions']) and trim($args['suggestions'])) ? $args['suggestions'] : 'lsd_autosuggest_sugestions';
+        $suggestions = (isset($args['suggestions']) and trim($args['suggestions'])) ? $args['suggestions'] : 'lsd_autosuggest_suggestions';
         $min = (isset($args['min-characters']) and is_numeric($args['min-characters'])) ? (int) $args['min-characters'] : 3;
         $max_items = (isset($args['max_items']) and is_numeric($args['max_items']) and $args['max_items'] > 0) ? (int) $args['max_items'] : null;
         $nonce = wp_create_nonce('lsd_autosuggest');
@@ -587,9 +587,9 @@ class LSD_Form extends LSD_Base
         }
 
         // Current Value
-        $value = isset($args['value']) ? $args['value'] : [];
-        $hour = isset($value['hour']) ? $value['hour'] : 8;
-        $minute = isset($value['minute']) ? $value['minute'] : 0;
+        $value = $args['value'] ?? [];
+        $hour = $value['hour'] ?? 8;
+        $minute = $value['minute'] ?? 0;
 
         $output = '<div class="lsd-row lsd-timepicker">';
 
@@ -602,9 +602,9 @@ class LSD_Form extends LSD_Base
             if($method === 12)
             {
                 if($h === 0) $label = sprintf(__('%d AM', 'listdom'), 12);
-                elseif($h >= 1 and $h <= 11) $label = sprintf(__('%d AM', 'listdom'), $h);
+                elseif($h >= 1 && $h <= 11) $label = sprintf(__('%d AM', 'listdom'), $h);
                 elseif($h === 12) $label = sprintf(__('%d PM', 'listdom'), 12);
-                elseif($h >= 13 and $h <= 23) $label = sprintf(__('%d PM', 'listdom'), ($h - 12));
+                elseif($h >= 13) $label = sprintf(__('%d PM', 'listdom'), ($h - 12));
             }
 
             $output .= '<option value="'.esc_attr($h).'" '.($hour == $h ? 'selected="selected"' : '').'>'.$label.'</option>';
@@ -634,7 +634,7 @@ class LSD_Form extends LSD_Base
         if(!count($args)) return false;
         if(!current_user_can('upload_files')) return false;
 
-        $name = isset($args['name']) ? $args['name'] : '';
+        $name = $args['name'] ?? '';
         if(!trim($name)) return false;
 
         $value = isset($args['value']) ? trim($args['value'], ', ') : '';
@@ -649,9 +649,9 @@ class LSD_Form extends LSD_Base
             $preview_html .= '<a href="'.esc_url($attachment).'" target="_blank">'.$attachment.'</a><br>';
         }
 
-        $unique = isset($args['unique']) ? $args['unique'] : LSD_id::code(10);
-        $multiple = (isset($args['multiple']) and $args['multiple']) ? true : false;
-        $preview = (isset($args['preview']) and $args['preview']) ? true : false;
+        $unique = $args['unique'] ?? LSD_id::code();
+        $multiple = isset($args['multiple']) && $args['multiple'];
+        $preview = isset($args['preview']) && $args['preview'];
 
         return '<div class="lsd-uploader" id="lsd_uploader_'.esc_attr($unique).'_wrapper">
             <div class="lsd-form-row">
@@ -691,11 +691,11 @@ class LSD_Form extends LSD_Base
 
         return '<select name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'lsd-franchise-dropdown').'">
             <option value="0" '.((isset($args['value']) and $args['value'] == '') ? 'selected="selected"' : '').'>'.((isset($args['empty_label']) and trim($args['empty_label'])) ? esc_html($args['empty_label']) : '-----').'</option>
-            '.self::franchiseOptions($args, 0).'                    
+            '.self::franchiseOptions($args).'                    
         </select>';
     }
 
-    protected static function franchiseOptions($args, $parent = 0, $prefix = '')
+    protected static function franchiseOptions($args, $parent = 0, $prefix = ''): string
     {
         $tax_query = [];
         if(isset($args['category']) and trim($args['category']))
@@ -710,7 +710,7 @@ class LSD_Form extends LSD_Base
         $listings = get_posts([
             'post_type' => LSD_Base::PTYPE_LISTING,
             'posts_per_page' => -1,
-            'exclude' => (isset($args['exclude']) ? $args['exclude'] : []),
+            'exclude' => $args['exclude'] ?? [],
             'meta_query' => [[
                 'key' => 'lsd_parent',
                 'value' => $parent
@@ -730,7 +730,7 @@ class LSD_Form extends LSD_Base
         return $options;
     }
 
-    public static function submit($args = [])
+    public static function submit($args = []): string
     {
         return '<button type="submit" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'button button-primary').'">'.esc_html($args['label']).'</button>';
     }

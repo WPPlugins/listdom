@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 // Listdom Skins
 $skins = new LSD_Skins();
 
@@ -19,7 +21,7 @@ $options = get_post_meta($post->ID, 'lsd_display', true);
                 'id' => 'lsd_display_options_skin',
                 'name' => 'lsd[display][skin]',
                 'options' => $skins->get_skins(),
-                'value' => (isset($options['skin']) ? $options['skin'] : '')
+                'value' => $options['skin'] ?? ''
             )); ?>
             <p class="description"><?php esc_html_e("Listdom supports different skins for showing listings.", 'listdom'); ?></p>
         </div>

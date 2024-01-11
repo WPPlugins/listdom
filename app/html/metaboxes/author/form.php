@@ -1,6 +1,8 @@
 <?php
 // no direct access
 defined('ABSPATH') or die();
+
+/** @var WP_User $user */
 ?>
 <div class="lsd-metabox">
 

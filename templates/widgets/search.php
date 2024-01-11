@@ -4,7 +4,7 @@ defined('ABSPATH') or die();
 
 /** @var LSD_Widgets_Search $this */
 
-$search_id = isset($this->instance['search_id']) ? $this->instance['search_id'] : null;
+$search_id = $this->instance['search_id'] ?? '';
 if(!trim($search_id)) return;
 ?>
 <div class="lsd-search-widget">

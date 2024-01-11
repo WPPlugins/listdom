@@ -47,9 +47,12 @@ class LSD_File extends LSD_Base
 
     public static function download($url)
     {
-        $request = wp_remote_get($url, ['sslverify' => false]);
-        $type = wp_remote_retrieve_header($request, 'content-type');
+        $request = wp_remote_get($url, [
+            'sslverify' => false,
+            'timeout' => 15,
+        ]);
 
+        $type = wp_remote_retrieve_header($request, 'content-type');
         if(!$type) return false;
 
         return wp_remote_retrieve_body($request);

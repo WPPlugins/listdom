@@ -59,6 +59,14 @@ class LSD_IX_Mapping_Default
         ], 'url');
     }
 
+    public function tel($args)
+    {
+        echo LSD_Form::input([
+            'name' => $args['name'],
+            'id' => 'lsd_ix_mapping_field_'.$args['key'].'_default',
+        ], 'tel');
+    }
+
     public function currency($args)
     {
         echo LSD_Form::currency([

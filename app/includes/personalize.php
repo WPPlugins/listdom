@@ -31,7 +31,7 @@ class LSD_Personalize extends LSD_Base
         $CSS = str_replace('((dply_secondary_color))', $settings['dply_secondary_color'], $CSS);
 
         $fonts = $main->get_fonts();
-        $font = isset($fonts[$settings['dply_main_font']]) ? $fonts[$settings['dply_main_font']] : array('family' => 'Lato');
+        $font = $fonts[$settings['dply_main_font']] ?? ['family' => 'Lato'];
         $CSS = str_replace('((dply_main_font))', $font['family'], $CSS);
 
         // Write the generated CSS file
@@ -43,13 +43,13 @@ class LSD_Personalize extends LSD_Base
         $settings = LSD_Options::settings();
 
         $fonts = $this->get_fonts();
-        $font = isset($fonts[$settings['dply_main_font']]) ? $fonts[$settings['dply_main_font']] : array('code' => 'Lato');
+        $font = $fonts[$settings['dply_main_font']] ?? ['code' => 'Lato'];
 
         // Include the Font
         wp_enqueue_style('google-font-'.sanitize_title($font['code']), 'https://fonts.googleapis.com/css?family='.urlencode($font['code']));
 
         // Include Listdom personalized CSS file
-        wp_enqueue_style('lsd-personalized', $this->lsd_asset_url('css/personalized.css'), array('lsd-frontend'), LSD_VERSION);
+        wp_enqueue_style('lsd-personalized', $this->lsd_asset_url('css/personalized.css'), ['lsd-frontend'], LSD_VERSION);
     }
 }
 

@@ -32,10 +32,10 @@ class LSD_Skins_Masonry extends LSD_Skins
     public function after_start()
     {
         // Masonry Filter Option
-        $this->filter_by = isset($this->skin_options['filter_by']) ? $this->skin_options['filter_by'] : LSD_Base::TAX_CATEGORY;
+        $this->filter_by = $this->skin_options['filter_by'] ?? LSD_Base::TAX_CATEGORY;
 
         // List View
-        $this->list_view = isset($this->skin_options['list_view']) ? (boolean) $this->skin_options['list_view'] : false;
+        $this->list_view = isset($this->skin_options['list_view']) && $this->skin_options['list_view'];
     }
 
     public function filters()

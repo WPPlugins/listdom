@@ -10,7 +10,7 @@ defined('ABSPATH') or die();
 		<?php echo sprintf(esc_html__("Easily configure %s to change its functionality and look.", 'listdom'), '<strong>Listdom</strong>'); ?>
     </div>
 
-    <?php echo LSD_Ads::display('settings-top'); ?>
+    <?php LSD_Ads::display('settings-top'); ?>
     
     <!-- Settings Tabs -->
     <?php $this->include_html_file('menus/settings/tabs.php'); ?>
@@ -18,6 +18,6 @@ defined('ABSPATH') or die();
     <!-- Settings Content -->
     <?php $this->include_html_file('menus/settings/content.php'); ?>
 
-    <?php echo LSD_Ads::display('settings-bottom'); ?>
+    <?php LSD_Ads::display('settings-bottom'); ?>
     
 </div>

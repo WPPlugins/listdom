@@ -31,11 +31,11 @@ class LSD_Ads extends LSD_Base
         $ads = get_transient('lsd_ads');
         if(!$ads)
         {
-            $JSON = LSD_File::download('https://totalery.com/api/ads.php');
+            $JSON = LSD_File::download('https://api.webilia.com/ads');
             if(!$JSON or !trim($JSON)) return false;
 
             $response = json_decode($JSON, true);
-            $ads = ((isset($response['ads']) and is_array($response['ads'])) ? $response['ads'] : false);
+            $ads = is_array($response) ? $response : false;
 
             set_transient('lsd_ads', $ads, DAY_IN_SECONDS);
         }

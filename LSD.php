@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '2.6.0';
+	public $version = '3.0.0';
     
     /**
 	 * The single instance of the class.
@@ -56,7 +56,7 @@ final class Listdom
 	}
 
 	/**
-	 * Unserializing instances of this class is forbidden.
+	 * Un-serializing instances of this class is forbidden.
 	 * @since 1.0.0
 	 */
 	public function __wakeup()
@@ -103,7 +103,7 @@ final class Listdom
         if(!defined('LSD_VERSION')) define('LSD_VERSION', $this->version);
 
         // Listdom Update Server
-        if(!defined('LSD_UPDATE_SERVER')) define('LSD_UPDATE_SERVER', 'https://totalery.com/api/update/listdom/server.php');
+        if(!defined('LSD_LICENSING_SERVER')) define('LSD_LICENSING_SERVER', 'https://api.webilia.com/licensing');
 
         // WordPress Upload Directory
 		$upload_dir = wp_upload_dir();
@@ -259,7 +259,7 @@ final class Listdom
      * @param string $class_name
      * @return void
      */
-    private function autoload($class_name)
+    private function autoload(string $class_name)
     {
         $class_ex = explode('_', strtolower($class_name));
         
@@ -279,10 +279,10 @@ final class Listdom
     /**
 	 * What type of request is this?
 	 *
-	 * @param  string $type admin, ajax, cron or frontend.
+	 * @param string $type admin, ajax, cron or frontend.
 	 * @return bool
 	 */
-	public function is_request($type)
+	public function is_request(string $type): bool
     {
 		switch($type)
         {

@@ -10,7 +10,7 @@ defined('ABSPATH') or die();
 		<?php echo esc_html__("Simply import / export listings in your desired format!", 'listdom'); ?>
     </div>
 
-    <?php echo LSD_Ads::display('ix-top'); ?>
+    <?php LSD_Ads::display('ix-top'); ?>
 
     <?php
         // Upgrade Message
@@ -28,6 +28,6 @@ defined('ABSPATH') or die();
         }
     ?>
 
-    <?php echo LSD_Ads::display('ix-bottom'); ?>
+    <?php LSD_Ads::display('ix-bottom'); ?>
     
 </div>

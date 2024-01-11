@@ -22,8 +22,8 @@ class LSD_Dummy extends LSD_Base
     
     public function init()
     {
-        add_action('lsd_admin_dashboard_tabs', array($this, 'tab'));
-        add_action('lsd_admin_dashboard_contents', array($this, 'content'));
+        add_action('lsd_admin_dashboard_tabs', [$this, 'tab']);
+        add_action('lsd_admin_dashboard_contents', [$this, 'content']);
 
         // Activate
         add_action('wp_ajax_lsd_dummy', array($this, 'dummy'));

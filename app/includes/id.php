@@ -49,7 +49,7 @@ class LSD_id
     }
 
     /**
-     * Unserializing instances of this class is forbidden.
+     * Un-serializing instances of this class is forbidden.
      * @since 1.0.0
      */
     public function __wakeup()

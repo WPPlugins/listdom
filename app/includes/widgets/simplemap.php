@@ -19,7 +19,7 @@ class LSD_Widgets_SimpleMap extends WP_Widget
 	 */
 	public function __construct()
     {
-        parent::__construct('LSD_Widgets_SimpleMap', esc_html__('(Listdom) Simple Map', 'listdom'), array('description'=>esc_html__('Show a certain address on map.', 'listdom')));
+        parent::__construct('LSD_Widgets_SimpleMap', esc_html__('(Listdom) Simple Map', 'listdom'), ['description'=>esc_html__('Show a certain address on map.', 'listdom')]);
 
         // Listdom Object
         $this->LSD = new LSD_Widgets();
@@ -28,30 +28,30 @@ class LSD_Widgets_SimpleMap extends WP_Widget
     public function widget($args, $instance)
     {
         // Before Widget
-        echo (isset($args['before_widget']) ? $args['before_widget'] : '');
+        echo ($args['before_widget'] ?? '');
 
         // Print the widget title
         if(!empty($instance['title']))
         {
-            echo (isset($args['before_title']) ? $args['before_title'] : '').apply_filters('widget_title', $instance['title']).(isset($args['after_title']) ? $args['after_title'] : '');
+            echo ($args['before_title'] ?? '').apply_filters('widget_title', $instance['title']).($args['after_title'] ?? '');
         }
 
-        $address = isset($instance['address']) ? $instance['address'] : '';
-        $map_provider = isset($instance['map_provider']) ? $instance['map_provider'] : 'leaflet';
-        $style = isset($instance['style']) ? $instance['style'] : '';
-        $name = isset($instance['name']) ? $instance['name'] : '';
-        $zoomlevel = isset($instance['zoomlevel']) ? $instance['zoomlevel'] : 14;
+        $address = $instance['address'] ?? '';
+        $map_provider = $instance['map_provider'] ?? 'leaflet';
+        $style = $instance['style'] ?? '';
+        $name = $instance['name'] ?? '';
+        $zoomlevel = $instance['zoomlevel'] ?? 14;
 
         // Print the shortcode output
         echo do_shortcode('[listdom_simplemap address="'.esc_attr($address).'" provider="'.esc_attr($map_provider).'" style="'.esc_attr($style).'" title="'.esc_attr($name).'" zoomlevel="'.esc_attr($zoomlevel).'"]');
 
         // After Widget
-        echo (isset($args['after_widget']) ? $args['after_widget'] : '');
+        echo ($args['after_widget'] ?? '');
 	}
 
     public function form($instance)
     {
-        $provider = (isset($instance['map_provider']) ? $instance['map_provider'] : 'leaflet');
+        $provider = $instance['map_provider'] ?? 'leaflet';
 
         echo '<div id="'.$this->get_field_id('lsd_wrapper').'">';
 
@@ -85,7 +85,7 @@ class LSD_Widgets_SimpleMap extends WP_Widget
                 'id' => $this->get_field_id('style'),
                 'name' => $this->get_field_name('style'),
                 'class' => 'widefat',
-                'value' => (isset($instance['style']) ? $instance['style'] : '')
+                'value' => $instance['style'] ?? ''
             )).'
         </p>';
 
@@ -100,7 +100,7 @@ class LSD_Widgets_SimpleMap extends WP_Widget
                 'id' => $this->get_field_id('zoomlevel'),
                 'name' => $this->get_field_name('zoomlevel'),
                 'class' => 'widefat',
-                'value' => (isset($instance['zoomlevel']) ? $instance['zoomlevel'] : 14),
+                'value' => $instance['zoomlevel'] ?? 14,
                 'options' => array(
                     5 => 5,
                     6 => 6,

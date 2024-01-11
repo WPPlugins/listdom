@@ -5,7 +5,7 @@ defined('ABSPATH') or die();
 if(!class_exists('LSD_Shortcodes_TaxonomyCloud')):
 
 /**
- * Listdom LSD Taxonomy Cloud Shortcode Class.
+ * Listdom Taxonomy Cloud Shortcode Class.
  *
  * @class LSD_Shortcodes_TaxonomyCloud
  * @version	1.0.0
@@ -49,12 +49,12 @@ class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
     public function get_terms()
     {
         // Taxonomy
-        $TX = isset($this->atts['taxonomy']) ? $this->atts['taxonomy'] : LSD_Base::TAX_TAG;
+        $TX = $this->atts['taxonomy'] ?? LSD_Base::TAX_TAG;
 
         $args = [];
 
         // Hide Empty
-        $args['hide_empty'] = isset($this->atts['hide_empty']) ? $this->atts['hide_empty'] : false;
+        $args['hide_empty'] = $this->atts['hide_empty'] ?? false;
 
         // Filter by Parent
         if(isset($this->atts['parent']) and trim($this->atts['parent']))
@@ -81,13 +81,13 @@ class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
         if(isset($this->atts['search']) and trim($this->atts['search'])) $args['search'] = $this->atts['search'];
 
         // Order Options
-        $args['orderby'] = (isset($this->atts['orderby']) ? $this->atts['orderby'] : 'name');
+        $args['orderby'] = $this->atts['orderby'] ?? 'name';
 
         if($args['orderby'] == 'name') $args['order'] = 'ASC';
         else $args['order'] = 'DESC';
 
         // Limit Options
-        $args['number'] = (isset($this->atts['limit']) ? $this->atts['limit'] : 8);
+        $args['number'] = $this->atts['limit'] ?? 8;
 
         // Get the terms
         return get_terms($TX, $args);

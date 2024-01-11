@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 $hook = get_post_meta($post->ID, 'lsd_hook', true);
 $content = get_post_meta($post->ID, 'lsd_content', true);
 ?>

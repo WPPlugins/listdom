@@ -23,12 +23,12 @@ class LSD_Socials_Whatsapp extends LSD_Socials
         $this->label = esc_html__('WhatsApp', 'listdom');
 	}
 
-    public function get_input_type()
+    public function get_input_type(): string
     {
         return 'tel';
     }
 
-    public function share($post_id)
+    public function share($post_id): string
     {
         $url = get_the_permalink($post_id);
         return '<a class="lsd-share-whatsapp" href="https://wa.me/?text='.esc_attr(urlencode($url)).'" target="_blank" title="'.esc_attr__('WhatsApp', 'listdom').'">
@@ -36,9 +36,9 @@ class LSD_Socials_Whatsapp extends LSD_Socials
         </a>';
     }
 
-    public function icon($tel)
+    public function icon($url): string
     {
-        $tel = str_replace([' ', '-', '(', ')'], '', $tel);
+        $tel = str_replace([' ', '-', '(', ')'], '', $url);
         return '<a class="lsd-share-whatsapp" href="https://wa.me/'.esc_attr($tel).'" target="_blank">
             <i class="lsd-icon fab fa-whatsapp"></i>
         </a>';

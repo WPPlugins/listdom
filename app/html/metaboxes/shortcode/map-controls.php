@@ -2,11 +2,13 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 // Map Control Options
 $mapcontrols = get_post_meta($post->ID, 'lsd_mapcontrols', true);
 
 // Apply default values
-if(!is_array($mapcontrols) or (is_array($mapcontrols) and !count($mapcontrols))) $mapcontrols = LSD_Options::defaults('mapcontrols');
+if(!is_array($mapcontrols) || !count($mapcontrols)) $mapcontrols = LSD_Options::defaults('mapcontrols');
 
 // Positions Array
 $positions = $this->get_map_control_positions();

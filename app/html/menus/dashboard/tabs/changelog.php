@@ -3,6 +3,15 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v3.0.0 <span>January 8th, 2024</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Rebranded to Webilia.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some PHP issues.', 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v2.6.0 <span>March 25th, 2023</span></h2>
     <ul class="lsd-changelog">
         <li>

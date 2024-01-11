@@ -5,7 +5,7 @@ defined('ABSPATH') or die();
 if(!class_exists('LSD_Shortcodes_Terms')):
 
 /**
- * Listdom LSD Terms Shortcode Class.
+ * Listdom Terms Shortcode Class.
  *
  * @class LSD_Shortcodes_Terms
  * @version	1.0.0
@@ -38,10 +38,10 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
 
         // Parameters
         $style = (isset($this->atts['dropdown']) and $this->atts['dropdown']) ? 'dropdown' : 'list';
-        $hierarchical = (isset($this->atts['hierarchical']) and $this->atts['hierarchical']) ? true : false;
-        $show_count = (isset($this->atts['show_count']) and $this->atts['show_count']) ? true : false;
-        $taxonomy = (isset($this->atts['taxonomy']) and in_array($this->atts['taxonomy'], $this->taxonomies())) ? $this->atts['taxonomy'] : LSD_Main::TAX_CATEGORY;
-        $id = LSD_id::get((isset($this->atts['id']) ? $this->atts['id'] : mt_rand(100, 999)));
+        $hierarchical = isset($this->atts['hierarchical']) && $this->atts['hierarchical'];
+        $show_count = isset($this->atts['show_count']) && $this->atts['show_count'];
+        $taxonomy = (isset($this->atts['taxonomy']) and in_array($this->atts['taxonomy'], $this->taxonomies())) ? $this->atts['taxonomy'] : LSD_Base::TAX_CATEGORY;
+        $id = LSD_id::get($this->atts['id'] ?? mt_rand(100, 999));
 
         // Generate output
         ob_start();

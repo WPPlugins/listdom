@@ -23,7 +23,7 @@ class LSD_Socials_Pinterest extends LSD_Socials
         $this->label = esc_html__('Pinterest', 'listdom');
 	}
 
-    public function share($post_id)
+    public function share($post_id): string
     {
         $url = get_the_permalink($post_id);
         return '<a class="lsd-share-pinterest" href="https://pinterest.com/pin/create/link/?url='.esc_attr(urlencode($url)).'&description='.get_the_title($post_id).'" onclick="window.open(this.href, \'\', \'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=500\'); return false;" target="_blank" title="'.esc_attr__('Pin it', 'listdom').'">
@@ -31,7 +31,7 @@ class LSD_Socials_Pinterest extends LSD_Socials
         </a>';
     }
 
-    public function icon($url)
+    public function icon($url): string
     {
         return '<a class="lsd-share-pinterest" href="'.esc_url($url).'" target="_blank">
             <i class="lsd-icon fab fa-pinterest-p"></i>

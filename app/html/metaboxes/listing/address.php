@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 // Include Map Assets to the page
 LSD_Assets::map(true);
 
@@ -41,10 +43,10 @@ $shape = LSD_Shape::get(array(
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-6 lsd-pr-2">
-                <input type="text" name="lsd[latitude]" id="lsd_object_type_latitude" placeholder="<?php esc_attr_e('Map Center Latitude', 'listdom'); ?>" value="<?php echo esc_attr($latitude); ?>" />
+                <input type="text" name="lsd[latitude]" id="lsd_object_type_latitude" title="<?php esc_attr_e('Map Center Latitude', 'listdom'); ?>" placeholder="<?php esc_attr_e('Map Center Latitude', 'listdom'); ?>" value="<?php echo esc_attr($latitude); ?>" />
             </div>
             <div class="lsd-col-6 lsd-pl-2">
-                <input type="text" name="lsd[longitude]" id="lsd_object_type_longitude" placeholder="<?php esc_attr_e('Map Center Longitude', 'listdom'); ?>" value="<?php echo esc_attr($longitude); ?>" />
+                <input type="text" name="lsd[longitude]" id="lsd_object_type_longitude" title="<?php esc_attr_e('Map Center Longitude', 'listdom'); ?>" placeholder="<?php esc_attr_e('Map Center Longitude', 'listdom'); ?>" value="<?php echo esc_attr($longitude); ?>" />
             </div>
         </div>
     </div>

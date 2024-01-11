@@ -11,7 +11,7 @@ $title_status = apply_filters(LSD_Base::TAX_TAG.'_show_title', true);
 /**
  * Listdom Tag Archive Template
  *
- * @author Totalery <info@totalery.com>
+ * @author Webilia <hello@webilia.com>
  * @package LSD/Templates
  * @version 1.0.0
  */

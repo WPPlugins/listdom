@@ -86,7 +86,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
             $displ = get_post_meta($post->ID, 'lsd_displ', true);
             if(!is_array($displ)) $displ = [];
 
-            $this->details_page_options['general']['style'] = isset($displ['style']) ? $displ['style'] : $this->details_page_options['general']['style'];
+            $this->details_page_options['general']['style'] = $displ['style'] ?? $this->details_page_options['general']['style'];
             if(isset($displ['elements']) and is_array($displ['elements']) and count($displ['elements']))
             {
                 $this->pattern = '';
@@ -101,7 +101,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
             }
         }
 
-        $this->style = isset($this->details_page_options['general']['style']) ? $this->details_page_options['general']['style'] : 'style1';
+        $this->style = $this->details_page_options['general']['style'] ?? 'style1';
         $this->filtered_content = $content;
 
         $this->entity = new LSD_Entity_Listing($post);
@@ -112,7 +112,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function add_comments_support($supports)
     {
-        $comments = (isset($this->details_page_options['general']) and isset($this->details_page_options['general']['comments']) and $this->details_page_options['general']['comments']) ? true : false;
+        $comments = (isset($this->details_page_options['general']) and isset($this->details_page_options['general']['comments']) and $this->details_page_options['general']['comments']);
         if($comments) $supports[] = 'comments';
 
         return $supports;
@@ -146,11 +146,17 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Body Started?
         if(!LSD_LifeCycle::isBodyStarted()) return $content;
 
+        // Content Already Printed
+        if(LSD_LifeCycle::isContentPrinted()) return $content;
+
         global $post;
         if($post->post_type != $this->PT) return $content;
 
         // Is it an endpoint?
         if($ep = LSD_Endpoints::is()) return LSD_Endpoints::output($ep);
+
+        // Mark Content as Printed
+        LSD_LifeCycle::setContentPrinted(true);
 
         // Get Listing Details Content
         return $this->get($content);
@@ -521,7 +527,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Don't show anything when there is no remark!
         if(!trim($remark)) return '';
 
-		$schema = lsd_schema()->scope()->type('http://schema.org/UserComments', null);
+		$schema = lsd_schema()->scope()->type('https://schema.org/UserComments', null);
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-remark" '.$schema.'>';
         if($this->details_page_options['elements']['remark']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Owner Message', 'listdom').'</h2>';
@@ -533,7 +539,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function features()
     {
-        $show_icons = isset($this->details_page_options['elements']['features']['show_icons']) ? $this->details_page_options['elements']['features']['show_icons'] : 0;
+        $show_icons = $this->details_page_options['elements']['features']['show_icons'] ?? 0;
         $features = $this->entity->get_features($show_icons);
 
         // Don't show anything when there is no features!
@@ -550,15 +556,15 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
     public function map()
     {
         $map = $this->entity->get_map([
-            'provider' => (isset($this->details_page_options['elements']['map']['map_provider']) ? $this->details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
-            'style' => (isset($this->details_page_options['elements']['map']['style']) ? $this->details_page_options['elements']['map']['style'] : null),
-            'gplaces' => (isset($this->details_page_options['elements']['map']['gplaces']) ? $this->details_page_options['elements']['map']['gplaces'] : 0),
+            'provider' => $this->details_page_options['elements']['map']['map_provider'] ?? LSD_Map_Provider::def(),
+            'style' => $this->details_page_options['elements']['map']['style'] ?? null,
+            'gplaces' => $this->details_page_options['elements']['map']['gplaces'] ?? 0,
             'mapcontrols' => [
-                'zoom' => (isset($this->details_page_options['elements']['map']['control_zoom']) ? $this->details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
-                'maptype' => (isset($this->details_page_options['elements']['map']['control_maptype']) ? $this->details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
-                'streetview' => (isset($this->details_page_options['elements']['map']['control_streetview']) ? $this->details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
-                'scale' => (isset($this->details_page_options['elements']['map']['control_scale']) ? $this->details_page_options['elements']['map']['control_scale'] : '0'),
-                'fullscreen' => (isset($this->details_page_options['elements']['map']['control_fullscreen']) ? $this->details_page_options['elements']['map']['control_fullscreen'] : '1'),
+                'zoom' => $this->details_page_options['elements']['map']['control_zoom'] ?? 'RIGHT_BOTTOM',
+                'maptype' => $this->details_page_options['elements']['map']['control_maptype'] ?? 'TOP_LEFT',
+                'streetview' => $this->details_page_options['elements']['map']['control_streetview'] ?? 'RIGHT_BOTTOM',
+                'scale' => $this->details_page_options['elements']['map']['control_scale'] ?? '0',
+                'fullscreen' => $this->details_page_options['elements']['map']['control_fullscreen'] ?? '1',
             ],
             'args' => $this->details_page_options['elements']['map']
         ]);
@@ -586,7 +592,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
         $output = '';
         if($this->details_page_options['elements']['image']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Listing Image', 'listdom').'</div>';
-        $output .= '<div class="lsd-single-element lsd-single-featured-image" '.lsd_schema()->scope()->type('http://schema.org/ImageObject').'>'.$featured_image.'</div>';
+        $output .= '<div class="lsd-single-element lsd-single-featured-image" '.lsd_schema()->scope()->type('https://schema.org/ImageObject').'>'.$featured_image.'</div>';
 
         return $output;
     }
@@ -594,7 +600,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
     public function gallery()
     {
         $gallery = $this->entity->get_gallery(array(
-            'lightbox' => (isset($this->details_page_options['elements']['gallery']['lightbox']) ? $this->details_page_options['elements']['gallery']['lightbox'] : 1)
+            'lightbox' => $this->details_page_options['elements']['gallery']['lightbox'] ?? 1
         ));
 
         // Don't show anything when there is no Gallery!

@@ -53,10 +53,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         if(trim($pre)) return $pre;
 
         // Shortcode ID
-        $this->id = isset($atts['id']) ? $atts['id'] : 0;
+        $this->id = $atts['id'] ?? 0;
 
         // AJAX Search
-        $this->ajax = isset($atts['ajax']) ? $atts['ajax'] : 0;
+        $this->ajax = $atts['ajax'] ?? 0;
 
         // APS Addon is Required
         if(!apply_filters('lsd_is_addaps_installed', false)) $this->ajax = 0;
@@ -65,10 +65,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $this->atts = apply_filters('lsd_search_atts', $this->parse($this->id, $atts));
 
         // Filters
-        $this->filters = isset($this->atts['lsd_fields']) ? $this->atts['lsd_fields'] : [];
+        $this->filters = $this->atts['lsd_fields'] ?? [];
 
         // Form
-        $this->form = isset($this->atts['lsd_form']) ? $this->atts['lsd_form'] : [];
+        $this->form = $this->atts['lsd_form'] ?? [];
 
         // Overwrite Form Options
         if(isset($this->atts['page']) and trim($this->atts['page'])) $this->form['page'] = $this->atts['page'];
@@ -90,7 +90,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
      */
     public function current($key, $default = null)
     {
-        $value = isset($_REQUEST[$key]) ? $_REQUEST[$key] : $default;
+        $value = $_REQUEST[$key] ?? $default;
 
         if(is_array($value) or is_object($value)) array_walk_recursive($value, 'sanitize_text_field');
         else $value = sanitize_text_field(urldecode($value));
@@ -102,7 +102,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
     {
         $type = (isset($row['type']) and trim($row['type'])) ? $row['type'] : 'row';
         $filters = (isset($row['filters']) and is_array($row['filters']) and count($row['filters'])) ? $row['filters'] : [];
-        $buttons = (isset($row['buttons']) and $row['buttons']) ? true : false;
+        $buttons = isset($row['buttons']) && $row['buttons'];
 
         $row = '';
         if($type == 'row')
@@ -194,7 +194,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
     {
         $output = '';
 
-        $key = isset($filter['key']) ? $filter['key'] : null;
+        $key = $filter['key'] ?? null;
         if(!$key) return $output;
 
         $type = $this->helper->get_type_by_key($key);
@@ -252,25 +252,16 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return apply_filters('lsd_search_filter_field', $output, $filter, $this);
     }
 
-    public function make_checklist_list($items)
-    {
-        $return = '<ul>';
-        foreach($items as $item) $return .= '<li>' . (is_array($item) ? $this->make_checklist_list($item) : $item) . '</li>';
-
-        $return .= '</ul>';
-        return $return;
-    }
-
     public function field_textsearch($filter)
     {
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $title = $filter['title'] ?? '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key;
 
-        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $default = $filter['default_value'] ?? '';
         $current = $this->current($name, $default);
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
@@ -289,10 +280,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             // Term is not in the predefined terms
             if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$key])) continue;
 
-            $render .= '<li ' . ($term['children'] ? ' class="children"' : '') . '>';
+            $render .= '<li ' . ((isset($term['children']) && $term['children']) ? ' class="children"' : '') . '>';
 
             if($render_type === 'checkboxes') $render .= '<label><input type="checkbox" class="'.esc_attr($key).'" name="'.esc_attr($name).'[]" value="'.esc_attr($key).'" '.(in_array($key, $current) ? 'checked="checked"' : '').'>'.esc_html($term["name"]).'</label>';
-            if($term['children']) $render .= $this->field_taxonomy_hierarchy($name, $current, $all_terms, $predefined_terms, $term['children'], $render_type);
+            if(isset($term['children']) && $term['children']) $render .= $this->field_taxonomy_hierarchy($name, $current, $all_terms, $predefined_terms, $term['children'], $render_type);
 
             $render .= '</li>';
         }
@@ -303,18 +294,18 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
     public function field_taxonomy($filter)
     {
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $method = isset($filter['method']) ? $filter['method'] : 'dropdown';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $method = $filter['method'] ?? 'dropdown';
+        $title = $filter['title'] ?? '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
-        $all_terms = isset($filter['all_terms']) ? $filter['all_terms'] : 1;
+        $all_terms = $filter['all_terms'] ?? 1;
         $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : [];
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key;
 
-        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $default = $filter['default_value'] ?? '';
         if(trim($default) and !is_numeric($default)) $default = $this->helper->get_term_id($key, $default);
 
         $current = $this->current($name, $default);
@@ -382,20 +373,19 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
 
         $output .= '</div>';
-
         return $output;
     }
 
     public function field_text($filter)
     {
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $title = $filter['title'] ?? '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key.'-lk';
 
-        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $default = $filter['default_value'] ?? '';
         $current = $this->current($name, $default);
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
@@ -408,15 +398,15 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
     public function field_number($filter)
     {
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $method = isset($filter['method']) ? $filter['method'] : 'number-input';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $method = $filter['method'] ?? 'number-input';
+        $title = $filter['title'] ?? '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key.'-eq';
 
-        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $default = $filter['default_value'] ?? '';
         $current = $this->current($name, $default);
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
@@ -437,10 +427,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
         elseif($method === 'dropdown-plus')
         {
-            $min = isset($filter['min']) ? $filter['min'] : 0;
-            $max = isset($filter['max']) ? $filter['max'] : 100;
-            $increment = isset($filter['increment']) ? $filter['increment'] : 10;
-            $th_separator = (isset($filter['th_separator']) and $filter['th_separator']) ? true : false;
+            $min = $filter['min'] ?? 0;
+            $max = $filter['max'] ?? 100;
+            $increment = $filter['increment'] ?? 10;
+            $th_separator = isset($filter['th_separator']) && $filter['th_separator'];
 
             $name = 'sf-'.$key.'-grq';
             $current = $this->current($name, $default);
@@ -460,21 +450,20 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
 
         $output .= '</div>';
-
         return $output;
     }
 
     public function field_dropdown($filter)
     {
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $method = isset($filter['method']) ? $filter['method'] : 'dropdown';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $method = $filter['method'] ?? 'dropdown';
+        $title = $filter['title'] ?? '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key.'-eq';
 
-        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $default = $filter['default_value'] ?? '';
         $current = $this->current($name, $default);
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
@@ -523,33 +512,32 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
 
         $output .= '</div>';
-
         return $output;
     }
 
     public function field_price($filter)
     {
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $method = isset($filter['method']) ? $filter['method'] : 'dropdown-plus';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $method = $filter['method'] ?? 'dropdown-plus';
+        $title = $filter['title'] ?? '';
 
         $min_placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
         $max_placeholder = (isset($filter['max_placeholder']) and trim($filter['max_placeholder'])) ? $filter['max_placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
 
-        $min_default = isset($filter['default_value']) ? $filter['default_value'] : '';
-        $max_default = isset($filter['max_default_value']) ? $filter['max_default_value'] : '';
+        $min_default = $filter['default_value'] ?? '';
+        $max_default = $filter['max_default_value'] ?? '';
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
 
         if($method === 'dropdown-plus')
         {
-            $min = isset($filter['min']) ? $filter['min'] : 0;
-            $max = isset($filter['max']) ? $filter['max'] : 100;
-            $increment = isset($filter['increment']) ? $filter['increment'] : 10;
-            $th_separator = (isset($filter['th_separator']) and $filter['th_separator']) ? true : false;
+            $min = $filter['min'] ?? 0;
+            $max = $filter['max'] ?? 100;
+            $increment = $filter['increment'] ?? 10;
+            $th_separator = isset($filter['th_separator']) && $filter['th_separator'];
 
             $name = 'sf-att-'.$key.'-grq';
             $current = $this->current($name, $min_default);
@@ -582,20 +570,19 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
 
         $output .= '</div>';
-
         return $output;
     }
 
     public function field_class($filter)
     {
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $method = isset($filter['method']) ? $filter['method'] : 'dropdown';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $method = $filter['method'] ?? 'dropdown';
+        $title = $filter['title'] ?? '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
 
-        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $default = $filter['default_value'] ?? '';
         if(!is_numeric($default)) $default = (int) substr_count($default, '$');
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
@@ -623,15 +610,15 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
     public function field_address($filter)
     {
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $method = isset($filter['method']) ? $filter['method'] : 'text-input';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $method = $filter['method'] ?? 'text-input';
+        $title = $filter['title'] ?? '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-att-'.$key.'-lk';
 
-        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $default = $filter['default_value'] ?? '';
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
@@ -648,11 +635,11 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
             // Radius
             $radius_name = 'sf-circle-radius';
-            $radius = isset($filter['radius']) ? $filter['radius'] : '';
+            $radius = $filter['radius'] ?? '';
             $radius_current = $this->current($radius_name, $radius);
 
             // Display Radius Field
-            $radius_display = isset($filter['radius_display']) ? $filter['radius_display'] : 0;
+            $radius_display = $filter['radius_display'] ?? 0;
             if($radius_display) $output .= '<div class="lsd-radius-search-double-fields">';
 
             $output .= '<input type="text" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
@@ -667,16 +654,16 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $current = $this->current($name, $default);
 
             // Radius
-            $radius_values_str = isset($filter['radius_values']) ? $filter['radius_values'] : '';
+            $radius_values_str = $filter['radius_values'] ?? '';
             if(trim($radius_values_str, ', ') === '') $radius_values_str = '100,200,500,1000,2000,5000,10000';
 
             // Display Unit
-            $radius_display_unit = isset($filter['radius_display_unit']) ? $filter['radius_display_unit'] : 'm';
+            $radius_display_unit = $filter['radius_display_unit'] ?? 'm';
 
             $radius_values = explode(',', trim($radius_values_str, ', '));
 
             $radius_name = 'sf-circle-radius';
-            $radius = (isset($radius_values[0]) ? $radius_values[0] : null);
+            $radius = $radius_values[0] ?? null;
             $radius_current = $this->current($radius_name, $radius);
 
             $output .= '<div class="lsd-radius-search-double-fields">';
@@ -709,7 +696,6 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
 
         $output .= '</div>';
-
         return $output;
     }
 
@@ -722,15 +708,15 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $assets->moment();
         $assets->daterangepicker();
 
-        $key = isset($filter['key']) ? $filter['key'] : '';
-        $title = isset($filter['title']) ? $filter['title'] : '';
+        $key = $filter['key'] ?? '';
+        $title = $filter['title'] ?? '';
         $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
-        $format = (isset($this->settings['datepicker_format']) ? $this->settings['datepicker_format'] : 'yyyy-mm-dd');
+        $format = $this->settings['datepicker_format'] ?? 'yyyy-mm-dd';
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key;
 
-        $default = isset($filter['default_value']) ? $filter['default_value'] : '';
+        $default = $filter['default_value'] ?? '';
         $current = $this->current($name, $default);
 
         $months = [];

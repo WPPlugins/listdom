@@ -22,12 +22,12 @@ class LSD_IX extends LSD_Base
         $this->db = new LSD_db();
     }
 
-    protected function data()
+    protected function data(): array
     {
         $listings = get_posts(array(
-            'post_type'=>LSD_Base::PTYPE_LISTING,
-            'post_status'=>array('publish', 'pending', 'draft', 'future', 'private'),
-            'posts_per_page'=>'-1',
+            'post_type' => LSD_Base::PTYPE_LISTING,
+            'post_status' => array('publish', 'pending', 'draft', 'future', 'private'),
+            'posts_per_page' => '-1',
         ));
 
         $data = [];
@@ -101,13 +101,13 @@ class LSD_IX extends LSD_Base
         }
     }
 
-    public function import_json($JSON)
+    public function import_json($JSON): array
     {
         $listings = json_decode($JSON, true);
         return $this->collection($listings);
     }
 
-    public function collection($listings)
+    public function collection($listings): array
     {
         $ids = [];
         foreach($listings as $listing)
@@ -120,29 +120,28 @@ class LSD_IX extends LSD_Base
 
     public function save($listing)
     {
-        $post = array(
+        $post = [
             'post_title' => $listing['post_title'],
-            'post_content' => (isset($listing['post_content']) ? $listing['post_content'] : ''),
+            'post_content' => $listing['post_content'] ?? '',
             'post_type' => LSD_Base::PTYPE_LISTING,
-            'post_status' => (isset($listing['post_status']) ? $listing['post_status'] : 'publish'),
-            'post_date' => (isset($listing['post_date']) ? date('Y-m-d', strtotime($listing['post_date'])) : null),
-            'post_password' => (isset($listing['post_password']) ? $listing['post_password'] : ''),
-        );
+            'post_status' => $listing['post_status'] ?? 'publish',
+            'post_date' => isset($listing['post_date']) ? date('Y-m-d', strtotime($listing['post_date'])) : null,
+            'post_password' => $listing['post_password'] ?? '',
+        ];
 
         // Don't Duplicate the Listing by Unique ID
-        if(isset($listing['unique_id']) and trim($listing['unique_id']))
+        if(isset($listing['unique_id']) and $listing['unique_id'])
         {
             $db = new LSD_db();
-
             $exists = $db->select("SELECT `post_id` FROM `#__postmeta` WHERE `meta_value`='".esc_sql($listing['unique_id'])."' AND `meta_key`='lsd_sys_unique_id'", 'loadResult');
-            if($exists) $post['ID'] = $exists;
         }
         // Don't Duplicate the Listing by Title and Content
         else
         {
-            $exists = post_exists($listing['post_title'], (isset($listing['post_content']) ? $listing['post_content'] : ''), '', LSD_Base::PTYPE_LISTING);
-            if($exists) $post['ID'] = $exists;
+            $exists = post_exists($listing['post_title'], $listing['post_content'] ?? '', '', LSD_Base::PTYPE_LISTING);
         }
+
+        if($exists) $post['ID'] = $exists;
 
         // Insert User
         if(isset($listing['post_author']) and trim($listing['post_author']) and is_email($listing['post_author']))
@@ -178,9 +177,9 @@ class LSD_IX extends LSD_Base
                 {
                     // Create Term
                     $wpt = wp_insert_term($term['name'], $taxonomy, array(
-                        'description' => (isset($term['description']) ? $term['description'] : ''),
-                        'parent' => (isset($term['parent']) ? $term['parent'] : 0),
-                        'slug' => (isset($term['slug']) ? $term['slug'] : '')
+                        'description' => $term['description'] ?? '',
+                        'parent' => $term['parent'] ?? 0,
+                        'slug' => $term['slug'] ?? ''
                     ));
 
                     // An Error Occurred
@@ -233,8 +232,8 @@ class LSD_IX extends LSD_Base
         {
             foreach($listing['attributes'] as $attribute)
             {
-                $term = isset($attribute['term']) ? $attribute['term'] : [];
-                if(!is_array($term) or (is_array($term) and !count($term))) continue;
+                $term = $attribute['term'] ?? [];
+                if(!is_array($term) or !count($term)) continue;
 
                 $exists = term_exists($term['name'], LSD_Base::TAX_ATTRIBUTE);
 
@@ -243,9 +242,9 @@ class LSD_IX extends LSD_Base
                 {
                     // Create Term
                     $wpt = wp_insert_term($term['name'], LSD_Base::TAX_ATTRIBUTE, array(
-                        'description' => (isset($term['description']) ? $term['description'] : ''),
-                        'parent' => (isset($term['parent']) ? $term['parent'] : 0),
-                        'slug' => (isset($term['slug']) ? $term['slug'] : '')
+                        'description' => $term['description'] ?? '',
+                        'parent' => $term['parent'] ?? 0,
+                        'slug' => $term['slug'] ?? ''
                     ));
 
                     // An Error Occurred
@@ -261,7 +260,7 @@ class LSD_IX extends LSD_Base
                     }
                 }
 
-                $value = isset($attribute['value']) ? $attribute['value'] : '';
+                $value = $attribute['value'] ?? '';
 
                 // Add to Attributes
                 $attributes[$term_id] = $value;
@@ -269,46 +268,63 @@ class LSD_IX extends LSD_Base
         }
 
         // Metas
-        $metas = (isset($listing['meta']) and is_array($listing['meta'])) ? $listing['meta'] : [];
+        $metas = (isset($listing['meta']) && is_array($listing['meta'])) ? $listing['meta'] : [];
 
         // Prepare Data
-        $data = array(
+        $data = [
             'listing_category' => null,
-            'object_type' => (isset($metas['lsd_object_type']) ? $metas['lsd_object_type'] : 'marker'),
-            'zoomlevel' => (isset($metas['lsd_zoomlevel']) ? $metas['lsd_zoomlevel'] : 6),
-            'latitude' => (isset($metas['lsd_latitude']) ? $metas['lsd_latitude'] : null),
-            'longitude' => (isset($metas['lsd_longitude']) ? $metas['lsd_longitude'] : null),
-            'address' => (isset($metas['lsd_address']) ? $metas['lsd_address'] : ''),
-            'shape_type' => (isset($metas['lsd_shape_type']) ? $metas['lsd_shape_type'] : ''),
-            'shape_paths' => (isset($metas['lsd_shape_paths']) ? $metas['lsd_shape_paths'] : ''),
-            'shape_radius' => (isset($metas['lsd_shape_radius']) ? $metas['lsd_shape_radius'] : ''),
+            'object_type' => $metas['lsd_object_type'] ?? 'marker',
+            'zoomlevel' => $metas['lsd_zoomlevel'] ?? 6,
+            'latitude' => $metas['lsd_latitude'] ?? null,
+            'longitude' => $metas['lsd_longitude'] ?? null,
+            'address' => $metas['lsd_address'] ?? '',
+            'shape_type' => $metas['lsd_shape_type'] ?? '',
+            'shape_paths' => $metas['lsd_shape_paths'] ?? '',
+            'shape_radius' => $metas['lsd_shape_radius'] ?? '',
             'attributes' => $attributes,
-            'link' => (isset($metas['lsd_link']) ? $metas['lsd_link'] : ''),
-            'price' => (isset($metas['lsd_price']) ? $metas['lsd_price'] : 0),
-            'price_max' => (isset($metas['lsd_price_max']) ? $metas['lsd_price_max'] : 0),
-            'price_after' => (isset($metas['lsd_price_after']) ? $metas['lsd_price_after'] : ''),
-            'currency' => (isset($metas['lsd_currency']) ? $metas['lsd_currency'] : 'USD'),
-            'ava' => (isset($metas['lsd_ava']) ? $metas['lsd_ava'] : []),
-            'email' => (isset($metas['lsd_email']) ? $metas['lsd_email'] : ''),
-            'phone' => (isset($metas['lsd_phone']) ? $metas['lsd_phone'] : ''),
-            'website' => (isset($metas['lsd_website']) ? $metas['lsd_website'] : ''),
-            'remark' => (isset($metas['lsd_remark']) ? $metas['lsd_remark'] : ''),
-            'displ' => (isset($metas['lsd_displ']) ? $metas['lsd_displ'] : []),
+            'link' => $metas['lsd_link'] ?? '',
+            'price' => $metas['lsd_price'] ?? 0,
+            'price_max' => $metas['lsd_price_max'] ?? 0,
+            'price_after' => $metas['lsd_price_after'] ?? '',
+            'currency' => $metas['lsd_currency'] ?? 'USD',
+            'ava' => $metas['lsd_ava'] ?? [],
+            'email' => $metas['lsd_email'] ?? '',
+            'phone' => $metas['lsd_phone'] ?? '',
+            'website' => $metas['lsd_website'] ?? '',
+            'contact_address' => $metas['lsd_contact_address'] ?? '',
+            'remark' => $metas['lsd_remark'] ?? '',
+            'displ' => $metas['lsd_displ'] ?? [],
             'gallery' => $gallery,
-        );
+            'sc' => [], // Social Networks
+        ];
+
+        // Social Networks
+        $SN = new LSD_Socials();
+
+        $networks = LSD_Options::socials();
+        foreach($networks as $network => $values)
+        {
+            $obj = $SN->get($network, $values);
+
+            // Social Network is Disabled or Data Not Available
+            if(!$obj || !isset($metas['lsd_'.$obj->key()])) continue;
+
+            // Save Social Network Data
+            $data['sc'][$obj->key()] = $metas['lsd_'.$obj->key()];
+        }
 
         if(isset($metas['lsd_guest_email']))
         {
-            $data['guest_email'] = (isset($metas['lsd_guest_email']) ? sanitize_email($metas['lsd_guest_email']) : '');
-            $data['guest_fullname'] = (isset($metas['lsd_guest_fullname']) ? sanitize_email($metas['lsd_guest_fullname']) : '');
-            $data['guest_message'] = (isset($metas['lsd_guest_message']) ? $metas['lsd_guest_message'] : '');
+            $data['guest_email'] = sanitize_email($metas['lsd_guest_email']);
+            $data['guest_fullname'] = isset($metas['lsd_guest_fullname']) ? sanitize_email($metas['lsd_guest_fullname']) : '';
+            $data['guest_message'] = $metas['lsd_guest_message'] ?? '';
         }
 
         $entity = new LSD_Entity_Listing($post_id);
         $entity->save($data, false);
 
         // Save the Unique ID
-        if(isset($listing['unique_id']) and trim($listing['unique_id'])) update_post_meta($post_id, 'lsd_sys_unique_id', $listing['unique_id']);
+        if(isset($listing['unique_id']) and $listing['unique_id']) update_post_meta($post_id, 'lsd_sys_unique_id', $listing['unique_id']);
 
         // New Listing Imported
         do_action('lsd_listing_imported', $post_id, $listing);
@@ -316,7 +332,7 @@ class LSD_IX extends LSD_Base
         return $post_id;
     }
 
-    public function get_attributes($post_id)
+    public function get_attributes($post_id): array
     {
         $attributes = [];
 
@@ -347,7 +363,7 @@ class LSD_IX extends LSD_Base
         return $attributes;
     }
 
-    public function get_taxonomies($post_id)
+    public function get_taxonomies($post_id): array
     {
         $taxonomies = [];
 
@@ -399,7 +415,7 @@ class LSD_IX extends LSD_Base
         return $taxonomies;
     }
 
-    public function get_gallery($post_id)
+    public function get_gallery($post_id): array
     {
         $value = get_post_meta($post_id, 'lsd_gallery', true);
         if(!is_array($value)) $value = [];
@@ -418,13 +434,19 @@ class LSD_IX extends LSD_Base
 
     public function attach($image)
     {
+        // Already imported
+        if($attachment_id = LSD_Main::get_post_id_by_meta('lsd_imported_from', $image)) return $attachment_id;
+
+        // Image is already exist in website
+        if($attachment_id = attachment_url_to_postid($image)) return $attachment_id;
+
         $buffer = LSD_File::download($image);
         if(!$buffer) return false;
 
-        return $this->attach_by_buffer($buffer, basename($image));
+        return $this->attach_by_buffer($buffer, basename($image), $image);
     }
 
-    public function attach_by_buffer($buffer, $name)
+    public function attach_by_buffer($buffer, $name, $url = null)
     {
         // Media Libraries
         require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -434,17 +456,20 @@ class LSD_IX extends LSD_Base
         $upload = wp_upload_bits($name, null, $buffer);
 
         $file = $upload['file'];
-        $wp_filetype = wp_check_filetype($file, null);
-        $attachment = array(
+        $wp_filetype = wp_check_filetype($file);
+        $attachment = [
             'post_mime_type' => $wp_filetype['type'],
-            'post_title' => sanitize_file_name($file),
+            'post_title' => basename($file),
             'post_content' => '',
             'post_status' => 'inherit'
-        );
+        ];
 
         $attachment_id = wp_insert_attachment($attachment, $file);
         $attach_data = wp_generate_attachment_metadata($attachment_id, $file);
         wp_update_attachment_metadata($attachment_id, $attach_data);
+
+        // Flag the attachment imported from URL
+        update_post_meta($attachment_id, 'lsd_imported_from', $url);
 
         return $attachment_id;
     }

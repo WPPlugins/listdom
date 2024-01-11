@@ -28,12 +28,12 @@ class LSD_Widgets_Shortcode extends WP_Widget
     public function widget($args, $instance)
     {
         // Before Widget
-        echo (isset($args['before_widget']) ? $args['before_widget'] : '');
+        echo ($args['before_widget'] ?? '');
 
         // Print the widget title
         if(!empty($instance['title']))
         {
-            echo (isset($args['before_title']) ? $args['before_title'] : '').apply_filters('widget_title', $instance['title']).(isset($args['after_title']) ? $args['after_title'] : '');
+            echo ($args['before_title'] ?? '').apply_filters('widget_title', $instance['title']).($args['after_title'] ?? '');
         }
 
         $shortcode_id = isset($instance['shortcode_id']) ? (int) $instance['shortcode_id'] : 0;
@@ -43,12 +43,12 @@ class LSD_Widgets_Shortcode extends WP_Widget
         echo LSD_Kses::page($shortcode->widget($shortcode_id));
 
         // After Widget
-        echo (isset($args['after_widget']) ? $args['after_widget'] : '');
+        echo ($args['after_widget'] ?? '');
 	}
 
     public function form($instance)
     {
-        $shortcodes = get_posts(array('post_type'=>LSD_Base::PTYPE_SHORTCODE, 'posts_per_page'=>'-1', 'meta_query'=>array(array('key'=>'lsd_skin', 'value'=>array('singlemap', 'grid', 'list', 'table'), 'compare'=>'IN'))));
+        $shortcodes = get_posts(['post_type'=>LSD_Base::PTYPE_SHORTCODE, 'posts_per_page'=>'-1', 'meta_query'=>[['key'=>'lsd_skin', 'value'=>['singlemap', 'grid', 'list', 'table'], 'compare'=>'IN']]]);
 
         if(count($shortcodes))
         {

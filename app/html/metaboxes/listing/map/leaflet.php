@@ -1,6 +1,8 @@
 <?php
 // no direct access
 defined('ABSPATH') or die();
+
+/** @var array $settings */
 ?>
 <script>
 var bounds;

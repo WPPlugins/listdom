@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 // Search Options
 $search = get_post_meta($post->ID, 'lsd_search', true);
 ?>
@@ -16,7 +18,7 @@ $search = get_post_meta($post->ID, 'lsd_search', true);
                 'id' => 'lsd_search_shortcode',
                 'name' => 'lsd[search][shortcode]',
                 'show_empty' => true,
-                'value' => (isset($search['shortcode']) ? $search['shortcode'] : '')
+                'value' => $search['shortcode'] ?? ''
             )); ?>
             <p class="description lsd-mb-0"><?php esc_html_e("Include a search form to the skin. Search Form is disabled by default.", 'listdom'); ?></p>
         </div>
@@ -31,7 +33,7 @@ $search = get_post_meta($post->ID, 'lsd_search', true);
                 'id' => 'lsd_search_position',
                 'name' => 'lsd[search][position]',
                 'options' => array('top'=>esc_html__('Show on top', 'listdom'), 'bottom'=>esc_html__('Show on bottom', 'listdom'), 'left'=>esc_html__('Show on left', 'listdom'), 'right'=>esc_html__('Show on right', 'listdom'), 'before_listview'=>esc_html__('Show before list view', 'listdom')),
-                'value' => (isset($search['position']) ? $search['position'] : 'top')
+                'value' => $search['position'] ?? 'top'
             )); ?>
         </div>
     </div>

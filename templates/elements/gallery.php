@@ -3,10 +3,11 @@
 defined('ABSPATH') or die();
 
 /** @var array $params */
+/** @var int $post_id */
 
-$width = isset($params['width']) ? $params['width'] : 200;
-$height = isset($params['height']) ? $params['height'] : 200;
-$lightbox = (!isset($params['lightbox']) or (isset($params['lightbox']) and $params['lightbox'])) ? true : false;
+$width = $params['width'] ?? 200;
+$height = $params['height'] ?? 200;
+$lightbox = !isset($params['lightbox']) || $params['lightbox'];
 
 $gallery = get_post_meta($post_id, 'lsd_gallery', true);
 if(!is_array($gallery)) $gallery = [];
@@ -14,9 +15,9 @@ if(!is_array($gallery)) $gallery = [];
 // There is no Gallery!
 if(!count($gallery)) return '';
 
-$imageItemProp = 'itemprop="http://schema.org/image"';
+$imageItemProp = 'itemprop="https://schema.org/image"';
 ?>
-<div class="lsd-image-gallery <?php echo ($lightbox ? 'lsd-image-lightbox' : ''); ?>" <?php echo lsd_schema()->scope()->type('http://schema.org/ImageGallery', null); ?>>
+<div class="lsd-image-gallery <?php echo ($lightbox ? 'lsd-image-lightbox' : ''); ?>" <?php echo lsd_schema()->scope()->type('https://schema.org/ImageGallery', null); ?>>
     <?php
         foreach($gallery as $id)
         {

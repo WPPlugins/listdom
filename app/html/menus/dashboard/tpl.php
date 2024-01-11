@@ -17,7 +17,7 @@ defined('ABSPATH') or die();
 		<?php echo sprintf(esc_html__("Thanks for using %s. It's a great plugin for creating many listings in different categories and show them on nice map and other skins such as List and Grid skins.", 'listdom'), '<strong>Listdom</strong>'); ?>
     </div>
 
-    <?php echo LSD_Ads::display('dashboard-top'); ?>
+    <?php LSD_Ads::display('dashboard-top'); ?>
     
     <!-- Dashboard Tabs -->
     <?php $this->include_html_file('menus/dashboard/tabs.php'); ?>
@@ -25,6 +25,6 @@ defined('ABSPATH') or die();
     <!-- Dashboard Content -->
     <?php $this->include_html_file('menus/dashboard/content.php'); ?>
 
-    <?php echo LSD_Ads::display('dashboard-bottom'); ?>
+    <?php LSD_Ads::display('dashboard-bottom'); ?>
     
 </div>

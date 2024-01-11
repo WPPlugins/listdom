@@ -49,7 +49,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
         add_filter('post_type_link', array($this, 'filter_link'), 10, 2);
 
         // Delete
-        add_action('delete_post', array($this, 'delete'));
+        add_action('delete_post', [$this, 'delete']);
 
         // New Status
         add_action('transition_post_status', array($this, 'status'), 10, 3);

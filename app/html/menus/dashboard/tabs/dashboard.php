@@ -10,8 +10,8 @@ defined('ABSPATH') or die();
             <div class="welcome-panel-column-container">
                 <div class="welcome-panel-column">
                     <h3><?php esc_html_e('Get Started', 'listdom'); ?></h3>
-                    <a class="button button-primary button-hero" href="https://totalery.com/listdom/documentation/"><?php esc_html_e('Check Documentation', 'listdom'); ?></a>
-                    <p><?php esc_html_e('or,', 'listdom'); ?> <a href="https://totalery.com/support/"><?php esc_html_e('contact our support team!', 'listdom'); ?></a></p>
+                    <a class="button button-primary button-hero" href="https://webilia.com/docs/doc-category/listdom/"><?php esc_html_e('Check Documentation', 'listdom'); ?></a>
+                    <p><?php esc_html_e('or,', 'listdom'); ?> <a href="https://webilia.com/support/"><?php esc_html_e('contact our support team!', 'listdom'); ?></a></p>
                 </div>
                 <div class="welcome-panel-column">
                     <h3><?php esc_html_e('Next Steps', 'listdom'); ?></h3>

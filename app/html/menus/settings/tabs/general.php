@@ -39,7 +39,7 @@ $settings = LSD_Options::settings();
                             'yyyy.mm.dd' => esc_html(current_time('Y.m.d').' '.esc_html__('(Y.m.d)', 'listdom')),
                             'dd.mm.yyyy' => esc_html(current_time('d.m.Y').' '.esc_html__('(d.m.Y)', 'listdom')),
                         ),
-                        'value' => (isset($settings['datepicker_format']) ? $settings['datepicker_format'] : 'yyyy-mm-dd')
+                        'value' => $settings['datepicker_format'] ?? 'yyyy-mm-dd'
                     )); ?>
                 </div>
             </div>
@@ -56,7 +56,7 @@ $settings = LSD_Options::settings();
                             24 => esc_html__('24 Hours', 'listdom'),
                             12 => esc_html__('12 Hours (AM / PM)', 'listdom'),
                         ),
-                        'value' => (isset($settings['timepicker_format']) ? $settings['timepicker_format'] : 24)
+                        'value' => $settings['timepicker_format'] ?? 24
                     )); ?>
                 </div>
             </div>
@@ -69,7 +69,7 @@ $settings = LSD_Options::settings();
                     <?php echo LSD_Form::switcher(array(
                         'id' => 'lsd_settings_listing_link_status',
                         'name' => 'lsd[listing_link_status]',
-                        'value' => (isset($settings['listing_link_status']) ? $settings['listing_link_status'] : '1'),
+                        'value' => $settings['listing_link_status'] ?? '1',
                     )); ?>
                     <p class="description"><?php esc_html_e("You can disable listing link if needed.", 'listdom'); ?></p>
                 </div>
@@ -83,7 +83,7 @@ $settings = LSD_Options::settings();
                     <?php echo LSD_Form::select(array(
                         'id' => 'lsd_settings_currency_position',
                         'name' => 'lsd[currency_position]',
-                        'value' => (isset($settings['currency_position']) ? $settings['currency_position'] : 'before'),
+                        'value' => $settings['currency_position'] ?? 'before',
                         'options' => array(
                             'before' => esc_html__('Before ($100)', 'listdom'),
                             'before_ws' => esc_html__('Before With Space ($ 100)', 'listdom'),
@@ -102,7 +102,7 @@ $settings = LSD_Options::settings();
                     <?php echo LSD_Form::currency(array(
                         'id' => 'lsd_settings_default_currency',
                         'name' => 'lsd[default_currency]',
-                        'value' => (isset($settings['default_currency']) ? $settings['default_currency'] : '')
+                        'value' => $settings['default_currency'] ?? ''
                     )); ?>
                     <p class="description"><?php esc_html_e("It sets as currency while adding a new listing!", 'listdom'); ?></p>
                 </div>
@@ -118,7 +118,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[no_listings_message]',
                         'rows' => 7,
                         'placeholder' => esc_html__('No Listing Found!', 'listdom'),
-                        'value' => (isset($settings['no_listings_message']) ? $settings['no_listings_message'] : '')
+                        'value' => $settings['no_listings_message'] ?? ''
                     )); ?>
                     <p class="description"><?php esc_html_e("It will show instead of search results when nothing found. You can insert HTML and shortcodes.", 'listdom'); ?></p>
                 </div>
@@ -146,7 +146,7 @@ $settings = LSD_Options::settings();
                     <?php echo LSD_Form::providers(array(
                         'id' => 'lsd_settings_map_provider',
                         'name' => 'lsd[map_provider]',
-                        'value' => (isset($settings['map_provider']) ? $settings['map_provider'] : 'leaflet')
+                        'value' => $settings['map_provider'] ?? 'leaflet'
                     )); ?>
                     <p class="description"><?php esc_html_e("You can change the map provider in certain shortcodes!", 'listdom'); ?></p>
                 </div>
@@ -161,7 +161,7 @@ $settings = LSD_Options::settings();
                         <?php echo LSD_Form::text(array(
                             'id' => 'lsd_settings_googlemaps_api_key',
                             'name' => 'lsd[googlemaps_api_key]',
-                            'value' => (isset($settings['googlemaps_api_key']) ? $settings['googlemaps_api_key'] : '')
+                            'value' => $settings['googlemaps_api_key'] ?? ''
                         )); ?>
                         <p class="description"><?php esc_html_e("Google API Key is mandatory otherwise Google Maps doesn't work. You can get a free key from Google.", 'listdom'); ?></p>
                     </div>
@@ -179,7 +179,7 @@ $settings = LSD_Options::settings();
                         <?php echo LSD_Form::text(array(
                             'id' => 'lsd_settings_mapbox_access_token',
                             'name' => 'lsd[mapbox_access_token]',
-                            'value' => (isset($settings['mapbox_access_token']) ? $settings['mapbox_access_token'] : '')
+                            'value' => $settings['mapbox_access_token'] ?? ''
                         )); ?>
                         <p class="description"><?php echo sprintf(esc_html__("If you want to use mapbox tiles you can get one from %s website otherwise OSM tiles will load in the maps.", 'listdom'), '<a href="https://mapbox.com" target="_blank">mapbox.com</a>'); ?></p>
                     </div>
@@ -196,7 +196,7 @@ $settings = LSD_Options::settings();
                     <?php echo LSD_Form::select(array(
                         'id' => 'lsd_settings_map_backend_zl',
                         'name' => 'lsd[map_backend_zl]',
-                        'value' => (isset($settings['map_backend_zl']) ? $settings['map_backend_zl'] : ''),
+                        'value' => $settings['map_backend_zl'] ?? '',
                         'options' => array('4' => 4, '5' => 5, '6' => 6, '7' => 7, '8' => 8, '9' => 9, '10' => 10, '11' => 11, '12' => 12, '13' => 13, '14' => 14)
                     )); ?>
                 </div>
@@ -214,12 +214,12 @@ $settings = LSD_Options::settings();
                         'id' => 'lsd_settings_map_gps_zl',
                         'name' => 'lsd[map_gps_zl]',
                         'class' => 'lsd-d-inline',
-                        'value' => (isset($settings['map_gps_zl']) ? $settings['map_gps_zl'] : ''),
+                        'value' => $settings['map_gps_zl'] ?? '',
                         'options' => array('4' => 4, '5' => 5, '6' => 6, '7' => 7, '8' => 8, '9' => 9, '10' => 10, '11' => 11, '12' => 12, '13' => 13, '14' => 14)
                     )), LSD_Form::select(array(
                         'id' => 'lsd_settings_map_gps_zl_current',
                         'name' => 'lsd[map_gps_zl_current]',
-                        'value' => (isset($settings['map_gps_zl_current']) ? $settings['map_gps_zl_current'] : ''),
+                        'value' => $settings['map_gps_zl_current'] ?? '',
                         'options' => array('4' => 4, '5' => 5, '6' => 6, '7' => 7, '8' => 8, '9' => 9, '10' => 10, '11' => 11, '12' => 12, '13' => 13, '14' => 14)
                     ))); ?></p>
                 </div>
@@ -233,7 +233,7 @@ $settings = LSD_Options::settings();
                     <?php echo LSD_Form::text(array(
                         'id' => 'lsd_settings_map_backend_lt',
                         'name' => 'lsd[map_backend_lt]',
-                        'value' => (isset($settings['map_backend_lt']) ? $settings['map_backend_lt'] : ''),
+                        'value' => $settings['map_backend_lt'] ?? '',
                         'placeholder' => esc_html__("It's for Google Maps in Add/Edit Map Objects menu.", 'listdom')
                     )); ?>
                 </div>
@@ -247,7 +247,7 @@ $settings = LSD_Options::settings();
                     <?php echo LSD_Form::text(array(
                         'id' => 'lsd_settings_map_backend_ln',
                         'name' => 'lsd[map_backend_ln]',
-                        'value' => (isset($settings['map_backend_ln']) ? $settings['map_backend_ln'] : ''),
+                        'value' => $settings['map_backend_ln'] ?? '',
                         'placeholder' => esc_html__("It's for Google Maps in Add/Edit Listing menu.", 'listdom')
                     )); ?>
                 </div>
@@ -268,7 +268,7 @@ $settings = LSD_Options::settings();
                                 'id' => 'lsd_settings_map_shape_options_fill_color',
                                 'name' => 'lsd[map_shape_fill_color]',
                                 'default' => '#1e90ff',
-                                'value' => (isset($settings['map_shape_fill_color']) ? $settings['map_shape_fill_color'] : '#1e90ff'),
+                                'value' => $settings['map_shape_fill_color'] ?? '#1e90ff',
                             )); ?>
                         </div>
                         <div class="lsd-col-2">
@@ -280,7 +280,7 @@ $settings = LSD_Options::settings();
                                 'id' => 'lsd_settings_map_shape_options_fill_opacity',
                                 'name' => 'lsd[map_shape_fill_opacity]',
                                 'options' => array('0.3'=>'0.3', '0.4'=>'0.4', '0.5'=>'0.5', '0.6'=>'0.6', '0.7'=>'0.7', '0.8'=>'0.8'),
-                                'value' => (isset($settings['map_shape_fill_opacity']) ? $settings['map_shape_fill_opacity'] : '0.3'),
+                                'value' => $settings['map_shape_fill_opacity'] ?? '0.3',
                             )); ?>
                         </div>
                         <div class="lsd-col-3 lsd-pl-3">
@@ -292,7 +292,7 @@ $settings = LSD_Options::settings();
                                 'id' => 'lsd_settings_map_shape_options_stroke_color',
                                 'name' => 'lsd[map_shape_stroke_color]',
                                 'default' => '#1e74c7',
-                                'value' => (isset($settings['map_shape_stroke_color']) ? $settings['map_shape_stroke_color'] : '#1e74c7'),
+                                'value' => $settings['map_shape_stroke_color'] ?? '#1e74c7',
                             )); ?>
                         </div>
                         <div class="lsd-col-2">
@@ -304,7 +304,7 @@ $settings = LSD_Options::settings();
                                 'id' => 'lsd_settings_map_shape_options_stroke_opacity',
                                 'name' => 'lsd[map_shape_stroke_opacity]',
                                 'options' => array('0.3'=>'0.3', '0.4'=>'0.4', '0.5'=>'0.5', '0.6'=>'0.6', '0.7'=>'0.7', '0.8'=>'0.8'),
-                                'value' => (isset($settings['map_shape_stroke_opacity']) ? $settings['map_shape_stroke_opacity'] : '0.8'),
+                                'value' => $settings['map_shape_stroke_opacity'] ?? '0.8',
                             )); ?>
                         </div>
                         <div class="lsd-col-2 lsd-pl-3">
@@ -316,7 +316,7 @@ $settings = LSD_Options::settings();
                                 'id' => 'lsd_settings_map_shape_options_stroke_weight',
                                 'name' => 'lsd[map_shape_stroke_weight]',
                                 'options' => array('1'=>'1', '2'=>'2', '3'=>'3', '4'=>'4', '5'=>'5'),
-                                'value' => (isset($settings['map_shape_stroke_weight']) ? $settings['map_shape_stroke_weight'] : '2'),
+                                'value' => $settings['map_shape_stroke_weight'] ?? '2',
                             )); ?>
                         </div>
                     </div>
@@ -346,7 +346,7 @@ $settings = LSD_Options::settings();
                 <div class="lsd-col-4">
                     <?php echo LSD_Form::pages(array(
                         'id' => 'lsd_settings_submission_page',
-                        'value' => (isset($settings['submission_page']) ? $settings['submission_page'] : null),
+                        'value' => $settings['submission_page'] ?? null,
                         'name' => 'lsd[submission_page]',
                         'show_empty' => true,
                     )); ?>
@@ -370,7 +370,7 @@ $settings = LSD_Options::settings();
                             'checkboxes' => esc_html__('Checkboxes', 'listdom'),
                             'dropdown' => esc_html__('Dropdown', 'listdom'),
                         ),
-                        'value' => (isset($settings['submission_tax_'.$tax.'_method']) ? $settings['submission_tax_'.$tax.'_method'] : 'checkboxes'),
+                        'value' => $settings['submission_tax_' . $tax . '_method'] ?? 'checkboxes',
                         'name' => 'lsd[submission_tax_'.$tax.'_method]',
                     )); ?>
                 </div>
@@ -389,7 +389,7 @@ $settings = LSD_Options::settings();
                             'wp' => esc_html__('WordPress Media', 'listdom'),
                             'uploader' => esc_html__('Simple Uploader', 'listdom'),
                         ),
-                        'value' => (isset($settings['submission_gallery_method']) ? $settings['submission_gallery_method'] : 'wp'),
+                        'value' => $settings['submission_gallery_method'] ?? 'wp',
                         'name' => 'lsd[submission_gallery_method]',
                     )); ?>
                 </div>
@@ -404,7 +404,7 @@ $settings = LSD_Options::settings();
                 <div class="lsd-col-4">
                     <?php echo LSD_Form::switcher(array(
                         'id' => 'lsd_settings_submission_guest',
-                        'value' => (isset($settings['submission_guest']) ? $settings['submission_guest'] : 0),
+                        'value' => $settings['submission_guest'] ?? 0,
                         'name' => 'lsd[submission_guest]',
                         'toggle' => '#lsd_settings_submission_guest_options'
                     )); ?>
@@ -420,7 +420,7 @@ $settings = LSD_Options::settings();
                     <div class="lsd-col-4">
                         <?php echo LSD_Form::select(array(
                             'id' => 'lsd_settings_submission_guest_registration',
-                            'value' => (isset($settings['submission_guest_registration']) ? $settings['submission_guest_registration'] : 'approval'),
+                            'value' => $settings['submission_guest_registration'] ?? 'approval',
                             'name' => 'lsd[submission_guest_registration]',
                             'options' => array(
                                 'approval' => esc_html__('Once Approved', 'listdom'),
@@ -461,7 +461,7 @@ $settings = LSD_Options::settings();
                         <label for="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_1"><?php esc_html_e('Enabled', 'listdom'); ?></label>
                         <input type="radio" name="lsd[submission_module][<?php echo esc_attr($module['key']); ?>]" value="2" id="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_2" <?php echo ((isset($settings['submission_module']) and isset($settings['submission_module'][$module['key']]) and $settings['submission_module'][$module['key']] == 2) ? 'checked="checked"' : ''); ?>>
                         <label for="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_2"><?php esc_html_e('Editor + Admin', 'listdom'); ?></label>
-                        <input type="radio" name="lsd[submission_module][<?php echo esc_attr($module['key']); ?>]" value="0" id="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_0" <?php echo ((isset($settings['submission_module']) and (!isset($settings['submission_module'][$module['key']]) or (isset($settings['submission_module'][$module['key']]) and !$settings['submission_module'][$module['key']]))) ? 'checked="checked"' : ''); ?>>
+                        <input type="radio" name="lsd[submission_module][<?php echo esc_attr($module['key']); ?>]" value="0" id="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_0" <?php echo ((isset($settings['submission_module']) and (!isset($settings['submission_module'][$module['key']]) or !$settings['submission_module'][$module['key']])) ? 'checked="checked"' : ''); ?>>
                         <label for="lsd_settings_submission_module_<?php echo esc_attr($module['key']); ?>_0"><?php esc_html_e('Disabled', 'listdom'); ?></label>
                     </div>
                 </div>
@@ -490,7 +490,7 @@ $settings = LSD_Options::settings();
                     <div class="lsd-color-palette">
                         <?php echo LSD_Form::colorpalette(array(
                             'for' => '#lsd_settings_display_options_main_color',
-                            'value' => (isset($settings['dply_main_color']) ? $settings['dply_main_color'] : '#2b93ff')
+                            'value' => $settings['dply_main_color'] ?? '#2b93ff'
                         )); ?>
                         <p class="description"><?php esc_html_e("Choose from one of predefined colors in order to match it with your theme and acheive your desired look.", 'listdom'); ?></p>
                     </div>
@@ -501,7 +501,7 @@ $settings = LSD_Options::settings();
                             'id' => 'lsd_settings_display_options_main_color',
                             'name' => 'lsd[dply_main_color]',
                             'default' => '#2b93ff',
-                            'value' => (isset($settings['dply_main_color']) ? $settings['dply_main_color'] : '#2b93ff')
+                            'value' => $settings['dply_main_color'] ?? '#2b93ff'
                         )); ?>
                     </div>
                 </div>
@@ -515,7 +515,7 @@ $settings = LSD_Options::settings();
                     <div class="lsd-color-palette">
                         <?php echo LSD_Form::colorpalette(array(
                             'for' => '#lsd_settings_display_options_secondary_color',
-                            'value' => (isset($settings['dply_secondary_color']) ? $settings['dply_secondary_color'] : '#f43d3d')
+                            'value' => $settings['dply_secondary_color'] ?? '#f43d3d'
                         )); ?>
                         <p class="description"><?php esc_html_e("Choose secondary color from one of predefined colors.", 'listdom'); ?></p>
                     </div>
@@ -526,7 +526,7 @@ $settings = LSD_Options::settings();
                             'id' => 'lsd_settings_display_options_secondary_color',
                             'name' => 'lsd[dply_secondary_color]',
                             'default' => '#f43d3d',
-                            'value' => (isset($settings['dply_secondary_color']) ? $settings['dply_secondary_color'] : '#f43d3d')
+                            'value' => $settings['dply_secondary_color'] ?? '#f43d3d'
                         )); ?>
                     </div>
                 </div>
@@ -540,7 +540,7 @@ $settings = LSD_Options::settings();
                     <?php echo LSD_Form::fontpicker(array(
                         'id' => 'lsd_settings_display_options_main_font',
                         'name' => 'lsd[dply_main_font]',
-                        'value' => (isset($settings['dply_main_font']) ? $settings['dply_main_font'] : 'lato')
+                        'value' => $settings['dply_main_font'] ?? 'lato'
                     )); ?>
                     <p class="description"><?php esc_html_e("Use your theme / desired font if you don't like the default font.", 'listdom'); ?></p>
                 </div>
@@ -553,7 +553,7 @@ $settings = LSD_Options::settings();
                 <div class="lsd-col-10">
                     <?php echo LSD_Form::switcher(array(
                         'id' => 'lsd_settings_fontawesome_status',
-                        'value' => (isset($settings['fontawesome_status']) ? $settings['fontawesome_status'] : 1),
+                        'value' => $settings['fontawesome_status'] ?? 1,
                         'name' => 'lsd[fontawesome_status]',
                     )); ?>
                     <p class="description"><?php esc_html_e("Disable Listdom icon file (Font-awesome) if it's loaded by another third party!", 'listdom'); ?></p>
@@ -581,7 +581,7 @@ $settings = LSD_Options::settings();
                 <div class="lsd-col-10">
                     <?php echo LSD_Form::switcher(array(
                         'id' => 'lsd_settings_grecaptcha_status',
-                        'value' => (isset($settings['grecaptcha_status']) ? $settings['grecaptcha_status'] : false),
+                        'value' => $settings['grecaptcha_status'] ?? false,
                         'name' => 'lsd[grecaptcha_status]',
                         'toggle' => '#lsd_settings_grecaptcha_options'
                     )); ?>
@@ -597,7 +597,7 @@ $settings = LSD_Options::settings();
                     <div class="lsd-col-4">
                         <?php echo LSD_Form::text(array(
                             'id' => 'lsd_settings_grecaptcha_sitekey',
-                            'value' => (isset($settings['grecaptcha_sitekey']) ? $settings['grecaptcha_sitekey'] : ''),
+                            'value' => $settings['grecaptcha_sitekey'] ?? '',
                             'name' => 'lsd[grecaptcha_sitekey]'
                         )); ?>
                     </div>
@@ -610,7 +610,7 @@ $settings = LSD_Options::settings();
                     <div class="lsd-col-4">
                         <?php echo LSD_Form::text(array(
                             'id' => 'lsd_settings_grecaptcha_secretkey',
-                            'value' => (isset($settings['grecaptcha_secretkey']) ? $settings['grecaptcha_secretkey'] : ''),
+                            'value' => $settings['grecaptcha_secretkey'] ?? '',
                             'name' => 'lsd[grecaptcha_secretkey]'
                         )); ?>
                     </div>
@@ -638,7 +638,7 @@ $settings = LSD_Options::settings();
                 <div class="lsd-col-10">
                     <?php echo LSD_Form::switcher(array(
                         'id' => 'lsd_settings_blockeditor_status',
-                        'value' => (isset($settings['blockeditor_status']) ? $settings['blockeditor_status'] : false),
+                        'value' => $settings['blockeditor_status'] ?? false,
                         'name' => 'lsd[blockeditor_status]',
                     )); ?>
                     <p class="description"><?php esc_html_e("Enable block editor for listings", 'listdom'); ?></p>
@@ -672,7 +672,7 @@ jQuery('#lsd_settings_form').on('submit', function(event)
     // Add loading Class to the button
     jQuery("#lsd_settings_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
-    var settings = jQuery("#lsd_settings_form").serialize();
+    let settings = jQuery("#lsd_settings_form").serialize();
     jQuery.ajax(
     {
         type: "POST",

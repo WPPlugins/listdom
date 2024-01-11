@@ -80,7 +80,7 @@ class LSD_Kses extends LSD_Base
         add_filter('lsd_kses_tags', array($this, 'tags'), 10, 2);
     }
 
-    public static function page($html)
+    public static function page($html): string
     {
         if(is_null(self::$allowed_html_page))
         {
@@ -91,7 +91,7 @@ class LSD_Kses extends LSD_Base
         return wp_kses($html, self::$allowed_html_page);
     }
 
-    public static function form($html)
+    public static function form($html): string
     {
         if(is_null(self::$allowed_html_form))
         {
@@ -102,7 +102,7 @@ class LSD_Kses extends LSD_Base
         return wp_kses($html, self::$allowed_html_form);
     }
 
-    public static function element($html)
+    public static function element($html): string
     {
         if(is_null(self::$allowed_html_element))
         {
@@ -118,7 +118,7 @@ class LSD_Kses extends LSD_Base
      * @param $html
      * @return string
      */
-    public static function rich($html)
+    public static function rich($html): string
     {
         if(is_null(self::$allowed_html_rich))
         {
@@ -134,7 +134,7 @@ class LSD_Kses extends LSD_Base
      * @param $html
      * @return string
      */
-    public static function embed($html)
+    public static function embed($html): string
     {
         if(is_null(self::$allowed_html_embed))
         {

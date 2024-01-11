@@ -24,7 +24,7 @@ class LSD_Options extends LSD_Base
     {
         return self::parse_args(
             get_option('lsd_settings', []),
-            self::defaults('settings')
+            self::defaults()
         );
 	}
 
@@ -34,7 +34,7 @@ class LSD_Options extends LSD_Base
         $current = get_option('lsd_api', []);
 
         // Add if not exists
-        if(!is_array($current) or (is_array($current) and !isset($current['tokens']))) update_option('lsd_api', $defaults);
+        if(!is_array($current) or !isset($current['tokens'])) update_option('lsd_api', $defaults);
 
         return self::parse_args(
             $current,
@@ -93,7 +93,7 @@ class LSD_Options extends LSD_Base
             return update_option('lsd_addons', $addons);
         }
 
-        return $addon ? (isset($addons[$addon]) ? $addons[$addon] : []) : $addons;
+        return $addon ? ($addons[$addon] ?? []) : $addons;
     }
 
     public static function defaults($option = 'settings')
@@ -351,7 +351,7 @@ class LSD_Options extends LSD_Base
     public static function slug()
     {
         $settings = self::settings();
-        $slug = isset($settings['listings_slug']) ? $settings['listings_slug'] : 'listings';
+        $slug = $settings['listings_slug'] ?? 'listings';
 
         return sanitize_title($slug);
     }
@@ -359,7 +359,7 @@ class LSD_Options extends LSD_Base
     public static function location_slug()
     {
         $settings = self::settings();
-        $slug = isset($settings['location_slug']) ? $settings['location_slug'] : 'listing-location';
+        $slug = $settings['location_slug'] ?? 'listing-location';
 
         return sanitize_title($slug);
     }
@@ -367,7 +367,7 @@ class LSD_Options extends LSD_Base
     public static function category_slug()
     {
         $settings = self::settings();
-        $slug = isset($settings['category_slug']) ? $settings['category_slug'] : 'listing-category';
+        $slug = $settings['category_slug'] ?? 'listing-category';
 
         return sanitize_title($slug);
     }
@@ -375,7 +375,7 @@ class LSD_Options extends LSD_Base
     public static function tag_slug()
     {
         $settings = self::settings();
-        $slug = isset($settings['tag_slug']) ? $settings['tag_slug'] : 'listing-tag';
+        $slug = $settings['tag_slug'] ?? 'listing-tag';
 
         return sanitize_title($slug);
     }
@@ -383,7 +383,7 @@ class LSD_Options extends LSD_Base
     public static function feature_slug()
     {
         $settings = self::settings();
-        $slug = isset($settings['feature_slug']) ? $settings['feature_slug'] : 'listing-feature';
+        $slug = $settings['feature_slug'] ?? 'listing-feature';
 
         return sanitize_title($slug);
     }
@@ -391,7 +391,7 @@ class LSD_Options extends LSD_Base
     public static function label_slug()
     {
         $settings = self::settings();
-        $slug = isset($settings['label_slug']) ? $settings['label_slug'] : 'listing-label';
+        $slug = $settings['label_slug'] ?? 'listing-label';
 
         return sanitize_title($slug);
     }
@@ -399,7 +399,7 @@ class LSD_Options extends LSD_Base
     public static function mapbox_token()
     {
         $settings = self::settings();
-        $token = isset($settings['mapbox_access_token']) ? $settings['mapbox_access_token'] : '';
+        $token = $settings['mapbox_access_token'] ?? '';
 
         return apply_filters('lsd_mapbox_token', trim($token));
     }
@@ -407,7 +407,7 @@ class LSD_Options extends LSD_Base
     public static function currency()
     {
         $settings = self::settings();
-        $currency = isset($settings['default_currency']) ? $settings['default_currency'] : 'USD';
+        $currency = $settings['default_currency'] ?? 'USD';
 
         return apply_filters('lsd_default_currency', trim($currency));
     }
@@ -421,7 +421,7 @@ class LSD_Options extends LSD_Base
     public static function post_id($key, $type = 'page', $return_original = true)
     {
         $settings = self::settings();
-        $post_id = isset($settings[$key]) ? $settings[$key] : 0;
+        $post_id = $settings[$key] ?? 0;
 
         return apply_filters('wpml_object_id', $post_id, $type, $return_original);
     }

@@ -26,14 +26,14 @@ class LSD_Menus_IX extends LSD_Menus
     public function init()
     {
         // Export
-        add_action('init', array($this, 'export'), 100);
+        add_action('init', [$this, 'export'], 100);
 
         // Import
-        add_action('wp_ajax_lsd_ix_listdom_upload', array($this, 'upload'));
-        add_action('wp_ajax_lsd_ix_listdom_import', array($this, 'import'));
+        add_action('wp_ajax_lsd_ix_listdom_upload', [$this, 'upload']);
+        add_action('wp_ajax_lsd_ix_listdom_import', [$this, 'import']);
 
         // General Import
-        add_action('lsd_import', array(new LSD_IX(), 'import'));
+        add_action('lsd_import', [new LSD_IX(), 'import']);
     }
     
     public function output()
@@ -47,12 +47,12 @@ class LSD_Menus_IX extends LSD_Menus
 
     public function export()
     {
-        $export = isset($_GET['lsd-export']) ? sanitize_text_field(strtolower($_GET['lsd-export'])) : null;
+        $export = isset($_GET['lsd-export']) ? sanitize_text_field(strtolower($_GET['lsd-export'])) : '';
 
         // It's not an export request
         if(!trim($export)) return false;
 
-        $wpnonce = isset($_GET['_wpnonce']) ? sanitize_text_field($_GET['_wpnonce']) : null;
+        $wpnonce = isset($_GET['_wpnonce']) ? sanitize_text_field($_GET['_wpnonce']) : '';
 
         // Check if nonce is not set
         if(!trim($wpnonce)) return false;
@@ -82,24 +82,24 @@ class LSD_Menus_IX extends LSD_Menus
 
     public function upload()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : '';
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce missed!', 'listdom'), 'code' => 'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(['success' => 0, 'message' => esc_html__('Security nonce missed!', 'listdom'), 'code' => 'NONCE_MISSING']);
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_ix_listdom_upload')) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is invalid!', 'listdom'), 'code' => 'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_ix_listdom_upload')) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is invalid!', 'listdom'), 'code' => 'NONCE_IS_INVALID']);
 
-        $uploaded_file = isset($_FILES['file']) ? $_FILES['file'] : null;
+        $uploaded_file = $_FILES['file'] ?? null;
 
         // No file
-        if(!$uploaded_file) $this->response(array('success' => 0, 'message' => esc_html__('Please upload a file first!', 'listdom'), 'code' => 'NO_FILE'));
+        if(!$uploaded_file) $this->response(['success' => 0, 'message' => esc_html__('Please upload a file first!', 'listdom'), 'code' => 'NO_FILE']);
 
         $ex = explode('.', sanitize_file_name($uploaded_file['name']));
         $extension = end($ex);
 
         // Invalid Extension
-        if(!in_array($extension, array('json'))) $this->response(array('success' => 0, 'message' => esc_html__('Invalid file extension! Only JSON files are allowed.', 'listdom'), 'code' => 'INVALID_EXTENSION'));
+        if($extension !== 'json') $this->response(['success' => 0, 'message' => esc_html__('Invalid file extension! Only JSON files are allowed.', 'listdom'), 'code' => 'INVALID_EXTENSION']);
 
         // Upload File
         $file = time().'.'.$extension;
@@ -111,7 +111,7 @@ class LSD_Menus_IX extends LSD_Menus
             $success = 1;
             $message = esc_html__('The file is uploaded! You can import the file now.', 'listdom');
 
-            $data = array('file' => $file);
+            $data = ['file' => $file];
         }
         else
         {
@@ -119,36 +119,36 @@ class LSD_Menus_IX extends LSD_Menus
             $message = esc_html__('An error occurred during uploading the file!', 'listdom');
         }
 
-        $this->response(array('success'=>$success, 'message'=>$message, 'data'=>$data));
+        $this->response(['success'=>$success, 'message'=>$message, 'data'=>$data]);
     }
 
     public function import()
     {
-        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : null;
+        $wpnonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : '';
 
         // Check if nonce is not set
-        if(!trim($wpnonce)) $this->response(array('success' => 0, 'code' => 'NONCE_MISSING'));
+        if(!trim($wpnonce)) $this->response(['success' => 0, 'code' => 'NONCE_MISSING']);
 
         // Verify that the nonce is valid.
-        if(!wp_verify_nonce($wpnonce, 'lsd_ix_listdom_import')) $this->response(array('success' => 0, 'code' => 'NONCE_IS_INVALID'));
+        if(!wp_verify_nonce($wpnonce, 'lsd_ix_listdom_import')) $this->response(['success' => 0, 'code' => 'NONCE_IS_INVALID']);
 
         // Get Parameters
-        $ix = isset($_POST['ix']) ? $_POST['ix'] : [];
+        $ix = $_POST['ix'] ?? [];
 
         // Sanitization
         array_walk_recursive($ix, 'sanitize_text_field');
 
         // File
-        $file = isset($ix['file']) ? $ix['file'] : null;
+        $file = $ix['file'] ?? null;
 
         // No File
-        if(trim($file) == '') $this->response(array('success' => 0, 'code' => 'FILE_MISSED'));
+        if(trim($file) == '') $this->response(['success' => 0, 'code' => 'FILE_MISSED']);
 
         // Full File Path
         $path = $this->get_upload_path().$file;
 
         // File Not Found
-        if(!LSD_File::exists($path)) $this->response(array('success' => 0, 'code' => 'FILE_NOT_FOUND'));
+        if(!LSD_File::exists($path)) $this->response(['success' => 0, 'code' => 'FILE_NOT_FOUND']);
 
         // Import
         do_action('lsd_import', $path);
@@ -157,7 +157,7 @@ class LSD_Menus_IX extends LSD_Menus
         LSD_File::delete($path);
 
         // Print the response
-        $this->response(array('success'=>1, 'message' => esc_html__('Listings imported successfully!', 'listdom')));
+        $this->response(['success'=>1, 'message' => esc_html__('Listings imported successfully!', 'listdom')]);
     }
 }
 

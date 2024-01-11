@@ -38,7 +38,7 @@ class LSD_Hooks extends LSD_Base
         add_action('wp', array($this, 'raw'));
 
         // Uploader
-        add_action('wp_ajax_lsd_uploader', array($this, 'upload'));
+        add_action('wp_ajax_lsd_uploader', [$this, 'upload']);
     }
 
     public function filters()

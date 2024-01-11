@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
 $original_to = get_post_meta($post->ID, 'lsd_original_to', true);
 if(trim($original_to) == '') $original_to = 1;
 

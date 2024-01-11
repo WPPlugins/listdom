@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name: Listdom
- * Plugin URI: https://totalery.com/listdom/
+ * Plugin URI: https://webilia.com/directory-classified/
  * Description: An advanced but simple tool to list everything on your website and show them in modern responsive skins like list, grid, map and masonry.
- * Version: 2.6.0
- * Author: Totalery
- * Author URI: https://totalery.com/
+ * Version: 3.0.0
+ * Author: Webilia
+ * Author URI: https://webilia.com/
  * Requires at least: 4.0.0
- * Tested up to: 6.2
+ * Tested up to: 6.4
  *
  * Text Domain: listdom
  * Domain Path: /i18n/languages/
@@ -17,7 +17,7 @@
 $init = true;
 
 // Check Minimum PHP version
-if(version_compare(phpversion(), '5.6', '<'))
+if(version_compare(phpversion(), '7.0', '<'))
 {
     $init = false;
 
@@ -26,7 +26,7 @@ if(version_compare(phpversion(), '5.6', '<'))
     {
         ?>
         <div class="notice notice-error is-dismissible">
-            <p><?php echo sprintf(esc_html__("%s needs at-least PHP 5.3.10 or higher while your server PHP version is %s. Please contact your host provider and ask them to upgrade PHP of your server or change your host provider completely.", 'listdom'), '<strong>Listdom</strong>', '<strong>'.phpversion().'</strong>'); ?></p>
+            <p><?php echo sprintf(esc_html__("%s needs at-least PHP 7.0 or higher while your server PHP version is %s. Please contact your host provider and ask them to upgrade PHP of your server or change your host provider completely.", 'listdom'), '<strong>Listdom</strong>', '<strong>'.phpversion().'</strong>'); ?></p>
         </div>
         <?php
     }

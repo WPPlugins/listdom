@@ -51,19 +51,17 @@ class LSD_Taxonomies extends LSD_Base
         }
 
         // Redirect to Archive Page
-        add_filter('init', array($this, 'redirect'), 999);
+        add_filter('init', [$this, 'redirect'], 999);
 
         // Listdom Taxonomy Template
-        add_filter('template_include', array($this, 'template'), 99);
+        add_filter('template_include', [$this, 'template'], 99);
 
         // Listdom Archive Content
-        foreach($this->taxonomies() as $tax) add_action($tax.'_archive_content', array($this, 'content'));
+        foreach($this->taxonomies() as $tax) add_action($tax.'_archive_content', [$this, 'content']);
     }
 
     public function redirect()
     {
-        $url = null;
-
         foreach($this->taxonomies() as $tax)
         {
             if(!isset($_GET[$tax])) continue;
@@ -167,27 +165,27 @@ class LSD_Taxonomies extends LSD_Base
         if($taxonomy == LSD_Base::TAX_LOCATION)
         {
             $shortcode_id = (int) $settings['location_archive'];
-            $filter = array(LSD_Base::TAX_LOCATION=>array($term_id));
+            $filter = [LSD_Base::TAX_LOCATION => [$term_id]];
         }
         elseif($taxonomy == LSD_Base::TAX_FEATURE)
         {
             $shortcode_id = (int) $settings['feature_archive'];
-            $filter = array(LSD_Base::TAX_FEATURE=>array($term_id));
+            $filter = [LSD_Base::TAX_FEATURE => [$term_id]];
         }
         elseif($taxonomy == LSD_Base::TAX_CATEGORY)
         {
             $shortcode_id = (int) $settings['category_archive'];
-            $filter = array(LSD_Base::TAX_CATEGORY=>array($term_id));
+            $filter = [LSD_Base::TAX_CATEGORY => [$term_id]];
         }
         elseif($taxonomy == LSD_Base::TAX_TAG)
         {
             $shortcode_id = (int) $settings['tag_archive'];
-            $filter = array(LSD_Base::TAX_TAG=>$q->name);
+            $filter = [LSD_Base::TAX_TAG => $q->name];
         }
         else
         {
             $shortcode_id = (int) $settings['label_archive'];
-            $filter = array(LSD_Base::TAX_LABEL=>array($term_id));
+            $filter = [LSD_Base::TAX_LABEL => [$term_id]];
         }
 
         $LSD = new LSD_Shortcodes_Listdom();
@@ -206,7 +204,7 @@ class LSD_Taxonomies extends LSD_Base
             foreach($term as $t)
             {
                 $term = get_term_by('name', $t, $taxonomy);
-                if($term and isset($term->term_id)) $ids[] = (int) $term->term_id;
+                if($term and isset($term->term_id)) $ids[] = $term->term_id;
             }
 
             return $ids;
@@ -214,7 +212,7 @@ class LSD_Taxonomies extends LSD_Base
         else
         {
             $term = get_term_by('name', $term, $taxonomy);
-            return $term ? (int) $term->term_id : 0;
+            return $term ? $term->term_id : 0;
         }
     }
 

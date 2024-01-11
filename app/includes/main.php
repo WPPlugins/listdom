@@ -126,7 +126,7 @@ class LSD_Main extends LSD_Base
         $settings = LSD_Options::settings();
 
         // Recaptcha is not enabled!
-        if(!isset($settings['grecaptcha_status']) or (isset($settings['grecaptcha_status']) and !$settings['grecaptcha_status'])) return null;
+        if(!isset($settings['grecaptcha_status']) || !$settings['grecaptcha_status']) return null;
 
         // Site Key
         $sitekey = (isset($settings['grecaptcha_sitekey']) and trim($settings['grecaptcha_sitekey'])) ? $settings['grecaptcha_sitekey'] : null;
@@ -138,7 +138,7 @@ class LSD_Main extends LSD_Base
         $assets = new LSD_Assets();
         $assets->grecaptcha();
 
-        return '<div class="g-recaptcha" data-sitekey="'.esc_attr($sitekey).'"></div>';
+        return '<div class="g-recaptcha" style="transform: scale(0.85); transform-origin: 0 0;" data-sitekey="'.esc_attr($sitekey).'"></div>';
     }
 
     public static function grecaptcha_check($g_recaptcha_response, $remote_ip = null)
@@ -233,6 +233,17 @@ class LSD_Main extends LSD_Base
 
         $sf = (isset($vars['sf']) and is_array($vars['sf'])) ? $vars['sf'] : [];
         return (isset($sf['min_latitude'], $sf['max_latitude'], $sf['min_longitude'], $sf['max_longitude']));
+    }
+
+    /**
+     * @param string $key
+     * @param $value
+     * @return int|null
+     */
+    public static function get_post_id_by_meta($key, $value)
+    {
+        $db = new LSD_db();
+        return $db->select("SELECT `post_id` FROM `#__postmeta` WHERE `meta_key`='".esc_sql($key)."' AND `meta_value`='".esc_sql($value)."'", 'loadResult');
     }
 }
 

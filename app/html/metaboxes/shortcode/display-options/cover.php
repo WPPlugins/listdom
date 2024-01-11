@@ -2,7 +2,9 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$cover = isset($options['cover']) ? $options['cover'] : [];
+/** @var array $options */
+
+$cover = $options['cover'] ?? [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>
@@ -22,7 +24,7 @@ $cover = isset($options['cover']) ? $options['cover'] : [];
             'id' => 'lsd_display_options_skin_cover_style',
             'name' => 'lsd[display][cover][style]',
             'options' => LSD_Styles::cover(),
-            'value' => (isset($cover['style']) ? $cover['style'] : 'style1')
+            'value' => $cover['style'] ?? 'style1'
         )); ?>
     </div>
 </div>
@@ -35,7 +37,7 @@ $cover = isset($options['cover']) ? $options['cover'] : [];
         <?php echo LSD_Form::listings(array(
             'id' => 'lsd_display_options_skin_cover_listing',
             'name' => 'lsd[display][cover][listing]',
-            'value' => (isset($cover['listing']) ? $cover['listing'] : null),
+            'value' => $cover['listing'] ?? null,
             'has_post_thumbnail' => true
         )); ?>
         <p class="description"><?php echo esc_html__("You can select only listings with featured image here!", 'listdom'); ?></p>
@@ -52,7 +54,7 @@ $cover = isset($options['cover']) ? $options['cover'] : [];
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_cover_listing_link',
             'name' => 'lsd[display][cover][listing_link]',
-            'value' => (isset($cover['listing_link']) ? $cover['listing_link'] : 'normal'),
+            'value' => $cover['listing_link'] ?? 'normal',
             'options' => array(
                 'normal' => esc_html__('Same Window', 'listdom'),
                 'blank' => esc_html__('New Window', 'listdom'),

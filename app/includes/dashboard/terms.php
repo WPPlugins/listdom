@@ -80,17 +80,17 @@ class LSD_Dashboard_Terms extends LSD_Base
         return apply_filters('lsd_dashboard_labels_options', $output, $args);
     }
 
-    public static function checkboxes($args, $selecteds = null)
+    public static function checkboxes($args, $selected = null)
     {
         $a = $args;
         foreach(array('id', 'name', 'post_id', 'class') as $key) if(isset($a[$key])) unset($a[$key]);
 
         // Field Name
-        $name = isset($args['name']) ? $args['name'] : '';
-        $pre = isset($args['pre']) ? $args['pre'] : '-';
+        $name = $args['name'] ?? '';
+        $pre = $args['pre'] ?? '-';
 
         // Current Values
-        if(is_null($selecteds)) $selecteds = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : [];
+        if(is_null($selected)) $selected = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : [];
 
         // Available Terms
         $terms = self::terms($a);
@@ -102,7 +102,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         foreach($terms as $term)
         {
             $output .= '<li>';
-            $output .= '<label class="selectit"><input value="'.esc_attr($term->term_id).'" type="checkbox" name="'.esc_attr($name).'[]" id="in-listdom-location-'.esc_attr($term->term_id).'" '.(in_array($term->term_id, $selecteds) ? 'checked="checked"' : '').'> '.esc_html(($prefix.(trim($prefix) ? ' ' : '').$term->name)).'</label>';
+            $output .= '<label class="selectit"><input value="'.esc_attr($term->term_id).'" type="checkbox" name="'.esc_attr($name).'[]" id="in-listdom-location-'.esc_attr($term->term_id).'" '.(in_array($term->term_id, $selected) ? 'checked="checked"' : '').'> '.esc_html(($prefix.(trim($prefix) ? ' ' : '').$term->name)).'</label>';
 
             $children = get_term_children($term->term_id, $args['taxonomy']);
             if(is_array($children) and count($children))
@@ -111,7 +111,7 @@ class LSD_Dashboard_Terms extends LSD_Base
                 $a['parent'] = $term->term_id;
                 $a['level'] = $a['level']+1;
 
-                $output .= self::checkboxes($a, $selecteds);
+                $output .= self::checkboxes($a, $selected);
             }
 
             $output .= '</li>';
@@ -126,13 +126,13 @@ class LSD_Dashboard_Terms extends LSD_Base
         $a = $args;
         foreach(array('id', 'name', 'selected', 'class') as $key) if(isset($a[$key])) unset($a[$key]);
 
-        $name = isset($args['name']) ? $args['name'] : '';
-        $id = isset($args['id']) ? $args['id'] : '';
-        $class = isset($args['class']) ? $args['class'] : 'postform';
-        $selected = isset($args['selected']) ? $args['selected'] : '';
-        $multiple = isset($args['multiple']) ? (boolean) $args['multiple'] : false;
-        $none = isset($args['none']) ? (boolean) $args['none'] : false;
-        $none_label = isset($args['none_label']) ? $args['none_label'] : '-----';
+        $name = $args['name'] ?? '';
+        $id = $args['id'] ?? '';
+        $class = $args['class'] ?? 'postform';
+        $selected = $args['selected'] ?? '';
+        $multiple = isset($args['multiple']) && $args['multiple'];
+        $none = isset($args['none']) && $args['none'];
+        $none_label = $args['none_label'] ?? '-----';
 
         $output = '<select name="'.esc_attr($name).($multiple ? '[]' : '').'" id="'.esc_attr($id).'" class="'.esc_attr($class).'" '.($multiple ? 'multiple' : '').'>';
         if($none) $output .= '<option class="level-0" value="">'.$none_label.'</option>';

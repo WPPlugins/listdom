@@ -20,7 +20,7 @@ class LSD_Widgets_Search extends WP_Widget
 	 */
 	public function __construct()
     {
-        parent::__construct('LSD_Widgets_Search', esc_html__('(Listdom) Search', 'listdom'), array('description'=>esc_html__('A search form to filter listings!', 'listdom')));
+        parent::__construct('LSD_Widgets_Search', esc_html__('(Listdom) Search', 'listdom'), ['description'=>esc_html__('A search form to filter listings!', 'listdom')]);
 
         // Listdom Object
         $this->LSD = new LSD_Widgets();
@@ -29,12 +29,12 @@ class LSD_Widgets_Search extends WP_Widget
     public function widget($args, $instance)
     {
         // Before Widget
-        echo (isset($args['before_widget']) ? $args['before_widget'] : '');
+        echo ($args['before_widget'] ?? '');
 
         // Print the widget title
         if(!empty($instance['title']))
         {
-            echo (isset($args['before_title']) ? $args['before_title'] : '').apply_filters('widget_title', $instance['title']).(isset($args['after_title']) ? $args['after_title'] : '');
+            echo ($args['before_title'] ?? '').apply_filters('widget_title', $instance['title']).($args['after_title'] ?? '');
         }
 
         // Widget Instance
@@ -46,7 +46,7 @@ class LSD_Widgets_Search extends WP_Widget
         echo ob_get_clean();
 
         // After Widget
-        echo (isset($args['after_widget']) ? $args['after_widget'] : '');
+        echo ($args['after_widget'] ?? '');
 	}
 
     public function form($instance)
@@ -60,12 +60,12 @@ class LSD_Widgets_Search extends WP_Widget
 
         echo '<p class="lsd-widget-row">
             <label for="'.$this->get_field_id('search_id').'">'.esc_html__('Search Form', 'listdom').'</label>
-            '.LSD_Form::searches(array(
+            '.LSD_Form::searches([
                 'id' => $this->get_field_id('search_id'),
                 'name' => $this->get_field_name('search_id'),
                 'value' => (isset($instance['search_id']) and $instance['search_id']) ? $instance['search_id'] : null,
                 'class' => 'widefat',
-            )).'
+            ]).'
         </p>';
 
         echo '</div>';

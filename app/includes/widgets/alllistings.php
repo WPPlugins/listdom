@@ -19,7 +19,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
 	 */
 	public function __construct()
     {
-        parent::__construct('LSD_Widgets_Alllistings', esc_html__('(Listdom) All Listings', 'listdom'), array('description'=>esc_html__('Show all of your listings in a Map widget. If you like to filter listings, you should use Listdom Shortcode Widget.', 'listdom')));
+        parent::__construct('LSD_Widgets_Alllistings', esc_html__('(Listdom) All Listings', 'listdom'), ['description'=>esc_html__('Show all of your listings in a Map widget. If you like to filter listings, you should use Listdom Shortcode Widget.', 'listdom')]);
 
         // Listdom Object
         $this->LSD = new LSD_Widgets();
@@ -28,18 +28,18 @@ class LSD_Widgets_Alllistings extends WP_Widget
     public function widget($args, $instance)
     {
         // Before Widget
-        echo (isset($args['before_widget']) ? $args['before_widget'] : '');
+        echo ($args['before_widget'] ?? '');
 
         // Print the widget title
         if(!empty($instance['title']))
         {
-            echo (isset($args['before_title']) ? $args['before_title'] : '').apply_filters('widget_title', $instance['title']).(isset($args['after_title']) ? $args['after_title'] : '');
+            echo ($args['before_title'] ?? '').apply_filters('widget_title', $instance['title']).($args['after_title'] ?? '');
         }
 
-        $limit = isset($instance['limit']) ? $instance['limit'] : 300;
-        $map_provider = isset($instance['map_provider']) ? $instance['map_provider'] : 'leaflet';
-        $clustering = isset($instance['clustering']) ? $instance['clustering'] : true;
-        $style = isset($instance['style']) ? $instance['style'] : '';
+        $limit = $instance['limit'] ?? 300;
+        $map_provider = $instance['map_provider'] ?? 'leaflet';
+        $clustering = $instance['clustering'] ?? true;
+        $style = $instance['style'] ?? '';
 
         // Print the skin output
         $shortcode = new LSD_Shortcodes_Listdom();
@@ -66,12 +66,12 @@ class LSD_Widgets_Alllistings extends WP_Widget
         ]));
 
         // After Widget
-        echo (isset($args['after_widget']) ? $args['after_widget'] : '');
+        echo ($args['after_widget'] ?? '');
 	}
 
     public function form($instance)
     {
-        $provider = (isset($instance['map_provider']) ? $instance['map_provider'] : 'leaflet');
+        $provider = $instance['map_provider'] ?? 'leaflet';
 
         echo '<div id="'.$this->get_field_id('lsd_wrapper').'">';
 
@@ -82,25 +82,25 @@ class LSD_Widgets_Alllistings extends WP_Widget
 
         echo '<p class="lsd-widget-row">
             <label for="'.$this->get_field_id('map_provider').'">'.esc_html__('Map Provider', 'listdom').'</label>
-            '.LSD_Form::providers(array(
+            '.LSD_Form::providers([
                 'id' => $this->get_field_id('map_provider'),
                 'name' => $this->get_field_name('map_provider'),
                 'class' => 'widefat lsd-map-provider-toggle',
                 'value' => $provider,
-                'attributes' => array(
+                'attributes' => [
                     'data-parent' => '#'.$this->get_field_id('lsd_wrapper')
-                )
-            )).'
+                ]
+            ]).'
         </p>';
 
         echo '<p class="lsd-widget-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
             <label for="'.$this->get_field_id('style').'">'.esc_html__('Style', 'listdom').'</label>
-            '.LSD_Form::mapstyle(array(
+            '.LSD_Form::mapstyle([
                 'id' => $this->get_field_id('style'),
                 'name' => $this->get_field_name('style'),
                 'class' => 'widefat',
-                'value' => (isset($instance['style']) ? $instance['style'] : '')
-            )).'
+                'value' => $instance['style'] ?? ''
+            ]).'
         </p>';
 
         echo '<p class="lsd-widget-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">

@@ -1,6 +1,8 @@
 <?php
 // no direct access
 defined('ABSPATH') or die();
+
+/** @var WP_Post $post */
 ?>
 <div class="lsd-metabox lsd-metabox-search-shortcode">
     <div class="lsd-shortcode"><?php echo '[listdom-search id="'.esc_html($post->ID).'"]'; ?></div>

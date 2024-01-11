@@ -43,52 +43,52 @@ class LSD_Search_Builder extends LSD_Base
         $fields = [];
 
         // Text Search
-        if(!in_array('s', $existings)) $fields[] = array(
+        if(!in_array('s', $existings)) $fields[] = [
             'type' => 'textsearch',
             'key' => 's',
             'title' => esc_html__('Text Search', 'listdom'),
             'methods' => $this->getFieldMethods('textsearch'),
-        );
+        ];
 
         // Category Taxonomy
-        if(!in_array(LSD_Base::TAX_CATEGORY, $existings)) $fields[] = array(
+        if(!in_array(LSD_Base::TAX_CATEGORY, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_CATEGORY,
             'title' => esc_html__('Categories', 'listdom'),
             'methods' => $this->getFieldMethods('taxonomy'),
-        );
+        ];
 
         // Location Taxonomy
-        if(!in_array(LSD_Base::TAX_LOCATION, $existings)) $fields[] = array(
+        if(!in_array(LSD_Base::TAX_LOCATION, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_LOCATION,
             'title' => esc_html__('Locations', 'listdom'),
             'methods' => $this->getFieldMethods('taxonomy'),
-        );
+        ];
 
         // Tag Taxonomy
-        if(!in_array(LSD_Base::TAX_TAG, $existings)) $fields[] = array(
+        if(!in_array(LSD_Base::TAX_TAG, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_TAG,
             'title' => esc_html__('Tags', 'listdom'),
             'methods' => $this->getFieldMethods('taxonomy'),
-        );
+        ];
 
         // Feature Taxonomy
-        if(!in_array(LSD_Base::TAX_FEATURE, $existings)) $fields[] = array(
+        if(!in_array(LSD_Base::TAX_FEATURE, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_FEATURE,
             'title' => esc_html__('Features', 'listdom'),
             'methods' => $this->getFieldMethods('taxonomy'),
-        );
+        ];
 
         // Label Taxonomy
-        if(!in_array(LSD_Base::TAX_LABEL, $existings)) $fields[] = array(
+        if(!in_array(LSD_Base::TAX_LABEL, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_LABEL,
             'title' => esc_html__('Labels', 'listdom'),
             'methods' => $this->getFieldMethods('taxonomy'),
-        );
+        ];
 
         // Attributes
         if($this->isPro())
@@ -103,38 +103,38 @@ class LSD_Search_Builder extends LSD_Base
                 if(in_array($type, array('url', 'email', 'separator'))) continue;
                 if(in_array($key, $existings)) continue;
 
-                $fields[] = array(
+                $fields[] = [
                     'type' => 'attribute',
                     'key' => $key,
                     'title' => $attribute->name,
                     'methods' => $this->getFieldMethods($type),
-                );
+                ];
             }
         }
 
         // Price
-        if(!in_array('price', $existings)) $fields[] = array(
+        if(!in_array('price', $existings)) $fields[] = [
             'type' => 'price',
             'key' => 'price',
             'title' => esc_html__('Price', 'listdom'),
             'methods' => $this->getFieldMethods('price'),
-        );
+        ];
 
         // Price Class
-        if(!in_array('class', $existings)) $fields[] = array(
+        if(!in_array('class', $existings)) $fields[] = [
             'type' => 'class',
             'key' => 'class',
             'title' => esc_html__('Price Class', 'listdom'),
             'methods' => $this->getFieldMethods('class'),
-        );
+        ];
 
         // Address
-        if(!in_array('address', $existings)) $fields[] = array(
+        if(!in_array('address', $existings)) $fields[] = [
             'type' => 'address',
             'key' => 'address',
             'title' => esc_html__('Address', 'listdom'),
             'methods' => $this->getFieldMethods('address'),
-        );
+        ];
 
         // Apply Filters
         return apply_filters('lsd_search_fields', $fields, $existings, $this);
@@ -143,52 +143,52 @@ class LSD_Search_Builder extends LSD_Base
     public function getFieldMethods($type)
     {
         // Methods
-        $methods =  array(
-            'taxonomy' => array(
+        $methods = [
+            'taxonomy' => [
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
                 'dropdown-multiple' => esc_html__('Dropdown (Multiple Selection)', 'listdom'),
                 'checkboxes' => esc_html__('Checkboxes', 'listdom'),
                 'radio' => esc_html__('Radio Buttons', 'listdom'),
                 'text-input' => esc_html__('Text Input', 'listdom'),
-            ),
-            'textsearch' => array(
+            ],
+            'textsearch' => [
                 'text-input' => esc_html__('Text Input', 'listdom')
-            ),
-            'text' => array(
+            ],
+            'text' => [
                 'text-input' => esc_html__('Text Input', 'listdom'),
-            ),
-            'textarea' => array(
+            ],
+            'textarea' => [
                 'text-input' => esc_html__('Text Input', 'listdom'),
-            ),
-            'number' => array(
+            ],
+            'number' => [
                 'number-input' => esc_html__('Number Input', 'listdom'),
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
                 'dropdown-plus' => esc_html__('Dropdown+', 'listdom'),
-            ),
-            'numeric' => array(
+            ],
+            'numeric' => [
                 'number-input' => esc_html__('Number Input', 'listdom'),
-            ),
-            'dropdown' => array(
+            ],
+            'dropdown' => [
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
                 'dropdown-multiple' => esc_html__('Dropdown (Multiple Selection)', 'listdom'),
                 'text-input' => esc_html__('Text Input', 'listdom'),
                 'checkboxes' => esc_html__('Checkboxes', 'listdom'),
                 'radio' => esc_html__('Radio Buttons', 'listdom'),
-            ),
-            'address' => array(
+            ],
+            'address' => [
                 'text-input' => esc_html__('Text Input', 'listdom'),
-            ),
-            'price' => array(
+            ],
+            'price' => [
                 'dropdown-plus' => esc_html__('Dropdown+', 'listdom'),
                 'mm-input' => esc_html__('Min/Max Input', 'listdom'),
-            ),
-            'class' => array(
+            ],
+            'class' => [
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
-            ),
-            'period' => array(
+            ],
+            'period' => [
                 'date-range-picker' => esc_html__('Date Range Picker', 'listdom'),
-            ),
-        );
+            ],
+        ];
 
         // Pro Methods
         if($this->isPro())
@@ -201,7 +201,7 @@ class LSD_Search_Builder extends LSD_Base
         // Apply Filters
         $methods = apply_filters('lsd_search_field_methods', $methods);
 
-        return isset($methods[$type]) ? $methods[$type] : [];
+        return $methods[$type] ?? [];
 	}
 
     public function params($key, $data, $index)

@@ -2,6 +2,11 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var WP_Post $post */
+
+// Number of Users
+$number_of_users = count_users()['total_users'];
+
 // Filter Options
 $options = get_post_meta($post->ID, 'lsd_filter', true);
 
@@ -29,7 +34,7 @@ $walker = new LSD_Walker_Taxonomy();
                     wp_terms_checklist(0, [
                         'descendants_and_self' => 0,
                         'taxonomy' => LSD_Base::TAX_CATEGORY,
-                        'selected_cats' => (isset($options[LSD_Base::TAX_CATEGORY]) ? $options[LSD_Base::TAX_CATEGORY] : []),
+                        'selected_cats' => $options[LSD_Base::TAX_CATEGORY] ?? [],
                         'popular_cats' => false,
                         'checked_ontop' => false,
                         'walker' => $walker
@@ -59,7 +64,7 @@ $walker = new LSD_Walker_Taxonomy();
                     wp_terms_checklist(0, [
                         'descendants_and_self' => 0,
                         'taxonomy' => LSD_Base::TAX_LOCATION,
-                        'selected_cats' => (isset($options[LSD_Base::TAX_LOCATION]) ? $options[LSD_Base::TAX_LOCATION] : []),
+                        'selected_cats' => $options[LSD_Base::TAX_LOCATION] ?? [],
                         'popular_cats' => false,
                         'checked_ontop' => false,
                         'walker' => $walker
@@ -83,7 +88,7 @@ $walker = new LSD_Walker_Taxonomy();
     <div class="lsd-accordion-panel">
         <div class="lsd-form-row">
             <div class="lsd-col-12">
-                <input id="lsd_filter_options_tag" type="text" name="lsd[filter][<?php echo LSD_Base::TAX_TAG; ?>]" value="<?php echo (isset($options[LSD_Base::TAX_TAG]) ? esc_attr($options[LSD_Base::TAX_TAG]) : ''); ?>" class="widefat" />
+                <input title="<?php esc_attr_e('Tags', 'listdom'); ?>" id="lsd_filter_options_tag" type="text" name="lsd[filter][<?php echo LSD_Base::TAX_TAG; ?>]" value="<?php echo (isset($options[LSD_Base::TAX_TAG]) ? esc_attr($options[LSD_Base::TAX_TAG]) : ''); ?>" class="widefat" />
                 <p class="description lsd-mb-0"><?php esc_html_e('Insert your desired tags separated by comma.', 'listdom'); ?></p>
             </div>
         </div>
@@ -108,7 +113,7 @@ $walker = new LSD_Walker_Taxonomy();
                     wp_terms_checklist(0, [
                         'descendants_and_self' => 0,
                         'taxonomy' => LSD_Base::TAX_FEATURE,
-                        'selected_cats' => (isset($options[LSD_Base::TAX_FEATURE]) ? $options[LSD_Base::TAX_FEATURE] : []),
+                        'selected_cats' => $options[LSD_Base::TAX_FEATURE] ?? [],
                         'popular_cats' => false,
                         'checked_ontop' => false,
                         'walker' => $walker
@@ -138,7 +143,7 @@ $walker = new LSD_Walker_Taxonomy();
                     wp_terms_checklist(0, [
                         'descendants_and_self' => 0,
                         'taxonomy' => LSD_Base::TAX_LABEL,
-                        'selected_cats' => (isset($options[LSD_Base::TAX_LABEL]) ? $options[LSD_Base::TAX_LABEL] : []),
+                        'selected_cats' => $options[LSD_Base::TAX_LABEL] ?? [],
                         'popular_cats' => false,
                         'checked_ontop' => false,
                         'walker' => $walker
@@ -163,23 +168,36 @@ $walker = new LSD_Walker_Taxonomy();
         <div class="lsd-form-row">
             <div class="lsd-col-12">
                 <p class="description"><?php esc_html_e("Don't select any option if you don't want to filter by authors.", 'listdom'); ?></p>
-                <ul class="lsd-authors">
-                    <?php
-                    $authors = get_users([
-                        'role__not_in' => ['subscriber','contributor'],
-                        'orderby' => 'post_count',
-                        'order' => 'DESC',
-                        'number' => '-1',
-                        'fields' => ['ID', 'display_name']
-                    ]);
+                <?php if($number_of_users > 20): ?>
+                    <?php echo LSD_Form::autosuggest([
+                        'source' => 'users',
+                        'name' => 'lsd[filter][authors]',
+                        'id' => 'lsd_filter_author',
+                        'input_id' => 'in_lsd_author',
+                        'suggestions' => 'lsd_filter_author_suggestions',
+                        'values' => $options['authors'] ?? [],
+                        'placeholder' => esc_html__('Type at-least 3 characters of author name ...', 'listdom'),
+                        'description' => esc_html__('You can select multiple authors.', 'listdom'),
+                    ]); ?>
+                <?php else: ?>
+                    <ul class="lsd-authors">
+                        <?php
+                        $authors = get_users([
+                            'role__not_in' => ['subscriber','contributor'],
+                            'orderby' => 'post_count',
+                            'order' => 'DESC',
+                            'number' => '-1',
+                            'fields' => ['ID', 'display_name']
+                        ]);
 
-                    $selected_authors = (isset($options['authors']) ? $options['authors'] : []);
-                    foreach($authors as $author)
-                    {
-                        echo '<li><label><input id="in_lsd_author_'.esc_attr($author->ID).'" name="lsd[filter][authors][]" type="checkbox" value="'.esc_attr($author->ID).'" '.(in_array($author->ID, $selected_authors) ? 'checked="checked"' : '').' /> '.esc_html($author->display_name).'</label></li>';
-                    }
-                    ?>
-                </ul>
+                        $selected_authors = $options['authors'] ?? [];
+                        foreach($authors as $author)
+                        {
+                            echo '<li><label><input id="in_lsd_author_'.esc_attr($author->ID).'" name="lsd[filter][authors][]" type="checkbox" value="'.esc_attr($author->ID).'" '.(in_array($author->ID, $selected_authors) ? 'checked="checked"' : '').' /> '.esc_html($author->display_name).'</label></li>';
+                        }
+                        ?>
+                    </ul>
+                <?php endif; ?>
             </div>
         </div>
     </div>

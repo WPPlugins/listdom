@@ -36,7 +36,7 @@ class LSD_Base
     {
 	}
 
-    public function include_html_file($file = null, $args = [])
+    public function include_html_file($file = '', $args = [])
     {
         // File is empty
         if(!trim($file)) return esc_html__('HTML file is empty!', 'listdom');
@@ -341,7 +341,7 @@ class LSD_Base
 
     public static function isPro()
     {
-        return class_exists('LSD_Pro') ? true : false;
+        return class_exists('LSD_Pro');
     }
 
     public static function isLite()
@@ -362,14 +362,27 @@ class LSD_Base
         else return sprintf(esc_html__('%s is not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
     }
 
-    public static function getUpgradeURL()
+    public static function getUpgradeURL(): string
     {
-        return 'https://totalery.com/upgrade/listdom.php';
+        return 'https://api.webilia.com/go/buy-listdom-pro';
     }
 
+    /**
+     * @return array
+     */
     public static function addons()
     {
         return apply_filters('lsd_addons', []);
+    }
+
+    /**
+     * Returns list of add-ons / products that needs license activation
+     *
+     * @return array
+     */
+    public static function products(): array
+    {
+        return apply_filters('lsd_products', []);
     }
 
     public static function getShortcodes($minified = false)
@@ -449,12 +462,12 @@ class LSD_Base
 
     public function tax_checkboxes($args)
     {
-        $taxonomy = isset($args['taxonomy']) ? $args['taxonomy'] : LSD_Base::TAX_CATEGORY;
-        $hide_empty = isset($args['hide_empty']) ? (boolean) $args['hide_empty'] : false;
-        $parent = isset($args['parent']) ? $args['parent'] : 0;
-        $current = isset($args['current']) ? $args['current'] : [];
-        $name = isset($args['name']) ? $args['name'] : 'lsd_tax';
-        $id_prefix = isset($args['id_prefix']) ? $args['id_prefix'] : '';
+        $taxonomy = $args['taxonomy'] ?? LSD_Base::TAX_CATEGORY;
+        $hide_empty = isset($args['hide_empty']) && $args['hide_empty'];
+        $parent = $args['parent'] ?? 0;
+        $current = $args['current'] ?? [];
+        $name = $args['name'] ?? 'lsd_tax';
+        $id_prefix = $args['id_prefix'] ?? '';
 
         $terms = get_terms(array(
             'taxonomy' => $taxonomy,
@@ -594,7 +607,7 @@ class LSD_Base
             if(isset($interval->invert) and $interval->invert) return false;
 
             // Return Diff
-            return (isset($interval->{$type}) ? $interval->{$type} : false);
+            return $interval->{$type} ?? false;
         }
         catch(Exception $e)
         {
@@ -604,7 +617,7 @@ class LSD_Base
 
     /**
      * We don't use WP get_edit_post_link function because it returns empty string
-     * for guest users but we need it to be included in the email notifications
+     * for guest users, but we need it to be included in the email notifications
      * @param int $id
      * @return mixed|void
      */
@@ -1098,7 +1111,6 @@ class LSD_Base
             'fas fa-star-half-alt'                    	=> 'f123',
             'fa fa-location-arrow'                      => 'f124',
             'fa fa-crop'                                => 'f125',
-            'fas fa-code-branch'                     	=> 'f126',
             'fas fa-unlink'                        		=> 'f127',
             'fa fa-question'                            => 'f128',
             'fa fa-info'                                => 'f129',
@@ -1176,7 +1188,6 @@ class LSD_Base
             'fas fa-long-arrow-alt-up'               	=> 'f176',
             'fas fa-long-arrow-alt-left'              	=> 'f177',
             'fas fa-long-arrow-alt-right'             	=> 'f178',
-            'fab fa-apple'                              => 'f179',
             'fab fa-windows'                            => 'f17a',
             'fab fa-android'                            => 'f17b',
             'fab fa-linux'                              => 'f17c',

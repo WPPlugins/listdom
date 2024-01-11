@@ -32,7 +32,7 @@ class LSD_Lite extends LSD_Base
         add_filter('plugin_row_meta', array($this, 'metaLinks'), 10, 2);
     }
 
-    public function purge()
+    public function purge(): bool
     {
         return false;
     }
@@ -48,8 +48,8 @@ class LSD_Lite extends LSD_Base
         if(strpos($file, LSD_BASENAME) !== false)
         {
             $links = array_merge($links, array(
-                'documentation' => '<a href="https://totalery.com/listdom/documentation/" target="_blank"><strong>'.esc_html__('Documentation', 'listdom').'</strong></a>',
-                'support' => '<a href="https://totalery.com/support/" target="_blank">'.esc_html__('Support', 'listdom').'</a>'
+                'documentation' => '<a href="https://webilia.com/docs/doc-category/listdom/" target="_blank"><strong>'.esc_html__('Documentation', 'listdom').'</strong></a>',
+                'support' => '<a href="https://webilia.com/support/" target="_blank">'.esc_html__('Support', 'listdom').'</a>'
             ));
         }
 

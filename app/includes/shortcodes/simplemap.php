@@ -5,7 +5,7 @@ defined('ABSPATH') or die();
 if(!class_exists('LSD_Shortcodes_Simplemap')):
 
 /**
- * Listdom LSD Simplemap Shortcode Class.
+ * Listdom Simplemap Shortcode Class.
  *
  * @class LSD_Shortcodes_Simplemap
  * @version	1.0.0
@@ -31,11 +31,11 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom_simplemap');
         if(trim($pre)) return $pre;
 
-        $lat = isset($atts['lat']) ? $atts['lat'] : 0;
-        $lng = isset($atts['lng']) ? $atts['lng'] : 0;
+        $lat = $atts['lat'] ?? 0;
+        $lng = $atts['lng'] ?? 0;
 
-        $address = isset($atts['address']) ? $atts['address'] : '';
-        $title = isset($atts['title']) ? $atts['title'] : $address;
+        $address = $atts['address'] ?? '';
+        $title = $atts['title'] ?? $address;
 
         // Convert the Address to geo point
         if((!$lat or !$lng) and trim($address))
@@ -48,15 +48,15 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
         }
 
         // Return an error if the marker location couldn't found!
-        if(!$lat or !$lng) return $this->alert(esc_html__("The marker location couldn't find. Please specify address or lat/lng parameters.", 'listdom'), 'info');
+        if(!$lat or !$lng) return $this->alert(esc_html__("The marker location couldn't find. Please specify address or lat/lng parameters.", 'listdom'));
 
         $assets = new LSD_Assets();
 
-        $zoomlevel = isset($atts['zoomlevel']) ? $atts['zoomlevel'] : 14;
+        $zoomlevel = $atts['zoomlevel'] ?? 14;
         $map_provider = isset($atts['provider']) ? LSD_Map_Provider::get($atts['provider']) : LSD_Map_Provider::def();
-        $style = isset($atts['style']) ? $atts['style'] : '';
-        $id = LSD_id::get((isset($atts['id']) ? $atts['id'] : mt_rand(100, 999)));
-        $icon = isset($atts['icon']) ? $atts['icon'] : $assets->lsd_asset_url('img/markers/blue.png');
+        $style = $atts['style'] ?? '';
+        $id = LSD_id::get($atts['id'] ?? mt_rand(100, 999));
+        $icon = $atts['icon'] ?? $assets->lsd_asset_url('img/markers/blue.png');
 
         return lsd_map([], [
             'provider' => $map_provider,
@@ -83,8 +83,8 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
                     'infowindow' => '<div class="lsd-infowindow-container">'.esc_html($title).'</div>',
                     'onclick' => 'infowindow',
                     'lsd' => [
-                        'x_offset' => (isset($atts['x_offset']) ? $atts['x_offset'] : 0),
-                        'y_offset' => (isset($atts['y_offset']) ? $atts['y_offset'] : -40),
+                        'x_offset' => ($atts['x_offset'] ?? 0),
+                        'y_offset' => ($atts['y_offset'] ?? -40),
                     ]
                 ]
             ]

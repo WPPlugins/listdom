@@ -107,39 +107,39 @@ class LSD_Skins extends LSD_Base
         $this->skin_options = (isset($this->atts['lsd_display']) and isset($this->atts['lsd_display'][$this->skin])) ? $this->atts['lsd_display'][$this->skin] : [];
 
         // Search Options
-        $this->search_options = isset($this->atts['lsd_search']) ? $this->atts['lsd_search'] : [];
+        $this->search_options = $this->atts['lsd_search'] ?? [];
         $this->sm_shortcode = (isset($this->search_options['shortcode']) and trim($this->search_options['shortcode'])) ? $this->search_options['shortcode'] : null;
         $this->sm_position = (isset($this->search_options['position']) and trim($this->search_options['position'])) ? $this->search_options['position'] : 'top';
         $this->sm_ajax = (isset($this->search_options['ajax']) and trim($this->search_options['ajax']) !== '') ? (int) $this->search_options['ajax'] : 0;
 
         // Filter Options
-        $this->filter_options = isset($this->atts['lsd_filter']) ? $this->atts['lsd_filter'] : [];
+        $this->filter_options = $this->atts['lsd_filter'] ?? [];
 
         // Map Controls Options
-        $this->mapcontrols = isset($this->atts['lsd_mapcontrols']) ? $this->atts['lsd_mapcontrols'] : [];
+        $this->mapcontrols = $this->atts['lsd_mapcontrols'] ?? [];
 
         // Default Options
         $this->map_provider = (isset($this->skin_options['map_provider']) and $this->skin_options['map_provider']) ? sanitize_text_field($this->skin_options['map_provider']) : false;
         $this->style = (isset($this->skin_options['style']) and $this->skin_options['style']) ? sanitize_text_field($this->skin_options['style']) : $this->default_style;
-        $this->display_image = ($this->isLite() or !isset($this->skin_options['display_image']) or (isset($this->skin_options['display_image']) and $this->skin_options['display_image'])) ? true : false;
+        $this->display_image = ($this->isLite() or !isset($this->skin_options['display_image']) or $this->skin_options['display_image']);
         $this->image_method = (isset($this->skin_options['image_method']) and $this->skin_options['image_method']) ? $this->skin_options['image_method'] : 'cover';
-        $this->load_more = (isset($this->skin_options['load_more']) and $this->skin_options['load_more']) ? true : false;
-        $this->pagination = isset($this->skin_options['pagination']) ? $this->skin_options['pagination'] : (!$this->load_more ? 'disabled' : 'loadmore');
-        $this->display_labels = (isset($this->skin_options['display_labels']) and $this->skin_options['display_labels']) ? true : false;
-        $this->display_share_buttons = (isset($this->skin_options['display_share_buttons']) and $this->skin_options['display_share_buttons']) ? true : false;
+        $this->load_more = (isset($this->skin_options['load_more']) and $this->skin_options['load_more']);
+        $this->pagination = $this->skin_options['pagination'] ?? (!$this->load_more ? 'disabled' : 'loadmore');
+        $this->display_labels = (isset($this->skin_options['display_labels']) and $this->skin_options['display_labels']);
+        $this->display_share_buttons = (isset($this->skin_options['display_share_buttons']) and $this->skin_options['display_share_buttons']);
         $this->columns = (isset($this->skin_options['columns']) and $this->skin_options['columns']) ? sanitize_text_field($this->skin_options['columns']) : 1;
         $this->default_view = isset($this->skin_options['default_view']) ? sanitize_text_field($this->skin_options['default_view']) : 'grid';
 
         // Map Search Options
-        $this->mapsearch = (isset($this->skin_options['mapsearch']) and $this->skin_options['mapsearch']) ? true : false;
-        $this->autoGPS = (isset($this->skin_options['auto_gps']) and $this->skin_options['auto_gps']) ? true : false;
+        $this->mapsearch = (isset($this->skin_options['mapsearch']) and $this->skin_options['mapsearch']);
+        $this->autoGPS = (isset($this->skin_options['auto_gps']) and $this->skin_options['auto_gps']);
         $this->maxBounds = apply_filters('lsd_map_max_bounds', ((isset($this->skin_options['max_bounds']) and is_array($this->skin_options['max_bounds'])) ? $this->skin_options['max_bounds'] : []));
 
         // HTML Class
         $this->html_class = (isset($this->atts['html_class']) and trim($this->atts['html_class'])) ? sanitize_text_field($this->atts['html_class']) : '';
 
         // Is it Widget?
-        $this->widget = (isset($this->atts['widget']) and $this->atts['widget']) ? true : false;
+        $this->widget = (isset($this->atts['widget']) and $this->atts['widget']);
 
         // Disable Pro features
         if($this->isLite())
@@ -210,7 +210,7 @@ class LSD_Skins extends LSD_Base
 
     public function query_status()
     {
-        return (isset($this->filter_options['status']) ? $this->filter_options['status'] : array('publish'));
+        return $this->filter_options['status'] ?? ['publish'];
     }
 
     public function query_tax()
@@ -434,7 +434,7 @@ class LSD_Skins extends LSD_Base
                     $sql_function2 = 'GeomFromText';
                 }
 
-                $polygon = $shape->toPolygon((isset($polygon['points']) ? $polygon['points'] : []));
+                $polygon = $shape->toPolygon($polygon['points'] ?? []);
 
                 $polygon_str = '';
                 foreach($polygon as $polygon_point) $polygon_str .= $polygon_point[0].' '.$polygon_point[1].', ';
@@ -700,7 +700,7 @@ class LSD_Skins extends LSD_Base
 
     public function getField($field)
     {
-        return isset($this->{$field}) ? $this->{$field} : null;
+        return $this->{$field} ?? null;
     }
 
     public function setField($field, $value)

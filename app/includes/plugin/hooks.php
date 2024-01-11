@@ -49,7 +49,7 @@ class LSD_Plugin_Hooks
 	}
 
 	/**
-	 * Unserializing instances of this class is forbidden.
+	 * Un-serializing instances of this class is forbidden.
 	 * @since 1.0.0
 	 */
 	public function __wakeup()
@@ -75,9 +75,9 @@ class LSD_Plugin_Hooks
     
     /**
      * Runs on plugin activation
-     * @param boolean $network
+     * @param bool $network
      */
-    public function activate($network = false)
+    public function activate(bool $network = false)
 	{
         // Redirect user to Listdom Dashboard
         add_option('lsd_activation_redirect', true);
@@ -115,7 +115,7 @@ class LSD_Plugin_Hooks
      * Install the plugin on s certain blog
      * @param int $blog_id
      */
-    public function install($blog_id = 1)
+    public function install(int $blog_id = 1)
     {
         // Default Settings
         $settings = LSD_Options::defaults('settings');
@@ -174,9 +174,9 @@ class LSD_Plugin_Hooks
     
     /**
      * Runs on plugin deactivation
-     * @param boolean $network
+     * @param bool $network
      */
-    public function deactivate($network = false)
+    public function deactivate(bool $network = false)
 	{
         /**
          * Refresh WordPress rewrite rules
@@ -211,7 +211,7 @@ class LSD_Plugin_Hooks
             return;
         }
 
-        // WordPress is multisite so we should purge the plugin from al blogs
+        // WordPress is multisite, so we should purge the plugin from all blogs
         $blogs = $db->select("SELECT `blog_id` FROM `#__blogs`", 'loadColumn');
         foreach($blogs as $blog_id)
         {
@@ -233,7 +233,7 @@ class LSD_Plugin_Hooks
      * Remove Listdom from a blog
      * @param int $blog_id
      */
-    public static function purge($blog_id = 1)
+    public static function purge(int $blog_id = 1)
     {
         // Delete the data or not!
         $delete = apply_filters('lsd_purge_options', true);

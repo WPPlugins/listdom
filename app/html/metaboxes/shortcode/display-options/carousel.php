@@ -2,7 +2,9 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$carousel = isset($options['carousel']) ? $options['carousel'] : [];
+/** @var array $options */
+
+$carousel = $options['carousel'] ?? [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>
@@ -22,7 +24,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : [];
             'id' => 'lsd_display_options_skin_carousel_style',
             'name' => 'lsd[display][carousel][style]',
             'options' => LSD_Styles::carousel(),
-            'value' => (isset($carousel['style']) ? $carousel['style'] : 'style1')
+            'value' => $carousel['style'] ?? 'style1'
         )); ?>
     </div>
 </div>
@@ -36,7 +38,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : [];
             'id' => 'lsd_display_options_skin_carousel_columns',
             'name' => 'lsd[display][carousel][columns]',
             'options' => array('1'=>1, '2'=>2, '3'=>3, '4'=>4, '6'=>6),
-            'value' => (isset($carousel['columns']) ? $carousel['columns'] : '3')
+            'value' => $carousel['columns'] ?? '3'
         )); ?>
     </div>
 </div>
@@ -49,7 +51,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : [];
         <?php echo LSD_Form::text(array(
             'id' => 'lsd_display_options_skin_carousel_limit',
             'name' => 'lsd[display][carousel][limit]',
-            'value' => (isset($carousel['limit']) ? $carousel['limit'] : '8')
+            'value' => $carousel['limit'] ?? '8'
         )); ?>
     </div>
 </div>
@@ -64,7 +66,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : [];
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_carousel_listing_link',
             'name' => 'lsd[display][carousel][listing_link]',
-            'value' => (isset($carousel['listing_link']) ? $carousel['listing_link'] : 'normal'),
+            'value' => $carousel['listing_link'] ?? 'normal',
             'options' => array(
                 'normal' => esc_html__('Same Window', 'listdom'),
                 'blank' => esc_html__('New Window', 'listdom'),
@@ -92,7 +94,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : [];
         <?php echo LSD_Form::switcher(array(
             'id' => 'lsd_display_options_skin_carousel_display_labels',
             'name' => 'lsd[display][carousel][display_labels]',
-            'value' => (isset($carousel['display_labels']) ? $carousel['display_labels'] : '0')
+            'value' => $carousel['display_labels'] ?? '0'
         )); ?>
         <p class="description"><?php esc_html_e("Display listing labels on the image or not.", 'listdom'); ?></p>
     </div>
@@ -106,7 +108,7 @@ $carousel = isset($options['carousel']) ? $options['carousel'] : [];
         <?php echo LSD_Form::switcher(array(
             'id' => 'lsd_display_options_skin_carousel_display_share_buttons',
             'name' => 'lsd[display][carousel][display_share_buttons]',
-            'value' => (isset($carousel['display_share_buttons']) ? $carousel['display_share_buttons'] : '0')
+            'value' => $carousel['display_share_buttons'] ?? '0'
         )); ?>
         <p class="description"><?php esc_html_e("Display share buttons.", 'listdom'); ?></p>
     </div>

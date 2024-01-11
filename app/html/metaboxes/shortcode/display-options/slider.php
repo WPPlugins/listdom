@@ -2,7 +2,9 @@
 // no direct access
 defined('ABSPATH') or die();
 
-$slider = isset($options['slider']) ? $options['slider'] : [];
+/** @var array $options */
+
+$slider = $options['slider'] ?? [];
 ?>
 <div class="lsd-form-row lsd-form-row-separator">
 </div>
@@ -22,7 +24,7 @@ $slider = isset($options['slider']) ? $options['slider'] : [];
             'id' => 'lsd_display_options_skin_slider_style',
             'name' => 'lsd[display][slider][style]',
             'options' => LSD_Styles::slider(),
-            'value' => (isset($slider['style']) ? $slider['style'] : 'style1')
+            'value' => $slider['style'] ?? 'style1'
         )); ?>
     </div>
 </div>
@@ -35,7 +37,7 @@ $slider = isset($options['slider']) ? $options['slider'] : [];
         <?php echo LSD_Form::text(array(
             'id' => 'lsd_display_options_skin_slider_limit',
             'name' => 'lsd[display][slider][limit]',
-            'value' => (isset($slider['limit']) ? $slider['limit'] : '6')
+            'value' => $slider['limit'] ?? '6'
         )); ?>
     </div>
 </div>
@@ -50,7 +52,7 @@ $slider = isset($options['slider']) ? $options['slider'] : [];
         <?php echo LSD_Form::select(array(
             'id' => 'lsd_display_options_skin_slider_listing_link',
             'name' => 'lsd[display][slider][listing_link]',
-            'value' => (isset($slider['listing_link']) ? $slider['listing_link'] : 'normal'),
+            'value' => $slider['listing_link'] ?? 'normal',
             'options' => array(
                 'normal' => esc_html__('Same Window', 'listdom'),
                 'blank' => esc_html__('New Window', 'listdom'),
