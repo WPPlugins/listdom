@@ -3,6 +3,7 @@
 defined('ABSPATH') or die();
 
 /** @var LSD_Element_Abuse $this */
+/** @var int $post_id */
 
 $owner_id = get_post_field('post_author', $post_id);
 ?>

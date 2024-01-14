@@ -12,26 +12,26 @@ $main = new LSD_Main();
 // Listdom Settings
 $settings = LSD_Options::settings();
 
-$latitude = isset($args['default_lt']) ? $args['default_lt'] : $settings['map_backend_lt'];
-$longitude = isset($args['default_ln']) ? $args['default_ln'] : $settings['map_backend_ln'];
-$style = isset($args['mapstyle']) ? $args['mapstyle'] : null;
-$zoomlevel = isset($args['zoomlevel']) ? $args['zoomlevel'] : 14;
-$canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : null;
+$latitude = $args['default_lt'] ?? $settings['map_backend_lt'];
+$longitude = $args['default_ln'] ?? $settings['map_backend_ln'];
+$style = $args['mapstyle'] ?? null;
+$zoomlevel = $args['zoomlevel'] ?? 14;
+$canvas_height = $args['canvas_height'] ?? null;
 $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : [];
-$mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
-$autoGPS = (isset($args['autoGPS']) and $args['autoGPS']) ? true : false;
-$gps_zl = isset($settings['map_gps_zl']) ? $settings['map_gps_zl'] : 13;
-$gps_zl_current = isset($settings['map_gps_zl_current']) ? $settings['map_gps_zl_current'] : 7;
+$mapsearch = isset($args['mapsearch']) && $args['mapsearch'];
+$autoGPS = isset($args['autoGPS']) && $args['autoGPS'];
+$gps_zl = $settings['map_gps_zl'] ?? 13;
+$gps_zl_current = $settings['map_gps_zl_current'] ?? 7;
 $max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : [];
-$gplaces = (isset($args['gplaces']) and $args['gplaces']) ? true : false;
-$direction = (isset($args['direction']) and $args['direction']) ? true : false;
+$gplaces = isset($args['gplaces']) && $args['gplaces'];
+$direction = isset($args['direction']) && $args['direction'];
 
-// Map Controles
-$mapcontrols = isset($args['mapcontrols']) ? $args['mapcontrols'] : [];
-if(!is_array($mapcontrols) or (is_array($mapcontrols) and !count($mapcontrols))) $mapcontrols = LSD_Options::defaults('mapcontrols');
+// Map Controls
+$mapcontrols = $args['mapcontrols'] ?? [];
+if(!is_array($mapcontrols) || !count($mapcontrols)) $mapcontrols = LSD_Options::defaults('mapcontrols');
 
 // The Unique ID
-$id = isset($args['id']) ? $args['id'] : mt_rand(100, 999);
+$id = $args['id'] ?? mt_rand(100, 999);
 
 if(isset($args['objects']) and is_array($args['objects']))
 {

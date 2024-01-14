@@ -11,7 +11,7 @@ $options = (isset($this->sorts['options']) and is_array($this->sorts['options'])
 $enableds = [];
 foreach($options as $key=>$option)
 {
-    $status = isset($option['status']) ? $option['status'] : 0;
+    $status = $option['status'] ?? 0;
     if(!$status) continue;
 
     $enableds[$key] = $option;

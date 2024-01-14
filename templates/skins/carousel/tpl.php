@@ -43,7 +43,7 @@ jQuery(document).ready(function()
 });
 </script>');
 ?>
-<div class="lsd-carousel-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>">
+<div class="lsd-skin-wrapper lsd-carousel-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>">
 
     <div class="lsd-carousel-view-listings-wrapper">
         <div class="lsd-listing-wrapper">

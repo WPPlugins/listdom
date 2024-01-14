@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var int $post_id */
+
 $embeds = get_post_meta($post_id, 'lsd_embeds', true);
 if(!is_array($embeds)) $embeds = [];
 
@@ -11,7 +13,7 @@ if(!count($embeds)) return '';
 <div class="lsd-embed-codes">
     <ul>
         <?php foreach($embeds as $embed): if(!isset($embed['code']) || !trim($embed['code'])) continue; ?>
-        <li <?php echo lsd_schema()->subjectOf(); ?> <?php echo lsd_schema()->scope()->type('https://schema.org/VideoObject', null); ?>>
+        <li <?php echo lsd_schema()->subjectOf(); ?> <?php echo lsd_schema()->scope()->type('https://schema.org/VideoObject'); ?>>
 			<?php if(isset($embed['name']) and trim($embed['name'])): ?>
             <h2 class="lsd-single-page-section-title" <?php echo lsd_schema()->name(); ?> ><?php echo esc_html($embed['name']); ?></h2>
             <?php endif; ?>

@@ -3,9 +3,10 @@
 defined('ABSPATH') or die();
 
 /** @var LSD_Element_Availability $this */
+/** @var int $post_id */
 
 $availability = get_post_meta($post_id, 'lsd_ava', true);
-if(!is_array($availability) or (is_array($availability) and !count($availability))) return '';
+if(!is_array($availability) || !count($availability)) return '';
 
 $valid = false;
 foreach($availability as $a)
@@ -17,11 +18,11 @@ foreach($availability as $a)
 // Do not print anything
 if(!$this->oneday and !$valid) return '';
 
-$day = $this->day ? $this->day : current_time('N');
+$day = $this->day ?: current_time('N');
 ?>
 <?php 
 	/** One Day **/ if($this->oneday): 
-	$today = isset($availability[$day]) ? $availability[$day] : []; 
+	$today = $availability[$day] ?? [];
 	$isoffday = (isset($today['off']) and $today['off']);
 ?>
 <div class="lsd-ava-one-day<?php if($isoffday) echo " lsd-ava-one-day-off" ?>">

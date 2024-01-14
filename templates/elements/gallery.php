@@ -17,7 +17,7 @@ if(!count($gallery)) return '';
 
 $imageItemProp = 'itemprop="https://schema.org/image"';
 ?>
-<div class="lsd-image-gallery <?php echo ($lightbox ? 'lsd-image-lightbox' : ''); ?>" <?php echo lsd_schema()->scope()->type('https://schema.org/ImageGallery', null); ?>>
+<div class="lsd-image-gallery <?php echo ($lightbox ? 'lsd-image-lightbox' : ''); ?>" <?php echo lsd_schema()->scope()->type('https://schema.org/ImageGallery'); ?>>
     <?php
         foreach($gallery as $id)
         {
@@ -27,7 +27,7 @@ $imageItemProp = 'itemprop="https://schema.org/image"';
             if(!$thumb or !$full) continue;
 
             echo '<a href="'.esc_url($full[0]).'" '.lsd_schema()->associatedMedia().'>
-                <img src="'.esc_url($thumb[0]).'" width="'.esc_attr($width).'" height="'.esc_attr($height).'" '.$imageItemProp.'>
+                <img alt="" src="'.esc_url($thumb[0]).'" width="'.esc_attr($width).'" height="'.esc_attr($height).'" '.$imageItemProp.'>
             </a>';
         }
     ?>

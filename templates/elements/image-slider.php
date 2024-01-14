@@ -3,6 +3,9 @@
 defined('ABSPATH') or die();
 
 /** @var LSD_Skins $shortcode */
+/** @var int $post_id */
+/** @var array $size */
+
 $shortcode = LSD_Payload::get('shortcode');
 
 // Listing Link Method

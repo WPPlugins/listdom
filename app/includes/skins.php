@@ -358,10 +358,10 @@ class LSD_Skins extends LSD_Base
     public function sort()
     {
         // Sort Options
-        $this->sorts = isset($this->atts['lsd_sorts']) ? $this->atts['lsd_sorts'] : LSD_Options::defaults('sorts');
+        $this->sorts = $this->atts['lsd_sorts'] ?? LSD_Options::defaults('sorts');
 
         // Sortbar Status
-        $this->sortbar = (isset($this->sorts['display']) and $this->sorts['display']) ? true : false;
+        $this->sortbar = isset($this->sorts['display']) && $this->sorts['display'];
 
         // Order and Order By
         $this->orderby = (isset($this->sorts['default']) and isset($this->sorts['default']['orderby'])) ? $this->sorts['default']['orderby'] : 'post_date';

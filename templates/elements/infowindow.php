@@ -3,6 +3,7 @@
 defined('ABSPATH') or die();
 
 /** @var LSD_Element_Infowindow $this */
+/** @var int $post_id */
 
 $availability = $this->listing->get_availability(true);
 ?>

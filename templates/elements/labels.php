@@ -3,9 +3,10 @@
 defined('ABSPATH') or die();
 
 /** @var LSD_Element_Labels $this */
+/** @var int $post_id */
 
 $labels = wp_get_post_terms($post_id, LSD_Base::TAX_LABEL);
-if(!is_array($labels) or (is_array($labels) and !count($labels))) return '';
+if(!is_array($labels) || !count($labels)) return '';
 ?>
 <ul class="lsd-labels-list">
     <?php foreach($labels as $label): ?>

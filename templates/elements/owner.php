@@ -19,7 +19,7 @@ $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
     </div>
 </div>
 <?php elseif($this->layout == 'details'): $user = get_user_meta($owner_id); ?>
-<div class="lsd-owner-details" <?php echo lsd_schema()->scope()->type('https://schema.org/Person', null); ?>>
+<div class="lsd-owner-details" <?php echo lsd_schema()->scope()->type('https://schema.org/Person'); ?>>
 	<div class="lsd-owner-details-wrapper">
 		<div class="lsd-owner-information">
 			<div class="lsd-owner-first-part">	

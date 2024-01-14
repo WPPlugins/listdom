@@ -27,7 +27,7 @@ jQuery(document).ready(function()
 });
 </script>');
 ?>
-<div class="lsd-halfmap-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m lsd-map-position-<?php echo esc_attr($this->map_position); ?>" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>" data-view="<?php echo esc_attr($this->default_view); ?>">
+<div class="lsd-skin-wrapper lsd-halfmap-view-wrapper <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m lsd-map-position-<?php echo esc_attr($this->map_position); ?>" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>" data-view="<?php echo esc_attr($this->default_view); ?>">
 
     <?php if($this->sm_shortcode and $this->sm_position == 'top'): ?>
     <div class="lsd-row">
@@ -40,18 +40,18 @@ jQuery(document).ready(function()
     <div class="lsd-row">
         <div class="lsd-halfmap-view-map-section-wrapper lsd-col-6">
             <?php echo lsd_map($this->search(['posts_per_page'=>$this->map_limit]), [
-                'provider'=>$this->map_provider,
-                'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
-                'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
-                'mapstyle'=>(isset($this->skin_options['mapstyle']) ? $this->skin_options['mapstyle'] : ''),
-                'id'=>$this->id,
-                'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
-                'mapcontrols'=>$this->mapcontrols,
-                'canvas_height'=>$this->map_height,
-                'atts'=>$this->atts,
-                'mapsearch'=>$this->mapsearch,
-                'autoGPS'=>$this->autoGPS,
-                'max_bounds'=>$this->maxBounds,
+                'provider' => $this->map_provider,
+                'clustering' => $this->skin_options['clustering'] ?? true,
+                'clustering_images' => $this->skin_options['clustering_images'] ?? '',
+                'mapstyle' => $this->skin_options['mapstyle'] ?? '',
+                'id' => $this->id,
+                'onclick' => $this->skin_options['mapobject_onclick'] ?? 'infowindow',
+                'mapcontrols' => $this->mapcontrols,
+                'canvas_height' => $this->map_height,
+                'atts' => $this->atts,
+                'mapsearch' => $this->mapsearch,
+                'autoGPS' => $this->autoGPS,
+                'max_bounds' => $this->maxBounds,
             ]); ?>
         </div>
 

@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var int $post_id */
+
 $locations = wp_get_post_terms($post_id, LSD_Base::TAX_LOCATION);
 if(!is_array($locations) || !count($locations)) return '';
 ?>

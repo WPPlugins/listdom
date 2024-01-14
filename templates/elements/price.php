@@ -4,6 +4,7 @@ defined('ABSPATH') or die();
 
 /** @var LSD_Element_Price $this */
 /** @var boolean $minimized */
+/** @var int $post_id */
 
 $min_price = get_post_meta($post_id, 'lsd_price', true);
 if(!$min_price) return '';

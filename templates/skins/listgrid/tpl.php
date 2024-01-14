@@ -27,7 +27,7 @@ jQuery(document).ready(function()
 });
 </script>');
 ?>
-<div class="lsd-listgrid-view-wrapper <?php if($this->sm_shortcode) echo 'lsd-search-position-' . esc_attr($this->sm_position); ?> <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>" data-view="<?php echo esc_attr($this->default_view); ?>">
+<div class="lsd-skin-wrapper lsd-listgrid-view-wrapper <?php if($this->sm_shortcode) echo 'lsd-search-position-' . esc_attr($this->sm_position); ?> <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>" data-view="<?php echo esc_attr($this->default_view); ?>">
 
     <?php if($this->sm_shortcode and in_array($this->sm_position, ['top', 'left', 'right'])) echo LSD_Kses::form($this->get_search_module()); ?>
 
@@ -40,17 +40,17 @@ jQuery(document).ready(function()
         {
             echo '<div class="lsd-listgrid-view-top-wrapper">';
             echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
-                'provider'=>$this->map_provider,
-                'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
-                'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
-                'mapstyle'=>(isset($this->skin_options['mapstyle']) ? $this->skin_options['mapstyle'] : ''),
-                'id'=>$this->id,
-                'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
-                'mapcontrols'=>$this->mapcontrols,
-                'atts'=>$this->atts,
-                'mapsearch'=>$this->mapsearch,
-                'autoGPS'=>$this->autoGPS,
-                'max_bounds'=>$this->maxBounds,
+                'provider' => $this->map_provider,
+                'clustering' => $this->skin_options['clustering'] ?? true,
+                'clustering_images' => $this->skin_options['clustering_images'] ?? '',
+                'mapstyle' => $this->skin_options['mapstyle'] ?? '',
+                'id' => $this->id,
+                'onclick' => $this->skin_options['mapobject_onclick'] ?? 'infowindow',
+                'mapcontrols' => $this->mapcontrols,
+                'atts' => $this->atts,
+                'mapsearch' => $this->mapsearch,
+                'autoGPS' => $this->autoGPS,
+                'max_bounds' => $this->maxBounds,
             ]);
             echo '</div>';
         }
@@ -76,17 +76,17 @@ jQuery(document).ready(function()
         {
             echo '<div class="lsd-listgrid-view-bottom-wrapper">';
             echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
-                'provider'=>$this->map_provider,
-                'clustering'=>(isset($this->skin_options['clustering']) ? $this->skin_options['clustering'] : true),
-                'clustering_images'=>(isset($this->skin_options['clustering_images']) ? $this->skin_options['clustering_images'] : ''),
-                'mapstyle'=>(isset($this->skin_options['mapstyle']) ? $this->skin_options['mapstyle'] : ''),
-                'id'=>$this->id,
-                'onclick'=>(isset($this->skin_options['mapobject_onclick']) ? $this->skin_options['mapobject_onclick'] : 'infowindow'),
-                'mapcontrols'=>$this->mapcontrols,
-                'atts'=>$this->atts,
-                'mapsearch'=>$this->mapsearch,
-                'autoGPS'=>$this->autoGPS,
-                'max_bounds'=>$this->maxBounds,
+                'provider' => $this->map_provider,
+                'clustering' => $this->skin_options['clustering'] ?? true,
+                'clustering_images' => $this->skin_options['clustering_images'] ?? '',
+                'mapstyle' => $this->skin_options['mapstyle'] ?? '',
+                'id' => $this->id,
+                'onclick' => $this->skin_options['mapobject_onclick'] ?? 'infowindow',
+                'mapcontrols' => $this->mapcontrols,
+                'atts' => $this->atts,
+                'mapsearch' => $this->mapsearch,
+                'autoGPS' => $this->autoGPS,
+                'max_bounds' => $this->maxBounds,
             ]);
             echo '</div>';
         }

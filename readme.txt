@@ -5,15 +5,13 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 7.0
 Tested up to: 6.4.2
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Listdom is the king of WordPress directory and listing plugins that allows you to create an advanced classifieds website to showcase the listings in over 80 different skins and styles.
 
 == Description ==
-
-[youtube https://www.youtube.com/watch?v=OGVQGCUOaZ0]
 
 Listdom is a powerful WordPress directory and listing plugin which is a free tool to create listing, directory and classifieds websites with modern and simple tools. Listdom has more than 80 different skins and views which are responsive, mobile-friendly, and free. Also, it has so many features which cannot find all of them in a free plugin and one package. Using Listdom listing plugin is as simple as WordPress, and it is following all standards that this CMS has, On the other hand it is fully compatible with other plugins that follow WordPress rules.
 
@@ -24,7 +22,7 @@ Listdom is a powerful WordPress directory and listing plugin which is a free too
 
 👉 **WordPress Listing Plugin**
 
-[Listdom](https://webilia.com/directory-classified/) has been developed according to latest best practices, design patterns, trending design methods and technologies. We are offering all the advanced [features](https://webilia.com/directory-classified/) that a directory and listing plugin need in [Listdom Pro](https://webilia.com/directory-classified/), our pro and lite version has so many features which you can use to create listing, directory and classifieds website as you want.
+[Listdom](https://webilia.com/directory-classified-listing-for-wordpress/) has been developed according to latest best practices, design patterns, trending design methods and technologies. We are offering all the advanced [features](https://webilia.com/directory-classified-listing-for-wordpress/) that a directory and listing plugin need in [Listdom Pro](https://webilia.com/directory-classified-listing-for-wordpress/), our pro and lite version has so many features which you can use to create listing, directory and classifieds website as you want.
 Listdom Lite offers you everything that you need to create amazing listings and show them in more than 80 different ways.
 
 As you know, WordPress does not have any built-in feature that you create a listing and directory website, so Listdom is here to help you to create a website as you wish. Listdom is an amazing plugin which allows you to create your website so simple, and it is compatible with WordPress and all plugins that follow WordPress standards. Listdom is compatible with all themes, and you do not need to have extra CSS for that.
@@ -185,6 +183,9 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 14. Powerful Search Bars
 
 == Changelog ==
+
+= 3.0.1 =
+* Fixed some UI issues.
 
 = 3.0.0 =
 * Rebranded to Webilia.
