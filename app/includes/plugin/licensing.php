@@ -1,8 +1,6 @@
 <?php
-// no direct access
-defined('ABSPATH') or die();
 
-if(!class_exists('LSD_Plugin_Licensing')):
+use Webilia\WP\Plugin\Licensing;
 
 /**
  * Listdom Plugin Licensing Class.
@@ -13,43 +11,50 @@ if(!class_exists('LSD_Plugin_Licensing')):
 class LSD_Plugin_Licensing
 {
     /**
-     * @var string
+     * @var Licensing
      */
-    private $license_key_option;
-
-    /**
-     * @var string
-     */
-    private $activation_id_option;
-
-    /**
-     * @var string
-     */
-    private $basename;
+    private $handler;
 
     /**
      * Constructor
      */
     function __construct(array $args = [])
     {
-        $this->license_key_option = $args['license_key_option'] ?? $args['prefix'].'_purchase_code';
-        $this->activation_id_option = $args['activation_id_option'] ?? $args['prefix'].'_activation_id';
-        $this->basename = $args['basename'] ?? LSD_BASENAME;
+        $license_key_option = $args['license_key_option'] ?? $args['prefix'].'_purchase_code';
+        $activation_id_option = $args['activation_id_option'] ?? $args['prefix'].'_activation_id';
+        $basename = $args['basename'] ?? LSD_BASENAME;
+
+        // Webilia Licensing Server
+        $this->handler = new Licensing(
+            $license_key_option,
+            $activation_id_option,
+            $basename,
+            LSD_LICENSING_SERVER
+        );
     }
 
+    /**
+     * @return mixed
+     */
     public function getLicenseKey()
     {
-        return get_option($this->license_key_option);
+        return $this->handler->getLicenseKey();
     }
 
+    /**
+     * @return mixed
+     */
     public function getActivationId()
     {
-        return get_option($this->activation_id_option);
+        return $this->handler->getActivationId();
     }
 
-    public function getBasename()
+    /**
+     * @return string
+     */
+    public function getBasename(): string
     {
-        return $this->basename;
+        return $this->handler->getBasename();
     }
 
     /**
@@ -59,60 +64,23 @@ class LSD_Plugin_Licensing
      */
     public function isLicenseValid(): bool
     {
-        // License Key
-        $license_key = $this->getLicenseKey();
-        if(!trim($license_key)) return false;
-
-        // Activation ID
-        $activation_id = $this->getActivationId();
-        if(!trim($activation_id)) return false;
-
-        $request = wp_remote_get(LSD_LICENSING_SERVER, ['body' => ['action' => 'validate', 'basename' => $this->basename, 'code' => $license_key, 'url' => get_site_url(), 'activation_id' => $activation_id]]);
-        if(!is_wp_error($request) && wp_remote_retrieve_response_code($request) === 200)
-        {
-            $JSON = wp_remote_retrieve_body($request);
-            $response = json_decode($JSON, true);
-
-            return (boolean) $response['status'] ?? 0;
-        }
-
-        return false;
+        return $this->handler->isValid();
     }
 
+    /**
+     * @param string $license_key
+     * @return array
+     */
     public function activate(string $license_key): array
     {
-        $request = wp_remote_get(LSD_LICENSING_SERVER, ['timeout'=> 10, 'body' => ['action' => 'activate', 'basename' => $this->basename, 'code' => $license_key, 'url' => get_site_url()]]);
-        if(!is_wp_error($request) && wp_remote_retrieve_response_code($request) === 200)
-        {
-            $JSON = wp_remote_retrieve_body($request);
-            $response = json_decode($JSON, true);
+        list($status, $response, $activation_id) = $this->handler->activate($license_key);
 
-            $status = $response['status'] ?? 0;
-            $message = $status
-                ? esc_html__('License key is valid and your website activated successfully!', 'listdom')
-                : esc_html__('License key is invalid or not for this product or its activation limit reached!', 'listdom');
-            $activation_id = $response['activation_id'] ?? null;
-
-            // NO JSON Response
-            if(!is_array($response)) $message = esc_html__('It seems your website cannot webilia.com server for validating the license key! Please consult with your host provider.', 'listdom');
-
-            if($status)
-            {
-                // Save License Key
-                update_option($this->license_key_option, $license_key);
-
-                // Save Activation ID for Validation
-                update_option($this->activation_id_option, $activation_id);
-            }
-        }
-        else
-        {
-            $status = 0;
-            $message = is_wp_error($request) ? $request->get_error_message() : esc_html__('Something went wrong!', 'listdom');
-        }
+        if($response === Licensing::STATUS_VALID) $message = esc_html__('License key is valid and your website activated successfully!', 'listdom');
+        else if($response === Licensing::STATUS_INVALID) $message = esc_html__('License key is invalid or not for this product or its activation limit reached!', 'listdom');
+        else if($response === Licensing::ERROR_UNKNOWN) $message = esc_html__('Something went wrong!', 'listdom');
+        else if($response === Licensing::ERROR_CONNECTION) $message = esc_html__('It seems your website cannot webilia.com server for validating the license key! Please consult with your host provider.', 'listdom');
+        else $message = $response;
 
         return [$status, $message];
     }
 }
-
-endif;

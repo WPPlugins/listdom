@@ -94,7 +94,6 @@ class LSD_IX extends LSD_Base
             case 'json':
 
                 return $this->import_json($content);
-                break;
 
             default:
                 return false;
@@ -130,10 +129,20 @@ class LSD_IX extends LSD_Base
         ];
 
         // Don't Duplicate the Listing by Unique ID
-        if(isset($listing['unique_id']) and $listing['unique_id'])
+        if(isset($listing['unique_id']) && $listing['unique_id'])
         {
             $db = new LSD_db();
             $exists = $db->select("SELECT `post_id` FROM `#__postmeta` WHERE `meta_value`='".esc_sql($listing['unique_id'])."' AND `meta_key`='lsd_sys_unique_id'", 'loadResult');
+
+            // Perform Duplicate Detection with ID or Not.
+            $id_duplicate_detection = apply_filters('lsd_ix_id_duplicate_detection', false);
+
+            // Detect Duplicate using ID
+            if(!$exists && $id_duplicate_detection)
+            {
+                $p = get_post($listing['unique_id']);
+                if($p && is_object($p) && isset($p->ID) && $p->post_type === LSD_Base::PTYPE_LISTING) $exists = $p->ID;
+            }
         }
         // Don't Duplicate the Listing by Title and Content
         else

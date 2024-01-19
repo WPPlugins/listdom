@@ -73,34 +73,34 @@ class LSD_Hooks extends LSD_Base
         if(!$sf) return $atts;
 
         // Target Shortcode
-        $shortcode = (isset($_GET['sf-shortcode']) and trim($_GET['sf-shortcode'])) ? sanitize_text_field($_GET['sf-shortcode']) : null;
+        $shortcode = isset($_GET['sf-shortcode']) && trim($_GET['sf-shortcode']) ? sanitize_text_field($_GET['sf-shortcode']) : null;
 
         // Validate the Shortcode
-        if($shortcode and (!isset($atts['id']) or (isset($atts['id']) and $atts['id'] != $shortcode))) return $atts;
+        if($shortcode && (!isset($atts['id']) || $atts['id'] != $shortcode)) return $atts;
 
         // Set the Filter Array
         if(!isset($atts['lsd_filter'])) $atts['lsd_filter'] = [];
 
         // Keyword
-        if(isset($sf['s']) and trim($sf['s']) != '')
+        if(isset($sf['s']) && trim($sf['s']) != '')
         {
             $atts['lsd_filter']['s'] = $sf['s'];
         }
 
         // Category
-        if(isset($sf[LSD_Base::TAX_CATEGORY]) and (is_array($sf[LSD_Base::TAX_CATEGORY]) or (!is_array($sf[LSD_Base::TAX_CATEGORY]) and trim($sf[LSD_Base::TAX_CATEGORY]) != '')))
+        if(isset($sf[LSD_Base::TAX_CATEGORY]) && (is_array($sf[LSD_Base::TAX_CATEGORY]) || trim($sf[LSD_Base::TAX_CATEGORY]) != ''))
         {
-            $atts['lsd_filter'][LSD_Base::TAX_CATEGORY] = is_array($sf[LSD_Base::TAX_CATEGORY]) ? $sf[LSD_Base::TAX_CATEGORY] : array($sf[LSD_Base::TAX_CATEGORY]);
+            $atts['lsd_filter'][LSD_Base::TAX_CATEGORY] = is_array($sf[LSD_Base::TAX_CATEGORY]) ? $sf[LSD_Base::TAX_CATEGORY] : [$sf[LSD_Base::TAX_CATEGORY]];
         }
 
         // Location
-        if(isset($sf[LSD_Base::TAX_LOCATION]) and (is_array($sf[LSD_Base::TAX_LOCATION]) or (!is_array($sf[LSD_Base::TAX_LOCATION]) and trim($sf[LSD_Base::TAX_LOCATION]) != '')))
+        if(isset($sf[LSD_Base::TAX_LOCATION]) && (is_array($sf[LSD_Base::TAX_LOCATION]) || trim($sf[LSD_Base::TAX_LOCATION]) != ''))
         {
-            $atts['lsd_filter'][LSD_Base::TAX_LOCATION] = is_array($sf[LSD_Base::TAX_LOCATION]) ? $sf[LSD_Base::TAX_LOCATION] : array($sf[LSD_Base::TAX_LOCATION]);
+            $atts['lsd_filter'][LSD_Base::TAX_LOCATION] = is_array($sf[LSD_Base::TAX_LOCATION]) ? $sf[LSD_Base::TAX_LOCATION] : [$sf[LSD_Base::TAX_LOCATION]];
         }
 
         // Tag
-        if(isset($sf[LSD_Base::TAX_TAG]) and (is_array($sf[LSD_Base::TAX_TAG]) or (!is_array($sf[LSD_Base::TAX_TAG]) and trim($sf[LSD_Base::TAX_TAG]) != '')))
+        if(isset($sf[LSD_Base::TAX_TAG]) && (is_array($sf[LSD_Base::TAX_TAG]) || trim($sf[LSD_Base::TAX_TAG]) != ''))
         {
             if(is_array($sf[LSD_Base::TAX_TAG]))
             {
@@ -109,36 +109,36 @@ class LSD_Hooks extends LSD_Base
             else
             {
                 $term = get_term($sf[LSD_Base::TAX_TAG]);
-                $atts['lsd_filter'][LSD_Base::TAX_TAG] = ($term and isset($term->name)) ? $term->name : '';
+                $atts['lsd_filter'][LSD_Base::TAX_TAG] = ($term && isset($term->name)) ? $term->name : '';
             }
         }
 
         // Feature
-        if(isset($sf[LSD_Base::TAX_FEATURE]) and (is_array($sf[LSD_Base::TAX_FEATURE]) or (!is_array($sf[LSD_Base::TAX_FEATURE]) and trim($sf[LSD_Base::TAX_FEATURE]) != '')))
+        if(isset($sf[LSD_Base::TAX_FEATURE]) && (is_array($sf[LSD_Base::TAX_FEATURE]) || trim($sf[LSD_Base::TAX_FEATURE]) != ''))
         {
-            $atts['lsd_filter'][LSD_Base::TAX_FEATURE] = is_array($sf[LSD_Base::TAX_FEATURE]) ? $sf[LSD_Base::TAX_FEATURE] : array($sf[LSD_Base::TAX_FEATURE]);
+            $atts['lsd_filter'][LSD_Base::TAX_FEATURE] = is_array($sf[LSD_Base::TAX_FEATURE]) ? $sf[LSD_Base::TAX_FEATURE] : [$sf[LSD_Base::TAX_FEATURE]];
         }
 
         // Label
-        if(isset($sf[LSD_Base::TAX_LABEL]) and (is_array($sf[LSD_Base::TAX_LABEL]) or (!is_array($sf[LSD_Base::TAX_LABEL]) and trim($sf[LSD_Base::TAX_LABEL]) != '')))
+        if(isset($sf[LSD_Base::TAX_LABEL]) && (is_array($sf[LSD_Base::TAX_LABEL]) || trim($sf[LSD_Base::TAX_LABEL]) != ''))
         {
-            $atts['lsd_filter'][LSD_Base::TAX_LABEL] = is_array($sf[LSD_Base::TAX_LABEL]) ? $sf[LSD_Base::TAX_LABEL] : array($sf[LSD_Base::TAX_LABEL]);
+            $atts['lsd_filter'][LSD_Base::TAX_LABEL] = is_array($sf[LSD_Base::TAX_LABEL]) ? $sf[LSD_Base::TAX_LABEL] : [$sf[LSD_Base::TAX_LABEL]];
         }
 
         // Attributes
-        if(isset($sf['attributes']) and is_array($sf['attributes']) and count($sf['attributes']))
+        if(isset($sf['attributes']) && is_array($sf['attributes']) && count($sf['attributes']))
         {
             $atts['lsd_filter']['attributes'] = $sf['attributes'];
         }
 
         // Radius
-        if(isset($sf['circle']) and is_array($sf['circle']) and count($sf['circle']))
+        if(isset($sf['circle']) && is_array($sf['circle']) && count($sf['circle']))
         {
             $atts['lsd_filter']['circle'] = $sf['circle'];
         }
 
         // Inquiry Period
-        if(isset($sf['period']) and is_array($sf['period']) and count($sf['period']))
+        if(isset($sf['period']) && is_array($sf['period']) && count($sf['period']))
         {
             // Inquiry Key
             if(!isset($atts['lsd_filter']['inquiry'])) $atts['lsd_filter']['inquiry'] = [];
@@ -147,13 +147,13 @@ class LSD_Hooks extends LSD_Base
         }
 
         // Inquiry Capacity
-        if((isset($sf['adults']) and trim($sf['adults'])) or (isset($sf['children']) and trim($sf['children'])))
+        if((isset($sf['adults']) && trim($sf['adults'])) || (isset($sf['children']) && trim($sf['children'])))
         {
             // Inquiry Key
             if(!isset($atts['lsd_filter']['inquiry'])) $atts['lsd_filter']['inquiry'] = [];
 
-            if(isset($sf['adults']) and trim($sf['adults'])) $atts['lsd_filter']['inquiry']['adults'] = $sf['adults'];
-            if(isset($sf['children']) and trim($sf['children'])) $atts['lsd_filter']['inquiry']['children'] = $sf['children'];
+            if(isset($sf['adults']) && trim($sf['adults'])) $atts['lsd_filter']['inquiry']['adults'] = $sf['adults'];
+            if(isset($sf['children']) && trim($sf['children'])) $atts['lsd_filter']['inquiry']['children'] = $sf['children'];
         }
 
         return $atts;

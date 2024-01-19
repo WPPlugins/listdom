@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '3.0.1';
+	public $version = '3.0.2';
     
     /**
 	 * The single instance of the class.
@@ -71,6 +71,9 @@ final class Listdom
     {
         // Define Constants
         $this->define_constants();
+
+        // Auto Loading
+        require LSD_ABSPATH.'/vendor/autoload.php';
         
         // Auto Loader
         spl_autoload_register([$this, 'autoload']);

@@ -3,6 +3,15 @@
 defined('ABSPATH') or die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v3.0.2 <span>January 18th, 2024</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved the image gallery slider.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some issues.', 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v3.0.1 <span>January 13th, 2024</span></h2>
     <ul class="lsd-changelog">
         <li>
