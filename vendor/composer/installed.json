@@ -1632,17 +1632,17 @@
         },
         {
             "name": "webilia/wp",
-            "version": "v1.0.5",
-            "version_normalized": "1.0.5.0",
+            "version": "v1.0.6",
+            "version_normalized": "1.0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webilia/wp.git",
-                "reference": "f8418d68bd0d5d48cf9daad22cd99b05d64e31ff"
+                "reference": "f74dbc895fde4457f62a659d85ea51ac032ba9eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webilia/wp/zipball/f8418d68bd0d5d48cf9daad22cd99b05d64e31ff",
-                "reference": "f8418d68bd0d5d48cf9daad22cd99b05d64e31ff",
+                "url": "https://api.github.com/repos/webilia/wp/zipball/f74dbc895fde4457f62a659d85ea51ac032ba9eb",
+                "reference": "f74dbc895fde4457f62a659d85ea51ac032ba9eb",
                 "shasum": ""
             },
             "require": {
@@ -1654,7 +1654,7 @@
                 "squizlabs/php_codesniffer": "*",
                 "szepeviktor/phpstan-wordpress": "^1.1"
             },
-            "time": "2024-01-19T02:13:00+00:00",
+            "time": "2024-01-20T02:01:43+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1679,7 +1679,7 @@
             "description": "A handy set of libraries for WordPress developments.",
             "support": {
                 "issues": "https://github.com/webilia/wp/issues",
-                "source": "https://github.com/webilia/wp/tree/v1.0.5"
+                "source": "https://github.com/webilia/wp/tree/v1.0.6"
             },
             "install-path": "../webilia/wp"
         }

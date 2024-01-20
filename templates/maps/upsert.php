@@ -40,12 +40,12 @@ $shape = LSD_Shape::get([
                 </div>
                 <div class="lsd-form-row">
                     <div class="lsd-col-12">
-                        <input class="lsd-update-listener" type="text" id="lsd_object_type_latitude" placeholder="<?php esc_attr_e('Map Center Latitude', 'listdom'); ?>" value="<?php echo esc_attr($latitude); ?>" />
+                        <input class="lsd-update-listener" type="text" id="lsd_object_type_latitude" title="<?php esc_attr_e('Map Center Latitude', 'listdom'); ?>" placeholder="<?php esc_attr_e('Map Center Latitude', 'listdom'); ?>" value="<?php echo esc_attr($latitude); ?>" />
                     </div>
                 </div>
 				<div class="lsd-form-row">
 					<div class="lsd-col-12">
-                        <input class="lsd-update-listener" type="text" id="lsd_object_type_longitude" placeholder="<?php esc_attr_e('Map Center Longitude', 'listdom'); ?>" value="<?php echo esc_attr($longitude); ?>" />
+                        <input class="lsd-update-listener" type="text" id="lsd_object_type_longitude" title="<?php esc_attr_e('Map Center Longitude', 'listdom'); ?>" placeholder="<?php esc_attr_e('Map Center Longitude', 'listdom'); ?>" value="<?php echo esc_attr($longitude); ?>" />
                     </div>
 				</div>
             </div>

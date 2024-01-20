@@ -2,7 +2,9 @@
 // no direct access
 defined('ABSPATH') or die();
 
-// Include Google maps Assets to the page
+/** @var array $listings */
+
+// Include Google Maps Assets to the page
 $assets = new LSD_Assets();
 $assets->googlemaps();
 
@@ -14,7 +16,7 @@ $settings = LSD_Options::settings();
 
 $latitude = $args['default_lt'] ?? $settings['map_backend_lt'];
 $longitude = $args['default_ln'] ?? $settings['map_backend_ln'];
-$style = $args['mapstyle'] ?? null;
+$style = $args['mapstyle'] ?? '';
 $zoomlevel = $args['zoomlevel'] ?? 14;
 $canvas_height = $args['canvas_height'] ?? null;
 $atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : [];

@@ -93,7 +93,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $value = $_REQUEST[$key] ?? $default;
 
         if(is_array($value) or is_object($value)) array_walk_recursive($value, 'sanitize_text_field');
-        else $value = sanitize_text_field(urldecode($value));
+        elseif($value) $value = sanitize_text_field(urldecode($value));
 
         return $value;
     }

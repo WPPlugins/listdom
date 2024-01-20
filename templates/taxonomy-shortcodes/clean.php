@@ -4,7 +4,7 @@ defined('ABSPATH') or die();
 
 /** @var LSD_Shortcodes_Taxonomy $this */
 
-$grid = (isset($this->atts['grid']) ? $this->atts['grid'] : 2);
+$grid = $this->atts['grid'] ?? 2;
 ?>
 <div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-clean lsd-font-m">
     <?php if(!count($this->terms)): ?>

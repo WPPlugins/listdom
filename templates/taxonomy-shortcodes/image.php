@@ -5,11 +5,11 @@ defined('ABSPATH') or die();
 /** @var LSD_Shortcodes_Taxonomy $this */
 
 // Max Grid
-$max_grid = isset($this->atts['max_grid']) ? $this->atts['max_grid'] : 8;
-if(!is_numeric($max_grid) or (is_numeric($max_grid) and ($max_grid > 8 or $max_grid < 1))) $max_grid = 8;
+$max_grid = $this->atts['max_grid'] ?? 8;
+if(!is_numeric($max_grid) || $max_grid > 8 || $max_grid < 1) $max_grid = 8;
 
 // Border Radius
-$border_radius = (isset($this->atts['border_radius']) and $this->atts['border_radius']) ? true : false;
+$border_radius = isset($this->atts['border_radius']) && $this->atts['border_radius'];
 
 $image_sizes = [
     '1' => [500, 300],

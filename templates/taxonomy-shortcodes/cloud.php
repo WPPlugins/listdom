@@ -4,8 +4,8 @@ defined('ABSPATH') or die();
 
 /** @var LSD_Shortcodes_Taxonomy $this */
 
-$show_count = isset($this->atts['show_count']) ? $this->atts['show_count'] : 0;
-$widget = isset($this->atts['widget']) ? $this->atts['widget'] : 0;
+$show_count = $this->atts['show_count'] ?? 0;
+$widget = $this->atts['widget'] ?? 0;
 ?>
 <div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-cloud lsd-font-m <?php echo ($widget ? ' lsd-widget' : ''); ?>">
     <?php if(!count($this->terms)): ?>

@@ -2,6 +2,8 @@
 // no direct access
 defined('ABSPATH') or die();
 
+/** @var array $listings */
+
 // Include Leaflet Assets to the page
 $assets = new LSD_Assets();
 $assets->leaflet();
@@ -9,21 +11,21 @@ $assets->leaflet();
 // Listdom Settings
 $settings = LSD_Options::settings();
 
-$latitude = isset($args['default_lt']) ? $args['default_lt'] : $settings['map_backend_lt'];
-$longitude = isset($args['default_ln']) ? $args['default_ln'] : $settings['map_backend_ln'];
-$style = isset($args['mapstyle']) ? $args['mapstyle'] : null;
-$zoomlevel = isset($args['zoomlevel']) ? $args['zoomlevel'] : 14;
-$gps_zl = isset($settings['map_gps_zl']) ? $settings['map_gps_zl'] : 13;
-$gps_zl_current = isset($settings['map_gps_zl_current']) ? $settings['map_gps_zl_current'] : 7;
-$canvas_height = isset($args['canvas_height']) ? $args['canvas_height'] : null;
-$atts = (isset($args['atts']) and is_array($args['atts'])) ? $args['atts'] : [];
-$mapsearch = (isset($args['mapsearch']) and $args['mapsearch']) ? true : false;
-$gplaces = (isset($args['gplaces']) and $args['gplaces']) ? true : false;
+$latitude = $args['default_lt'] ?? $settings['map_backend_lt'];
+$longitude = $args['default_ln'] ?? $settings['map_backend_ln'];
+$style = $args['mapstyle'] ?? '';
+$zoomlevel = $args['zoomlevel'] ?? 14;
+$gps_zl = $settings['map_gps_zl'] ?? 13;
+$gps_zl_current = $settings['map_gps_zl_current'] ?? 7;
+$canvas_height = $args['canvas_height'] ?? null;
+$atts = isset($args['atts']) && is_array($args['atts']) ? $args['atts'] : [];
+$mapsearch = isset($args['mapsearch']) && $args['mapsearch'];
+$gplaces = isset($args['gplaces']) && $args['gplaces'];
 $max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : [];
 $access_token = LSD_Options::mapbox_token();
 
 // The Unique ID
-$id = isset($args['id']) ? $args['id'] : mt_rand(100, 999);
+$id = $args['id'] ?? mt_rand(100, 999);
 
 if(isset($args['objects']) and is_array($args['objects']))
 {
