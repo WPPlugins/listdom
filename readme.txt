@@ -5,7 +5,7 @@ Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 7.0
 Tested up to: 6.4.2
-Stable tag: 3.0.3
+Stable tag: 3.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,6 +183,9 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 14. Powerful Search Bars
 
 == Changelog ==
+
+= 3.0.4 =
+* Improved the server requirements.
 
 = 3.0.3 =
 * Fixed some PHP issues in certain conditions.
