@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_PTypes_Notification')):
 
@@ -108,19 +108,19 @@ class LSD_PTypes_Notification extends LSD_PTypes
     public function metabox_placeholders($post)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/notification/placeholders.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/notification/placeholders.php', ['return_path' => true]);
     }
 
     public function metabox_recipients($post)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/notification/recipients.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/notification/recipients.php', ['return_path' => true]);
     }
 
     public function metabox_content($post)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/notification/content.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/notification/content.php', ['return_path' => true]);
     }
 
     public function save($post_id, $post)

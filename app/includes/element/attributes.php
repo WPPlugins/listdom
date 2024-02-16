@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Element_Attributes')):
 

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var int $post_id */
 
@@ -9,8 +9,8 @@ $post_attributes = get_post_meta($post_id, 'lsd_attributes', true);
 if(!is_array($post_attributes)) $post_attributes = [];
 if(!count($post_attributes)) return '';
 
-$taxonomy = new LSD_Taxonomies_Attribute();
-$terms = $taxonomy->get_terms();
+// Attributes
+$terms = LSD_Main::get_attributes();
 
 // Listing Category
 $entity = new LSD_Entity_Listing($post_id);
@@ -28,7 +28,7 @@ foreach($terms as $term)
     if($all_categories) $categories = [];
 
     // This attribute is not specified for listing category
-    if(!$all_categories and (count($categories) and $category and isset($category->term_id) and !isset($categories[$category->term_id]))) continue;
+    if(!$all_categories && (count($categories) && $category && isset($category->term_id) && !isset($categories[$category->term_id]))) continue;
     $attributes[$term->term_id] = $term;
 }
 ?>
@@ -49,7 +49,7 @@ foreach($terms as $term)
     <?php else: ?>
         <?php if($i == 0): ?><div class="lsd-row"><?php endif; ?>
         <div class="lsd-col-6" <?php echo LSD_Entity_Attribute::schema($attribute->term_id); ?>>
-            <span class="lsd-attr-key"><?php if(isset($show_icons) and $show_icons): ?><span class="lsd-attr-icon"><?php echo LSD_Kses::element($att->icon()); ?></span><?php endif; ?><?php echo esc_html($attribute->name); ?>: </span>
+            <span class="lsd-attr-key"><?php if(isset($show_icons) && $show_icons): ?><span class="lsd-attr-icon"><?php echo LSD_Kses::element($att->icon()); ?></span><?php endif; ?><?php echo esc_html($attribute->name); ?>: </span>
             <span class="lsd-attr-value"><?php echo LSD_Kses::element($att->render($post_attributes[$key])); ?></span>
         </div>
         <?php if($i == 1): ?></div><?php endif; ?>

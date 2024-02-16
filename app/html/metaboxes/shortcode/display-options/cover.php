@@ -1,13 +1,13 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
+/** @var LSD_PTypes_Shortcode $this */
 /** @var array $options */
 
 $cover = $options['cover'] ?? [];
 ?>
-<div class="lsd-form-row lsd-form-row-separator">
-</div>
+<div class="lsd-form-row lsd-form-row-separator"></div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
@@ -15,52 +15,52 @@ $cover = $options['cover'] ?? [];
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Style', 'listdom'),
         'for' => 'lsd_display_options_skin_cover_style',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
+        <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_cover_style',
             'name' => 'lsd[display][cover][style]',
             'options' => LSD_Styles::cover(),
             'value' => $cover['style'] ?? 'style1'
-        )); ?>
+        ]); ?>
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Listing', 'listdom'),
         'for' => 'lsd_display_options_skin_cover_listing',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::listings(array(
+        <?php echo LSD_Form::listings([
             'id' => 'lsd_display_options_skin_cover_listing',
             'name' => 'lsd[display][cover][listing]',
             'value' => $cover['listing'] ?? null,
             'has_post_thumbnail' => true
-        )); ?>
+        ]); ?>
         <p class="description"><?php echo esc_html__("You can select only listings with featured image here!", 'listdom'); ?></p>
     </div>
 </div>
 
 <?php if($this->isPro()): ?>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Listing Link', 'listdom'),
         'for' => 'lsd_display_options_skin_cover_listing_link',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
+        <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_cover_listing_link',
             'name' => 'lsd[display][cover][listing_link]',
             'value' => $cover['listing_link'] ?? 'normal',
-            'options' => array(
+            'options' => [
                 'normal' => esc_html__('Same Window', 'listdom'),
                 'blank' => esc_html__('New Window', 'listdom'),
                 'disabled' => esc_html__('Disabled', 'listdom'),
-            ),
-        )); ?>
+            ],
+        ]); ?>
         <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
     </div>
 </div>

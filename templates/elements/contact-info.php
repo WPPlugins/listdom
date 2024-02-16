@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var integer $post_id */
 
@@ -29,7 +29,7 @@ foreach($networks as $network=>$values)
 }
 
 // No data
-if(!$email and !$phone and !$website and !$contact_address and !$socials) return '';
+if(!$email && !$phone && !$website && !$contact_address && !$socials) return '';
 ?>
 <div class="lsd-contact-info">
     <ul>

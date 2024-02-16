@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Element_Owner $this */
 /** @var int $post_id */
@@ -29,11 +29,11 @@ $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 				<div class="lsd-owner-information-part-1">
 					<h4 class="lsd-owner-name" <?php echo lsd_schema()->name(); ?>><?php echo esc_html(get_the_author_meta('display_name', $owner_id)); ?></h4>
 
-					<?php if(isset($user['lsd_job_title'][0]) and trim($user['lsd_job_title'][0])): ?>
+					<?php if(isset($user['lsd_job_title'][0]) && trim($user['lsd_job_title'][0])): ?>
 					<div class="lsd-owner-job-title" <?php echo lsd_schema()->jobTitle(); ?> ><?php echo esc_html($user['lsd_job_title'][0]); ?></div>
 					<?php endif; ?>
 
-					<?php if(isset($user['description'][0]) and trim($user['description'][0])): ?>
+					<?php if(isset($user['description'][0]) && trim($user['description'][0])): ?>
 					<div class="lsd-owner-biography" <?php echo lsd_schema()->description(); ?> ><?php echo esc_html($user['description'][0]); ?></div>
 					<?php endif; ?>
 				</div>
@@ -50,7 +50,7 @@ $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 						// Social Network is not Enabled
 						if(!$obj || !$obj->option('profile')) continue;
 
-						$link = (isset($user['lsd_'.$obj->key()][0]) and trim($user['lsd_'.$obj->key()][0])) ? $user['lsd_'.$obj->key()][0] : '';
+						$link = isset($user['lsd_'.$obj->key()][0]) && trim($user['lsd_'.$obj->key()][0]) ? $user['lsd_'.$obj->key()][0] : '';
 
 						// Social Network is not filled
 						if(trim($link) == '') continue;
@@ -66,7 +66,7 @@ $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 			</div>
 			
 			<div class="lsd-owner-information-part-2">
-				<?php if($display_tel and isset($user['lsd_phone'][0]) and trim($user['lsd_phone'][0])): ?>
+				<?php if($display_tel && isset($user['lsd_phone'][0]) && trim($user['lsd_phone'][0])): ?>
 				<div class="lsd-owner-phone" title="<?php esc_attr_e('Phone', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?>>
 					<i class="lsd-icon fas fa-phone-alt"></i> 
 					<a href="tel:<?php echo esc_html($user['lsd_phone'][0]); ?>"><?php echo esc_html($user['lsd_phone'][0]); ?></a>
@@ -80,22 +80,25 @@ $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 				</div>
                 <?php endif; ?>
 
-				<?php if($display_mobile and isset($user['lsd_mobile'][0]) and trim($user['lsd_mobile'][0])): ?>
+				<?php if($display_mobile && isset($user['lsd_mobile'][0]) && trim($user['lsd_mobile'][0])): ?>
 				<div class="lsd-owner-mobile" title="<?php esc_attr_e('Mobile', 'listdom'); ?>" <?php echo lsd_schema()->telephone(); ?>>
 					<i class="lsd-icon fa fa-mobile"></i> 
 					<a href="tel:<?php echo esc_html($user['lsd_mobile'][0]); ?>"><?php echo esc_html($user['lsd_mobile'][0]); ?></a>
 				</div>
 				<?php endif; ?>
 
-                <?php if($display_website and isset($user['lsd_website'][0]) and trim($user['lsd_website'][0])): ?>
+                <?php if($display_website && isset($user['lsd_website'][0]) && trim($user['lsd_website'][0])): ?>
                 <div class="lsd-owner-website" title="<?php esc_attr_e('Website', 'listdom'); ?>">
                     <i class="lsd-icon fas fa-link"></i>
                     <a href="<?php echo esc_url($user['lsd_website'][0]); ?>"><?php echo esc_html($user['lsd_website'][0]); ?></a>
                 </div>
                 <?php endif; ?>
 
-				<?php if($display_fax and isset($user['lsd_fax'][0]) and trim($user['lsd_fax'][0])): ?>
-				<div class="lsd-owner-fax" title="<?php esc_attr_e('Fax', 'listdom'); ?>" <?php echo lsd_schema()->faxNumber(); ?> ><i class="lsd-icon fa fa-fax"></i> <?php echo esc_html($user['lsd_fax'][0]); ?></div>
+				<?php if($display_fax && isset($user['lsd_fax'][0]) && trim($user['lsd_fax'][0])): ?>
+				<div class="lsd-owner-fax" title="<?php esc_attr_e('Fax', 'listdom'); ?>" <?php echo lsd_schema()->faxNumber(); ?>>
+					<i class="lsd-icon fa fa-fax"></i>
+					<span><?php echo esc_html($user['lsd_fax'][0]); ?></span>
+				</div>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -125,7 +128,7 @@ $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 		
 		<div class="lsd-owner-contact-form-row lsd-owner-contact-form-third-row">
 			<?php echo LSD_Main::grecaptcha_field(); ?>
-			<button class="lsd-form-submit lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" type="submit"><?php esc_html_e('Send', 'listdom'); ?></button>
+			<button class="lsd-form-submit lsd-widefat lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" type="submit"><?php esc_html_e('Send', 'listdom'); ?></button>
 
 			<?php wp_nonce_field('lsd_contact_'.$post_id); ?>
 			<input type="hidden" name="lsd_post_id" value="<?php echo esc_attr($post_id); ?>">

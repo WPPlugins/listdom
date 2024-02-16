@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Skins_Listgrid $this */
 
@@ -15,8 +15,8 @@ jQuery(document).ready(function()
     jQuery("#lsd_skin'.$this->id.'").listdomListGridSkin(
     {
         id: "'.$this->id.'",
-        load_more: '.($this->pagination === 'loadmore' ? 'true' : 'false').',
-        infinite_scroll: '.($this->pagination === 'scroll' ? 'true' : 'false').',
+        load_more: "'.($this->pagination === 'loadmore' ? '1' : '0').'",
+        infinite_scroll: "'.($this->pagination === 'scroll' ? '1' : '0').'",
         ajax_url: "'.admin_url('admin-ajax.php', null).'",
         atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
         next_page: "'.$this->next_page.'",
@@ -29,34 +29,22 @@ jQuery(document).ready(function()
 ?>
 <div class="lsd-skin-wrapper lsd-listgrid-view-wrapper <?php if($this->sm_shortcode) echo 'lsd-search-position-' . esc_attr($this->sm_position); ?> <?php echo esc_attr($this->html_class); ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>" data-next-page="<?php echo esc_attr($this->next_page); ?>" data-view="<?php echo esc_attr($this->default_view); ?>">
 
-    <?php if($this->sm_shortcode and in_array($this->sm_position, ['top', 'left', 'right'])) echo LSD_Kses::form($this->get_search_module()); ?>
+    <?php if($this->sm_shortcode && in_array($this->sm_position, ['top', 'left', 'right'])) echo LSD_Kses::form($this->get_search_module()); ?>
 
     <div class="lsd-list-wrapper">
         <?php
-        /**
-         * Top Position of List + Grid View
-         */
-        if($this->map_provider and isset($this->skin_options['map_position']) and $this->skin_options['map_position'] == 'top')
-        {
-            echo '<div class="lsd-listgrid-view-top-wrapper">';
-            echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
-                'provider' => $this->map_provider,
-                'clustering' => $this->skin_options['clustering'] ?? true,
-                'clustering_images' => $this->skin_options['clustering_images'] ?? '',
-                'mapstyle' => $this->skin_options['mapstyle'] ?? '',
-                'id' => $this->id,
-                'onclick' => $this->skin_options['mapobject_onclick'] ?? 'infowindow',
-                'mapcontrols' => $this->mapcontrols,
-                'atts' => $this->atts,
-                'mapsearch' => $this->mapsearch,
-                'autoGPS' => $this->autoGPS,
-                'max_bounds' => $this->maxBounds,
-            ]);
-            echo '</div>';
-        }
+            /**
+             * Top Position of List + Grid View
+             */
+            if($this->map_provider && isset($this->skin_options['map_position']) && $this->skin_options['map_position'] === 'top')
+            {
+                echo '<div class="lsd-listgrid-view-top-wrapper">';
+                echo $this->get_map();
+                echo '</div>';
+            }
         ?>
 
-        <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
+        <?php if($this->sm_shortcode && $this->sm_position === 'before_listings') echo LSD_Kses::form($this->get_search_module()); ?>
 
         <?php echo LSD_Kses::form($this->get_switcher_buttons()); ?>
 
@@ -69,29 +57,17 @@ jQuery(document).ready(function()
         <?php echo LSD_Kses::element($this->get_pagination()); ?>
 
         <?php
-        /**
-         * Bottom Position of List + Grid View
-         */
-        if($this->map_provider and isset($this->skin_options['map_position']) and $this->skin_options['map_position'] == 'bottom')
-        {
-            echo '<div class="lsd-listgrid-view-bottom-wrapper">';
-            echo lsd_map($this->search(['posts_per_page'=>$this->skin_options['maplimit']]), [
-                'provider' => $this->map_provider,
-                'clustering' => $this->skin_options['clustering'] ?? true,
-                'clustering_images' => $this->skin_options['clustering_images'] ?? '',
-                'mapstyle' => $this->skin_options['mapstyle'] ?? '',
-                'id' => $this->id,
-                'onclick' => $this->skin_options['mapobject_onclick'] ?? 'infowindow',
-                'mapcontrols' => $this->mapcontrols,
-                'atts' => $this->atts,
-                'mapsearch' => $this->mapsearch,
-                'autoGPS' => $this->autoGPS,
-                'max_bounds' => $this->maxBounds,
-            ]);
-            echo '</div>';
-        }
+            /**
+             * Bottom Position of List + Grid View
+             */
+            if($this->map_provider && isset($this->skin_options['map_position']) && $this->skin_options['map_position'] === 'bottom')
+            {
+                echo '<div class="lsd-listgrid-view-bottom-wrapper">';
+                echo $this->get_map();
+                echo '</div>';
+            }
         ?>
     </div>
 
-    <?php if($this->sm_shortcode and ($this->sm_position == 'bottom')) echo LSD_Kses::form($this->get_search_module()); ?>
+    <?php if($this->sm_shortcode && $this->sm_position === 'bottom') echo LSD_Kses::form($this->get_search_module()); ?>
 </div>

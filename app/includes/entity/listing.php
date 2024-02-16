@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Entity_Listing')):
 
@@ -132,8 +132,8 @@ class LSD_Entity_Listing extends LSD_Entity
             $guest_email = sanitize_email($data['guest_email']);
 
             update_post_meta($this->post->ID, 'lsd_guest_email', $guest_email);
-            update_post_meta($this->post->ID, 'lsd_guest_message', (isset($data['guest_message']) ? sanitize_text_field($data['guest_message']) : ''));
-            update_post_meta($this->post->ID, 'lsd_guest_fullname', (isset($data['guest_fullname']) ? sanitize_text_field($data['guest_fullname']) : ''));
+            update_post_meta($this->post->ID, 'lsd_guest_message', isset($data['guest_message']) ? sanitize_text_field($data['guest_message']) : '');
+            update_post_meta($this->post->ID, 'lsd_guest_fullname', isset($data['guest_fullname']) ? sanitize_text_field($data['guest_fullname']) : '');
         }
 
         // Registration Method
@@ -141,46 +141,26 @@ class LSD_Entity_Listing extends LSD_Entity
 
         // Create user and assign listing to new user
         $guest_email = get_post_meta($this->post->ID, 'lsd_guest_email', true);
-        if(is_email($guest_email) and (($guest_registration and get_post_status($this->post->ID) === 'publish') or ($guest_registration === 'submission' and !$data_id)))
+        if(is_email($guest_email) && $guest_registration === 'submission' && !$data_id)
         {
-            $user_id = null;
-            $exists = email_exists($guest_email);
-
-            if($exists) $user_id = $exists;
-            else
-            {
-                $password = (isset($data['guest_password']) ? sanitize_text_field($data['guest_password']) : wp_generate_password(12));
-                $registered = LSD_User::register($guest_email, $guest_email, $password);
-
-                if(!is_wp_error($registered))
-                {
-                    $user_id = $registered;
-
-                    $full_name = (isset($data['guest_fullname']) ? sanitize_text_field($data['guest_fullname']) : '');
-                    if($full_name)
-                    {
-                        list($first_name, $last_name) = LSD_Main::get_name_parts($full_name);
-
-                        // Update User
-                        wp_update_user([
-                            'ID' => $user_id,
-                            'first_name' => $first_name,
-                            'last_name' => $last_name,
-                            'display_name' => trim($first_name.' '.$last_name),
-                        ]);
-                    }
-                }
-            }
-
-            // Assign Listing to new Owner
-            LSD_Main::assign($this->post->ID, $user_id);
+            LSD_User::listing(
+                $this->post->ID,
+                $guest_email,
+                $data['guest_password'] ?? '',
+                $data['guest_fullname'] ?? ''
+            );
         }
 
         // Save Third Party Data
-        do_action('lsd_listing_saved', $this->post, $data, (!$data_id));
+        do_action('lsd_listing_saved', $this->post, $data, !$data_id);
 
         // New Listing Action
         if($trigger_actions and !$data_id) do_action('lsd_new_listing', $this->post->ID);
+    }
+
+    public function id()
+    {
+        return $this->post->ID;
     }
 
     public function get_title()
@@ -367,9 +347,9 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_labels()
+    public function get_labels($style = 'tags')
     {
-        $element = new LSD_Element_Labels();
+        $element = new LSD_Element_Labels($style);
         return $element->get($this->post->ID);
     }
 

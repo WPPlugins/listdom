@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Skins')):
 
@@ -64,38 +64,20 @@ class LSD_Skins extends LSD_Base
     public function init()
     {
         // Add Filters
-        add_filter('posts_join', array($this, 'query_join'), 10, 2);
-        add_filter('posts_where', array($this, 'query_where'), 10, 2);
+        add_filter('posts_join', [$this, 'query_join'], 10, 2);
+        add_filter('posts_where', [$this, 'query_where'], 10, 2);
 
-        $singlemap = new LSD_Skins_Singlemap();
-        $singlemap->init();
-
-        $list = new LSD_Skins_List();
-        $list->init();
-
-        $grid = new LSD_Skins_Grid();
-        $grid->init();
-
-        $listgrid = new LSD_Skins_Listgrid();
-        $listgrid->init();
-
-        $halfmap = new LSD_Skins_Halfmap();
-        $halfmap->init();
-
-        $table = new LSD_Skins_Table();
-        $table->init();
-
-        $cover = new LSD_Skins_Cover();
-        $cover->init();
-
-        $carousel = new LSD_Skins_Carousel();
-        $carousel->init();
-
-        $slider = new LSD_Skins_Slider();
-        $slider->init();
-
-        $masonry = new LSD_Skins_Masonry();
-        $masonry->init();
+        (new LSD_Skins_Singlemap())->init();
+        (new LSD_Skins_List())->init();
+        (new LSD_Skins_Grid())->init();
+        (new LSD_Skins_Side())->init();
+        (new LSD_Skins_Listgrid())->init();
+        (new LSD_Skins_Halfmap())->init();
+        (new LSD_Skins_Table())->init();
+        (new LSD_Skins_Cover())->init();
+        (new LSD_Skins_Carousel())->init();
+        (new LSD_Skins_Slider())->init();
+        (new LSD_Skins_Masonry())->init();
     }
 
     public function start($atts)
@@ -108,9 +90,9 @@ class LSD_Skins extends LSD_Base
 
         // Search Options
         $this->search_options = $this->atts['lsd_search'] ?? [];
-        $this->sm_shortcode = (isset($this->search_options['shortcode']) and trim($this->search_options['shortcode'])) ? $this->search_options['shortcode'] : null;
-        $this->sm_position = (isset($this->search_options['position']) and trim($this->search_options['position'])) ? $this->search_options['position'] : 'top';
-        $this->sm_ajax = (isset($this->search_options['ajax']) and trim($this->search_options['ajax']) !== '') ? (int) $this->search_options['ajax'] : 0;
+        $this->sm_shortcode = isset($this->search_options['shortcode']) && trim($this->search_options['shortcode']) ? $this->search_options['shortcode'] : null;
+        $this->sm_position = isset($this->search_options['position']) && trim($this->search_options['position']) ? $this->search_options['position'] : 'top';
+        $this->sm_ajax = isset($this->search_options['ajax']) && trim($this->search_options['ajax']) !== '' ? (int) $this->search_options['ajax'] : 0;
 
         // Filter Options
         $this->filter_options = $this->atts['lsd_filter'] ?? [];
@@ -215,28 +197,24 @@ class LSD_Skins extends LSD_Base
 
     public function query_tax()
     {
-        $tax_query = array('relation'=>'AND');
+        $tax_query = ['relation' => 'AND'];
 
-        // Categories
-        if(isset($this->filter_options[LSD_Base::TAX_CATEGORY]) and is_array($this->filter_options[LSD_Base::TAX_CATEGORY]) and count($this->filter_options[LSD_Base::TAX_CATEGORY]))
+        foreach([
+            LSD_Base::TAX_CATEGORY,
+            LSD_Base::TAX_LOCATION,
+            LSD_Base::TAX_FEATURE,
+            LSD_Base::TAX_LABEL,
+        ] as $tax)
         {
-            $tax_query[] = array(
-                'taxonomy'=>LSD_Base::TAX_CATEGORY,
-                'field'=>'term_id',
-                'terms'=>$this->filter_options[LSD_Base::TAX_CATEGORY],
-                'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_CATEGORY.'_operator', 'IN')
-            );
-        }
-
-        // Locations
-        if(isset($this->filter_options[LSD_Base::TAX_LOCATION]) and is_array($this->filter_options[LSD_Base::TAX_LOCATION]) and count($this->filter_options[LSD_Base::TAX_LOCATION]))
-        {
-            $tax_query[] = array(
-                'taxonomy'=>LSD_Base::TAX_LOCATION,
-                'field'=>'term_id',
-                'terms'=>$this->filter_options[LSD_Base::TAX_LOCATION],
-                'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_LOCATION.'_operator', 'IN')
-            );
+            if(isset($this->filter_options[$tax]) && is_array($this->filter_options[$tax]) && count($this->filter_options[$tax]))
+            {
+                $tax_query[] = [
+                    'taxonomy' => $tax,
+                    'field' => 'term_id',
+                    'terms' => $this->filter_options[$tax],
+                    'operator' => apply_filters('lsd_search_'.$tax.'_operator', 'IN')
+                ];
+            }
         }
 
         // Tags
@@ -244,44 +222,22 @@ class LSD_Skins extends LSD_Base
         {
             if(is_array($this->filter_options[LSD_Base::TAX_TAG]))
             {
-                $tax_query[] = array(
-                    'taxonomy'=>LSD_Base::TAX_TAG,
-                    'field'=>'term_id',
-                    'terms'=>$this->filter_options[LSD_Base::TAX_TAG],
-                    'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_TAG.'_operator', 'IN')
-                );
+                $tax_query[] = [
+                    'taxonomy' => LSD_Base::TAX_TAG,
+                    'field' => 'term_id',
+                    'terms' => $this->filter_options[LSD_Base::TAX_TAG],
+                    'operator' => apply_filters('lsd_search_'.LSD_Base::TAX_TAG.'_operator', 'IN')
+                ];
             }
             elseif(trim($this->filter_options[LSD_Base::TAX_TAG]))
             {
-                $tax_query[] = array(
-                    'taxonomy'=>LSD_Base::TAX_TAG,
-                    'field'=>'name',
-                    'terms'=>explode(',', sanitize_text_field(trim($this->filter_options[LSD_Base::TAX_TAG], ', '))),
-                    'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_TAG.'_operator', 'IN')
-                );
+                $tax_query[] = [
+                    'taxonomy' => LSD_Base::TAX_TAG,
+                    'field' => 'name',
+                    'terms' => explode(',', sanitize_text_field(trim($this->filter_options[LSD_Base::TAX_TAG], ', '))),
+                    'operator' => apply_filters('lsd_search_'.LSD_Base::TAX_TAG.'_operator', 'IN')
+                ];
             }
-        }
-
-        // Features
-        if(isset($this->filter_options[LSD_Base::TAX_FEATURE]) and is_array($this->filter_options[LSD_Base::TAX_FEATURE]) and count($this->filter_options[LSD_Base::TAX_FEATURE]))
-        {
-            $tax_query[] = array(
-                'taxonomy'=>LSD_Base::TAX_FEATURE,
-                'field'=>'term_id',
-                'terms'=>$this->filter_options[LSD_Base::TAX_FEATURE],
-                'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_FEATURE.'_operator', 'IN')
-            );
-        }
-
-        // Labels
-        if(isset($this->filter_options[LSD_Base::TAX_LABEL]) and is_array($this->filter_options[LSD_Base::TAX_LABEL]) and count($this->filter_options[LSD_Base::TAX_LABEL]))
-        {
-            $tax_query[] = array(
-                'taxonomy'=>LSD_Base::TAX_LABEL,
-                'field'=>'term_id',
-                'terms'=>$this->filter_options[LSD_Base::TAX_LABEL],
-                'operator'=>apply_filters('lsd_search_'.LSD_Base::TAX_LABEL.'_operator', 'IN')
-            );
         }
 
         return $tax_query;
@@ -298,7 +254,6 @@ class LSD_Skins extends LSD_Base
                 if((is_array($value) and !count($value)) or (!is_array($value) and trim($value) == '')) continue;
 
                 $q = LSD_Query::attribute($key, $value);
-
                 if(!$q) continue;
 
                 // Add to Meta Query
@@ -340,17 +295,17 @@ class LSD_Skins extends LSD_Base
     public function query_radius()
     {
         // Include
-        if(isset($this->filter_options['circle']) and is_array($this->filter_options['circle']) and count($this->filter_options['circle']) and isset($this->filter_options['circle']['center']) and isset($this->filter_options['circle']['radius']))
+        if(isset($this->filter_options['circle']['center']) && isset($this->filter_options['circle']['radius']) && is_array($this->filter_options['circle']) && count($this->filter_options['circle']))
         {
             $main = new LSD_Main();
             $geopoint = $main->geopoint($this->filter_options['circle']['center']);
 
-            if(isset($geopoint[0]) and $geopoint[0] and isset($geopoint[1]) and $geopoint[1])
+            if(isset($geopoint[0]) && $geopoint[0] && isset($geopoint[1]) && $geopoint[1])
             {
-                $this->args['lsd-circle'] = array(
-                    'center' => array($geopoint[0], $geopoint[1]),
-                    'radius' => ((int) $this->filter_options['circle']['radius'])
-                );
+                $this->args['lsd-circle'] = [
+                    'center' => [$geopoint[0], $geopoint[1]],
+                    'radius' => (int) $this->filter_options['circle']['radius']
+                ];
             }
         }
     }
@@ -364,26 +319,29 @@ class LSD_Skins extends LSD_Base
         $this->sortbar = isset($this->sorts['display']) && $this->sorts['display'];
 
         // Order and Order By
-        $this->orderby = (isset($this->sorts['default']) and isset($this->sorts['default']['orderby'])) ? $this->sorts['default']['orderby'] : 'post_date';
-        $this->order = (isset($this->sorts['default']) and isset($this->sorts['default']['order'])) ? $this->sorts['default']['order'] : 'DESC';
+        $this->orderby = $this->sorts['default']['orderby'] ?? 'post_date';
+        $this->order = $this->sorts['default']['order'] ?? 'DESC';
 
+        // Sort Query
+        $this->args = $this->query_sort($this->args, $this->orderby, $this->order);
+    }
+
+    public function query_sort($args, $orderby, $order = 'DESC')
+    {
         // Sort by Meta
         if(strpos($this->orderby, 'lsd_') !== false)
         {
-            $this->args['orderby'] = 'meta_value_num';
-            $this->args['meta_key'] = $this->orderby;
+            $args['orderby'] = 'meta_value_num';
+            $args['meta_key'] = $this->orderby;
         }
-        else $this->args['orderby'] = $this->orderby;
+        else $args['orderby'] = $this->orderby;
 
         // Order
-        $this->args['order'] = $this->order;
+        $args['order'] = $this->order;
+
+        return $args;
     }
 
-    /**
-     * @param string $join
-     * @param WP_Query $wp_query
-     * @return string
-     */
     public function query_join($join, $wp_query)
     {
         if(is_string($wp_query->query_vars['post_type']) and $wp_query->query_vars['post_type'] == LSD_Base::PTYPE_LISTING and $wp_query->get('lsd-init', false))
@@ -395,11 +353,6 @@ class LSD_Skins extends LSD_Base
         return $join;
     }
 
-    /**
-     * @param string $where
-     * @param WP_Query $wp_query
-     * @return string
-     */
     public function query_where($where, $wp_query)
     {
         if(is_string($wp_query->query_vars['post_type']) and $wp_query->query_vars['post_type'] == LSD_Base::PTYPE_LISTING and $wp_query->get('lsd-init', false))
@@ -458,9 +411,9 @@ class LSD_Skins extends LSD_Base
         $args = apply_filters('lsd_before_search', $args, $this);
 
         // Random Order
-        if(isset($args['orderby']) and $args['orderby'] == 'rand')
+        if(isset($args['orderby']) && $args['orderby'] === 'rand')
         {
-            $seed = (isset($this->atts['seed']) and isset($args['paged']) and $args['paged'] != 1) ? $this->atts['seed'] : rand(10000, 99999);
+            $seed = (isset($this->atts['seed']) && isset($args['paged']) && $args['paged'] != 1) ? $this->atts['seed'] : rand(10000, 99999);
 
             $args['orderby'] = 'RAND('.$seed.')';
             $this->atts['seed'] = $seed;
@@ -483,7 +436,7 @@ class LSD_Skins extends LSD_Base
             $this->found_listings = $query->found_posts;
 
             // Next Page
-            $this->next_page = (isset($args['paged']) ? ($args['paged']+1) : 1);
+            $this->next_page = isset($args['paged']) ? $args['paged'] + 1 : 1;
 
             // Restore original Post Data
             wp_reset_postdata();
@@ -503,11 +456,13 @@ class LSD_Skins extends LSD_Base
         $args = [];
 
         // Order
-        $args['orderby'] = isset($search['orderby']) ? sanitize_text_field($search['orderby']) : $this->orderby;
-        $args['order'] = isset($search['order']) ? sanitize_text_field($search['order']) : $this->order;
+        $this->orderby = isset($search['orderby']) ? sanitize_text_field($search['orderby']) : $this->orderby;
+        $this->order = isset($search['order']) ? sanitize_text_field($search['order']) : $this->order;
+
+        $args = $this->query_sort($args, $this->orderby, $this->order);
 
         // Limit
-        $limit = ((isset($search['limit']) and trim($search['limit'])) ? $search['limit'] : (($limitType == 'map' and isset($this->skin_options['maplimit'])) ? sanitize_text_field($this->skin_options['maplimit']) : (isset($this->skin_options['limit']) ? sanitize_text_field($this->skin_options['limit']) : 12)));
+        $limit = (isset($search['limit']) && trim($search['limit']) ? $search['limit'] : ($limitType == 'map' && isset($this->skin_options['maplimit']) ? sanitize_text_field($this->skin_options['maplimit']) : (isset($this->skin_options['limit']) ? sanitize_text_field($this->skin_options['limit']) : 12)));
 
         $args['posts_per_page'] = $limit;
         $this->limit = $limit;
@@ -516,49 +471,49 @@ class LSD_Skins extends LSD_Base
         $args['paged'] = isset($search['page']) ? sanitize_text_field($search['page']) : 1;
 
         // Search Parameters
-        $sf = (isset($search['sf']) and is_array($search['sf'])) ? $search['sf'] : [];
+        $sf = isset($search['sf']) && is_array($search['sf']) ? $search['sf'] : [];
         $shape = isset($sf['shape']) ? sanitize_text_field($sf['shape']) : null;
 
         // Boundary Search
-        if(!$shape and isset($sf['min_latitude']) and trim($sf['min_latitude']) and
-            isset($sf['max_latitude']) and trim($sf['max_latitude']) and
-            isset($sf['min_longitude']) and trim($sf['min_longitude']) and
-            isset($sf['max_longitude']) and trim($sf['max_longitude']))
+        if(!$shape && isset($sf['min_latitude']) && trim($sf['min_latitude']) &&
+            isset($sf['max_latitude']) && trim($sf['max_latitude']) &&
+            isset($sf['min_longitude']) && trim($sf['min_longitude']) &&
+            isset($sf['max_longitude']) && trim($sf['max_longitude']))
         {
-            $args['lsd-boundary'] = array(
+            $args['lsd-boundary'] = [
                 'min_latitude' => $sf['min_latitude'],
                 'max_latitude' => $sf['max_latitude'],
                 'min_longitude' => $sf['min_longitude'],
                 'max_longitude' => $sf['max_longitude'],
-            );
+            ];
         }
 
         // Rectangle Search
         if($shape == 'rectangle')
         {
-            $args['lsd-boundary'] = array(
+            $args['lsd-boundary'] = [
                 'min_latitude' => $sf['rect_min_latitude'],
                 'max_latitude' => $sf['rect_max_latitude'],
                 'min_longitude' => $sf['rect_min_longitude'],
                 'max_longitude' => $sf['rect_max_longitude'],
-            );
+            ];
         }
 
         // Circle Search
         if($shape == 'circle')
         {
-            $args['lsd-circle'] = array(
-                'center' => array($sf['circle_latitude'], $sf['circle_longitude']),
+            $args['lsd-circle'] = [
+                'center' => [$sf['circle_latitude'], $sf['circle_longitude']],
                 'radius' => $sf['circle_radius']
-            );
+            ];
         }
 
         // Polygon Search
         if($shape == 'polygon')
         {
-            $args['lsd-polygon'] = array(
+            $args['lsd-polygon'] = [
                 'points' => $sf['polygon']
-            );
+            ];
         }
 
         return $this->args = wp_parse_args($args, $this->args);
@@ -570,12 +525,40 @@ class LSD_Skins extends LSD_Base
         $this->listings = $this->search();
     }
 
+    public function filter()
+    {
+        // Get attributes
+        $atts = $_POST['atts'] ?? [];
+
+        // Sanitization
+        array_walk_recursive($atts, 'sanitize_text_field');
+
+        // Start the skin
+        $this->start($atts);
+        $this->after_start();
+
+        // Generate the Query
+        $this->query();
+
+        // Apply Search Parameters
+        $this->apply_search($_POST);
+
+        // Fetch the listings
+        $this->fetch();
+
+        // Generate the output
+        $output = $this->listings_html();
+
+        $response = ['success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings, 'seed'=>$this->atts['seed'] ?? null];
+        $this->response($response);
+    }
+
     public function setLimit($type = 'listings', $limit = null)
     {
         if(!$limit)
         {
             if($type === 'map' and isset($this->skin_options['maplimit'])) $skin_limit = $this->skin_options['maplimit'];
-            elseif(isset($this->skin_options['limit'])) $skin_limit = $this->skin_options['maplimit'];
+            elseif(isset($this->skin_options['limit'])) $skin_limit = $this->skin_options['limit'];
             else $skin_limit = 300;
 
             $this->args['posts_per_page'] = $skin_limit;
@@ -618,26 +601,27 @@ class LSD_Skins extends LSD_Base
 
     public function get_skins()
     {
-        return array(
-            'singlemap'=>esc_html__('Single Map', 'listdom'),
-            'list'=>esc_html__('List View', 'listdom'),
-            'grid'=>esc_html__('Grid View', 'listdom'),
-            'listgrid'=>esc_html__('List+Grid View', 'listdom'),
-            'halfmap'=>esc_html__('Half Map / Split View', 'listdom'),
-            'table'=>esc_html__('Table View', 'listdom'),
-            'masonry'=>esc_html__('Masonry View', 'listdom'),
-            'carousel'=>esc_html__('Carousel', 'listdom'),
-            'slider'=>esc_html__('Slider', 'listdom'),
-            'cover'=>esc_html__('Cover View', 'listdom'),
-        );
+        return apply_filters('lsd_skins', [
+            'singlemap' => esc_html__('Single Map', 'listdom'),
+            'list' => esc_html__('List View', 'listdom'),
+            'grid' => esc_html__('Grid View', 'listdom'),
+            'side' => esc_html__('Side by Side View', 'listdom'),
+            'listgrid' => esc_html__('List+Grid View', 'listdom'),
+            'halfmap' => esc_html__('Half Map / Split View', 'listdom'),
+            'table' => esc_html__('Table View', 'listdom'),
+            'masonry' => esc_html__('Masonry View', 'listdom'),
+            'carousel' => esc_html__('Carousel', 'listdom'),
+            'slider' => esc_html__('Slider', 'listdom'),
+            'cover' => esc_html__('Cover View', 'listdom'),
+        ]);
     }
 
     public function get_search_module()
     {
         global $post;
 
-        $shortcode_id = (isset($this->atts['id']) ? (int) $this->atts['id'] : $this->id);
-        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.((is_singular() and $post and isset($post->ID)) ? $post->ID : '').'" shortcode="'.$shortcode_id.'" ajax="'.$this->sm_ajax.'"]');
+        $shortcode_id = isset($this->atts['id']) ? (int) $this->atts['id'] : $this->id;
+        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.(is_singular() && $post && isset($post->ID) ? $post->ID : '').'" shortcode="'.$shortcode_id.'" ajax="'.$this->sm_ajax.'"]');
     }
 
     public function get_sortbar()
@@ -688,14 +672,43 @@ class LSD_Skins extends LSD_Base
         $listing_link_method = $this->get_listing_link_method();
 
         // Link is Enabled
-        if(in_array($listing_link_method, array('normal', 'blank'))) return '<a href="'.esc_url(get_the_permalink($listing->post->ID)).'" '.($listing_link_method === 'blank' ? 'target="_blank"' : '').' '.lsd_schema()->url().'>'.LSD_Kses::element($listing->get_title()).'</a>';
+        if(in_array($listing_link_method, ['normal', 'blank']))
+        {
+            return '<a
+                data-listing-id="'.esc_attr($listing->id()).'"
+                href="'.esc_url(get_the_permalink($listing->post->ID)).'"
+                '.($listing_link_method === 'blank' ? 'target="_blank"' : '').'
+                '.lsd_schema()->url().'
+            >'.LSD_Kses::element($listing->get_title()).'</a>';
+        }
         // Link is Disabled
         else return LSD_Kses::element($listing->get_title());
     }
 
     public function get_listing_link_method()
     {
-        return (($this->isPro() and isset($this->skin_options['listing_link']) and trim($this->skin_options['listing_link'])) ? $this->skin_options['listing_link'] : 'normal');
+        return $this->isPro() && isset($this->skin_options['listing_link']) && trim($this->skin_options['listing_link'])
+            ? $this->skin_options['listing_link']
+            : 'normal';
+    }
+
+    public function get_map()
+    {
+        return lsd_map($this->search([
+            'posts_per_page' => $this->skin_options['maplimit']
+        ]), [
+            'provider' => $this->map_provider,
+            'clustering' => $this->skin_options['clustering'] ?? true,
+            'clustering_images' => $this->skin_options['clustering_images'] ?? '',
+            'mapstyle' => $this->skin_options['mapstyle'] ?? '',
+            'id' => $this->id,
+            'onclick' => $this->skin_options['mapobject_onclick'] ?? 'infowindow',
+            'mapcontrols' => $this->mapcontrols,
+            'atts' => $this->atts,
+            'mapsearch' => $this->mapsearch,
+            'autoGPS' => $this->autoGPS,
+            'max_bounds' => $this->maxBounds,
+        ]);
     }
 
     public function getField($field)

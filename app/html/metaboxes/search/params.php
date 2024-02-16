@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Search_Helper $helper */
 /** @var string $key */
@@ -136,13 +136,13 @@ $th_separator = $data['th_separator'] ?? 1;
                 <div class="lsd-search-field-param lsd-search-field-terms <?php echo ($display_all_terms == 1 ? 'lsd-util-hide' : ''); ?>">
                     <label><?php esc_html_e('Terms', 'listdom'); ?></label>
                     <ul>
-                        <?php echo $helper->tax_checkboxes(array(
+                        <?php echo $helper->tax_checkboxes([
                             'taxonomy' => $key,
                             'hide_empty' => $hide_empty,
                             'current' => $terms,
                             'id_prefix' => $key,
                             'name' => 'lsd[fields]['.esc_attr($i).'][filters]['.esc_attr($key).'][terms]',
-                        )); ?>
+                        ]); ?>
                     </ul>
                 </div>
             </div>

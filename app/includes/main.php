@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Main')):
 
@@ -23,7 +23,7 @@ class LSD_Main extends LSD_Base
 	public function get_installed_db_version()
     {
         $installed_db_ver = get_option('lsd_db_version');
-        if(trim($installed_db_ver) == '') $installed_db_ver = 0;
+        if(trim($installed_db_ver) === '') $installed_db_ver = 0;
 
         return $installed_db_ver;
     }
@@ -43,44 +43,32 @@ class LSD_Main extends LSD_Base
 
         $url1 = "https://nominatim.openstreetmap.org/search?format=json&q=".$address;
         $url2 = "https://maps.googleapis.com/maps/api/geocode/json?address=".$address.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key']) != '') ? '?key='.esc_url($settings['googlemaps_api_key']) : '');
-        $url3 = 'http://www.datasciencetoolkit.org/maps/api/geocode/json?sensor=false&address='.$address;
 
         // Getting Geo Point Using First URL
-        $JSON = LSD_Main::download($url1, array(
+        $JSON = LSD_Main::download($url1, [
             'timeout' => 10,
             'user-agent' => $_SERVER['HTTP_USER_AGENT'],
             'sslverify' => false
-        ));
+        ]);
 
         $data = json_decode($JSON, true);
-        $place = isset($data[0]) ? $data[0] : null;
+        $place = $data[0] ?? null;
 
-        if((isset($place['lat']) and $place['lat']) and (isset($place['lon']) and $place['lon'])) return array($place['lat'], $place['lon']);
+        if(isset($place['lat']) && $place['lat'] && isset($place['lon']) && $place['lon']) return [$place['lat'], $place['lon']];
 
         // Getting Geo Point Using Second URL
-        $JSON = LSD_Main::download($url2, array(
+        $JSON = LSD_Main::download($url2, [
             'timeout' => 10,
             'user-agent' => $_SERVER['HTTP_USER_AGENT'],
             'sslverify' => false
-        ));
+        ]);
 
         $data = json_decode($JSON, true);
         $geopoint = isset($data['results'][0]) ? $data['results'][0]['geometry']['location'] : null;
 
-        if((isset($geopoint['lat']) and $geopoint['lat']) and (isset($geopoint['lng']) and $geopoint['lng'])) return array($geopoint['lat'], $geopoint['lng']);
+        if(isset($geopoint['lat']) && $geopoint['lat'] && isset($geopoint['lng']) && $geopoint['lng']) return [$geopoint['lat'], $geopoint['lng']];
 
-        // Getting Geo Point Using Third URL
-        $JSON = LSD_Main::download($url3, array(
-            'timeout' => 10,
-            'user-agent' => $_SERVER['HTTP_USER_AGENT'],
-            'sslverify' => false
-        ));
-
-        $data = json_decode($JSON, true);
-        $geopoint = isset($data['results'][0]) ? $data['results'][0]['geometry']['location'] : null;
-
-        if((isset($geopoint['lat']) and $geopoint['lat']) and (isset($geopoint['lng']) and $geopoint['lng'])) return array($geopoint['lat'], $geopoint['lng']);
-        else return array(0, 0);
+        return [0, 0];
     }
 
     /**
@@ -94,20 +82,20 @@ class LSD_Main extends LSD_Base
         /**
          * Don't change it to translate-able strings
          */
-        $raw = array(
-            array('day'=>'Sunday', 'code'=>7, 'label'=>esc_html__('Sunday', 'listdom')),
-            array('day'=>'Monday', 'code'=>1, 'label'=>esc_html__('Monday', 'listdom')),
-            array('day'=>'Tuesday', 'code'=>2, 'label'=>esc_html__('Tuesday', 'listdom')),
-            array('day'=>'Wednesday', 'code'=>3, 'label'=>esc_html__('Wednesday', 'listdom')),
-            array('day'=>'Thursday', 'code'=>4, 'label'=>esc_html__('Thursday', 'listdom')),
-            array('day'=>'Friday', 'code'=>5, 'label'=>esc_html__('Friday', 'listdom')),
-            array('day'=>'Saturday', 'code'=>6, 'label'=>esc_html__('Saturday', 'listdom')),
-        );
+        $raw = [
+            ['day' => 'Sunday', 'code' => 7, 'label' => esc_html__('Sunday', 'listdom')],
+            ['day' => 'Monday', 'code' => 1, 'label' => esc_html__('Monday', 'listdom')],
+            ['day' => 'Tuesday', 'code' => 2, 'label' => esc_html__('Tuesday', 'listdom')],
+            ['day' => 'Wednesday', 'code' => 3, 'label' => esc_html__('Wednesday', 'listdom')],
+            ['day' => 'Thursday', 'code' => 4, 'label' => esc_html__('Thursday', 'listdom')],
+            ['day' => 'Friday', 'code' => 5, 'label' => esc_html__('Friday', 'listdom')],
+            ['day' => 'Saturday', 'code' => 6, 'label' => esc_html__('Saturday', 'listdom')],
+        ];
 
         $labels = array_slice($raw, $week_start);
         $rest = array_slice($raw, 0, $week_start);
 
-        foreach($rest as $label) array_push($labels, $label);
+        foreach($rest as $label) $labels[] = $label;
         return apply_filters('lsd_weekdays', $labels);
     }
 
@@ -120,7 +108,7 @@ class LSD_Main extends LSD_Base
         return get_option('start_of_week', 1);
     }
 
-    public static function grecaptcha_field()
+    public static function grecaptcha_field($class = '')
     {
         // Listdom Options
         $settings = LSD_Options::settings();
@@ -129,7 +117,7 @@ class LSD_Main extends LSD_Base
         if(!isset($settings['grecaptcha_status']) || !$settings['grecaptcha_status']) return null;
 
         // Site Key
-        $sitekey = (isset($settings['grecaptcha_sitekey']) and trim($settings['grecaptcha_sitekey'])) ? $settings['grecaptcha_sitekey'] : null;
+        $sitekey = isset($settings['grecaptcha_sitekey']) && trim($settings['grecaptcha_sitekey']) ? $settings['grecaptcha_sitekey'] : null;
 
         // Site key is empty!
         if(!$sitekey) return null;
@@ -138,7 +126,7 @@ class LSD_Main extends LSD_Base
         $assets = new LSD_Assets();
         $assets->grecaptcha();
 
-        return '<div class="g-recaptcha" style="transform: scale(0.85); transform-origin: 0 0;" data-sitekey="'.esc_attr($sitekey).'"></div>';
+        return '<div class="g-recaptcha '.sanitize_html_class($class).'" data-sitekey="'.esc_attr($sitekey).'"></div>';
     }
 
     public static function grecaptcha_check($g_recaptcha_response, $remote_ip = null)
@@ -147,29 +135,29 @@ class LSD_Main extends LSD_Base
         $settings = LSD_Options::settings();
 
         // Recaptcha is not enabled!
-        if(!isset($settings['grecaptcha_status']) or (isset($settings['grecaptcha_status']) and !$settings['grecaptcha_status'])) return true;
+        if(!isset($settings['grecaptcha_status']) || !$settings['grecaptcha_status']) return true;
 
         // Secret Key
-        $secretkey = (isset($settings['grecaptcha_secretkey']) and trim($settings['grecaptcha_secretkey'])) ? $settings['grecaptcha_secretkey'] : null;
+        $secretkey = isset($settings['grecaptcha_secretkey']) && trim($settings['grecaptcha_secretkey']) ? $settings['grecaptcha_secretkey'] : null;
 
         // Secret key is empty!
         if(!$secretkey) return false;
 
         // Get the IP
-        if(is_null($remote_ip)) $remote_ip = (isset($_SERVER["REMOTE_ADDR"]) ? $_SERVER["REMOTE_ADDR"] : '');
+        if(is_null($remote_ip)) $remote_ip = $_SERVER["REMOTE_ADDR"] ?? '';
 
         // Data
-        $data = array('secret'=>$secretkey, 'remoteip'=>$remote_ip, 'response'=>$g_recaptcha_response);
+        $data = ['secret' => $secretkey, 'remoteip' => $remote_ip, 'response' => $g_recaptcha_response];
 
         // Request
-        $request = "";
+        $request = '';
         foreach($data as $key=>$value) $request .= $key.'='.urlencode(stripslashes($value)).'&';
 
         // Validating the re-captcha
-        $JSON = LSD_Main::download("https://www.google.com/recaptcha/api/siteverify?".trim($request, '& '));
+        $JSON = LSD_Main::download('https://www.google.com/recaptcha/api/siteverify?'.trim($request, '& '));
         $response = json_decode($JSON, true);
 
-        if(isset($response['success']) and trim($response['success'])) return true;
+        if(isset($response['success']) && trim($response['success'])) return true;
         else return false;
     }
 
@@ -184,7 +172,7 @@ class LSD_Main extends LSD_Base
         $db = new LSD_db();
 
         // Assign Listing
-        $db->q("UPDATE `#__posts` SET `post_author`=".((int) $user_id)." WHERE `ID`=".((int) $post_id));
+        return $db->q("UPDATE `#__posts` SET `post_author`=".((int) $user_id)." WHERE `ID`=".((int) $post_id));
     }
 
     public function standardize_format($date, $from, $to = 'Y-m-d')
@@ -231,7 +219,7 @@ class LSD_Main extends LSD_Base
     {
         $vars = array_merge($_GET, $_POST);
 
-        $sf = (isset($vars['sf']) and is_array($vars['sf'])) ? $vars['sf'] : [];
+        $sf = isset($vars['sf']) && is_array($vars['sf']) ? $vars['sf'] : [];
         return (isset($sf['min_latitude'], $sf['max_latitude'], $sf['min_longitude'], $sf['max_longitude']));
     }
 
@@ -244,6 +232,40 @@ class LSD_Main extends LSD_Base
     {
         $db = new LSD_db();
         return $db->select("SELECT `post_id` FROM `#__postmeta` WHERE `meta_key`='".esc_sql($key)."' AND `meta_value`='".esc_sql($value)."'", 'loadResult');
+    }
+
+    public static function get_attributes()
+    {
+        return get_terms([
+            'taxonomy' => LSD_Base::TAX_ATTRIBUTE,
+            'hide_empty' => false,
+            'meta_key' => 'lsd_index',
+            'orderby' => 'meta_value_num',
+            'order' => 'ASC',
+        ]);
+    }
+
+    /**
+     * What type of request is this?
+     *
+     * @param  string $type admin, ajax, cron or frontend.
+     * @return bool
+     */
+    public function is_request(string $type): bool
+    {
+        switch($type)
+        {
+            case 'admin':
+                return is_admin();
+            case 'ajax':
+                return defined('DOING_AJAX');
+            case 'cron':
+                return defined('DOING_CRON');
+            case 'frontend':
+                return (!is_admin() || defined('DOING_AJAX')) && !defined('DOING_CRON');
+            default:
+                return false;
+        }
     }
 }
 

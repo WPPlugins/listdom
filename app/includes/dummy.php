@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Dummy')):
 
@@ -26,7 +26,7 @@ class LSD_Dummy extends LSD_Base
         add_action('lsd_admin_dashboard_contents', [$this, 'content']);
 
         // Activate
-        add_action('wp_ajax_lsd_dummy', array($this, 'dummy'));
+        add_action('wp_ajax_lsd_dummy', [$this, 'dummy']);
     }
 
     public function tab($tab)
@@ -48,14 +48,14 @@ class LSD_Dummy extends LSD_Base
         if(!function_exists('post_exists')) require_once(ABSPATH . 'wp-admin/includes/post.php');
 
         // Categories
-        foreach(array(
-            array('label' => esc_html__('Beauty Salon', 'listdom'), 'color' => '#dd3333', 'icon' => 'fa fa-user'),
-            array('label' => esc_html__('Cafe', 'listdom'), 'color' => '#81d742', 'icon' => 'fa fa-coffee'),
-            array('label' => esc_html__('Hospital', 'listdom'), 'color' => '#000000', 'icon' => 'fa fa-heartbeat'),
-            array('label' => esc_html__('Hotel', 'listdom'), 'color' => '#1d7ed3', 'icon' => 'fa fa-bed'),
-            array('label' => esc_html__('Restaurant', 'listdom'), 'color' => '#8224e3', 'icon' => 'fas fa-utensil-spoon'),
-            array('label' => esc_html__('Super Market', 'listdom'), 'color' => '#dd9933', 'icon' => 'fa fa-shopping-basket'),
-        ) as $category)
+        foreach([
+            ['label' => esc_html__('Beauty Salon', 'listdom'), 'color' => '#dd3333', 'icon' => 'fa fa-user'],
+            ['label' => esc_html__('Cafe', 'listdom'), 'color' => '#81d742', 'icon' => 'fa fa-coffee'],
+            ['label' => esc_html__('Hospital', 'listdom'), 'color' => '#000000', 'icon' => 'fa fa-heartbeat'],
+            ['label' => esc_html__('Hotel', 'listdom'), 'color' => '#1d7ed3', 'icon' => 'fa fa-bed'],
+            ['label' => esc_html__('Restaurant', 'listdom'), 'color' => '#8224e3', 'icon' => 'fas fa-utensil-spoon'],
+            ['label' => esc_html__('Super Market', 'listdom'), 'color' => '#dd9933', 'icon' => 'fa fa-shopping-basket'],
+        ] as $category)
         {
             // Don't add it again if exists
             if(term_exists($category['label'], LSD_Base::TAX_CATEGORY)) continue;
@@ -74,15 +74,15 @@ class LSD_Dummy extends LSD_Base
         }
 
         // Locations
-        foreach(array(
-            array('label' => esc_html__('Florida', 'listdom')),
-            array('label' => esc_html__('London', 'listdom')),
-            array('label' => esc_html__('Los Angeles', 'listdom')),
-            array('label' => esc_html__('New York', 'listdom')),
-            array('label' => esc_html__('Paris', 'listdom')),
-            array('label' => esc_html__('Rome', 'listdom')),
-            array('label' => esc_html__('Madrid', 'listdom')),
-        ) as $location)
+        foreach([
+            ['label' => esc_html__('Florida', 'listdom')],
+            ['label' => esc_html__('London', 'listdom')],
+            ['label' => esc_html__('Los Angeles', 'listdom')],
+            ['label' => esc_html__('New York', 'listdom')],
+            ['label' => esc_html__('Paris', 'listdom')],
+            ['label' => esc_html__('Rome', 'listdom')],
+            ['label' => esc_html__('Madrid', 'listdom')],
+        ] as $location)
         {
             // Don't add it again if exists
             if(term_exists($location['label'], LSD_Base::TAX_LOCATION)) continue;
@@ -95,12 +95,12 @@ class LSD_Dummy extends LSD_Base
         }
 
         // Tags
-        foreach(array(
-            array('label' => esc_html__('Discount', 'listdom')),
-            array('label' => esc_html__('Easy Access', 'listdom')),
-            array('label' => esc_html__('Parking Friendly', 'listdom')),
-            array('label' => esc_html__('Recommended', 'listdom')),
-        ) as $tag)
+        foreach([
+            ['label' => esc_html__('Discount', 'listdom')],
+            ['label' => esc_html__('Easy Access', 'listdom')],
+            ['label' => esc_html__('Parking Friendly', 'listdom')],
+            ['label' => esc_html__('Recommended', 'listdom')],
+        ] as $tag)
         {
             // Don't add it again if exists
             if(term_exists($tag['label'], LSD_Base::TAX_TAG)) continue;
@@ -113,11 +113,11 @@ class LSD_Dummy extends LSD_Base
         }
 
         // Features
-        foreach(array(
-            array('label' => esc_html__('Free Wifi', 'listdom'), 'icon' => 'fas fa-wifi'),
-            array('label' => esc_html__('Live Music', 'listdom'), 'icon' => 'fa fa-music'),
-            array('label' => esc_html__('Valet', 'listdom'), 'icon' => 'fa fa-car'),
-        ) as $feature)
+        foreach([
+            ['label' => esc_html__('Free Wifi', 'listdom'), 'icon' => 'fas fa-wifi'],
+            ['label' => esc_html__('Live Music', 'listdom'), 'icon' => 'fa fa-music'],
+            ['label' => esc_html__('Valet', 'listdom'), 'icon' => 'fa fa-car'],
+        ] as $feature)
         {
             // Don't add it again if exists
             if(term_exists($feature['label'], LSD_Base::TAX_FEATURE)) continue;
@@ -133,12 +133,12 @@ class LSD_Dummy extends LSD_Base
         }
 
         // Labels
-        foreach(array(
-            array('label' => esc_html__('Exclusive', 'listdom'), 'color' => '#1d7ed3'),
-            array('label' => esc_html__('Hot Offer', 'listdom'), 'color' => '#dd3333'),
-            array('label' => esc_html__('Must See', 'listdom'), 'color' => '#dd9933'),
-            array('label' => esc_html__('Recommended', 'listdom'), 'color' => '#000000'),
-        ) as $label)
+        foreach([
+            ['label' => esc_html__('Exclusive', 'listdom'), 'color' => '#1d7ed3'],
+            ['label' => esc_html__('Hot Offer', 'listdom'), 'color' => '#dd3333'],
+            ['label' => esc_html__('Must See', 'listdom'), 'color' => '#dd9933'],
+            ['label' => esc_html__('Recommended', 'listdom'), 'color' => '#000000'],
+        ] as $label)
         {
             // Don't add it again if exists
             if(term_exists($label['label'], LSD_Base::TAX_LABEL)) continue;
@@ -156,11 +156,11 @@ class LSD_Dummy extends LSD_Base
         if($this->isPro())
         {
             // Attributes
-            foreach(array(
-                array('label' => esc_html__('Discount', 'listdom'), 'type' => 'text', 'icon' => 'far fa-money-bill-alt', 'index' => '1.00', 'values' => ''),
-                array('label' => esc_html__('Pets Allowed', 'listdom'), 'type' => 'dropdown', 'icon' => 'far fa-heart', 'index' => '2.00', 'values' => 'Yes,No,Only Cats,Only Dogs'),
-                array('label' => esc_html__('Parking Capacity', 'listdom'), 'type' => 'number', 'icon' => 'fa fa-car', 'index' => '3.00', 'values' => ''),
-            ) as $attribute)
+            foreach([
+                ['label' => esc_html__('Discount', 'listdom'), 'type' => 'text', 'icon' => 'far fa-money-bill-alt', 'index' => '1.00', 'values' => ''],
+                ['label' => esc_html__('Pets Allowed', 'listdom'), 'type' => 'dropdown', 'icon' => 'far fa-heart', 'index' => '2.00', 'values' => 'Yes,No,Only Cats,Only Dogs'],
+                ['label' => esc_html__('Parking Capacity', 'listdom'), 'type' => 'number', 'icon' => 'fa fa-car', 'index' => '3.00', 'values' => ''],
+            ] as $attribute)
             {
                 // Don't add it again if exists
                 if(term_exists($attribute['label'], LSD_Base::TAX_ATTRIBUTE)) continue;
@@ -402,10 +402,14 @@ class LSD_Dummy extends LSD_Base
             // Shortcode Exists
             if(post_exists($shortcode['title'], 'listdom')) continue;
 
-            $post = array('post_title'=>$shortcode['title'], 'post_content'=>'listdom', 'post_type'=>LSD_Base::PTYPE_SHORTCODE, 'post_status'=>'publish');
-            $post_id = wp_insert_post($post);
+            $post_id = wp_insert_post([
+                'post_title' => $shortcode['title'],
+                'post_content' => 'listdom',
+                'post_type' => LSD_Base::PTYPE_SHORTCODE,
+                'post_status' => 'publish'
+            ]);
 
-            foreach($shortcode['meta'] as $key=>$value) update_post_meta($post_id, $key, $value);
+            foreach($shortcode['meta'] as $key => $value) update_post_meta($post_id, $key, $value);
         }
 
         // Searches
@@ -499,13 +503,17 @@ class LSD_Dummy extends LSD_Base
             // Search Exists
             if(post_exists($search['title'], 'listdom')) continue;
 
-            $post = array('post_title'=>$search['title'], 'post_content'=>'listdom', 'post_type'=>LSD_Base::PTYPE_SEARCH, 'post_status'=>'publish');
-            $post_id = wp_insert_post($post);
+            $post_id = wp_insert_post([
+                'post_title' => $search['title'],
+                'post_content' => 'listdom',
+                'post_type' => LSD_Base::PTYPE_SEARCH,
+                'post_status' => 'publish'
+            ]);
 
-            foreach($search['meta'] as $key=>$value) update_post_meta($post_id, $key, $value);
+            foreach($search['meta'] as $key => $value) update_post_meta($post_id, $key, $value);
         }
 
-        $this->response(array('success'=>1));
+        $this->response(['success'=>1]);
     }
 }
 

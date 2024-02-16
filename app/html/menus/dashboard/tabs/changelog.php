@@ -1,9 +1,36 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 ?>
 <div class="lsd-changelog-wrap">
-    <h2>v3.0.4 <span>January 21th, 2024</span></h2>
+    <h2>v3.1.0 <span>February 15th, 2024</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added side by side skin.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added sort by price option.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Added new icons for listdom and listings menus.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved listdom dashboard.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved the block editor integration.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some issues in listing details page.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue in assigning guest user to listing.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some issues in image slider mode of listing image.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v3.0.4 <span>January 21st, 2024</span></h2>
     <ul class="lsd-changelog">
         <li>
             <span class="lsd-changelog-improved"><?php esc_html_e('Improved the server requirements.', 'listdom'); ?></span>
@@ -422,7 +449,7 @@ defined('ABSPATH') or die();
         </li>
     </ul>
 
-    <h2>v1.5.0 <span>Fabruary 8th, 2020</span></h2>
+    <h2>v1.5.0 <span>February 8th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
             <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Favorites', 'listdom').'</strong>'); ?></span>
@@ -507,13 +534,13 @@ defined('ABSPATH') or die();
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added hierarchical support for category taxonomy.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION)); ?>"><?php esc_html_e('Added an dashboard notification system to manage the system emails.', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added an dashboard notification system to manage the system emails.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added HTML marker to leaflet.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-updated"><?php esc_html_e('Improved leaflet clustering for polygon, rectangle and polylines.', 'listdom'); ?></span>
+            <span class="lsd-changelog-updated"><?php esc_html_e('Improved leaflet clustering for polygon, rectangle and poly-lines.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue in leaflet clustering.', 'listdom'); ?></span>
@@ -564,7 +591,7 @@ defined('ABSPATH') or die();
     <h2>v1.1.0 <span>October 15th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit.php?post_type='.LSD_Base::PTYPE_SEARCH)); ?>"><?php esc_html_e('Added Advanced Search Builder', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Advanced Search Builder', 'listdom'); ?></span>
             <ul class="lsd-sub-changelog">
                 <li><?php esc_html_e('Ability to create different search forms with different rows, styles and fields.', 'listdom'); ?></li>
                 <li><?php esc_html_e('Added price field with options.', 'listdom'); ?></li>
@@ -608,7 +635,7 @@ defined('ABSPATH') or die();
     <h2>v1.0.0 <span>August 25th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE)); ?>"><?php esc_html_e('Added Shortcode Generator', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Shortcode Generator.', 'listdom'); ?></span>
             <ul class="lsd-sub-changelog">
                 <li><?php esc_html_e('Ability to select shortcode skin from 10 different skins and many styles.', 'listdom'); ?></li>
                 <li><?php esc_html_e('Ability to filter listings using category, tag, label, location, feature and author filter options!', 'listdom'); ?></li>
@@ -619,7 +646,7 @@ defined('ABSPATH') or die();
             </ul>
         </li>
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy='.LSD_Base::TAX_CATEGORY.'&post_type='.LSD_Base::PTYPE_LISTING)); ?>"><?php esc_html_e('Added Listing Category', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Listing Category.', 'listdom'); ?></span>
             <ul class="lsd-sub-changelog">
                 <li><?php esc_html_e('Ability to select an icon for each category. The icon will show in category shortcodes and map markers.', 'listdom'); ?></li>
                 <li><?php esc_html_e('Ability to select a color for each category. It use in markers.', 'listdom'); ?></li>
@@ -628,30 +655,30 @@ defined('ABSPATH') or die();
             </ul>
         </li>
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy='.LSD_Base::TAX_LOCATION.'&post_type='.LSD_Base::PTYPE_LISTING)); ?>"><?php esc_html_e('Added Hierarchical Listing Location', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Hierarchical Listing Location.', 'listdom'); ?></span>
             <ul class="lsd-sub-changelog">
                 <li><?php esc_html_e('Ability to select an image for each location. The image will show in location shortcodes.', 'listdom'); ?></li>
                 <li><?php esc_html_e('Added ability to filter listings by one or multiple locations in the shortcode generator.', 'listdom'); ?></li>
             </ul>
         </li>
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy='.LSD_Base::TAX_TAG.'&post_type='.LSD_Base::PTYPE_LISTING)); ?>"><?php esc_html_e('Added Listing Tags', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Listing Tags.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy='.LSD_Base::TAX_FEATURE.'&post_type='.LSD_Base::PTYPE_LISTING)); ?>"><?php esc_html_e('Added Listing Features', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Listing Features.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy='.LSD_Base::TAX_LABEL.'&post_type='.LSD_Base::PTYPE_LISTING)); ?>"><?php esc_html_e('Added Listing Labels', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Listing Labels.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-added"><a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy='.LSD_Base::TAX_ATTRIBUTE.'&post_type='.LSD_Base::PTYPE_LISTING)); ?>"><?php esc_html_e('Added Attributes', 'listdom'); ?></a></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added Attributes.', 'listdom'); ?></span>
             <ul class="lsd-sub-changelog">
                 <li><?php esc_html_e('Ability to create personalized fields for listing using attributes feature.', 'listdom'); ?></li>
                 <li><?php esc_html_e('Added ability to create attributes per category!', 'listdom'); ?></li>
             </ul>
         </li>
         <li>
-            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue in listing link!', 'listdom'); ?></span>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue in listing link.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-updated"><?php esc_html_e('Improved clustering feature of Google Maps.', 'listdom'); ?></span>

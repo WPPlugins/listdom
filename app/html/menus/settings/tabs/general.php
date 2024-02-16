@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 // Dashboard
 $dashboard = new LSD_Dashboard();
@@ -163,7 +163,7 @@ $settings = LSD_Options::settings();
                             'name' => 'lsd[googlemaps_api_key]',
                             'value' => $settings['googlemaps_api_key'] ?? ''
                         )); ?>
-                        <p class="description"><?php esc_html_e("Google API Key is mandatory otherwise Google Maps doesn't work. You can get a free key from Google.", 'listdom'); ?></p>
+                        <p class="description"><?php esc_html_e("Google API Key is mandatory otherwise Google Maps doesn't work. You can get an API key from Google.", 'listdom'); ?></p>
                     </div>
                 </div>
             </div>
@@ -336,6 +336,10 @@ $settings = LSD_Options::settings();
             </div>
         </div>
         <div class="lsd-settings-form-group lsd-accordion-panel">
+
+            <?php if($this->isLite()): ?>
+            <div class="lsd-mb-4"><?php echo LSD_Base::alert($this->missFeatureMessage(esc_html__('Frontend Submission', 'listdom')), 'warning'); ?></div>
+            <?php endif; ?>
 
             <h3 class="lsd-mb-4 lsd-mt-0"><?php esc_html_e('Configuration', 'listdom'); ?></h3>
             <div class="lsd-form-row">
@@ -672,7 +676,7 @@ jQuery('#lsd_settings_form').on('submit', function(event)
     // Add loading Class to the button
     jQuery("#lsd_settings_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
-    let settings = jQuery("#lsd_settings_form").serialize();
+    const settings = jQuery("#lsd_settings_form").serialize();
     jQuery.ajax(
     {
         type: "POST",

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 $terms = wp_get_post_terms($post_id, LSD_Base::TAX_FEATURE, []);
 if(!count($terms)) return '';

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 // Main HTML Tag
 $html_tag = apply_filters(LSD_Base::TAX_LABEL.'_html_tag', 'div');

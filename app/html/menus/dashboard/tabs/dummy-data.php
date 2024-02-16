@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 ?>
 <div class="lsd-dummy-data-wrap">
     <form id="lsd_dummy_data_form">

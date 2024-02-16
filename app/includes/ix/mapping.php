@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_IX_Mapping')):
 
@@ -225,8 +225,7 @@ class LSD_IX_Mapping extends LSD_IX
         }
 
         // Attributes
-        $attr = new LSD_Taxonomies_Attribute();
-        $attributes = $attr->get_terms();
+        $attributes = LSD_Main::get_attributes();
 
         foreach($attributes as $attribute)
         {

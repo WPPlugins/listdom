@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Upgrade')):
 
@@ -26,7 +26,7 @@ class LSD_Upgrade extends LSD_Base
         if(!get_option('lsd_installation_time', 0)) return;
 
         // Run the Upgrade
-        add_action('wp_loaded', array($this, 'upgrade'));
+        add_action('wp_loaded', [$this, 'upgrade']);
     }
 
     public function upgrade()
@@ -120,16 +120,16 @@ class LSD_Upgrade extends LSD_Base
     private function v170()
     {
         // Taxonomies
-        $taxonomies = array(
+        $taxonomies = [
             LSD_Base::TAX_CATEGORY,
             LSD_Base::TAX_FEATURE
-        );
+        ];
 
         // Add Attributes to Taxonomies
         if($this->isPro()) $taxonomies[] = LSD_Base::TAX_ATTRIBUTE;
 
         // Icons to be Replaced
-        $icons = array(
+        $icons = [
             'fa fa-glass' => 'fas fa-glass-martini',
             'fa fa-envelope-o' => 'far fa-envelope',
             'fa fa-star-o' => 'far fa-star',
@@ -452,17 +452,17 @@ class LSD_Upgrade extends LSD_Base
             'fa fa-themeisle' => 'fab fa-themeisle',
             'fa fa-google-plus-official' => 'fab fa-google-plus',
             'fa fa-font-awesome' => 'fab fa-font-awesome',
-        );
+        ];
 
         // Update Icons
         foreach($taxonomies as $taxonomy)
         {
             // All Terms
-            $terms = get_terms(array(
+            $terms = get_terms([
                 'taxonomy' => $taxonomy,
                 'hide_empty' => false,
                 'number' => '', // Return All Terms
-            ));
+            ]);
 
             foreach($terms as $term)
             {
@@ -478,10 +478,10 @@ class LSD_Upgrade extends LSD_Base
     private function v180()
     {
         // Add Primary Category Meta
-        $listings = get_posts(array(
+        $listings = get_posts([
             'post_type' => LSD_Base::PTYPE_LISTING,
             'posts_per_page' => '-1'
-        ));
+        ]);
 
         foreach($listings as $listing)
         {
@@ -493,10 +493,10 @@ class LSD_Upgrade extends LSD_Base
     private function v190()
     {
         // Add Price Class
-        $listings = get_posts(array(
+        $listings = get_posts([
             'post_type' => LSD_Base::PTYPE_LISTING,
             'posts_per_page' => '-1'
-        ));
+        ]);
 
         foreach($listings as $listing) add_post_meta($listing->ID, 'lsd_price_class', 2, true);
     }

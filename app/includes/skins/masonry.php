@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Skins_Masonry')):
 
@@ -38,12 +38,12 @@ class LSD_Skins_Masonry extends LSD_Skins
         $this->list_view = isset($this->skin_options['list_view']) && $this->skin_options['list_view'];
     }
 
-    public function filters()
+    public function filters(): string
     {
         $output = '<div class="lsd-masonry-filters"><a href="#" class="lsd-selected" data-filter="*">'.esc_html__('All', 'listdom').'<div class="lsd-border lsd-color-m-bg"></div></a>';
         $terms = get_terms($this->filter_by, [
             'hide_empty' => true,
-            'include' => ((isset($this->atts[$this->filter_by]) and trim($this->atts[$this->filter_by])) ? $this->atts[$this->filter_by] : ''),
+            'include' => isset($this->atts[$this->filter_by]) && trim($this->atts[$this->filter_by]) ? $this->atts[$this->filter_by] : '',
         ]);
 
         foreach($terms as $term)
@@ -58,7 +58,7 @@ class LSD_Skins_Masonry extends LSD_Skins
         return $output;
     }
 
-    public function filters_classes($id)
+    public function filters_classes($id): string
     {
         $output = '';
         $terms = wp_get_post_terms($id, $this->filter_by, [
@@ -69,7 +69,7 @@ class LSD_Skins_Masonry extends LSD_Skins
         return trim($output);
     }
 
-    public function has_listing($term)
+    public function has_listing($term): bool
     {
         $has = false;
         foreach($this->listings as $id)

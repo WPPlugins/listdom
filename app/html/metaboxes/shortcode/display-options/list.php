@@ -1,13 +1,13 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
+/** @var LSD_PTypes_Shortcode $this */
 /** @var array $options */
 
 $list = $options['list'] ?? [];
 ?>
-<div class="lsd-form-row lsd-form-row-separator">
-</div>
+<div class="lsd-form-row lsd-form-row-separator"></div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
@@ -15,124 +15,132 @@ $list = $options['list'] ?? [];
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Style', 'listdom'),
         'for' => 'lsd_display_options_skin_list_style',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
+        <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_list_style',
             'name' => 'lsd[display][list][style]',
-            'options' => LSD_Styles::listSkin(),
+            'options' => LSD_Styles::list(),
             'value' => $list['style'] ?? 'style1'
-        )); ?>
+        ]); ?>
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Map Provider', 'listdom'),
         'for' => 'lsd_display_options_skin_list_map_provider',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::providers(array(
+        <?php echo LSD_Form::providers([
             'id' => 'lsd_display_options_skin_list_map_provider',
             'name' => 'lsd[display][list][map_provider]',
             'value' => $list['map_provider'] ?? LSD_Map_Provider::def(),
             'disabled' => true,
             'class' => 'lsd-map-provider-toggle',
-            'attributes' => array(
+            'attributes' => [
                 'data-parent' => '#lsd_skin_display_options_list'
-            )
-        )); ?>
+            ]
+        ]); ?>
     </div>
 </div>
 <div class="lsd-form-group lsd-form-row-map-needed <?php echo ((isset($list['map_provider']) and $list['map_provider']) ? '' : 'lsd-util-hide'); ?>" id="lsd_display_options_skin_list_map_options">
     <div class="lsd-form-row">
-        <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        <div class="lsd-col-2"><?php echo LSD_Form::label([
             'title' => esc_html__('Position', 'listdom'),
             'for' => 'lsd_display_options_skin_list_map_position',
-        )); ?></div>
+        ]); ?></div>
         <div class="lsd-col-6">
-            <?php echo LSD_Form::select(array(
+            <?php echo LSD_Form::select([
                 'id' => 'lsd_display_options_skin_list_map_position',
                 'name' => 'lsd[display][list][map_position]',
-                'options' => array('top'=>esc_html__('Show before list view', 'listdom'), 'bottom'=>esc_html__('Show after list view', 'listdom')),
+                'options' => [
+                    'top' => esc_html__('Show before list view', 'listdom'),
+                    'bottom' => esc_html__('Show after list view', 'listdom')
+                ],
                 'value' => $list['map_position'] ?? 'top'
-            )); ?>
+            ]); ?>
         </div>
     </div>
     <div class="lsd-form-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
-        <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        <div class="lsd-col-2"><?php echo LSD_Form::label([
             'title' => esc_html__('Map Style', 'listdom'),
             'for' => 'lsd_display_options_skin_list_mapstyle',
-        )); ?></div>
+        ]); ?></div>
         <div class="lsd-col-6">
-            <?php echo LSD_Form::mapstyle(array(
+            <?php echo LSD_Form::mapstyle([
                 'id' => 'lsd_display_options_skin_list_mapstyle',
                 'name' => 'lsd[display][list][mapstyle]',
                 'value' => $list['mapstyle'] ?? ''
-            )); ?>
+            ]); ?>
         </div>
     </div>
     <div class="lsd-form-row">
-        <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        <div class="lsd-col-2"><?php echo LSD_Form::label([
             'title' => esc_html__('Clustering', 'listdom'),
             'for' => 'lsd_display_options_skin_list_clustering',
-        )); ?></div>
+        ]); ?></div>
         <div class="lsd-col-6">
-            <?php echo LSD_Form::switcher(array(
+            <?php echo LSD_Form::switcher([
                 'id' => 'lsd_display_options_skin_list_clustering',
                 'toggle' => '#lsd_display_options_skin_list_clustering_options',
                 'name' => 'lsd[display][list][clustering]',
                 'value' => $list['clustering'] ?? '1'
-            )); ?>
+            ]); ?>
         </div>
     </div>
     <div class="lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
         <div id="lsd_display_options_skin_list_clustering_options" <?php echo ((!isset($list['clustering']) || $list['clustering']) ? '' : 'style="display: none;"'); ?>>
             <div class="lsd-form-row">
-                <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+                <div class="lsd-col-2"><?php echo LSD_Form::label([
                     'title' => esc_html__('Bubbles', 'listdom'),
                     'for' => 'lsd_display_options_skin_list_clustering_images',
-                )); ?></div>
+                ]); ?></div>
                 <div class="lsd-col-6">
-                    <?php echo LSD_Form::select(array(
+                    <?php echo LSD_Form::select([
                         'id' => 'lsd_display_options_skin_list_clustering_images',
                         'name' => 'lsd[display][list][clustering_images]',
                         'options' => LSD_Base::get_clustering_icons(),
                         'value' => $list['clustering_images'] ?? 'img/cluster1/m'
-                    )); ?>
+                    ]); ?>
                 </div>
             </div>
         </div>
     </div>
     <div class="lsd-form-row">
-        <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        <div class="lsd-col-2"><?php echo LSD_Form::label([
             'title' => esc_html__('Marker/Shape On Click', 'listdom'),
             'for' => 'lsd_display_options_skin_list_mapobject_onclick',
-        )); ?></div>
+        ]); ?></div>
         <div class="lsd-col-6">
-            <?php echo LSD_Form::select(array(
+            <?php echo LSD_Form::select([
                 'id' => 'lsd_display_options_skin_list_mapobject_onclick',
                 'name' => 'lsd[display][list][mapobject_onclick]',
-                'options' => array('infowindow'=>esc_html__('Open Infowindow', 'listdom'), 'redirect'=>esc_html__('Redirect to Listing Details Page', 'listdom'), 'lightbox'=>esc_html__('Open Listing Details in Lightbox', 'listdom'), 'none'=>esc_html__('None', 'listdom')),
+                'options' => [
+                    'infowindow' => esc_html__('Open Infowindow', 'listdom'),
+                    'redirect' => esc_html__('Redirect to Listing Details Page', 'listdom'),
+                    'lightbox' => esc_html__('Open Listing Details in Lightbox', 'listdom'),
+                    'none' => esc_html__('None', 'listdom')
+                ],
                 'value' => $list['mapobject_onclick'] ?? 'infowindow'
-            )); ?>
+            ]); ?>
             <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on Marker or Shape on the map or open the listing details page directly.", 'listdom'); ?></p>
         </div>
     </div>
     <div class="lsd-form-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
-        <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        <div class="lsd-col-2"><?php echo LSD_Form::label([
             'title' => esc_html__('Map Search', 'listdom'),
             'for' => 'lsd_display_options_skin_list_mapsearch',
-        )); ?></div>
+        ]); ?></div>
         <div class="lsd-col-6">
             <?php if($this->isPro()): ?>
-                <?php echo LSD_Form::switcher(array(
+                <?php echo LSD_Form::switcher([
                     'id' => 'lsd_display_options_skin_list_mapsearch',
                     'name' => 'lsd[display][list][mapsearch]',
                     'value' => $list['mapsearch'] ?? '1',
-                )); ?>
+                ]); ?>
                 <p class="description"><?php esc_html_e("Provide ability to filter listings based on current map position.", 'listdom'); ?></p>
             <?php else: ?>
                 <p class="lsd-alert lsd-warning lsd-mt-0"><?php echo LSD_Base::missFeatureMessage(esc_html__('Map Search', 'listdom')); ?></p>
@@ -140,16 +148,16 @@ $list = $options['list'] ?? [];
         </div>
     </div>
     <div class="lsd-form-row">
-        <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+        <div class="lsd-col-2"><?php echo LSD_Form::label([
             'title' => esc_html__('Map Limit', 'listdom'),
             'for' => 'lsd_display_options_skin_list_maplimit',
-        )); ?></div>
+        ]); ?></div>
         <div class="lsd-col-6">
-            <?php echo LSD_Form::text(array(
+            <?php echo LSD_Form::text([
                 'id' => 'lsd_display_options_skin_list_maplimit',
                 'name' => 'lsd[display][list][maplimit]',
                 'value' => $list['maplimit'] ?? '300'
-            )); ?>
+            ]); ?>
             <p class="description"><?php esc_html_e("It's for Map. If you increase the limit to more than 300, then the page may loads pretty slow. We suggest you to use filter options to filter only the listings that you want to show.", 'listdom'); ?></p>
         </div>
     </div>
@@ -160,79 +168,79 @@ $list = $options['list'] ?? [];
     ?>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Limit', 'listdom'),
         'for' => 'lsd_display_options_skin_list_limit',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::text(array(
+        <?php echo LSD_Form::text([
             'id' => 'lsd_display_options_skin_list_limit',
             'name' => 'lsd[display][list][limit]',
             'value' => $list['limit'] ?? '12'
-        )); ?>
+        ]); ?>
         <p class="description"><?php esc_html_e("Number of Listings Per Page", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Pagination Method', 'listdom'),
         'for' => 'lsd_display_options_skin_list_pagination',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
+        <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_list_pagination',
             'name' => 'lsd[display][list][pagination]',
-            'value' => $list['pagination'] ?? ((isset($list['load_more']) and $list['load_more'] == 0) ? 'disabled' : 'loadmore'),
-            'options' => array(
+            'value' => $list['pagination'] ?? (isset($list['load_more']) && $list['load_more'] == 0 ? 'disabled' : 'loadmore'),
+            'options' => [
                 'loadmore' => esc_html__('Load More Button', 'listdom'),
                 'scroll' => esc_html__('Infinite Scroll', 'listdom'),
                 'disabled' => esc_html__('Disabled', 'listdom'),
-            ),
-        )); ?>
-        <p class="description"><?php esc_html_e("Navigation method", 'listdom'); ?></p>
+            ],
+        ]); ?>
+        <p class="description"><?php esc_html_e('Navigation method', 'listdom'); ?></p>
     </div>
 </div>
 
 <?php if($this->isPro()): ?>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Listing Link', 'listdom'),
         'for' => 'lsd_display_options_skin_list_listing_link',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
+        <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_list_listing_link',
             'name' => 'lsd[display][list][listing_link]',
             'value' => $list['listing_link'] ?? 'normal',
-            'options' => array(
+            'options' => [
                 'normal' => esc_html__('Same Window', 'listdom'),
                 'blank' => esc_html__('New Window', 'listdom'),
                 'disabled' => esc_html__('Disabled', 'listdom'),
-            ),
-        )); ?>
+            ],
+        ]); ?>
         <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Display Image', 'listdom'),
         'for' => 'lsd_display_options_skin_list_display_image',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::switcher(array(
+        <?php echo LSD_Form::switcher([
             'id' => 'lsd_display_options_skin_list_display_image',
             'name' => 'lsd[display][list][display_image]',
             'value' => $list['display_image'] ?? '1',
             'toggle' => '#lsd_display_options_skin_list_image_method'
-        )); ?>
+        ]); ?>
         <p class="description"><?php esc_html_e("Display listing image.", 'listdom'); ?></p>
     </div>
 </div>
-<div class="lsd-form-row <?php echo (isset($list['display_image']) and $list['display_image']) ? '' : 'lsd-util-hide'; ?>" id="lsd_display_options_skin_list_image_method">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+<div class="lsd-form-row <?php echo !isset($list['display_image']) || $list['display_image'] ? '' : 'lsd-util-hide'; ?>" id="lsd_display_options_skin_list_image_method">
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Image Method', 'listdom'),
         'for' => 'lsd_display_options_skin_list_image_method',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
         <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_list_image_method',
@@ -256,30 +264,30 @@ $list = $options['list'] ?? [];
 <?php endif; ?>
 
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Display Labels', 'listdom'),
         'for' => 'lsd_display_options_skin_list_display_labels',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::switcher(array(
+        <?php echo LSD_Form::switcher([
             'id' => 'lsd_display_options_skin_list_display_labels',
             'name' => 'lsd[display][list][display_labels]',
             'value' => $list['display_labels'] ?? '0'
-        )); ?>
+        ]); ?>
         <p class="description"><?php esc_html_e("Display listing labels on the image or not.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Display Share Buttons', 'listdom'),
         'for' => 'lsd_display_options_skin_list_display_share_buttons',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::switcher(array(
+        <?php echo LSD_Form::switcher([
             'id' => 'lsd_display_options_skin_list_display_share_buttons',
             'name' => 'lsd[display][list][display_share_buttons]',
             'value' => $list['display_share_buttons'] ?? '0'
-        )); ?>
+        ]); ?>
         <p class="description"><?php esc_html_e("Display share buttons.", 'listdom'); ?></p>
     </div>
 </div>

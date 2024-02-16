@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Skins_Slider')):
 
@@ -27,9 +27,9 @@ class LSD_Skins_Slider extends LSD_Skins
     {
     }
 
-    public function query_meta()
+    public function query_meta(): array
     {
-        return array(array('key'=>'_thumbnail_id'));
+        return [['key'=>'_thumbnail_id']];
     }
 }
 

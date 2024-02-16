@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Element_Availability')):
 
@@ -20,7 +20,7 @@ class LSD_Element_Availability extends LSD_Element
     /**
 	 * Constructor method
      * @param boolean $oneday
-     * @param integer $day
+     * @param int $day
 	 */
 	public function __construct($oneday = false, $day = null)
     {

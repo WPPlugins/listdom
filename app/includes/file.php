@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_File')):
 
@@ -63,15 +63,15 @@ class LSD_File extends LSD_Base
         // Include the function
         if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
 
-        $uploaded = wp_handle_upload($file, array('test_form' => false));
-        if($uploaded and !isset($uploaded['error']))
+        $uploaded = wp_handle_upload($file, ['test_form' => false]);
+        if($uploaded && !isset($uploaded['error']))
         {
-            $attachment = array(
+            $attachment = [
                 'post_mime_type' => $uploaded['type'],
                 'post_title' => '',
                 'post_content' => '',
                 'post_status' => 'inherit'
-            );
+            ];
 
             // Add as Attachment
             $attachment_id = wp_insert_attachment($attachment, $uploaded['file']);

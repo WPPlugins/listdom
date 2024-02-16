@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Shortcodes_Dashboard $dashboard */
 /** @var WP_Post $post */
@@ -227,12 +227,12 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
                 <label for="lsd_remark"><?php esc_html_e('Owner Message', 'listdom'); ?><?php $dashboard && $dashboard->required_html('remark'); ?></label>
             </div>
             <div class="lsd-col-9">
-                <?php wp_editor($remark, 'lsd_remark', array(
+                <?php wp_editor($remark, 'lsd_remark', [
                     'textarea_name' => 'lsd[remark]',
                     'textarea_rows' => 6,
                     'quicktags' => false,
                     'media_buttons' => false,
-                )); ?>
+                ]); ?>
                 <p class="description"><?php esc_html_e("It will show to the visitors in a different style so you can use it as remark or an ad remark!", 'listdom'); ?></p>
             </div>
         </div>
@@ -259,7 +259,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
             <div class="lsd-col-3"></div>
             <div class="lsd-col-9">
                 <ul id="lsd_listing_gallery" class="lsd-listing-gallery lsd-sortable">
-                    <?php foreach($gallery as $id): $image = wp_get_attachment_image_src($id, array(160, 160)); if(!$image) continue; ?>
+                    <?php foreach($gallery as $id): $image = wp_get_attachment_image_src($id, [160, 160]); if(!$image) continue; ?>
                     <li data-id="<?php echo esc_attr($id); ?>">
                         <input type="hidden" name="lsd[_gallery][]" value="<?php echo esc_attr($id); ?>">
                         <img src="<?php echo esc_url($image[0]); ?>" alt="<?php echo esc_attr($id); ?>" />

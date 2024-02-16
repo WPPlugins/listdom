@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Author')):
 
@@ -32,7 +32,7 @@ class LSD_Author extends LSD_Base
     public function form($user)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/author/form.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/author/form.php', ['return_path' => true]);
     }
 
     public function save($user_id)

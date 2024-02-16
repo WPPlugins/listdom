@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_id')):
 
@@ -37,24 +37,6 @@ class LSD_id
 
         // Return the instance
         return self::$instance;
-    }
-
-    /**
-     * Cloning is forbidden.
-     * @since 1.0.0
-     */
-    public function __clone()
-    {
-        _doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
-    }
-
-    /**
-     * Un-serializing instances of this class is forbidden.
-     * @since 1.0.0
-     */
-    public function __wakeup()
-    {
-        _doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
     }
 
     /**

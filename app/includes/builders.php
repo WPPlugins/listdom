@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Builders')):
 
@@ -36,7 +36,11 @@ class LSD_Builders extends LSD_Base
         $template = get_post($template_id);
 
         // Elementor
-        if(class_exists('LSDADDELM_Base') and class_exists('Elementor\Plugin') and $template->post_type === LSDADDELM_Base::PTYPE_DETAILS) return $this->elementor($template_id);
+        if (
+            class_exists('LSDADDELM_Base') &&
+            class_exists('Elementor\Plugin') &&
+            $template->post_type === LSDADDELM_Base::PTYPE_DETAILS
+        ) return $this->elementor($template_id);
 
         // Anything
         return $this->content($template_id);
@@ -48,7 +52,9 @@ class LSD_Builders extends LSD_Base
         LSD_Payload::set('single', $this->single);
 
         // Build Content
-        return Elementor\Plugin::instance()->frontend->get_builder_content_for_display($template_id, true);
+        return Elementor\Plugin::instance()
+            ->frontend
+            ->get_builder_content_for_display($template_id, true);
     }
 
     public function content($template_id)
@@ -58,10 +64,7 @@ class LSD_Builders extends LSD_Base
 
         // Apply Filters
         $content = apply_filters('the_content', $content);
-        $content = str_replace(']]>', ']]&gt;', $content);
-
-        // Return Content
-        return $content;
+        return str_replace(']]>', ']]&gt;', $content);
     }
 }
 

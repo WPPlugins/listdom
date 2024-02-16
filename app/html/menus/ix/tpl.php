@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Menus_IX $this */
 ?>
@@ -16,7 +16,7 @@ defined('ABSPATH') or die();
         // Upgrade Message
         if($this->isLite())
         {
-            echo LSD_Base::alert($this->missFeatureMessage(esc_html__('Import / Export', 'listdom')), 'error');
+            echo LSD_Base::alert($this->missFeatureMessage(esc_html__('Import / Export', 'listdom')), 'warning');
         }
         else
         {

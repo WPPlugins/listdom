@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var WP_Post $post */
 
@@ -10,26 +10,26 @@ $content = get_post_meta($post->ID, 'lsd_content', true);
 <div class="lsd-metabox lsd-notification-content-metabox">
     <div class="lsd-form-row lsd-mt-4 lsd-mb-4">
         <div class="lsd-col-1">
-            <?php echo LSD_Form::label(array(
+            <?php echo LSD_Form::label([
                 'for' => 'lsd_notification_content_hook',
                 'title' => esc_html__('Hook', 'listdom'),
                 'class' => 'lsd-label',
-            )); ?>
+            ]); ?>
         </div>
         <div class="lsd-col-5">
-            <?php echo LSD_Form::select(array(
+            <?php echo LSD_Form::select([
                 'id' => 'lsd_notification_content_hook',
                 'name' => 'lsd[hook]',
                 'value' => $hook,
                 'options' => LSD_Notifications::get_notification_hooks(),
-            )); ?>
+            ]); ?>
         </div>
     </div>
     <div class="lsd-form-row">
         <div class="lsd-col-12">
-            <?php wp_editor($content, 'lsd_notification_content_content', array(
+            <?php wp_editor($content, 'lsd_notification_content_content', [
                 'textarea_name' => 'lsd[content]'
-            )); ?>
+            ]); ?>
         </div>
     </div>
     <div class="lsd-notification-guide lsd-mt-4 lsd-mb-4">

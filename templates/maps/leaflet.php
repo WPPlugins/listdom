@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var array $listings */
 
@@ -21,13 +21,13 @@ $canvas_height = $args['canvas_height'] ?? null;
 $atts = isset($args['atts']) && is_array($args['atts']) ? $args['atts'] : [];
 $mapsearch = isset($args['mapsearch']) && $args['mapsearch'];
 $gplaces = isset($args['gplaces']) && $args['gplaces'];
-$max_bounds = (isset($args['max_bounds']) and is_array($args['max_bounds'])) ? $args['max_bounds'] : [];
+$max_bounds = isset($args['max_bounds']) && is_array($args['max_bounds']) ? $args['max_bounds'] : [];
 $access_token = LSD_Options::mapbox_token();
 
 // The Unique ID
 $id = $args['id'] ?? mt_rand(100, 999);
 
-if(isset($args['objects']) and is_array($args['objects']))
+if(isset($args['objects']) && is_array($args['objects']))
 {
     $objects = $args['objects'];
 }
@@ -54,8 +54,8 @@ jQuery(document).ready(function()
         args: "'.http_build_query(['args'=>$args], '', '&').'",
         richmarker: "",
         infobox: "",
-        clustering: '.((isset($args['clustering']) and $args['clustering']) ? 'true' : 'false').',
-        clustering_images: "'.$assets->lsd_asset_url(((isset($args['clustering_images']) and trim($args['clustering_images'])) ? $args['clustering_images'] : 'img/cluster1/m')).'",
+        clustering: '.((isset($args['clustering']) && $args['clustering']) ? 'true' : 'false').',
+        clustering_images: "'.$assets->lsd_asset_url(((isset($args['clustering_images']) && trim($args['clustering_images'])) ? $args['clustering_images'] : 'img/cluster1/m')).'",
         styles: "",
         mapcontrols: "",
         fill_color: "'.$settings['map_shape_fill_color'].'",
@@ -82,5 +82,5 @@ jQuery(document).ready(function()
 </script>');
 ?>
 <div class="lsd-listing-leaflet">
-    <div id="lsd_map<?php echo esc_attr($id); ?>" class="<?php echo (isset($args['canvas_class']) ? $args['canvas_class'] : 'lsd-map-canvas'); ?>" <?php if($canvas_height) echo 'style="height: '.esc_attr($canvas_height).'px;"'; ?>></div>
+    <div id="lsd_map<?php echo esc_attr($id); ?>" class="<?php echo $args['canvas_class'] ?? 'lsd-map-canvas'; ?>" <?php if($canvas_height) echo 'style="height: '.esc_attr($canvas_height).'px;"'; ?>></div>
 </div>

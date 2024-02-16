@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Taxonomies_Location')):
 
@@ -24,14 +24,14 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
     {
         add_action('init', [$this, 'register']);
 
-        add_action(LSD_Base::TAX_LOCATION.'_add_form_fields', array($this, 'add_form'));
-        add_action(LSD_Base::TAX_LOCATION.'_edit_form_fields', array($this, 'edit_form'));
-        add_action('created_'.LSD_Base::TAX_LOCATION, array($this, 'save_metadata'));
-        add_action('edited_'.LSD_Base::TAX_LOCATION, array($this, 'save_metadata'));
+        add_action(LSD_Base::TAX_LOCATION.'_add_form_fields', [$this, 'add_form']);
+        add_action(LSD_Base::TAX_LOCATION.'_edit_form_fields', [$this, 'edit_form']);
+        add_action('created_'.LSD_Base::TAX_LOCATION, [$this, 'save_metadata']);
+        add_action('edited_'.LSD_Base::TAX_LOCATION, [$this, 'save_metadata']);
 
         add_filter('manage_edit-'.LSD_Base::TAX_LOCATION.'_columns', [$this, 'filter_columns']);
         add_filter('manage_'.LSD_Base::TAX_LOCATION.'_custom_column', [$this, 'filter_columns_content'], 10, 3);
-        add_filter('manage_edit-'.LSD_Base::TAX_LOCATION.'_sortable_columns', array($this, 'filter_sortable_columns'));
+        add_filter('manage_edit-'.LSD_Base::TAX_LOCATION.'_sortable_columns', [$this, 'filter_sortable_columns']);
     }
 
     public function register()

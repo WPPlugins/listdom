@@ -1,6 +1,9 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
+
+/** @var string $class */
+/** @var string $body */
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -10,7 +13,8 @@ defined('ABSPATH') or die();
     <?php wp_head(); ?>
 </head>
 <body <?php body_class($class); ?>>
-	<?php echo LSD_Kses::page($body); ?>
+    <?php wp_body_open(); ?>
+	<?php echo LSD_Kses::full(do_shortcode($body)); ?>
     <?php wp_footer(); ?>
 </body>
 </html>

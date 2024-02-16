@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Taxonomies_Label')):
 
@@ -24,10 +24,10 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
     {
         add_action('init', [$this, 'register']);
 
-        add_action(LSD_Base::TAX_LABEL.'_add_form_fields', array($this, 'add_form'));
-        add_action(LSD_Base::TAX_LABEL.'_edit_form_fields', array($this, 'edit_form'));
-        add_action('created_'.LSD_Base::TAX_LABEL, array($this, 'save_metadata'));
-        add_action('edited_'.LSD_Base::TAX_LABEL, array($this, 'save_metadata'));
+        add_action(LSD_Base::TAX_LABEL.'_add_form_fields', [$this, 'add_form']);
+        add_action(LSD_Base::TAX_LABEL.'_edit_form_fields', [$this, 'edit_form']);
+        add_action('created_'.LSD_Base::TAX_LABEL, [$this, 'save_metadata']);
+        add_action('edited_'.LSD_Base::TAX_LABEL, [$this, 'save_metadata']);
     }
 
     public function register()

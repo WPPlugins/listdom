@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_API_Resource')):
 
@@ -22,6 +22,7 @@ class LSD_API_Resource extends LSD_API
 
     public static function get($id)
     {
+        return [];
 	}
 
     public static function collection($ids)

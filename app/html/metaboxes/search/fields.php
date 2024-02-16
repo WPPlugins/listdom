@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var WP_Post $post */
 
@@ -8,7 +8,7 @@ $meta_fields = get_post_meta($post->ID, 'lsd_fields', true);
 if(!is_array($meta_fields)) $meta_fields = [];
 
 // Add a default row
-if(!count($meta_fields)) $meta_fields[] = array('type'=>'row', 'buttons'=>1);
+if(!count($meta_fields)) $meta_fields[] = ['type' => 'row', 'buttons' => 1];
 
 // Reset Keys
 $meta_fields = array_values($meta_fields);

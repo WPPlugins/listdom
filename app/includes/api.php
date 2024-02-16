@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_API')):
 
@@ -33,7 +33,7 @@ class LSD_API extends LSD_Base
     
     public function init()
     {
-        add_action('rest_api_init', array($this, 'language'), 20);
+        add_action('rest_api_init', [$this, 'language'], 20);
 
         $routes = new LSD_API_Routes();
         $routes->init();
@@ -42,8 +42,9 @@ class LSD_API extends LSD_Base
     public function language()
     {
         // Requested Language
-        $locale = (isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? $_SERVER['HTTP_ACCEPT_LANGUAGE'] : null);
+        $locale = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? null;
 
+        // No Locale
         if(!$locale) return;
 
         // Switch the Language

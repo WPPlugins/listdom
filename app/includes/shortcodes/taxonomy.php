@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Shortcodes_Taxonomy')):
 
@@ -119,10 +119,10 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         if(!is_null($parent)) $args['parent'] = $parent;
 
         // Term IDs
-        if(isset($this->atts['ids']) and trim($this->atts['ids'])) $args['object_ids'] = explode(',', $this->atts['ids']);
+        if(isset($this->atts['ids']) && trim($this->atts['ids'])) $args['object_ids'] = explode(',', $this->atts['ids']);
 
         // Filter by Keyword
-        if(isset($this->atts['search']) and trim($this->atts['search'])) $args['search'] = $this->atts['search'];
+        if(isset($this->atts['search']) && trim($this->atts['search'])) $args['search'] = $this->atts['search'];
 
         // Order Options
         $args['orderby'] = $this->atts['orderby'] ?? 'name';

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 $styles = LSD_Options::styles();
 ?>
@@ -9,22 +9,22 @@ $styles = LSD_Options::styles();
     <form id="lsd_settings_form">
         <div class="lsd-form-row">
             <div class="lsd-col-12">
-                <?php echo LSD_Form::textarea(array(
+                <?php echo LSD_Form::textarea([
                     'id' => 'lsd_settings_custom_styles',
                     'name' => 'lsd[CSS]',
-                    'value' => (isset($styles['CSS']) ? $styles['CSS'] : '')
-                )); ?>
+                    'value' => $styles['CSS'] ?? ''
+                ]); ?>
             </div>
         </div>
         <div class="lsd-spacer-10"></div>
         <div class="lsd-form-row">
 			<div class="lsd-col-12">
 				<?php LSD_Form::nonce('lsd_settings_form'); ?>
-				<?php echo LSD_Form::submit(array(
+				<?php echo LSD_Form::submit([
 					'label' => esc_html__('Save', 'listdom'),
 					'id' => 'lsd_settings_save_button',
                     'class' => 'button button-hero button-primary',
-				)); ?>
+				]); ?>
 			</div>
         </div>
     </form>
@@ -37,7 +37,7 @@ jQuery('#lsd_settings_form').on('submit', function(event)
     // Add loading Class to the button
     jQuery("#lsd_settings_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
-    var settings = jQuery("#lsd_settings_form").serialize();
+    const settings = jQuery("#lsd_settings_form").serialize();
     jQuery.ajax(
     {
         type: "POST",

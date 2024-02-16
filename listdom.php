@@ -3,7 +3,7 @@
  * Plugin Name: Listdom
  * Plugin URI: https://webilia.com/directory-classified-listing-for-wordpress/
  * Description: An advanced but simple tool to list everything on your website and show them in modern responsive skins like list, grid, map and masonry.
- * Version: 3.0.4
+ * Version: 3.1.0
  * Author: Webilia
  * Author URI: https://webilia.com/
  * Requires at least: 4.0.0

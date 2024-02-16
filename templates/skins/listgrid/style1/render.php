@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Skins_Listgrid $this */
 
@@ -8,7 +8,7 @@ $ids = $this->listings;
 ?>
 <?php $i = 1; foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
 
-    <?php if($this->columns and $i == 1): ?>
+    <?php if($this->columns && $i === 1): ?>
         <div class="lsd-row">
     <?php endif; ?>
 
@@ -62,9 +62,9 @@ $ids = $this->listings;
         </div>
     </div>
 
-    <?php if($this->columns and $i == $this->columns): ?>
+    <?php if($this->columns && $i === $this->columns): ?>
         </div>
     <?php $i = 0; endif; ?>
 
 <?php $i++; endforeach; ?>
-<?php /** Close the unclosed Row **/ if($this->columns and ($i - 1) > 0 and ($i - 1) != $this->columns) echo '</div>';
+<?php /** Close the unclosed Row **/ if($this->columns && ($i - 1) > 0 && ($i - 1) != $this->columns) echo '</div>';

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Assets')):
 
@@ -32,42 +32,42 @@ class LSD_Assets extends LSD_Base
     
     public function init()
     {
-        // Include needed assets (CSS, JavaScript etc) in the WordPress backend
-        add_action('admin_enqueue_scripts', array($this, 'admin'), 0);
+        // Include needed assets (CSS, JavaScript etc.) in the WordPress backend
+        add_action('admin_enqueue_scripts', [$this, 'admin'], 0);
         
-        // Include needed assets (CSS, JavaScript etc) in the WordPress frontend
-        add_action('wp_enqueue_scripts', array($this, 'site'), 0);
+        // Include needed assets (CSS, JavaScript etc.) in the WordPress frontend
+        add_action('wp_enqueue_scripts', [$this, 'site'], 0);
 
         // Add custom styles to header
-        add_action('wp_head', array($this, 'CSS'), 9999);
+        add_action('wp_head', [$this, 'CSS'], 9999);
 
         // Register Listdom function to be called in WordPress footer hook
-        if(is_admin()) add_action('admin_footer', array($this, 'load_footer'), 9999);
-        else add_action('wp_footer', array($this, 'load_footer'), 9999);
+        if(is_admin()) add_action('admin_footer', [$this, 'load_footer'], 9999);
+        else add_action('wp_footer', [$this, 'load_footer'], 9999);
 
         // Load Google Maps async
-        add_filter('script_loader_tag', array($this, 'async_googlemaps'), 99, 2);
+        add_filter('script_loader_tag', [$this, 'async_googlemaps'], 99, 2);
     }
     
     public function site()
     {
         // Check to see if we should include the assets or not
-        if(!$this->should_include('frontend')) return;
+        if(!$this->should_include()) return;
 
         // Include Listdom frontend script file
-        wp_enqueue_script('lsd-frontend', $this->lsd_asset_url('js/frontend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'), $this->version(), true);
+        wp_enqueue_script('lsd-frontend', $this->lsd_asset_url('js/frontend.min.js'),['jquery', 'jquery-ui-core', 'jquery-ui-sortable'], $this->version(), true);
 
         // Localize Vars
-        wp_localize_script('lsd-frontend','lsd', array(
+        wp_localize_script('lsd-frontend','lsd', [
             'ajaxurl' => admin_url('admin-ajax.php'),
             'timepicker_format' => (isset($this->settings['timepicker_format']) ? (int) $this->settings['timepicker_format'] : 24),
-        ));
+        ]);
 
         // Include Listdom frontend CSS file
         wp_enqueue_style('lsd-frontend', $this->lsd_asset_url('css/frontend.css'), [], $this->version());
 
         // RTL Style
-        if(is_rtl()) wp_enqueue_style('lsd-frontend-rtl', $this->lsd_asset_url('css/frontend-rtl.css'), array('lsd-frontend'), $this->version());
+        if(is_rtl()) wp_enqueue_style('lsd-frontend-rtl', $this->lsd_asset_url('css/frontend-rtl.css'), ['lsd-frontend'], $this->version());
 
         // Include Personalize Assets
         $personalize = new LSD_Personalize();
@@ -77,7 +77,7 @@ class LSD_Assets extends LSD_Base
         $this->fontawesome();
 
         // Include OWL
-        $this->owl(array('lsd-frontend'));
+        $this->owl(['lsd-frontend']);
 
         // Include Lightbox
         $this->lightbox();
@@ -85,23 +85,26 @@ class LSD_Assets extends LSD_Base
 		// Include Select2
         $this->select2();
 
-        // Include lightslider
+        // Include light-slider
         $this->lightslider();
     }
     
     public function admin()
     {
+        // Include Listdom backend CSS file for WordPress
+        wp_enqueue_style('lsd-wp-backend', $this->lsd_asset_url('css/wp-backend.css'), [], $this->version());
+
         // Check to see if we should include the assets or not
         if(!$this->should_include('backend')) return;
 
         // Include Listdom backend script file
-        wp_enqueue_script('lsd-backend', $this->lsd_asset_url('js/backend.min.js'), array('jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable'), $this->version(), true);
+        wp_enqueue_script('lsd-backend', $this->lsd_asset_url('js/backend.min.js'), ['jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable'], $this->version(), true);
 
         // Localize Vars
-        wp_localize_script('lsd-backend','lsd', array(
+        wp_localize_script('lsd-backend','lsd', [
             'ajaxurl' => admin_url('admin-ajax.php'),
             'timepicker_format' => (isset($this->settings['timepicker_format']) ? (int) $this->settings['timepicker_format'] : 24),
-        ));
+        ]);
 
         // Include Listdom backend CSS file
         wp_enqueue_style('lsd-backend', $this->lsd_asset_url('css/backend.css'), [], $this->version());
@@ -128,13 +131,13 @@ class LSD_Assets extends LSD_Base
         if(!trim($styles['CSS'])) return;
 
         $CSS = strip_tags($styles['CSS']);
-        echo '<style type="text/css">'.stripslashes($CSS).'</style>';
+        echo '<style>'.stripslashes($CSS).'</style>';
     }
 
     public function fontawesome()
     {
         // Fontawesome is disabled!
-        if(isset($this->settings['fontawesome_status']) and !$this->settings['fontawesome_status']) return false;
+        if(isset($this->settings['fontawesome_status']) && !$this->settings['fontawesome_status']) return false;
 
         // Include the font icons
         wp_enqueue_style('fontawesome', $this->lsd_asset_url('packages/font-awesome/css/font-awesome.min.css'), [], LSD_Assets::version());
@@ -161,7 +164,7 @@ class LSD_Assets extends LSD_Base
 
     public function iconpicker()
     {
-        // Include the iconpicker JS file
+        // Include the icon-picker JS file
         wp_enqueue_script('jquery-fonticonpicker', $this->lsd_asset_url('packages/font-iconpicker/jquery.fonticonpicker.min.js'), [], LSD_Assets::version());
     }
 
@@ -224,10 +227,10 @@ class LSD_Assets extends LSD_Base
     public function daterangepicker()
     {
         // Include Date Range Picker JavaScript file
-        wp_enqueue_script('date-range-picker', $this->lsd_asset_url('packages/date-range-picker/drp.min.js'), array('moment', 'lsd-frontend'), LSD_Assets::version());
+        wp_enqueue_script('date-range-picker', $this->lsd_asset_url('packages/date-range-picker/drp.min.js'), ['moment', 'lsd-frontend'], LSD_Assets::version());
 
         // Include Date Range Picker CSS file
-        wp_enqueue_style('date-range-picker', $this->lsd_asset_url('packages/date-range-picker/drp.min.css'), array('lsd-frontend'), LSD_Assets::version());
+        wp_enqueue_style('date-range-picker', $this->lsd_asset_url('packages/date-range-picker/drp.min.css'), ['lsd-frontend'], LSD_Assets::version());
     }
 
     public static function api()
@@ -331,7 +334,7 @@ class LSD_Assets extends LSD_Base
 
     public function async_googlemaps($tag, $handle)
     {
-        if('googlemaps' !== $handle and 'richmarker-script' !== $handle) return $tag;
+        if('googlemaps' !== $handle && 'richmarker-script' !== $handle) return $tag;
 
         return str_replace(' src=', ' async="async" defer="defer" src=', $tag);
     }
@@ -341,7 +344,7 @@ class LSD_Assets extends LSD_Base
         // Get Style Path
         $path = $this->lsd_asset_path('map-styles/'.$style.'.json');
 
-        // File Does Not Exists
+        // File Does Not Exist
         if(!LSD_File::exists($path)) return apply_filters('lsd_mapstyles_json', "''", $style);
 
         // Return the Style
@@ -350,7 +353,7 @@ class LSD_Assets extends LSD_Base
 
     public static function footer($string)
     {
-        return self::params($string, 'footer');
+        self::params($string);
     }
 
     public static function params($param, $key = 'footer')
@@ -367,18 +370,18 @@ class LSD_Assets extends LSD_Base
         $param = (string) $param;
 
         // Invalid Key & Param
-        if(trim($param) === '' or trim($key) === '') return;
+        if(trim($param) === '' || trim($key) === '') return;
 
         // Register the key for removing PHP notices
         if(!isset(self::$params[$key])) self::$params[$key] = [];
 
         // Add it to the params
-        array_push(self::$params[$key], $param);
+        self::$params[$key][] = $param;
     }
 
     public function load_footer()
     {
-        if(!isset(self::$params['footer']) or (isset(self::$params['footer']) and !count(self::$params['footer']))) return;
+        if(!isset(self::$params['footer']) || !is_array(self::$params['footer']) || !count(self::$params['footer'])) return;
 
         // Remove duplicate strings
         $strings = array_unique(self::$params['footer']);
@@ -390,7 +393,7 @@ class LSD_Assets extends LSD_Base
     public function should_include($client = 'frontend')
     {
         // Always return true for frontend
-        if($client == 'frontend') return true;
+        if($client === 'frontend') return true;
         else
         {
             // Current Screen
@@ -401,19 +404,19 @@ class LSD_Assets extends LSD_Base
             $taxonomy = $screen->taxonomy;
 
             // It's one of Listdom taxonomy pages
-            if(trim($taxonomy) and in_array($taxonomy, $this->taxonomies())) return true;
+            if(trim($taxonomy) && in_array($taxonomy, $this->taxonomies())) return true;
 
             // It's one of Listdom post type pages
-            if(trim($post_type) and in_array($post_type, $this->postTypes())) return true;
+            if(trim($post_type) && in_array($post_type, $this->postTypes())) return true;
 
             // It's one of Listdom pages or the pages that Listdom should work fine
-            if(trim($base) and in_array($base, array(
+            if(trim($base) && in_array($base, [
                 'listdom_page_listdom-settings',
                 'listdom_page_listdom-ix',
                 'listdom_page_listdom-addons',
                 'toplevel_page_listdom',
                 'widgets',
-            ))) return true;
+            ])) return true;
 
             return apply_filters('lsd_should_include_backend', false);
         }
@@ -422,7 +425,7 @@ class LSD_Assets extends LSD_Base
     public static function version()
     {
         $version = LSD_VERSION;
-        if(defined('WP_DEBUG') and WP_DEBUG) $version .= '.'.time();
+        if(defined('WP_DEBUG') && WP_DEBUG) $version .= '.'.time();
 
         return $version;
     }

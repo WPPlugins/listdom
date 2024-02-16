@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Base')):
 
@@ -150,54 +150,67 @@ class LSD_Base
     public function get_map_control_positions()
     {
         // Positions
-        return array(
-            'TOP_LEFT'=>esc_html__('Top Left', 'listdom'), 'TOP_CENTER'=>esc_html__('Top Center', 'listdom'), 'TOP_RIGHT'=>esc_html__('Top Right', 'listdom'),
-            'LEFT_TOP'=>esc_html__('Left Top', 'listdom'), 'LEFT_CENTER'=>esc_html__('Left Center', 'listdom'), 'LEFT_BOTTOM'=>esc_html__('Left Bottom', 'listdom'),
-            'RIGHT_TOP'=>esc_html__('Right Top', 'listdom'), 'RIGHT_CENTER'=>esc_html__('Right Center', 'listdom'), 'RIGHT_BOTTOM'=>esc_html__('Right Bottom', 'listdom'),
-            'BOTTOM_LEFT'=>esc_html__('Bottom Left', 'listdom'), 'BOTTOM_CENTER'=>esc_html__('Bottom Center', 'listdom'), 'BOTTOM_RIGHT'=>esc_html__('Bottom Right', 'listdom')
-        );
+        return [
+            'TOP_LEFT' => esc_html__('Top Left', 'listdom'),
+            'TOP_CENTER' => esc_html__('Top Center', 'listdom'),
+            'TOP_RIGHT' => esc_html__('Top Right', 'listdom'),
+            'LEFT_TOP' => esc_html__('Left Top', 'listdom'),
+            'LEFT_CENTER' => esc_html__('Left Center', 'listdom'),
+            'LEFT_BOTTOM' => esc_html__('Left Bottom', 'listdom'),
+            'RIGHT_TOP' => esc_html__('Right Top', 'listdom'),
+            'RIGHT_CENTER' => esc_html__('Right Center', 'listdom'),
+            'RIGHT_BOTTOM' => esc_html__('Right Bottom', 'listdom'),
+            'BOTTOM_LEFT' => esc_html__('Bottom Left', 'listdom'),
+            'BOTTOM_CENTER' => esc_html__('Bottom Center', 'listdom'),
+            'BOTTOM_RIGHT' => esc_html__('Bottom Right', 'listdom')
+        ];
     }
 
     public function get_available_sort_options()
     {
         // Sort Options
-        $options = array(
-            'post_date' => array(
+        $options = [
+            'post_date' => [
                 'status' => 1,
                 'name' => esc_html__('List Date', 'listdom'),
                 'order' => 'DESC',
-            ),
-            'title' => array(
+            ],
+            'title' => [
                 'status' => 1,
                 'name' => esc_html__('Listing Title', 'listdom'),
                 'order' => 'ASC',
-            ),
-            'modified' => array(
+            ],
+            'modified' => [
                 'status' => 1,
                 'name' => esc_html__('Last Update', 'listdom'),
                 'order' => 'DESC',
-            ),
-            'comment_count' => array(
+            ],
+            'comment_count' => [
                 'status' => 1,
                 'name' => esc_html__('Comments', 'listdom'),
                 'order' => 'DESC',
-            ),
-            'ID' => array(
+            ],
+            'ID' => [
                 'status' => 1,
                 'name' => esc_html__('Listing ID', 'listdom'),
                 'order' => 'DESC',
-            ),
-            'author' => array(
+            ],
+            'author' => [
                 'status' => 1,
                 'name' => esc_html__('Author', 'listdom'),
                 'order' => 'ASC',
-            ),
-            'rand' => array(
+            ],
+            'rand' => [
                 'status' => 0,
                 'name' => esc_html__('Random', 'listdom'),
                 'order' => 'ASC',
-            )
-        );
+            ],
+            'lsd_price' => [
+                'status' => 0,
+                'name' => esc_html__('Price', 'listdom'),
+                'order' => 'ASC',
+            ]
+        ];
 
         return apply_filters('lsd_sort_options', $options);
     }
@@ -268,11 +281,11 @@ class LSD_Base
                 $parameter = substr($parameter, 7);
                 $sf['circle'][$parameter] = sanitize_text_field($value);
             }
-            elseif(in_array($parameter, array('s', 'shortcode')))
+            elseif(in_array($parameter, ['s', 'shortcode']))
             {
                 $sf[$parameter] = sanitize_text_field(urldecode($value));
             }
-            elseif(in_array($parameter, array('adults-eq', 'children-eq')))
+            elseif(in_array($parameter, ['adults-eq', 'children-eq']))
             {
                 $sf[substr($parameter, 0, -3)] = sanitize_text_field($value);
             }
@@ -286,13 +299,13 @@ class LSD_Base
 
                 // Format
                 $settings = LSD_Options::settings();
-                $format = (isset($settings['datepicker_format']) and trim($settings['datepicker_format'])) ? $settings['datepicker_format'] : 'yyyy-mm-dd';
+                $format = isset($settings['datepicker_format']) && trim($settings['datepicker_format']) ? $settings['datepicker_format'] : 'yyyy-mm-dd';
 
-                $sf[$parameter] = array($main->standardize_format($ex[0], $format), $main->standardize_format($ex[1], $format));
+                $sf[$parameter] = [$main->standardize_format($ex[0], $format), $main->standardize_format($ex[1], $format)];
             }
             else
             {
-                if(in_array($parameter, array('label', 'location', 'tag', 'category', 'feature'))) $parameter = 'listdom-'.$parameter;
+                if(in_array($parameter, ['label', 'location', 'tag', 'category', 'feature'])) $parameter = 'listdom-'.$parameter;
 
                 $values = [];
                 if(is_array($value))
@@ -307,41 +320,44 @@ class LSD_Base
                 }
 
                 // Force to Integer
-                if(!is_array($value) and trim($value) != '' and !is_numeric($value)) $value = LSD_Taxonomies::id($value, $parameter);
+                if(!is_array($value) && trim($value) != '' && !is_numeric($value)) $value = LSD_Taxonomies::id($value, $parameter);
 
-                $sf[$parameter] = (is_array($value) and count($values)) ? $values : sanitize_text_field($value);
+                $sf[$parameter] = is_array($value) && count($values) ? $values : sanitize_text_field($value);
             }
         }
 
-        if(isset($sf['attributes']) and isset($sf['attributes']['price-bt'])) $sf['attributes']['price-bt'] = trim($sf['attributes']['price-bt'], ': ');
+        if(isset($sf['attributes']['price-bt'])) $sf['attributes']['price-bt'] = trim($sf['attributes']['price-bt'], ': ');
 
         return count($sf) ? $sf : $default;
     }
 
     public function taxonomies()
     {
-        return array(
+        return [
             LSD_Base::TAX_CATEGORY,
             LSD_Base::TAX_LOCATION,
             LSD_Base::TAX_TAG,
             LSD_Base::TAX_FEATURE,
             LSD_Base::TAX_LABEL
-        );
+        ];
     }
 
     public function postTypes()
     {
-        return array(
+        return [
             LSD_Base::PTYPE_LISTING,
             LSD_Base::PTYPE_SHORTCODE,
             LSD_Base::PTYPE_SEARCH,
             LSD_Base::PTYPE_NOTIFICATION
-        );
+        ];
     }
 
     public static function isPro()
     {
-        return class_exists('LSD_Pro');
+        // Include Function
+        if(!function_exists('is_plugin_active')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+        return is_plugin_active('listdom-pro/listdom.php');
     }
 
     public static function isLite()
@@ -351,15 +367,15 @@ class LSD_Base
 
     public static function upgradeMessage($type = 'long')
     {
-        if($type == 'short') return sprintf(esc_html__("Upgrade to %s first!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
-        elseif($type == 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Upgrade', 'listdom').'</strong></a>');
-        else return sprintf(esc_html__("You're using %s of listdom. You should upgrade to %s now to enjoy all features of listdom!", 'listdom'), '<strong>'.esc_html__('Lite Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
+        if($type === 'short') return sprintf(esc_html__("Upgrade to the %s first!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+        elseif($type === 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Upgrade', 'listdom').'</strong></a>');
+        else return sprintf(esc_html__("You're using %s of listdom. You should upgrade to the %s to enjoy all features of listdom!", 'listdom'), '<strong>'.esc_html__('Basic Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
     }
 
     public static function missFeatureMessage($feature = null, $multiple = false)
     {
-        if($multiple) return sprintf(esc_html__('%s are not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
-        else return sprintf(esc_html__('%s is not included in lite version. You can upgrade to %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Version', 'listdom').'</strong></a>');
+        if($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You can upgrade to the %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+        else return sprintf(esc_html__('%s is included in the pro add-on. You can upgrade to the %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
     }
 
     public static function getUpgradeURL(): string
@@ -387,13 +403,19 @@ class LSD_Base
 
     public static function getShortcodes($minified = false)
     {
-        $query = array('post_type'=>LSD_Base::PTYPE_SHORTCODE, 'posts_per_page'=>'-1');
+        $query = ['post_type' => LSD_Base::PTYPE_SHORTCODE, 'posts_per_page' => '-1'];
         $shortcodes = get_posts($query);
 
         if($minified)
         {
             $rendered = [];
-            foreach($shortcodes as $shortcode) $rendered[] = array('id' => $shortcode->ID, 'title' => $shortcode->post_title);
+            foreach($shortcodes as $shortcode)
+            {
+                $rendered[] = [
+                    'id' => $shortcode->ID,
+                    'title' => $shortcode->post_title
+                ];
+            }
 
             return $rendered;
         }
@@ -416,10 +438,10 @@ class LSD_Base
 
         // Check protocol
         $page_url = 'http';
-        if(isset($server['HTTPS']) and $server['HTTPS'] == 'on') $page_url .= 's';
+        if(isset($server['HTTPS']) && $server['HTTPS'] == 'on') $page_url .= 's';
 
         // Get domain
-        $site_domain = (isset($server['HTTP_HOST']) and trim($server['HTTP_HOST']) != '') ? $server['HTTP_HOST'] : $server['SERVER_NAME'];
+        $site_domain = isset($server['HTTP_HOST']) && trim($server['HTTP_HOST']) !== '' ? $server['HTTP_HOST'] : $server['SERVER_NAME'];
 
         $page_url .= '://';
         $page_url .= $site_domain.$server['REQUEST_URI'];
@@ -469,13 +491,13 @@ class LSD_Base
         $name = $args['name'] ?? 'lsd_tax';
         $id_prefix = $args['id_prefix'] ?? '';
 
-        $terms = get_terms(array(
+        $terms = get_terms([
             'taxonomy' => $taxonomy,
             'hide_empty' => $hide_empty,
             'parent' => $parent,
             'orderby' => 'name',
             'order' => 'ASC',
-        ));
+        ]);
 
         $output = '';
         foreach($terms as $term)
@@ -487,13 +509,13 @@ class LSD_Base
             if(is_array($children) and count($children))
             {
                 $output .= '<ul class="lsd-children">';
-                $output .= $this->tax_checkboxes(array(
+                $output .= $this->tax_checkboxes([
                     'taxonomy' => $taxonomy,
                     'parent' => $term->term_id,
                     'current' => $current,
                     'name' => $name,
                     'id_prefix' => $id_prefix,
-                ));
+                ]);
                 $output .= '</ul>';
             }
 
@@ -681,7 +703,7 @@ class LSD_Base
      */
     public static function get_currencies()
     {
-        $currencies = array(
+        $currencies = [
             '$'=>'USD',
             '€'=>'EUR',
             '£'=>'GBP',
@@ -841,7 +863,7 @@ class LSD_Base
             'YER'=>'YER',
             'ZMK'=>'ZMK',
             'ZWL'=>'ZWL',
-        );
+        ];
 
         return apply_filters('lsd_currencies', $currencies);
     }
@@ -857,7 +879,7 @@ class LSD_Base
             'fa fa-star'                                => 'f005',
             'far fa-star'                              	=> 'f006',
             'fa fa-user'                                => 'f007',
-            'fa fa-film'                                => 'f008',
+            'fa fa-film'                                 => 'f008',
             'fa fa-th-large'                            => 'f009',
             'fa fa-th'                                  => 'f00a',
             'fa fa-th-list'                             => 'f00b',
@@ -882,7 +904,7 @@ class LSD_Base
             'fas fa-sync-alt'                          	=> 'f021',
             'fa fa-list-alt'                            => 'f022',
             'fa fa-lock'                                => 'f023',
-            'fa fa-flag'                                => 'f024',
+            'fa fa-flag'                                 => 'f024',
             'fa fa-headphones'                          => 'f025',
             'fa fa-volume-off'                          => 'f026',
             'fa fa-volume-down'                         => 'f027',
@@ -936,8 +958,8 @@ class LSD_Base
             'fa fa-question-circle'                     => 'f059',
             'fa fa-info-circle'                         => 'f05a',
             'fa fa-crosshairs'                          => 'f05b',
-            'far fa-times-circle'                      => 'f05c',
-            'far fa-check-circle'                      => 'f05d',
+            'far fa-times-circle'                       => 'f05c',
+            'far fa-check-circle'                       => 'f05d',
             'fa fa-ban'                                 => 'f05e',
             'fa fa-arrow-left'                          => 'f060',
             'fa fa-arrow-right'                         => 'f061',
@@ -952,7 +974,7 @@ class LSD_Base
             'fa fa-exclamation-circle'                  => 'f06a',
             'fa fa-gift'                                => 'f06b',
             'fa fa-leaf'                                => 'f06c',
-            'fa fa-fire'                                => 'f06d',
+            'fa fa-fire'                                 => 'f06d',
             'fa fa-eye'                                 => 'f06e',
             'fa fa-eye-slash'                           => 'f070',
             'fa fa-exclamation-triangle'                => 'f071',
@@ -1002,7 +1024,7 @@ class LSD_Base
             'far fa-hdd'                               	=> 'f0a0',
             'fa fa-bullhorn'                            => 'f0a1',
             'fa fa-bell'                                => 'f0f3',
-            'fa fa-certificate'                         => 'f0a3',
+            'fa fa-certificate'                          => 'f0a3',
             'far fa-hand-point-right'                 	=> 'f0a4',
             'far fa-hand-point-left'                  	=> 'f0a5',
             'far fa-hand-point-up'                    	=> 'f0a6',
@@ -1014,13 +1036,13 @@ class LSD_Base
             'fa fa-globe'                               => 'f0ac',
             'fa fa-wrench'                              => 'f0ad',
             'fa fa-tasks'                               => 'f0ae',
-            'fa fa-filter'                              => 'f0b0',
+            'fa fa-filter'                               => 'f0b0',
             'fa fa-briefcase'                           => 'f0b1',
             'fa fa-arrows-alt'                          => 'f0b2',
             'fa fa-users'                               => 'f0c0',
             'fa fa-link'                                => 'f0c1',
             'fa fa-cloud'                               => 'f0c2',
-            'fa fa-flask'                               => 'f0c3',
+            'fa fa-flask'                                => 'f0c3',
             'fas fa-cut'                            	=> 'f0c4',
             'far fa-copy'                             	=> 'f0c5',
             'fa fa-paperclip'                           => 'f0c6',
@@ -1073,7 +1095,7 @@ class LSD_Base
             'far fa-hospital'                          	=> 'f0f8',
             'fa fa-ambulance'                           => 'f0f9',
             'fa fa-medkit'                              => 'f0fa',
-            'fa fa-fighter-jet'                         => 'f0fb',
+            'fa fa-fighter-jet'                          => 'f0fb',
             'fa fa-beer'                                => 'f0fc',
             'fa fa-h-square'                            => 'f0fd',
             'fa fa-plus-square'                         => 'f0fe',
@@ -1104,7 +1126,7 @@ class LSD_Base
             'fa fa-gamepad'                             => 'f11b',
             'far fa-keyboard'                          	=> 'f11c',
             'far fa-flag'                              	=> 'f11d',
-            'fa fa-flag-checkered'                      => 'f11e',
+            'fa fa-flag-checkered'                       => 'f11e',
             'fa fa-terminal'                            => 'f120',
             'fa fa-code'                                => 'f121',
             'fa fa-reply-all'                           => 'f122',
@@ -1123,7 +1145,7 @@ class LSD_Base
             'fa fa-microphone-slash'                    => 'f131',
             'fas fa-shield-alt'                       	=> 'f132',
             'far fa-calendar'                          	=> 'f133',
-            'fa fa-fire-extinguisher'                   => 'f134',
+            'fa fa-fire-extinguisher'                    => 'f134',
             'fa fa-rocket'                              => 'f135',
             'fab fa-maxcdn'                           	=> 'f136',
             'fa fa-chevron-circle-left'                 => 'f137',
@@ -1160,8 +1182,8 @@ class LSD_Base
             'fas fa-ruble-sign'                        	=> 'f158',
             'fas fa-won-sign'                           => 'f159',
             'fab fa-btc'                           		=> 'f15a',
-            'fa fa-file'                                => 'f15b',
-            'fas fa-file-alt'                           => 'f15c',
+            'fa fa-file'                                 => 'f15b',
+            'fas fa-file-alt'                            => 'f15c',
             'fas fa-sort-alpha-down'                  	=> 'f15d',
             'fas fa-sort-alpha-down-alt'              	=> 'f15e',
             'fas fa-sort-amount-down-alt'             	=> 'f160',
@@ -1176,7 +1198,7 @@ class LSD_Base
             'fab fa-xing-square'                        => 'f169',
             'fab fa-apple-pay'                       	=> 'f16a',
             'fab fa-dropbox'                           	=> 'f16b',
-            'fab fa-stack-overflow'                     => 'f16c',
+            'fab fa-stack-overflow'                      => 'f16c',
             'fab fa-instagram'                         	=> 'f16d',
             'fab fa-flickr'                            	=> 'f16e',
             'fab fa-adn'                               	=> 'f170',
@@ -1265,7 +1287,7 @@ class LSD_Base
             'far fa-file-code'                         	=> 'f1c9',
             'fab fa-vine'                               => 'f1ca',
             'fab fa-codepen'                            => 'f1cb',
-            'fab fa-jsfiddle'                           => 'f1cc',
+            'fab fa-jsfiddle'                            => 'f1cc',
             'fa fa-life-ring'                           => 'f1cd',
             'fas fa-circle-notch'                      	=> 'f1ce',
             'fab fa-rebel'                              => 'f1d0',
@@ -1294,7 +1316,7 @@ class LSD_Base
             'fab fa-twitch'                            	=> 'f1e8',
             'fab fa-yelp'                              	=> 'f1e9',
             'far fa-newspaper'                         	=> 'f1ea',
-            'fas fa-wifi'                               => 'f1eb',
+            'fas fa-wifi'                                => 'f1eb',
             'fas fa-calculator'                         => 'f1ec',
             'fab fa-paypal'                             => 'f1ed',
             'fab fa-google-wallet'                      => 'f1ee',
@@ -1410,7 +1432,7 @@ class LSD_Base
             'fab fa-wikipedia-w'                        => 'f266',
             'fab fa-safari'                             => 'f267',
             'fab fa-chrome'                             => 'f268',
-            'fab fa-firefox'                            => 'f269',
+            'fab fa-firefox'                             => 'f269',
             'fab fa-opera'                              => 'f26a',
             'fab fa-internet-explorer'                  => 'f26b',
             'fas fa-tv'                          		=> 'f26c',
@@ -1476,7 +1498,7 @@ class LSD_Base
             'fab fa-snapchat-ghost'                     => 'f2ac',
             'fab fa-snapchat-square'                    => 'f2ad',
             'fab fa-pied-piper'                         => 'f2ae',
-            'fab fa-first-order'                        => 'f2b0',
+            'fab fa-first-order'                         => 'f2b0',
             'fab fa-yoast'                              => 'f2b1',
             'fab fa-themeisle'                         	=> 'f2b2',
             'fab fa-google-plus'                		=> 'f2b3',
@@ -1663,7 +1685,7 @@ class LSD_Base
 
     public static function get_map_styles()
     {
-        $mapstyles = array(
+        $mapstyles = [
             '' => esc_html__('Default', 'listdom'),
             'apple-maps-esque' => esc_html__('Apple Maps Esque', 'listdom'),
             'blue-essence' => esc_html__('Blue Essence', 'listdom'),
@@ -1677,7 +1699,7 @@ class LSD_Base
             'shades-of-grey' => esc_html__('Shades of Grey', 'listdom'),
             'subtle-grayscale' => esc_html__('Subtle Grayscale', 'listdom'),
             'ultra-light' => esc_html__('Ultra Light', 'listdom'),
-        );
+        ];
 
         // Apply Filters
         return apply_filters('lsd_mapstyles', $mapstyles);
@@ -1685,10 +1707,10 @@ class LSD_Base
 
     public static function get_clustering_icons()
     {
-        $icons = array(
+        $icons = [
             'img/cluster1/m' => esc_html__('Classic Bubbles', 'listdom'),
             'img/cluster2/m' => esc_html__('Modern Bubbles', 'listdom')
-        );
+        ];
 
         // Apply Filters
         return apply_filters('lsd_clustering_icons', $icons);
@@ -1696,18 +1718,38 @@ class LSD_Base
 
     public static function get_fonts()
     {
-        return array(
-            'lato' => array('label' => esc_html__('Lato', 'listdom'), 'code' => 'Lato', 'family' => 'Lato'),
-            'roboto' => array('label' => esc_html__('Roboto', 'listdom'), 'code' => 'Roboto', 'family' => 'Roboto'),
-            'raleway' => array('label' => esc_html__('Raleway', 'listdom'), 'code' => 'Raleway', 'family' => 'Raleway'),
-            'open-sans' => array('label' => esc_html__('Open Sans', 'listdom'), 'code' => 'Open Sans', 'family' => 'Open Sans'),
-            'poppins' => array('label' => esc_html__('Poppins', 'listdom'), 'code' => 'Poppins', 'family' => 'Poppins'),
-        );
+        return [
+            'lato' => [
+                'label' => esc_html__('Lato', 'listdom'),
+                'code' => 'Lato',
+                'family' => 'Lato'
+            ],
+            'roboto' => [
+                'label' => esc_html__('Roboto', 'listdom'),
+                'code' => 'Roboto',
+                'family' => 'Roboto'
+            ],
+            'raleway' => [
+                'label' => esc_html__('Raleway', 'listdom'),
+                'code' => 'Raleway',
+                'family' => 'Raleway'
+            ],
+            'open-sans' => [
+                'label' => esc_html__('Open Sans', 'listdom'),
+                'code' => 'Open Sans',
+                'family' => 'Open Sans'
+            ],
+            'poppins' => [
+                'label' => esc_html__('Poppins', 'listdom'),
+                'code' => 'Poppins',
+                'family' => 'Poppins'
+            ],
+        ];
     }
 
     public static function get_colors()
     {
-        return array(
+        return [
             '#f2cc0c',
             '#ffa600',
             '#f76e09',
@@ -1720,7 +1762,7 @@ class LSD_Base
             '#188437',
             '#009e96',
             '#2b93ff',
-        );
+        ];
     }
 
     public function iframe($body)
@@ -1741,12 +1783,19 @@ class LSD_Base
 
     public static function log($message, $append = true)
     {
+        // Log File
         $path = LSD_LOG_DIR.'debug.log';
-        if(LSD_File::exists($path) and !$append) LSD_File::delete($path);
+
+        // Delete File
+        if(LSD_File::exists($path) && !$append) LSD_File::delete($path);
+
+        // Create Folder
+        if(!LSD_Folder::exists(LSD_LOG_DIR)) LSD_Folder::create(LSD_LOG_DIR);
 
         // Convert to String
-        if(is_array($message) or is_object($message)) $message = print_r($message, true);
+        if(is_array($message) || is_object($message)) $message = print_r($message, true);
 
+        // Write to File
         if($append) LSD_File::append($path, $message."\n\n");
         else LSD_File::write($path, $message."\n\n");
     }

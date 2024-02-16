@@ -1,11 +1,11 @@
-=== Listdom - Advanced Directory and Listing Plugin ===
+=== Listdom – Business Directory and Classified Ads Listings WordPress Plugin ===
 Contributors: webilia
 Donate link: https://webilia.com/
 Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
 Requires at least: 4.0.0
 Requires PHP: 7.0
-Tested up to: 6.4.2
-Stable tag: 3.0.4
+Tested up to: 6.4.3
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,6 +183,16 @@ You're able to insert your mapbox API key in configuration options and use mapbo
 14. Powerful Search Bars
 
 == Changelog ==
+
+= 3.1.0 =
+* [PRO] Added side by side skin.
+* Added sort by price option.
+* Added new icons for listdom and listings menus.
+* Improved listdom dashboard.
+* Improved the block editor integration.
+* Fixed some issues in listing details page.
+* Fixed an issue in assigning guest user to listing.
+* Fixed some issues in image slider mode of listing image.
 
 = 3.0.4 =
 * Improved the server requirements.

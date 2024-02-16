@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Taxonomies')):
 
@@ -41,14 +41,6 @@ class LSD_Taxonomies extends LSD_Base
         // Listing Label
         $Label = new LSD_Taxonomies_Label();
         $Label->init();
-
-        // Initialize Pro Version
-        if($this->isPro())
-        {
-            // Listing Attribute
-            $Attribute = new LSD_Taxonomies_Attribute();
-            $Attribute->init();
-        }
 
         // Redirect to Archive Page
         add_filter('init', [$this, 'redirect'], 999);

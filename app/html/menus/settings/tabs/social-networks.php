@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 // Listdom Social Networks
 $SN = new LSD_Socials();
@@ -32,28 +32,28 @@ $networks = LSD_Options::socials();
                     <div class="lsd-col-1">
                         <label class="lsd-switch">
                             <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][profile]" value="0">
-                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][profile]" value="1" <?php echo ($obj->option('profile') == 1 ? 'checked="checked"' : ''); ?>>
+                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][profile]" value="1" <?php echo $obj->option('profile') == 1 ? 'checked="checked"' : ''; ?>>
                             <span class="lsd-slider"></span>
                         </label>
                     </div>
                     <div class="lsd-col-1">
                         <label class="lsd-switch">
                             <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][archive_share]" value="0">
-                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][archive_share]" value="1" <?php echo ($obj->option('archive_share') == 1 ? 'checked="checked"' : ''); ?>>
+                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][archive_share]" value="1" <?php echo $obj->option('archive_share') == 1 ? 'checked="checked"' : ''; ?>>
                             <span class="lsd-slider"></span>
                         </label>
                     </div>
                     <div class="lsd-col-1">
                         <label class="lsd-switch">
                             <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][single_share]" value="0">
-                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][single_share]" value="1" <?php echo ($obj->option('single_share') == 1 ? 'checked="checked"' : ''); ?>>
+                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][single_share]" value="1" <?php echo $obj->option('single_share') == 1 ? 'checked="checked"' : ''; ?>>
                             <span class="lsd-slider"></span>
                         </label>
                     </div>
                     <div class="lsd-col-1">
                         <label class="lsd-switch">
                             <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][listing]" value="0">
-                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][listing]" value="1" <?php echo ($obj->option('listing') == 1 ? 'checked="checked"' : ''); ?>>
+                            <input type="checkbox" name="lsd[<?php echo esc_attr($obj->key()); ?>][listing]" value="1" <?php echo $obj->option('listing') == 1 ? 'checked="checked"' : ''; ?>>
                             <span class="lsd-slider"></span>
                         </label>
                     </div>
@@ -65,11 +65,11 @@ $networks = LSD_Options::socials();
         <div class="lsd-form-row">
 			<div class="lsd-col-12">
 				<?php LSD_Form::nonce('lsd_socials_form'); ?>
-				<?php echo LSD_Form::submit(array(
+				<?php echo LSD_Form::submit([
 					'label' => esc_html__('Save', 'listdom'),
 					'id' => 'lsd_socials_save_button',
                     'class' => 'button button-hero button-primary',
-				)); ?>
+				]); ?>
 			</div>
         </div>
     </form>
@@ -82,7 +82,7 @@ jQuery('#lsd_socials_form').on('submit', function(event)
     // Add loading Class to the button
     jQuery("#lsd_socials_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
-    var socials = jQuery("#lsd_socials_form").serialize();
+    const socials = jQuery("#lsd_socials_form").serialize();
     jQuery.ajax(
     {
         type: "POST",

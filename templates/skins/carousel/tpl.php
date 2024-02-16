@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Skins_Carousel $this */
 
@@ -18,7 +18,7 @@ jQuery(document).ready(function()
         ajax_url: "'.admin_url('admin-ajax.php', null).'",
         atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
         items: "'.$this->columns.'",
-        loop: '.(count($this->listings) > $this->columns ? 'true' : 'false').',
+        loop: "'.(count($this->listings) > $this->columns ? '1' : '0').'",
         autoplay: true,
         autoplayHoverPause: true,
         dots: true,

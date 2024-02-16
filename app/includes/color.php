@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Color')):
 
@@ -43,7 +43,7 @@ class LSD_Color extends LSD_Base
     public static function text_class($color = 'main')
     {
         // Get Main or Secondary BG color
-        if(in_array($color, array('main', 'secondary')))
+        if(in_array($color, ['main', 'secondary']))
         {
             $settings = LSD_Options::settings();
 

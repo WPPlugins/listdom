@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_PTypes_Search')):
 
@@ -111,19 +111,19 @@ class LSD_PTypes_Search extends LSD_PTypes
     public function metabox_shortcode($post)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/search/shortcode.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/search/shortcode.php', ['return_path' => true]);
     }
 
     public function metabox_form($post)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/search/form.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/search/form.php', ['return_path' => true]);
     }
 
     public function metabox_fields($post)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/search/fields.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/search/fields.php', ['return_path' => true]);
     }
 
     public function save($post_id, $post)

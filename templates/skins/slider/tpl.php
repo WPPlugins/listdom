@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Skins_Slider $this */
 
@@ -18,7 +18,7 @@ jQuery(document).ready(function()
         ajax_url: "'.admin_url('admin-ajax.php', null).'",
         atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
         items: 1,
-        loop: true,
+        loop: 1,
         autoplay: true,
         autoplayHoverPause: true,
         dots: false,

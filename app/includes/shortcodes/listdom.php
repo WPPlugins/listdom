@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Shortcodes_Listdom')):
 
@@ -30,7 +30,7 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
         $shortcode_id = isset($atts['id']) ? (int) $atts['id'] : 0;
 
         $atts = wp_parse_args($override, apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, $atts)));
-        $skin = (isset($atts['lsd_display']) and isset($atts['lsd_display']['skin'])) ? $atts['lsd_display']['skin'] : $this->get_default_skin();
+        $skin = $atts['lsd_display']['skin'] ?? $this->get_default_skin();
 
         // Listdom Pre Shortcode
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom');
@@ -62,32 +62,43 @@ class LSD_Shortcodes_Listdom extends LSD_Shortcodes
 
     public function widget($shortcode_id)
     {
-        $atts = apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, array('id' => $shortcode_id, 'html_class'=>'lsd-widget lsd-shortcode-widget', 'widget'=>true)));
-        $skin = (isset($atts['lsd_display']) and isset($atts['lsd_display']['skin'])) ? $atts['lsd_display']['skin'] : $this->get_default_skin();
+        $atts = apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, [
+            'id' => $shortcode_id,
+            'html_class' => 'lsd-widget lsd-shortcode-widget',
+            'widget' => true
+        ]));
+
+        $skin = $atts['lsd_display']['skin'] ?? $this->get_default_skin();
 
         return $this->skin($skin, $atts);
     }
 
     public function embed($shortcode_id)
     {
-        $atts = apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, array('id' => $shortcode_id, 'html_class'=>'lsd-embed lsd-shortcode-embed', 'embed'=>true)));
-        $skin = (isset($atts['lsd_display']) and isset($atts['lsd_display']['skin'])) ? $atts['lsd_display']['skin'] : $this->get_default_skin();
+        $atts = apply_filters('lsd_shortcode_atts', $this->parse($shortcode_id, [
+            'id' => $shortcode_id,
+            'html_class' => 'lsd-embed lsd-shortcode-embed',
+            'embed' => true
+        ]));
+
+        $skin = $atts['lsd_display']['skin'] ?? $this->get_default_skin();
 
         return $this->skin($skin, $atts);
     }
 
     public function SKO($skin)
     {
-        if($skin == 'singlemap') $SKO = new LSD_Skins_Singlemap();
-        elseif($skin == 'list') $SKO = new LSD_Skins_List();
-        elseif($skin == 'grid') $SKO = new LSD_Skins_Grid();
-        elseif($skin == 'listgrid') $SKO = new LSD_Skins_Listgrid();
-        elseif($skin == 'halfmap') $SKO = new LSD_Skins_Halfmap();
-        elseif($skin == 'table') $SKO = new LSD_Skins_Table();
-        elseif($skin == 'cover') $SKO = new LSD_Skins_Cover();
-        elseif($skin == 'carousel') $SKO = new LSD_Skins_Carousel();
-        elseif($skin == 'slider') $SKO = new LSD_Skins_Slider();
-        elseif($skin == 'masonry') $SKO = new LSD_Skins_Masonry();
+        if($skin === 'singlemap') $SKO = new LSD_Skins_Singlemap();
+        elseif($skin === 'list') $SKO = new LSD_Skins_List();
+        elseif($skin === 'grid') $SKO = new LSD_Skins_Grid();
+        elseif($skin === 'side') $SKO = new LSD_Skins_Side();
+        elseif($skin === 'listgrid') $SKO = new LSD_Skins_Listgrid();
+        elseif($skin === 'halfmap') $SKO = new LSD_Skins_Halfmap();
+        elseif($skin === 'table') $SKO = new LSD_Skins_Table();
+        elseif($skin === 'cover') $SKO = new LSD_Skins_Cover();
+        elseif($skin === 'carousel') $SKO = new LSD_Skins_Carousel();
+        elseif($skin === 'slider') $SKO = new LSD_Skins_Slider();
+        elseif($skin === 'masonry') $SKO = new LSD_Skins_Masonry();
         else $SKO = new LSD_Skins_Singlemap();
 
         return $SKO;

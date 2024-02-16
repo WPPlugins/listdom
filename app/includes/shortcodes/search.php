@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Shortcodes_Search')):
 
@@ -275,7 +275,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
     public function field_taxonomy_hierarchy($name, $current, $all_terms, $predefined_terms, $terms, $render_type)
     {
         $render = '<ul class="lsd-hierarchy-list">';
-        foreach($terms as $key=>$term)
+        foreach($terms as $key => $term)
         {
             // Term is not in the predefined terms
             if(!$all_terms and count($predefined_terms) and !isset($predefined_terms[$key])) continue;
@@ -297,10 +297,10 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'dropdown';
         $title = $filter['title'] ?? '';
-        $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
+        $placeholder = isset($filter['placeholder']) && trim($filter['placeholder']) ? $filter['placeholder'] : $title;
 
         $all_terms = $filter['all_terms'] ?? 1;
-        $predefined_terms = (isset($filter['terms']) and is_array($filter['terms'])) ? $filter['terms'] : [];
+        $predefined_terms = isset($filter['terms']) && is_array($filter['terms']) ? $filter['terms'] : [];
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key;
@@ -458,7 +458,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'dropdown';
         $title = $filter['title'] ?? '';
-        $placeholder = (isset($filter['placeholder']) and trim($filter['placeholder'])) ? $filter['placeholder'] : $title;
+        $placeholder = isset($filter['placeholder']) && trim($filter['placeholder']) ? $filter['placeholder'] : $title;
 
         $id = 'lsd_search_'.$this->id.'_'.$key;
         $name = 'sf-'.$key.'-eq';

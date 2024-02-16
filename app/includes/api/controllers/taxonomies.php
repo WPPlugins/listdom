@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_API_Controllers_Taxonomies')):
 
@@ -69,11 +69,11 @@ class LSD_API_Controllers_Taxonomies extends LSD_API_Controller
     {
         $vars = $request->get_params();
 
-        $taxonomy = isset($vars['taxonomy']) ? $vars['taxonomy'] : LSD_Base::TAX_CATEGORY;
-        $hide_empty = isset($vars['hide_empty']) ? $vars['hide_empty'] : false;
-        $parent = isset($vars['parent']) ? $vars['parent'] : 0;
-        $orderby = isset($vars['orderby']) ? $vars['orderby'] : 'name';
-        $order = isset($vars['order']) ? $vars['order'] : 'ASC';
+        $taxonomy = $vars['taxonomy'] ?? LSD_Base::TAX_CATEGORY;
+        $hide_empty = $vars['hide_empty'] ?? false;
+        $parent = $vars['parent'] ?? 0;
+        $orderby = $vars['orderby'] ?? 'name';
+        $order = $vars['order'] ?? 'ASC';
 
         $terms = $this->hierarchy($taxonomy, $parent, $hide_empty, $orderby, $order);
 

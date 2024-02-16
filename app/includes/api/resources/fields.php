@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_API_Resources_Fields')):
 
@@ -57,7 +57,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'key' => 'listing_category',
                         'method' => 'dropdown',
                         'label' => esc_html__('Category', 'listdom'),
-                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_CATEGORY, 0, false)),
+                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_CATEGORY)),
                         'required' => true,
                     )
                 )
@@ -76,7 +76,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'key' => 'taxonomies['.LSD_Base::TAX_LOCATION.']',
                         'method' => 'checkboxes',
                         'label' => esc_html__('Locations', 'listdom'),
-                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LOCATION, 0, false)),
+                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LOCATION)),
                         'required' => false,
                     ),
                 )
@@ -96,7 +96,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'method' => 'textarea',
                         'label' => esc_html__('Tags', 'listdom'),
                         'placeholder' => esc_html__('Tag1,Tag2,Tag3', 'listdom'),
-                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_TAG, 0, false)),
+                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_TAG)),
                         'required' => false,
                     ),
                 )
@@ -115,7 +115,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'key' => 'taxonomies['.LSD_Base::TAX_FEATURE.']',
                         'method' => 'checkboxes',
                         'label' => esc_html__('Features', 'listdom'),
-                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_FEATURE, 0, false)),
+                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_FEATURE)),
                         'required' => false,
                     ),
                 )
@@ -134,7 +134,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'key' => 'taxonomies['.LSD_Base::TAX_LABEL.']',
                         'method' => 'checkboxes',
                         'label' => esc_html__('Labels', 'listdom'),
-                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LABEL, 0, false)),
+                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LABEL)),
                         'required' => false,
                     ),
                 )
@@ -286,7 +286,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'key' => 'link',
                         'method' => 'url-input',
                         'label' => esc_html__('Listing Link', 'listdom'),
-                        'placeholder' => 'http://anothersite.com/listing-page/',
+                        'placeholder' => 'https://anothersite.com/listing-page/',
                         'guide' => esc_html__('If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!', 'listdom'),
                         'required' => false,
                     ),
@@ -361,8 +361,8 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         // Attributes
         if(self::is_enabled('attributes') and $resource->isPro())
         {
-            $t = new LSD_Taxonomies_Attribute();
-            $terms = $t->get_terms();
+            // Attributes
+            $terms = LSD_Main::get_attributes();
 
             $attributes = [];
             foreach($terms as $term)
@@ -408,7 +408,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         if(isset($settings['submission_guest']) and $settings['submission_guest'])
         {
             // Registration Method
-            $guest_registration = (isset($settings['submission_guest_registration']) ? $settings['submission_guest_registration'] : 'approval');
+            $guest_registration = $settings['submission_guest_registration'] ?? 'approval';
 
             $guest_fields = array(
                 'guest_email' => array(
@@ -470,13 +470,13 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         if(!isset($settings['submission_module'])) return true;
 
         // Module not Found!
-        if(isset($settings['submission_module']) and !isset($settings['submission_module'][$module])) return true;
+        if(!isset($settings['submission_module'][$module])) return true;
 
         // Module is disabled
-        if(isset($settings['submission_module']) and isset($settings['submission_module'][$module]) and !$settings['submission_module'][$module]) return false;
+        if(!$settings['submission_module'][$module]) return false;
 
         // Module is enabled only for admin and editor
-        if(isset($settings['submission_module']) and isset($settings['submission_module'][$module]) and $settings['submission_module'][$module] == 2 and !current_user_can('edit_others_pages')) return false;
+        if($settings['submission_module'][$module] == 2 and !current_user_can('edit_others_pages')) return false;
 
         return true;
     }

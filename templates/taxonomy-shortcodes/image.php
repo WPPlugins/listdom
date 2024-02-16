@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Shortcodes_Taxonomy $this */
 
@@ -37,7 +37,7 @@ $image_sizes = [
 
                     <h3 class="lsd-title">
                         <?php echo esc_html($term->name); ?>
-                        <?php if(isset($this->atts['show_count']) and $this->atts['show_count']): ?>
+                        <?php if(isset($this->atts['show_count']) && $this->atts['show_count']): ?>
                             <span class="lsd-count">(<?php echo esc_html($term->count); ?>)</span>
                         <?php endif; ?>
                     </h3>

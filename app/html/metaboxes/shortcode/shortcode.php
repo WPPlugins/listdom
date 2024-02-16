@@ -1,7 +1,8 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
+/** @var LSD_PTypes_Shortcode $this */
 /** @var WP_Post $post */
 ?>
 <div class="lsd-metabox lsd-metabox-shortcode">

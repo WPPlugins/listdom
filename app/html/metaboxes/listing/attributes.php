@@ -1,11 +1,11 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var WP_Post $post */
 
-$taxonomy = new LSD_Taxonomies_Attribute();
-$attributes = $taxonomy->get_terms();
+// Attributes
+$attributes = LSD_Main::get_attributes();
 
 $raw = get_post_meta($post->ID, 'lsd_attributes', true);
 if(!is_array($raw)) $raw = [];
@@ -43,44 +43,44 @@ if(!is_array($raw)) $raw = [];
         <div class="lsd-form-row lsd-category-specific <?php echo esc_attr(trim($categories_class)); ?>" id="lsd_attribute_<?php echo esc_attr($attribute->term_id); ?>">
             <?php if($type != 'separator'): ?>
             <div class="lsd-col-3 lsd-text-right">
-                <?php echo LSD_Form::label(array(
+                <?php echo LSD_Form::label([
                     'for'=>'lsd_listing_attributes'.$attribute->term_id,
                     'title'=>$attribute->name
-                )); ?>
+                ]); ?>
                 <?php if($required) echo ' '.LSD_Base::REQ_HTML ?>
             </div>
             <?php endif; ?>
             <div class="lsd-col-<?php echo ($type != 'separator' ? '9' : '12'); ?>">
                 <?php
-                    if($type == 'dropdown') echo LSD_Form::select(array(
+                    if($type == 'dropdown') echo LSD_Form::select([
                         'id'=>'lsd_listing_attributes'.$attribute->term_id,
                         'options'=>$options,
                         'name'=>'lsd[attributes]['.$attribute->term_id.']',
                         'required'=>$required,
                         'value'=>get_post_meta($post->ID, 'lsd_attribute_'.$attribute->term_id, true)
-                    ));
-                    elseif($type == 'textarea' and !$editor) echo LSD_Form::textarea(array(
+                    ]);
+                    elseif($type == 'textarea' and !$editor) echo LSD_Form::textarea([
                         'id'=>'lsd_listing_attributes'.$attribute->term_id,
                         'name'=>'lsd[attributes]['.$attribute->term_id.']',
                         'required'=>$required,
                         'rows'=>8,
                         'value'=>get_post_meta($post->ID, 'lsd_attribute_'.$attribute->term_id, true)
-                    ));
-                    elseif($type == 'textarea' and $editor) echo LSD_Form::editor(array(
+                    ]);
+                    elseif($type == 'textarea' and $editor) echo LSD_Form::editor([
                         'id'=>'lsd_listing_attributes'.$attribute->term_id,
                         'name'=>'lsd[attributes]['.$attribute->term_id.']',
                         'value'=>$raw[$attribute->term_id] ?? ''
-                    ));
-                    elseif($type == 'separator') echo LSD_Form::separator(array(
+                    ]);
+                    elseif($type == 'separator') echo LSD_Form::separator([
                         'id'=>'lsd_listing_attributes'.$attribute->term_id,
                         'label'=>$attribute->name
-                    ));
-                    else echo LSD_Form::input(array(
+                    ]);
+                    else echo LSD_Form::input([
                         'id'=>'lsd_listing_attributes'.$attribute->term_id,
                         'name'=>'lsd[attributes]['.$attribute->term_id.']',
                         'required'=>$required,
                         'value'=>get_post_meta($post->ID, 'lsd_attribute_'.$attribute->term_id, true)
-                    ), $type);
+                    ], $type);
                 ?>
             </div>
         </div>

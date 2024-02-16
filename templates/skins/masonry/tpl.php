@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Skins_Masonry $this */
 
@@ -27,12 +27,12 @@ jQuery(document).ready(function()
 ?>
 <div class="lsd-skin-wrapper lsd-masonry-view-wrapper <?php if($this->sm_shortcode) echo 'lsd-search-position-' . esc_attr($this->sm_position); ?> <?php echo esc_attr($this->html_class); ?> <?php echo $this->list_view ? 'lsd-masonry-view-list-view' : ''; ?> lsd-style-<?php echo esc_attr($this->style); ?> lsd-font-m" id="lsd_skin<?php echo esc_attr($this->id); ?>">
 
-    <?php if($this->sm_shortcode and in_array($this->sm_position, ['top', 'left', 'right'])) echo LSD_Kses::form($this->get_search_module()); ?>
+    <?php if($this->sm_shortcode && in_array($this->sm_position, ['top', 'left', 'right'])) echo LSD_Kses::form($this->get_search_module()); ?>
 
     <div class="lsd-list-wrapper">
         <?php if(trim($this->filter_by)) echo LSD_Kses::element($this->filters()); ?>
 
-        <?php if($this->sm_shortcode and $this->sm_position == 'before_listview') echo LSD_Kses::form($this->get_search_module()); ?>
+        <?php if($this->sm_shortcode && $this->sm_position === 'before_listings') echo LSD_Kses::form($this->get_search_module()); ?>
 
         <div class="lsd-masonry-view-listings-wrapper">
             <div class="lsd-listing-wrapper lsd-row">
@@ -41,5 +41,5 @@ jQuery(document).ready(function()
         </div>
     </div>
 
-    <?php if($this->sm_shortcode and ($this->sm_position == 'bottom')) echo LSD_Kses::form($this->get_search_module()); ?>
+    <?php if($this->sm_shortcode && $this->sm_position === 'bottom') echo LSD_Kses::form($this->get_search_module()); ?>
 </div>

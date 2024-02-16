@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Lite')):
 
@@ -23,13 +23,13 @@ class LSD_Lite extends LSD_Base
     public function init()
     {
         // Disable Data Deletion
-        add_filter('lsd_purge_options', array($this, 'purge'));
+        add_filter('lsd_purge_options', [$this, 'purge']);
 
         // Add Action Links
-        add_filter('plugin_action_links_'.LSD_BASENAME, array($this, 'actionLinks'));
+        add_filter('plugin_action_links_'.LSD_BASENAME, [$this, 'actionLinks']);
 
         // Add Meta Links
-        add_filter('plugin_row_meta', array($this, 'metaLinks'), 10, 2);
+        add_filter('plugin_row_meta', [$this, 'metaLinks'], 10, 2);
     }
 
     public function purge(): bool
@@ -47,10 +47,10 @@ class LSD_Lite extends LSD_Base
     {
         if(strpos($file, LSD_BASENAME) !== false)
         {
-            $links = array_merge($links, array(
+            $links = array_merge($links, [
                 'documentation' => '<a href="https://webilia.com/docs/doc-category/listdom/" target="_blank"><strong>'.esc_html__('Documentation', 'listdom').'</strong></a>',
                 'support' => '<a href="https://webilia.com/support/" target="_blank">'.esc_html__('Support', 'listdom').'</a>'
-            ));
+            ]);
         }
 
         return $links;

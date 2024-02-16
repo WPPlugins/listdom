@@ -1,13 +1,13 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 ?>
 <div class="lsd-dashboard-wrap">
     <div class="welcome-panel">
 		<div class="welcome-panel-content">
             <h2><?php esc_html_e('Welcome to Listdom!', 'listdom'); ?></h2>
-            <p class="about-description"><?php esc_html_e('We’ve assembled some links to get you started:', 'listdom'); ?></p>
-            <div class="welcome-panel-column-container">
+            <p class="about-description lsd-mt-0 lsd-mb-4"><?php esc_html_e('We’ve assembled some links to get you started:', 'listdom'); ?></p>
+            <div class="welcome-panel-column-container lsd-border-radius">
                 <div class="welcome-panel-column">
                     <h3><?php esc_html_e('Get Started', 'listdom'); ?></h3>
                     <a class="button button-primary button-hero" href="https://webilia.com/docs/doc-category/listdom/"><?php esc_html_e('Check Documentation', 'listdom'); ?></a>
@@ -31,5 +31,8 @@ defined('ABSPATH') or die();
                 </div>
             </div>
         </div>
+        <h2 class="lsd-mt-3 lsd-mb-4"><?php esc_html_e('Changelog', 'listdom'); ?></h2>
+        <div class="lsd-changelog-wrapper"><?php $this->include_html_file('menus/dashboard/tabs/changelog.php'); ?></div>
+        <div class="lsd-credit-wrapper"><?php $this->include_html_file('menus/dashboard/tabs/credits.php'); ?></div>
     </div>
 </div>

@@ -1,7 +1,8 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
+/** @var LSD_PTypes_Shortcode $this */
 /** @var WP_Post $post */
 
 // Search Options
@@ -9,32 +10,38 @@ $search = get_post_meta($post->ID, 'lsd_search', true);
 ?>
 <div class="lsd-metabox lsd-metabox-search">
     <div class="lsd-form-row">
-        <div class="lsd-col-12"><?php echo LSD_Form::label(array(
+        <div class="lsd-col-12"><?php echo LSD_Form::label([
             'title' => esc_html__('Search Form', 'listdom'),
             'for' => 'lsd_search_shortcode',
-        )); ?></div>
+        ]); ?></div>
         <div class="lsd-col-12">
-            <?php echo LSD_Form::searches(array(
+            <?php echo LSD_Form::searches([
                 'id' => 'lsd_search_shortcode',
                 'name' => 'lsd[search][shortcode]',
                 'show_empty' => true,
                 'value' => $search['shortcode'] ?? ''
-            )); ?>
+            ]); ?>
             <p class="description lsd-mb-0"><?php esc_html_e("Include a search form to the skin. Search Form is disabled by default.", 'listdom'); ?></p>
         </div>
     </div>
     <div class="lsd-form-row">
-        <div class="lsd-col-12"><?php echo LSD_Form::label(array(
+        <div class="lsd-col-12"><?php echo LSD_Form::label([
             'title' => esc_html__('Search Position', 'listdom'),
             'for' => 'lsd_search_position',
-        )); ?></div>
+        ]); ?></div>
         <div class="lsd-col-12">
-            <?php echo LSD_Form::select(array(
+            <?php echo LSD_Form::select([
                 'id' => 'lsd_search_position',
                 'name' => 'lsd[search][position]',
-                'options' => array('top'=>esc_html__('Show on top', 'listdom'), 'bottom'=>esc_html__('Show on bottom', 'listdom'), 'left'=>esc_html__('Show on left', 'listdom'), 'right'=>esc_html__('Show on right', 'listdom'), 'before_listview'=>esc_html__('Show before list view', 'listdom')),
+                'options' => [
+                    'top' => esc_html__('Show on top', 'listdom'),
+                    'bottom' => esc_html__('Show on bottom', 'listdom'),
+                    'left' => esc_html__('Show on left', 'listdom'),
+                    'right' => esc_html__('Show on right', 'listdom'),
+                    'before_listings' => esc_html__('Show before listings', 'listdom')
+                ],
                 'value' => $search['position'] ?? 'top'
-            )); ?>
+            ]); ?>
         </div>
     </div>
 

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Search_Builder')):
 
@@ -93,8 +93,10 @@ class LSD_Search_Builder extends LSD_Base
         // Attributes
         if($this->isPro())
         {
-            $attributes = new LSD_Taxonomies_Attribute();
-            foreach($attributes->get_terms() as $attribute)
+            // Attributes
+            $attributes = LSD_Main::get_attributes();
+
+            foreach($attributes as $attribute)
             {
                 $type = get_term_meta($attribute->term_id, 'lsd_field_type', true);
                 $key = 'att-'.$attribute->term_id;

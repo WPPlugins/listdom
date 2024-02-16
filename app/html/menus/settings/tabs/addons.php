@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 ?>
 <div class="lsd-settings-wrap">
     <form id="lsd_addons_form">
@@ -28,7 +28,7 @@ jQuery('#lsd_addons_form').on('submit', function(event)
     // Add loading Class to the button
     jQuery("#lsd_addons_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
-    var socials = jQuery("#lsd_addons_form").serialize();
+    const socials = jQuery("#lsd_addons_form").serialize();
     jQuery.ajax(
     {
         type: "POST",

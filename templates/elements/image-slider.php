@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Skins $shortcode */
 /** @var int $post_id */
@@ -31,7 +31,7 @@ $gallery = array_unique($gallery);
         ?>
         <li>
             <?php if(in_array($listing_link_method, ['normal', 'blank'])): ?>
-            <a href="<?php echo esc_url(get_the_permalink($post_id)); ?>" <?php echo ($listing_link_method === 'blank' ? 'target="_blank"' : ''); ?> <?php echo lsd_schema()->url()->scope()->type('https://schema.org/ImageObject'); ?>>
+            <a data-listing-id="<?php echo esc_attr($post_id); ?>" href="<?php echo esc_url(get_the_permalink($post_id)); ?>" <?php echo ($listing_link_method === 'blank' ? 'target="_blank"' : ''); ?> <?php echo lsd_schema()->url()->scope()->type('https://schema.org/ImageObject'); ?>>
                 <?php echo LSD_Kses::element($image); ?>
             </a>
             <?php else: echo LSD_Kses::element($image); ?>

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_User')):
 
@@ -23,7 +23,7 @@ class LSD_User extends LSD_Base
     public static function register($user_login, $user_email, $password = null)
     {
         // Password
-        if(!$password) $password = wp_generate_password(12);
+        if(!$password) $password = wp_generate_password();
 
         // Errors
         $errors = new WP_Error();
@@ -126,6 +126,51 @@ class LSD_User extends LSD_Base
         wp_clear_auth_cookie();
         wp_set_current_user($user_id);
         wp_set_auth_cookie($user_id);
+    }
+
+    /**
+     * @param int $listing_id
+     * @param string $email
+     * @param string $password
+     * @param string $fullname
+     * @return int|mixed|WP_Error|null
+     */
+    public static function listing(int $listing_id, string $email, string $password = '', string $fullname = '')
+    {
+        if(!is_email($email)) return null;
+
+        $user_id = null;
+        $exists = email_exists($email);
+
+        if($exists) $user_id = $exists;
+        else
+        {
+            $password = trim($password) ? sanitize_text_field($password) : wp_generate_password();
+            $registered = LSD_User::register($email, $email, $password);
+
+            if(!is_wp_error($registered))
+            {
+                $user_id = $registered;
+                if(trim($fullname))
+                {
+                    list($first_name, $last_name) = LSD_Main::get_name_parts(sanitize_text_field($fullname));
+
+                    // Update User
+                    wp_update_user([
+                        'ID' => $user_id,
+                        'first_name' => $first_name,
+                        'last_name' => $last_name,
+                        'display_name' => trim($first_name.' '.$last_name),
+                    ]);
+                }
+            }
+        }
+
+        // Assign Listing to new Owner
+        LSD_Main::assign($listing_id, $user_id);
+
+        // User ID
+        return $user_id;
     }
 }
 

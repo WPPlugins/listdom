@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Shortcodes_Taxonomy $this */
 
@@ -17,21 +17,21 @@ $grid = $this->atts['grid'] ?? 1;
         <div class="lsd-col-<?php echo (12/$grid); ?>">
             <a href="<?php echo esc_url(get_term_link($term->term_id)); ?>">
                 <span class="lsd-title"><?php echo esc_html($term->name); ?></span>
-				<?php if(!isset($this->atts['show_count']) or (isset($this->atts['show_count']) and $this->atts['show_count'])): ?>
+				<?php if(!isset($this->atts['show_count']) || (isset($this->atts['show_count']) && $this->atts['show_count'])): ?>
                     <span class="lsd-count">
                         (<?php echo esc_html($term->count); ?>)
                     </span>
                 <?php endif; ?>
             </a>
 
-            <?php if($this->hierarchical and $children = $this->get_terms($term->term_id)): ?>
+            <?php if($this->hierarchical && $children = $this->get_terms($term->term_id)): ?>
             <ul class="lsd-children">
                 <?php foreach($children as $child): ?>
                 <li>
                     <a href="<?php echo esc_url(get_term_link($child->term_id)); ?>">
                         <div class="lsd-title">
                             <?php echo esc_html($child->name); ?>
-                            <?php if(isset($this->atts['show_count']) and $this->atts['show_count']): ?>
+                            <?php if(isset($this->atts['show_count']) && $this->atts['show_count']): ?>
                                 <span class="lsd-count">(<?php echo esc_html($child->count); ?>)</span>
                             <?php endif; ?>
                         </div>
@@ -46,7 +46,7 @@ $grid = $this->atts['grid'] ?? 1;
 
         <?php $i++; endforeach; ?>
 
-        <?php if($i != 1 and $i <= $grid) echo '<div class="lsd-col-transparent lsd-col-'.(12/$grid).'"></div></div>'; ?>
+        <?php if($i != 1 && $i <= $grid) echo '<div class="lsd-col-transparent lsd-col-'.(12 / $grid).'"></div></div>'; ?>
 
     <?php endif; ?>
 </div>

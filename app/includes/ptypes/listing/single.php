@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_PTypes_Listing_Single')):
 
@@ -216,10 +216,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 		// Listing Labels
         if(strpos($this->pattern, '{labels}') !== false)
         {
-			$labels = $this->labels();
-			if(trim($labels)) $labels = '<div class="lsd-single-labels-wrapper">'.$labels.'</div>';
-				
-            $rendered = str_replace('{labels}', LSD_Kses::element($labels), $rendered);
+            $rendered = str_replace('{labels}', LSD_Kses::element($this->labels()), $rendered);
         }
 		
 		// Listing Featured Image
@@ -402,9 +399,10 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Schema
         $schema = lsd_schema()->address();
 
-        $output = '';
+        $output = '<div class="lsd-single-page-section">';
         if($this->details_page_options['elements']['address']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Address', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-address" '.$schema.'>'.$address.'</div>';
+        $output .= '</div>';
 
         return $output;
     }
@@ -455,7 +453,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function attributes()
     {
-        $show_icons = isset($this->details_page_options['elements']['attributes']['show_icons']) ? $this->details_page_options['elements']['attributes']['show_icons'] : 0;
+        $show_icons = $this->details_page_options['elements']['attributes']['show_icons'] ?? 0;
         $attributes = $this->entity->get_attributes($show_icons);
 
         // Don't show anything when there is no attribute!
@@ -636,9 +634,10 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Don't show anything when nothing found!
         if(!trim($labels)) return '';
 
-        $output = '';
+        $output = '<div class="lsd-single-page-section lsd-single-page-section-labels">';
         if($this->details_page_options['elements']['labels']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Labels', 'listdom').'</div>';
         $output .= '<div class="lsd-single-element lsd-single-labels">'.$labels.'</div>';
+        $output .= '</div>';
 
         return $output;
     }
@@ -700,16 +699,23 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Schema
         $schema = lsd_schema()->name();
 
-        $output = '';
+        $output = '<div class="lsd-single-title-wrapper">';
         if($this->details_page_options['elements']['title']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Title', 'listdom').'</div>';
+
+        // Title
+        $output .= '<h1 class="lsd-single-element lsd-single-title" '.$schema.'>'.$title.'</h1>';
+
+        // Claim & Favorite Wrapper
+        $output .= '<div class="lsd-single-title-claim-favorite-wrapper">';
 		
 		// Claim
         if($claim) $output .= LSD_Kses::element($this->entity->get_claim_button());
 
         // Favorite
         if($favorite) $output .= LSD_Kses::element($this->entity->get_favorite_button('button'));
-		
-        $output .= '<h1 class="lsd-single-element lsd-single-title" '.$schema.'>'.$title.'</h1>';
+
+        $output .= '</div>';
+        $output .= '</div>';
 
         return $output;
     }

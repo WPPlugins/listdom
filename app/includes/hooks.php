@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Hooks')):
 
@@ -31,11 +31,11 @@ class LSD_Hooks extends LSD_Base
 
     public function actions()
     {
-        add_action('admin_init', array($this, 'redirect_after_activation'));
-        add_action('admin_notices', array('LSD_Flash', 'show'));
+        add_action('admin_init', [$this, 'redirect_after_activation']);
+        add_action('admin_notices', ['LSD_Flash', 'show']);
 
         // Iframe
-        add_action('wp', array($this, 'raw'));
+        add_action('wp', [$this, 'raw']);
 
         // Uploader
         add_action('wp_ajax_lsd_uploader', [$this, 'upload']);
@@ -43,8 +43,8 @@ class LSD_Hooks extends LSD_Base
 
     public function filters()
     {
-        add_filter('lsd_skins_atts', array($this, 'apply_search'));
-        add_filter('ajax_query_attachments_args', array($this, 'protect_wp_media'));
+        add_filter('lsd_skins_atts', [$this, 'apply_search']);
+        add_filter('ajax_query_attachments_args', [$this, 'protect_wp_media']);
     }
 
     /**
@@ -88,19 +88,19 @@ class LSD_Hooks extends LSD_Base
         }
 
         // Category
-        if(isset($sf[LSD_Base::TAX_CATEGORY]) && (is_array($sf[LSD_Base::TAX_CATEGORY]) || trim($sf[LSD_Base::TAX_CATEGORY]) != ''))
+        if(isset($sf[LSD_Base::TAX_CATEGORY]) && (is_array($sf[LSD_Base::TAX_CATEGORY]) || trim($sf[LSD_Base::TAX_CATEGORY]) !== ''))
         {
             $atts['lsd_filter'][LSD_Base::TAX_CATEGORY] = is_array($sf[LSD_Base::TAX_CATEGORY]) ? $sf[LSD_Base::TAX_CATEGORY] : [$sf[LSD_Base::TAX_CATEGORY]];
         }
 
         // Location
-        if(isset($sf[LSD_Base::TAX_LOCATION]) && (is_array($sf[LSD_Base::TAX_LOCATION]) || trim($sf[LSD_Base::TAX_LOCATION]) != ''))
+        if(isset($sf[LSD_Base::TAX_LOCATION]) && (is_array($sf[LSD_Base::TAX_LOCATION]) || trim($sf[LSD_Base::TAX_LOCATION]) !== ''))
         {
             $atts['lsd_filter'][LSD_Base::TAX_LOCATION] = is_array($sf[LSD_Base::TAX_LOCATION]) ? $sf[LSD_Base::TAX_LOCATION] : [$sf[LSD_Base::TAX_LOCATION]];
         }
 
         // Tag
-        if(isset($sf[LSD_Base::TAX_TAG]) && (is_array($sf[LSD_Base::TAX_TAG]) || trim($sf[LSD_Base::TAX_TAG]) != ''))
+        if(isset($sf[LSD_Base::TAX_TAG]) && (is_array($sf[LSD_Base::TAX_TAG]) || trim($sf[LSD_Base::TAX_TAG]) !== ''))
         {
             if(is_array($sf[LSD_Base::TAX_TAG]))
             {
@@ -114,13 +114,13 @@ class LSD_Hooks extends LSD_Base
         }
 
         // Feature
-        if(isset($sf[LSD_Base::TAX_FEATURE]) && (is_array($sf[LSD_Base::TAX_FEATURE]) || trim($sf[LSD_Base::TAX_FEATURE]) != ''))
+        if(isset($sf[LSD_Base::TAX_FEATURE]) && (is_array($sf[LSD_Base::TAX_FEATURE]) || trim($sf[LSD_Base::TAX_FEATURE]) !== ''))
         {
             $atts['lsd_filter'][LSD_Base::TAX_FEATURE] = is_array($sf[LSD_Base::TAX_FEATURE]) ? $sf[LSD_Base::TAX_FEATURE] : [$sf[LSD_Base::TAX_FEATURE]];
         }
 
         // Label
-        if(isset($sf[LSD_Base::TAX_LABEL]) && (is_array($sf[LSD_Base::TAX_LABEL]) || trim($sf[LSD_Base::TAX_LABEL]) != ''))
+        if(isset($sf[LSD_Base::TAX_LABEL]) && (is_array($sf[LSD_Base::TAX_LABEL]) || trim($sf[LSD_Base::TAX_LABEL]) !== ''))
         {
             $atts['lsd_filter'][LSD_Base::TAX_LABEL] = is_array($sf[LSD_Base::TAX_LABEL]) ? $sf[LSD_Base::TAX_LABEL] : [$sf[LSD_Base::TAX_LABEL]];
         }
@@ -162,7 +162,7 @@ class LSD_Hooks extends LSD_Base
     public function protect_wp_media($query)
     {
         $user_id = get_current_user_id();
-        if($user_id and !current_user_can('administrator') and !current_user_can('editor')) $query['author'] = $user_id;
+        if($user_id && !current_user_can('administrator') && !current_user_can('editor')) $query['author'] = $user_id;
 
         return $query;
     }
@@ -180,27 +180,27 @@ class LSD_Hooks extends LSD_Base
     public function upload()
     {
         // User is not allowed to upload files
-        if(!current_user_can('upload_files')) $this->response(array('success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')));
+        if(!current_user_can('upload_files')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
 
         // Nonce is not set!
-        if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
+        if(!isset($_POST['_wpnonce'])) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')]);
 
         // Unique Key
         $key = isset($_POST['key']) ? sanitize_text_field($_POST['key']) : '';
 
         // Nonce is not valid!
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_uploader_'.$key)) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_uploader_'.$key)) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')]);
 
         // Include the function
         if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
 
-        $files = (isset($_FILES['files']) and is_array($_FILES['files'])) ? $_FILES['files'] : [];
+        $files = isset($_FILES['files']) && is_array($_FILES['files']) ? $_FILES['files'] : [];
 
         // No files
-        if(!count($files)) $this->response(array('success' => 0, 'message' => esc_html__('Please upload a file!', 'listdom')));
+        if(!count($files)) $this->response(['success' => 0, 'message' => esc_html__('Please upload a file!', 'listdom')]);
 
         // Allowed Extensions
-        $allowed = array('jpeg', 'jpg', 'png', 'webp', 'pdf', 'zip', 'gif');
+        $allowed = ['jpeg', 'jpg', 'png', 'webp', 'pdf', 'zip', 'gif'];
 
         $success = 0;
         $data = [];
@@ -208,13 +208,13 @@ class LSD_Hooks extends LSD_Base
         $count = count($files['name']);
         for($i = 0; $i < $count; $i++)
         {
-            $file = array(
+            $file = [
                 'name' => $files['name'][$i],
                 'type' => $files['type'][$i],
                 'tmp_name' => $files['tmp_name'][$i],
                 'error' => $files['error'][$i],
                 'size' => $files['size'][$i],
-            );
+            ];
 
             $ex = explode('.', $file['name']);
             $extension = end($ex);
@@ -222,17 +222,17 @@ class LSD_Hooks extends LSD_Base
             // Invalid Extension
             if(!in_array(strtolower($extension), $allowed)) continue;
 
-            $uploaded = wp_handle_upload($file, array('test_form' => false));
+            $uploaded = wp_handle_upload($file, ['test_form' => false]);
 
-            if($uploaded and !isset($uploaded['error']))
+            if($uploaded && !isset($uploaded['error']))
             {
                 $success = 1;
-                $attachment = array(
+                $attachment = [
                     'post_mime_type' => $uploaded['type'],
                     'post_title' => '',
                     'post_content' => '',
                     'post_status' => 'inherit'
-                );
+                ];
 
                 // Add as Attachment
                 $attachment_id = wp_insert_attachment($attachment, $uploaded['file']);
@@ -241,15 +241,15 @@ class LSD_Hooks extends LSD_Base
                 require_once ABSPATH.'wp-admin/includes/image.php';
                 wp_update_attachment_metadata($attachment_id, wp_generate_attachment_metadata($attachment_id, $uploaded['file']));
 
-                $data[] = array(
+                $data[] = [
                     'id' => $attachment_id,
                     'url' => $uploaded['url']
-                );
+                ];
             }
         }
 
         $message = $success ? esc_html__('The files are uploaded!', 'listdom') : esc_html__('An error occurred!', 'listdom');
-        $this->response(array('success'=>$success, 'message'=>$message, 'data'=>$data));
+        $this->response(['success' => $success, 'message' => $message, 'data' => $data]);
     }
 }
 

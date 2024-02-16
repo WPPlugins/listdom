@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Styles')):
 
@@ -20,9 +20,6 @@ class LSD_Styles extends LSD_Base
         parent::__construct();
 	}
 
-    /**
-     * @param LSD_Skins $skin
-     */
     public static function render($skin)
     {
         do_action('lsd_styles_render', $skin);
@@ -35,96 +32,103 @@ class LSD_Styles extends LSD_Base
 
     public static function carousel()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
             'style4' => esc_html__('Style 4', 'listdom'),
             'style5' => esc_html__('Style 5', 'listdom')
-        ), 'carousel');
+        ], 'carousel');
     }
 
     public static function cover()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
             'style4' => esc_html__('Style 4', 'listdom'),
-        ), 'cover');
+        ], 'cover');
     }
 
     public static function grid()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
-        ), 'grid');
+        ], 'grid');
     }
 
     public static function halfmap()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
-        ), 'halfmap');
+        ], 'halfmap');
     }
 
-    public static function listSkin()
+    public static function list()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
-        ), 'list');
+        ], 'list');
+    }
+
+    public static function side()
+    {
+        return LSD_Styles::filter([
+            'style1' => esc_html__('Style 1', 'listdom'),
+        ], 'side');
     }
 
     public static function listgrid()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
-        ), 'listgrid');
+        ], 'listgrid');
     }
 
     public static function masonry()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
-        ), 'masonry');
+        ], 'masonry');
     }
 
     public static function slider()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
             'style4' => esc_html__('Style 4', 'listdom'),
             'style5' => esc_html__('Style 5', 'listdom')
-        ), 'slider');
+        ], 'slider');
     }
 
     public static function table()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
             'style3' => esc_html__('Style 3', 'listdom'),
-        ), 'table');
+        ], 'table');
     }
 
     public static function details()
     {
-        return LSD_Styles::filter(array(
+        return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
             'style2' => esc_html__('Style 2', 'listdom'),
-        ), 'details');
+        ], 'details');
     }
 }
 

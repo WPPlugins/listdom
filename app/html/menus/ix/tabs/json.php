@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 ?>
 <div class="lsd-ix-wrap">
 
@@ -32,9 +32,8 @@ defined('ABSPATH') or die();
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-12">
-                <p id="lsd_ix_listdom_import_message">
-                </p>
-                <?php echo LSD_Base::alert(esc_html__("You should upload only JSON file exported from Listdom!", 'listdom'), 'info'); ?>
+                <p id="lsd_ix_listdom_import_message"></p>
+                <?php echo LSD_Base::alert(esc_html__("You should upload only JSON file exported from Listdom!", 'listdom')); ?>
             </div>
         </div>
     </form>
@@ -44,13 +43,13 @@ defined('ABSPATH') or die();
 // File Upload
 jQuery('#lsd_ix_listdom_import_file_input').on('change', function()
 {
-    var fd = new FormData();
+    let fd = new FormData();
     fd.append('action', 'lsd_ix_listdom_upload');
     fd.append('_wpnonce', '<?php echo wp_create_nonce('lsd_ix_listdom_upload'); ?>');
     fd.append('file', jQuery(this).prop('files')[0]);
 
-    var $alert = jQuery("#lsd_ix_listdom_import_message");
-    var $submit = jQuery("#lsd_ix_listdom_import_submit");
+    const $alert = jQuery("#lsd_ix_listdom_import_message");
+    const $submit = jQuery("#lsd_ix_listdom_import_submit");
 
     // Remove Alert
     $alert.html('');
@@ -93,18 +92,18 @@ jQuery('#lsd_ix_listdom_import_form').on('submit', function(e)
     e.preventDefault();
 
     // Button
-    var $button = jQuery("#lsd_ix_listdom_import_submit");
+    const $button = jQuery("#lsd_ix_listdom_import_submit");
 
     // Add loading Class to the button
     $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>').attr('disabled', 'disabled');
 
     // Alert
-    var $alert = jQuery("#lsd_ix_listdom_import_message");
+    const $alert = jQuery("#lsd_ix_listdom_import_message");
 
     // Show Alert
     $alert.html(listdom_alertify("<?php echo esc_js(esc_attr__('Please wait ...', 'listdom')); ?>", 'lsd-info'));
 
-    var data = jQuery("#lsd_ix_listdom_import_form").serialize();
+    const data = jQuery("#lsd_ix_listdom_import_form").serialize();
     jQuery.ajax(
     {
         type: "POST",

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 $object_type = get_post_meta($this->id, 'lsd_object_type', true);
 if(!trim($object_type)) $object_type = 'marker';

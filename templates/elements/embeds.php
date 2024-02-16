@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var int $post_id */
 
@@ -14,7 +14,7 @@ if(!count($embeds)) return '';
     <ul>
         <?php foreach($embeds as $embed): if(!isset($embed['code']) || !trim($embed['code'])) continue; ?>
         <li <?php echo lsd_schema()->subjectOf(); ?> <?php echo lsd_schema()->scope()->type('https://schema.org/VideoObject'); ?>>
-			<?php if(isset($embed['name']) and trim($embed['name'])): ?>
+			<?php if(isset($embed['name']) && trim($embed['name'])): ?>
             <h2 class="lsd-single-page-section-title" <?php echo lsd_schema()->name(); ?> ><?php echo esc_html($embed['name']); ?></h2>
             <?php endif; ?>
             <div class="lsd-embed-code-wrapper">

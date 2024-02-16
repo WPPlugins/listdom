@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Plugin_Hooks')):
 
@@ -38,24 +38,6 @@ class LSD_Plugin_Hooks
         // Return the instance
 		return self::$instance;
 	}
-
-	/**
-	 * Cloning is forbidden.
-	 * @since 1.0.0
-	 */
-	public function __clone()
-    {
-		_doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
-	}
-
-	/**
-	 * Un-serializing instances of this class is forbidden.
-	 * @since 1.0.0
-	 */
-	public function __wakeup()
-    {
-		_doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
-	}
     
     /**
 	 * Constructor method
@@ -85,7 +67,7 @@ class LSD_Plugin_Hooks
         $current_blog_id = get_current_blog_id();
         
         // Plugin activated only for one blog
-        if(!function_exists('is_multisite') or (function_exists('is_multisite') and !is_multisite())) $network = false;
+        if(!function_exists('is_multisite') || !is_multisite()) $network = false;
         if(!$network)
         {
             $this->install($current_blog_id);
@@ -118,7 +100,7 @@ class LSD_Plugin_Hooks
     public function install(int $blog_id = 1)
     {
         // Default Settings
-        $settings = LSD_Options::defaults('settings');
+        $settings = LSD_Options::defaults();
         add_option('lsd_settings', $settings);
 
         // Default Social Networks
@@ -197,7 +179,7 @@ class LSD_Plugin_Hooks
         $current_blog_id = get_current_blog_id();
 
         // Single WordPress Installation
-        if(!function_exists('is_multisite') or (function_exists('is_multisite') and !is_multisite()))
+        if(!function_exists('is_multisite') || !is_multisite())
         {
             self::purge($current_blog_id);
 

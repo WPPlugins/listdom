@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Element_Price $this */
 /** @var boolean $minimized */
@@ -19,6 +19,6 @@ $currency = get_post_meta($post_id, 'lsd_currency', true);
     <span class="lsd-minmax-price-separator"> - </span><span class="lsd-max-price"><?php echo LSD_Kses::element($this->render_price($max_price, $currency, $minimized)); ?></span>
 <?php endif; ?>
 
-<?php /** Price Description **/ if(trim($text_price) and !$minimized): ?>
+<?php /** Price Description **/ if(trim($text_price) && !$minimized): ?>
     <span class="lsd-text-price-separator"> /</span><span class="lsd-text-price"><?php echo esc_attr($text_price); ?></span>
 <?php endif;

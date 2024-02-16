@@ -1,12 +1,12 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Skins_Singlemap $this */
 ?>
 <div class="lsd-skin-wrapper lsd-singlemap-view-wrapper <?php if($this->sm_shortcode) echo 'lsd-search-position-' . esc_attr($this->sm_position); ?> <?php echo esc_attr($this->html_class); ?>">
 
-    <?php if($this->sm_shortcode and in_array($this->sm_position, ['top', 'left', 'right', 'before_listview'])) echo LSD_Kses::form($this->get_search_module()); ?>
+    <?php if($this->sm_shortcode && in_array($this->sm_position, ['top', 'left', 'right', 'before_listings'])) echo LSD_Kses::form($this->get_search_module()); ?>
     
     <div class="lsd-list-wrapper">
         <?php echo lsd_map($this->listings, [
@@ -25,5 +25,5 @@ defined('ABSPATH') or die();
         ?>
     </div>
 
-    <?php if($this->sm_shortcode and $this->sm_position === 'bottom') echo LSD_Kses::form($this->get_search_module()); ?>
+    <?php if($this->sm_shortcode && $this->sm_position === 'bottom') echo LSD_Kses::form($this->get_search_module()); ?>
 </div>

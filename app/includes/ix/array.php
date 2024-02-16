@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_IX_Array')):
 
@@ -40,7 +40,7 @@ abstract class LSD_IX_Array extends LSD_IX
         $this->networks = LSD_Options::socials();
 
         // Attributes
-        $this->attributes = (new LSD_Taxonomies_Attribute())->get_terms();
+        $this->attributes = LSD_Main::get_attributes();
 	}
 
     /**

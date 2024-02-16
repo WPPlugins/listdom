@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Taxonomies_Category')):
 
@@ -25,48 +25,48 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         add_action('init', [$this, 'register']);
         add_action('add_meta_boxes', [$this, 'register_metaboxes'], 5, 2);
 
-        add_action(LSD_Base::TAX_CATEGORY.'_add_form_fields', array($this, 'add_form'));
-        add_action(LSD_Base::TAX_CATEGORY.'_edit_form_fields', array($this, 'edit_form'));
-        add_action('created_'.LSD_Base::TAX_CATEGORY, array($this, 'save_metadata'));
-        add_action('edited_'.LSD_Base::TAX_CATEGORY, array($this, 'save_metadata'));
+        add_action(LSD_Base::TAX_CATEGORY.'_add_form_fields', [$this, 'add_form']);
+        add_action(LSD_Base::TAX_CATEGORY.'_edit_form_fields', [$this, 'edit_form']);
+        add_action('created_'.LSD_Base::TAX_CATEGORY, [$this, 'save_metadata']);
+        add_action('edited_'.LSD_Base::TAX_CATEGORY, [$this, 'save_metadata']);
 
         add_filter('manage_edit-'.LSD_Base::TAX_CATEGORY.'_columns', [$this, 'filter_columns']);
         add_filter('manage_'.LSD_Base::TAX_CATEGORY.'_custom_column', [$this, 'filter_columns_content'], 10, 3);
-        add_filter('manage_edit-'.LSD_Base::TAX_CATEGORY.'_sortable_columns', array($this, 'filter_sortable_columns'));
+        add_filter('manage_edit-'.LSD_Base::TAX_CATEGORY.'_sortable_columns', [$this, 'filter_sortable_columns']);
     }
 
     public function register()
     {
-        $args = array(
-            'label'=>esc_html__('Categories', 'listdom'),
-            'labels'=>array(
-                'name'=>esc_html__('Categories', 'listdom'),
-                'singular_name'=>esc_html__('Category', 'listdom'),
-                'all_items'=>esc_html__('All Categories', 'listdom'),
-                'edit_item'=>esc_html__('Edit Category', 'listdom'),
-                'view_item'=>esc_html__('View Category', 'listdom'),
-                'update_item'=>esc_html__('Update Category', 'listdom'),
-                'add_new_item'=>esc_html__('Add New Category', 'listdom'),
-                'new_item_name'=>esc_html__('New Category Name', 'listdom'),
-                'popular_items'=>esc_html__('Popular Categories', 'listdom'),
-                'search_items'=>esc_html__('Search Categories', 'listdom'),
-                'separate_items_with_commas'=>esc_html__('Separate categories with commas', 'listdom'),
-                'add_or_remove_items'=>esc_html__('Add or remove categories', 'listdom'),
-                'choose_from_most_used'=>esc_html__('Choose from the most used categories', 'listdom'),
-                'not_found'=>esc_html__('No categories found.', 'listdom'),
-                'back_to_items'=>esc_html__('← Back to Categories', 'listdom'),
-                'parent_item'=>esc_html__('Parent Category', 'listdom'),
-                'parent_item_colon'=>esc_html__('Parent Category:', 'listdom'),
-                'no_terms'=>esc_html__('No Categories', 'listdom'),
-            ),
-            'public'=>true,
-            'show_ui'=>true,
-            'show_in_rest'=>false,
-            'hierarchical'=>($this->isPro() ? true : false),
-            'has_archive'=>true,
-            'rewrite'=>array('slug'=>LSD_Options::category_slug()),
-            'meta_box_cb'=>false,
-        );
+        $args = [
+            'label' => esc_html__('Categories', 'listdom'),
+            'labels' => [
+                'name' => esc_html__('Categories', 'listdom'),
+                'singular_name' => esc_html__('Category', 'listdom'),
+                'all_items' => esc_html__('All Categories', 'listdom'),
+                'edit_item' => esc_html__('Edit Category', 'listdom'),
+                'view_item' => esc_html__('View Category', 'listdom'),
+                'update_item' => esc_html__('Update Category', 'listdom'),
+                'add_new_item' => esc_html__('Add New Category', 'listdom'),
+                'new_item_name' => esc_html__('New Category Name', 'listdom'),
+                'popular_items' => esc_html__('Popular Categories', 'listdom'),
+                'search_items' => esc_html__('Search Categories', 'listdom'),
+                'separate_items_with_commas' => esc_html__('Separate categories with commas', 'listdom'),
+                'add_or_remove_items' => esc_html__('Add or remove categories', 'listdom'),
+                'choose_from_most_used' => esc_html__('Choose from the most used categories', 'listdom'),
+                'not_found' => esc_html__('No categories found.', 'listdom'),
+                'back_to_items' => esc_html__('← Back to Categories', 'listdom'),
+                'parent_item' => esc_html__('Parent Category', 'listdom'),
+                'parent_item_colon' => esc_html__('Parent Category:', 'listdom'),
+                'no_terms' => esc_html__('No Categories', 'listdom'),
+            ],
+            'public' => true,
+            'show_ui' => true,
+            'show_in_rest' => false,
+            'hierarchical' => $this->isPro(),
+            'has_archive' => true,
+            'rewrite' => ['slug' => LSD_Options::category_slug()],
+            'meta_box_cb' => false,
+        ];
 
         register_taxonomy(
             LSD_Base::TAX_CATEGORY,
@@ -79,10 +79,10 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' '.LSD_Base::REQ_HTML, array($this, 'metabox_cateory'), LSD_Base::PTYPE_LISTING, 'side', 'low');
+        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' '.LSD_Base::REQ_HTML, array($this, 'metabox_category'), LSD_Base::PTYPE_LISTING, 'side', 'low');
     }
 
-    public function metabox_cateory($post)
+    public function metabox_category($post)
     {
         // Primary Category
         $category = LSD_Entity_Listing::get_primary_category($post->ID);
@@ -98,7 +98,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             'id' => 'lsd_listing_category',
             'taxonomy' => LSD_Base::TAX_CATEGORY,
             'show_option_none' => '-----',
-            'selected' => ($category ? $category->term_id : null),
+            'selected' => $category ? $category->term_id : null,
             'class' => 'widefat',
             'hierarchical' => 1,
             'orderby' => 'name',
@@ -114,42 +114,42 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         ?>
         <div class="form-field">
             <label for="lsd_icon"><?php esc_html_e('Icon', 'listdom'); ?></label>
-            <?php echo LSD_Form::iconpicker(array(
-                'name'=>'lsd_icon',
-                'id'=>'lsd_icon',
-                'value'=>'',
-            )); ?>
+            <?php echo LSD_Form::iconpicker([
+                'name' => 'lsd_icon',
+                'id' => 'lsd_icon',
+                'value' => '',
+            ]); ?>
             <p class="description"><?php esc_html_e("The icon is needed for listings' markers and some other sections.", 'listdom'); ?></p>
         </div>
         <div class="form-field">
             <label for="lsd_color"><?php esc_html_e('Color', 'listdom'); ?></label>
-            <?php echo LSD_Form::colorpicker(array(
-                'name'=>'lsd_color',
-                'id'=>'lsd_color',
-                'default'=>'#1d7ed3',
-                'value'=>'#1d7ed3',
-            )); ?>
+            <?php echo LSD_Form::colorpicker([
+                'name' => 'lsd_color',
+                'id' => 'lsd_color',
+                'default' => '#1d7ed3',
+                'value' => '#1d7ed3',
+            ]); ?>
             <p class="description"><?php esc_html_e("It's listings' markers color.", 'listdom'); ?></p>
         </div>
         <div class="form-field">
             <label for="lsd_image"><?php esc_html_e('Image', 'listdom'); ?></label>
-            <?php echo LSD_Form::imagepicker(array(
-                'name'=>'lsd_image',
-                'id'=>'lsd_image',
-                'value'=>'',
-            )); ?>
+            <?php echo LSD_Form::imagepicker([
+                'name' => 'lsd_image',
+                'id' => 'lsd_image',
+                'value' => '',
+            ]); ?>
             <p class="description"><?php esc_html_e("The image used for category views/shortcodes.", 'listdom'); ?></p>
         </div>
         <?php if(!$this->isPro()): echo LSD_Base::alert($this->missFeatureMessage(esc_html__('SEO Schema', 'listdom')), 'warning'); ?>
         <?php else: ?>
         <div class="form-field">
             <label for="lsd_schema"><?php esc_html_e('Schema Type', 'listdom'); ?></label>
-            <?php echo LSD_Form::url(array(
-                'name'=>'lsd_schema',
-                'id'=>'lsd_schema',
-                'value'=>'https://schema.org/LocalBusiness',
-                'placeholder'=>'https://schema.org/LocalBusiness',
-            )); ?>
+            <?php echo LSD_Form::url([
+                'name' => 'lsd_schema',
+                'id' => 'lsd_schema',
+                'value' => 'https://schema.org/LocalBusiness',
+                'placeholder' => 'https://schema.org/LocalBusiness',
+            ]); ?>
             <p class="description"><?php esc_html_e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
         </div>
         <?php endif; ?>
@@ -168,11 +168,11 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                 <label for="lsd_icon"><?php esc_html_e('Icon', 'listdom'); ?></label>
             </th>
             <td>
-                <?php echo LSD_Form::iconpicker(array(
-                    'name'=>'lsd_icon',
-                    'id'=>'lsd_icon',
-                    'value'=>$icon,
-                )); ?>
+                <?php echo LSD_Form::iconpicker([
+                    'name' => 'lsd_icon',
+                    'id' => 'lsd_icon',
+                    'value' => $icon,
+                ]); ?>
                 <p class="description"><?php esc_html_e("The icon is needed for listings' markers and some other sections.", 'listdom'); ?></p>
             </td>
         </tr>
@@ -181,12 +181,12 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                 <label for="lsd_color"><?php esc_html_e('Marker Color', 'listdom'); ?></label>
             </th>
             <td>
-                <?php echo LSD_Form::colorpicker(array(
-                    'name'=>'lsd_color',
-                    'id'=>'lsd_color',
-                    'default'=>'#1d7ed3',
-                    'value'=>$color,
-                )); ?>
+                <?php echo LSD_Form::colorpicker([
+                    'name' => 'lsd_color',
+                    'id' => 'lsd_color',
+                    'default' => '#1d7ed3',
+                    'value' => $color,
+                ]); ?>
                 <p class="description"><?php esc_html_e("It's listings' markers color.", 'listdom'); ?></p>
             </td>
         </tr>
@@ -195,11 +195,11 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                 <label for="lsd_image"><?php esc_html_e('Image', 'listdom'); ?></label>
             </th>
             <td>
-                <?php echo LSD_Form::imagepicker(array(
-                    'name'=>'lsd_image',
-                    'id'=>'lsd_image',
-                    'value'=>$image,
-                )); ?>
+                <?php echo LSD_Form::imagepicker([
+                    'name' => 'lsd_image',
+                    'id' => 'lsd_image',
+                    'value' => $image,
+                ]); ?>
                 <p class="description"><?php esc_html_e("The image used for category views/shortcodes.", 'listdom'); ?></p>
             </td>
         </tr>
@@ -209,12 +209,12 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
                 <label for="lsd_schema"><?php esc_html_e('Schema Type', 'listdom'); ?></label>
             </th>
             <td>
-                <?php echo LSD_Form::url(array(
-                    'name'=>'lsd_schema',
-                    'id'=>'lsd_schema',
-                    'value'=>$schema,
-                    'placeholder'=>'https://schema.org/LocalBusiness',
-                )); ?>
+                <?php echo LSD_Form::url([
+                    'name' => 'lsd_schema',
+                    'id' => 'lsd_schema',
+                    'value' => $schema,
+                    'placeholder' => 'https://schema.org/LocalBusiness',
+                ]); ?>
                 <p class="description"><?php esc_html_e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
             </td>
         </tr>
@@ -227,10 +227,10 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         // It's quick edit
         if(!isset($_POST['lsd_icon'])) return false;
 
-        $icon = isset($_POST['lsd_icon']) ? sanitize_text_field($_POST['lsd_icon']) : '';
+        $icon = sanitize_text_field($_POST['lsd_icon']);
         $color = isset($_POST['lsd_color']) ? sanitize_text_field($_POST['lsd_color']) : '';
         $image = isset($_POST['lsd_image']) ? sanitize_text_field($_POST['lsd_image']) : '';
-        $schema = (isset($_POST['lsd_schema']) and trim($_POST['lsd_schema'])) ? sanitize_text_field($_POST['lsd_schema']) : 'https://schema.org/LocalBusiness';
+        $schema = isset($_POST['lsd_schema']) && trim($_POST['lsd_schema']) ? sanitize_text_field($_POST['lsd_schema']) : 'https://schema.org/LocalBusiness';
 
         update_term_meta($term_id, 'lsd_icon', $icon);
         update_term_meta($term_id, 'lsd_color', $color);
@@ -250,9 +250,9 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
     public function filter_columns($columns)
     {
-        $name = isset($columns['name']) ? $columns['name'] : null;
-        $slug = isset($columns['slug']) ? $columns['slug'] : null;
-        $posts = isset($columns['posts']) ? $columns['posts'] : null;
+        $name = $columns['name'] ?? null;
+        $slug = $columns['slug'] ?? null;
+        $posts = $columns['posts'] ?? null;
 
         unset($columns['name']);
         unset($columns['description']);

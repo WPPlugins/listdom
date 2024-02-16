@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Skins_Halfmap')):
 
@@ -38,44 +38,16 @@ class LSD_Skins_Halfmap extends LSD_Skins
     public function after_start()
     {
         // Map Position
-        $this->map_position = (isset($this->skin_options['map_position']) and trim($this->skin_options['map_position'])) ? $this->skin_options['map_position'] : 'left';
+        $this->map_position = isset($this->skin_options['map_position']) && trim($this->skin_options['map_position']) ? $this->skin_options['map_position'] : 'left';
 
         // Map height
-        $this->map_height = (isset($this->skin_options['map_height']) and trim($this->skin_options['map_height'])) ? (int) $this->skin_options['map_height'] : 500;
+        $this->map_height = isset($this->skin_options['map_height']) && trim($this->skin_options['map_height']) ? (int) $this->skin_options['map_height'] : 500;
 
         // Map Limit
-        $this->map_limit = (isset($this->skin_options['maplimit']) and trim($this->skin_options['maplimit'])) ? (int) $this->skin_options['maplimit'] : 300;
-    }
-
-    public function filter()
-    {
-        // Get attributes
-        $atts = isset($_POST['atts']) ? $_POST['atts'] : [];
-
-        // Sanitization
-        array_walk_recursive($atts, 'sanitize_text_field');
-
-        // Start the skin
-        $this->start($atts);
-        $this->after_start();
+        $this->map_limit = isset($this->skin_options['maplimit']) && trim($this->skin_options['maplimit']) ? (int) $this->skin_options['maplimit'] : 300;
 
         // Current View
-        $this->default_view = isset($_POST['view']) ? sanitize_text_field($_POST['view']) : 'grid';
-
-        // Generate the Query
-        $this->query();
-
-        // Apply Search Parameters
-        $this->apply_search($_POST);
-
-        // Fetch the listings
-        $this->fetch();
-
-        // Generate the output
-        $output = $this->listings_html();
-
-        $response = array('success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings, 'seed'=>(isset($this->atts['seed']) ? $this->atts['seed'] : null));
-        $this->response($response);
+        $this->default_view = isset($_POST['view']) ? sanitize_text_field($_POST['view']) : $this->default_view;
     }
 }
 

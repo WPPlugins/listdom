@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Endpoints')):
 
@@ -54,7 +54,7 @@ class LSD_Endpoints extends LSD_Base
         }
         else
         {
-            if(in_array($endpoint, $endpoints) and isset($wp_query->query_vars[$endpoint])) $response = true;
+            if(in_array($endpoint, $endpoints) && isset($wp_query->query_vars[$endpoint])) $response = true;
         }
 
         return $response;
@@ -62,7 +62,7 @@ class LSD_Endpoints extends LSD_Base
 
     private static function get()
     {
-        return apply_filters('lsd_listing_endpoints', array('raw'));
+        return apply_filters('lsd_listing_endpoints', ['raw']);
     }
 
     public static function output($endpoint)

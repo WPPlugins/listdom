@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_PTypes_Listing')):
 
@@ -41,18 +41,21 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         // Search Options
         add_action('restrict_manage_posts', [$this, 'add_filters']);
-        add_filter('posts_join', array($this, 'filters_join'));
-        add_filter('posts_where', array($this, 'filters_where'));
+        add_filter('posts_join', [$this, 'filters_join']);
+        add_filter('posts_where', [$this, 'filters_where']);
 
         add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
         add_action('save_post', [$this, 'save'], 10, 2);
-        add_filter('post_type_link', array($this, 'filter_link'), 10, 2);
+        add_filter('post_type_link', [$this, 'filter_link'], 10, 2);
 
         // Delete
         add_action('delete_post', [$this, 'delete']);
 
         // New Status
-        add_action('transition_post_status', array($this, 'status'), 10, 3);
+        add_action('transition_post_status', [$this, 'status'], 10, 3);
+
+        // Auto Create Listing User
+        add_action('lsd_listing_status_changed', [$this, 'assign_user'], 10, 3);
 
         // Single Page
         $single = new LSD_PTypes_Listing_Single();
@@ -63,17 +66,18 @@ class LSD_PTypes_Listing extends LSD_PTypes
         $archive->hooks();
 
         // Avada Builder Integration
-        add_action('awb_remove_third_party_the_content_changes', array($single, 'unhook'));
-        add_action('awb_readd_third_party_the_content_changes', array($single, 'hooks'));
+        add_action('awb_remove_third_party_the_content_changes', [$single, 'unhook']);
+        add_action('awb_readd_third_party_the_content_changes', [$single, 'hooks']);
 
         // WPML Duplicate
-        add_action('icl_make_duplicate', array($this, 'icl_duplicate'), 10, 4);
-        add_action('icl_pro_translation_saved', array($this, 'wpml_pro_translation_saved'), 10, 3);
+        add_action('icl_make_duplicate', [$this, 'icl_duplicate'], 10, 4);
+        add_action('icl_pro_translation_saved', [$this, 'wpml_pro_translation_saved'], 10, 3);
     }
     
     public function register_post_type()
     {
-        $supports = apply_filters('lsd_ptype_listing_supports', array('title', 'editor', 'thumbnail', 'author'));
+        $supports = apply_filters('lsd_ptype_listing_supports', ['title', 'editor', 'thumbnail', 'author']);
+        $icon = $this->lsd_asset_url('img/listings-icon.svg');
 
         $args = [
             'labels' => [
@@ -100,7 +104,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
                 'slug' => LSD_Options::slug(),
                 'ep_mask' => LSD_Base::EP_LISTING
             ],
-            'menu_icon' => 'dashicons-media-text',
+            'menu_icon' => $icon,
             'menu_position' => 27,
         ];
 
@@ -131,7 +135,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
             // Primary Category
             $category = LSD_Entity_Listing::get_primary_category($post_id);
 
-            echo ($category and isset($category->name)) ? '<strong>'.esc_html($category->name).'</strong>' : '';
+            echo $category && isset($category->name) ? '<strong>'.esc_html($category->name).'</strong>' : '';
         }
         elseif($column_name == 'address')
         {
@@ -141,8 +145,8 @@ class LSD_PTypes_Listing extends LSD_PTypes
     
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_address', esc_html__('Location', 'listdom'), array($this, 'metabox_address'), $this->PT, 'normal', 'high');
-        add_meta_box('lsd_metabox_details', esc_html__('Details', 'listdom'), array($this, 'metabox_details'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_address', esc_html__('Location', 'listdom'), [$this, 'metabox_address'], $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_details', esc_html__('Details', 'listdom'), [$this, 'metabox_details'], $this->PT, 'normal', 'high');
 
         // Register Metaboxes
         do_action('lsd_register_metaboxes');
@@ -151,13 +155,13 @@ class LSD_PTypes_Listing extends LSD_PTypes
     public function metabox_address($post)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/listing/address.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/listing/address.php', ['return_path' => true]);
     }
 
     public function metabox_details($post)
     {
         // Generate output
-        include $this->include_html_file('metaboxes/listing/details.php', array('return_path'=>true));
+        include $this->include_html_file('metaboxes/listing/details.php', ['return_path' => true]);
     }
 
     public function save($post_id, $post)
@@ -175,7 +179,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
         if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
 
         // Get Listdom Data
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
+        $lsd = $_POST['lsd'] ?? [];
 
         // Gallery
         if(isset($lsd['_gallery']) and is_array($lsd['_gallery']))
@@ -196,7 +200,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         // Save the Data
         $entity = new LSD_Entity_Listing($post_id);
-        $entity->save($lsd, true);
+        $entity->save($lsd);
     }
 
     public function delete($post_id)
@@ -235,57 +239,57 @@ class LSD_PTypes_Listing extends LSD_PTypes
         if($post_type != $this->PT) return;
 
         $taxonomy = LSD_Base::TAX_CATEGORY;
-        if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
-            'show_option_all'=>esc_html__('Show all categories', 'listdom'),
-            'taxonomy'=>$taxonomy,
-            'name'=>$taxonomy,
-            'value_field'=>'slug',
-            'orderby'=>'name',
-            'order'=>'ASC',
-            'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
-            'show_count'=>false,
-            'hide_empty'=>false,
-            'hierarchical'=>1,
-        ));
+        if(wp_count_terms($taxonomy)) wp_dropdown_categories([
+            'show_option_all' => esc_html__('Show all categories', 'listdom'),
+            'taxonomy' => $taxonomy,
+            'name' => $taxonomy,
+            'value_field' => 'slug',
+            'orderby' => 'name',
+            'order' => 'ASC',
+            'selected' => isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : '',
+            'show_count' => false,
+            'hide_empty' => false,
+            'hierarchical' => 1,
+        ]);
 
         $taxonomy = LSD_Base::TAX_LOCATION;
-        if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
-            'show_option_all'=>esc_html__('Show all locations', 'listdom'),
-            'taxonomy'=>$taxonomy,
-            'name'=>$taxonomy,
-            'value_field'=>'slug',
-            'orderby'=>'name',
-            'order'=>'ASC',
-            'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
-            'show_count'=>false,
-            'hide_empty'=>false,
-        ));
+        if(wp_count_terms($taxonomy)) wp_dropdown_categories([
+            'show_option_all' => esc_html__('Show all locations', 'listdom'),
+            'taxonomy' => $taxonomy,
+            'name' => $taxonomy,
+            'value_field' => 'slug',
+            'orderby' => 'name',
+            'order' => 'ASC',
+            'selected' => isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : '',
+            'show_count' => false,
+            'hide_empty' => false,
+        ]);
 
         $taxonomy = LSD_Base::TAX_FEATURE;
-        if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
-            'show_option_all'=>esc_html__('Show all features', 'listdom'),
-            'taxonomy'=>$taxonomy,
-            'name'=>$taxonomy,
-            'value_field'=>'slug',
-            'orderby'=>'name',
-            'order'=>'ASC',
-            'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
-            'show_count'=>false,
-            'hide_empty'=>false,
-        ));
+        if(wp_count_terms($taxonomy)) wp_dropdown_categories([
+            'show_option_all' => esc_html__('Show all features', 'listdom'),
+            'taxonomy' => $taxonomy,
+            'name' => $taxonomy,
+            'value_field' => 'slug',
+            'orderby' => 'name',
+            'order' => 'ASC',
+            'selected' => isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : '',
+            'show_count' => false,
+            'hide_empty' => false,
+        ]);
 
         $taxonomy = LSD_Base::TAX_LABEL;
-        if(wp_count_terms($taxonomy)) wp_dropdown_categories(array(
-            'show_option_all'=>esc_html__('Show all labels', 'listdom'),
-            'taxonomy'=>$taxonomy,
-            'name'=>$taxonomy,
-            'value_field'=>'slug',
-            'orderby'=>'name',
-            'order'=>'ASC',
-            'selected'=>(isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : ''),
-            'show_count'=>false,
-            'hide_empty'=>false,
-        ));
+        if(wp_count_terms($taxonomy)) wp_dropdown_categories([
+            'show_option_all' => esc_html__('Show all labels', 'listdom'),
+            'taxonomy' => $taxonomy,
+            'name' => $taxonomy,
+            'value_field' => 'slug',
+            'orderby' => 'name',
+            'order' => 'ASC',
+            'selected' => isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : '',
+            'show_count' => false,
+            'hide_empty' => false,
+        ]);
     }
 
     public function filters_join($join)
@@ -315,8 +319,8 @@ class LSD_PTypes_Listing extends LSD_PTypes
         $master = get_post($master_post_id);
         $target = get_post($id);
 
-        if($master->post_type != $this->PT) return;
-        if($target->post_type != $this->PT) return;
+        if($master->post_type !== $this->PT) return;
+        if($target->post_type !== $this->PT) return;
 
         $primary_category_id = get_post_meta($master_post_id, 'lsd_primary_category', true);
         $target_category_id = apply_filters('wpml_object_id', $primary_category_id, LSD_Base::TAX_CATEGORY, true, $lang);
@@ -342,10 +346,54 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         // Target Language
         $lang_options = apply_filters('wpml_post_language_details', NULL, $new_post_id);
-        $lang = (is_array($lang_options) and isset($lang_options['language_code'])) ? $lang_options['language_code'] : '';
+        $lang = is_array($lang_options) && isset($lang_options['language_code']) ? $lang_options['language_code'] : '';
 
         // Duplicate Content
         $this->icl_duplicate($master_post_id, $lang, (new stdClass()), $new_post_id);
+    }
+
+    /**
+     * @param $listing_id
+     * @param $old_status
+     * @param $new_status
+     * @return void
+     */
+    public function assign_user($listing_id, $old_status, $new_status)
+    {
+        // Only run when listing is published
+        if($new_status !== 'publish') return;
+
+        // Registration Method
+        $guest_registration = $this->settings['submission_guest_registration'] ?? 'approval';
+
+        // Create user and assign listing to new user
+        $guest_email = get_post_meta($listing_id, 'lsd_guest_email', true);
+
+        // Create and Assign User
+        if(is_email($guest_email) && $guest_registration === 'approval')
+        {
+            // Guest Name
+            $fullname = (string) get_post_meta($listing_id, 'lsd_guest_fullname', true);
+
+            // Create and Assign User
+            LSD_User::listing(
+                $listing_id,
+                $guest_email,
+                '',
+                $fullname
+            );
+        }
+
+        // Assign User if already not assigned. We need to keep this in case
+        // the guest registration method is set to submission
+        if(is_email($guest_email))
+        {
+            $user = get_user_by_email($guest_email);
+            $owner_id = (int) get_post_field('post_author', $listing_id);
+
+            // Owner is different
+            if($user && $user->ID !== $owner_id) LSD_Main::assign($listing_id, $user->ID);
+        }
     }
 }
 

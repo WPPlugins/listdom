@@ -1,13 +1,13 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Shortcodes_Search $this */
 
 $action = isset($this->form['page']) ? get_page_link($this->form['page']) : home_url();
-$shortcode = (isset($this->form['shortcode']) and trim($this->form['shortcode'])) ? $this->form['shortcode'] : '';
-$style = (isset($this->form['style']) and trim($this->form['style'])) ? trim(strtolower($this->form['style'])) : 'default';
-$criteria = isset($this->form['criteria']) ? $this->form['criteria'] : 0;
+$shortcode = isset($this->form['shortcode']) && trim($this->form['shortcode']) ? $this->form['shortcode'] : '';
+$style = isset($this->form['style']) && trim($this->form['style']) ? trim(strtolower($this->form['style'])) : 'default';
+$criteria = $this->form['criteria'] ?? 0;
 
 // Add JS codes to footer
 $assets = new LSD_Assets();
@@ -28,7 +28,7 @@ jQuery(document).ready(function()
 ?>
 <div class="lsd-search lsd-search-style-<?php echo esc_attr($style); ?> lsd-search-default-style" id="lsd_search_<?php echo esc_attr($this->id); ?>">
 
-    <?php if(is_array($this->filters) and count($this->filters)): ?>
+    <?php if(is_array($this->filters) && count($this->filters)): ?>
     <form action="<?php echo esc_url($action); ?>" class="lsd-search-form">
         <?php
             $HTML = '';

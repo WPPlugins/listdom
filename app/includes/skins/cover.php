@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Skins_Cover')):
 
@@ -32,8 +32,8 @@ class LSD_Skins_Cover extends LSD_Skins
         $this->args['post_type'] = LSD_Base::PTYPE_LISTING;
 
         // Post ID
-        $this->post_id = isset($this->skin_options['listing']) ? $this->skin_options['listing'] : 0;
-        $this->args['post__in'] = array($this->post_id);
+        $this->post_id = $this->skin_options['listing'] ?? 0;
+        $this->args['post__in'] = [$this->post_id];
     }
 }
 

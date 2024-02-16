@@ -1,13 +1,13 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
+/** @var LSD_PTypes_Shortcode $this */
 /** @var array $options */
 
 $table = $options['table'] ?? [];
 ?>
-<div class="lsd-form-row lsd-form-row-separator">
-</div>
+<div class="lsd-form-row lsd-form-row-separator"></div>
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
@@ -15,70 +15,70 @@ $table = $options['table'] ?? [];
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Style', 'listdom'),
         'for' => 'lsd_display_options_skin_table_style',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
+        <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_table_style',
             'name' => 'lsd[display][table][style]',
             'options' => LSD_Styles::table(),
             'value' => $table['style'] ?? 'style1'
-        )); ?>
+        ]); ?>
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Limit', 'listdom'),
         'for' => 'lsd_display_options_skin_table_limit',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::text(array(
+        <?php echo LSD_Form::text([
             'id' => 'lsd_display_options_skin_table_limit',
             'name' => 'lsd[display][table][limit]',
             'value' => $table['limit'] ?? '12'
-        )); ?>
+        ]); ?>
         <p class="description"><?php esc_html_e("Number of Listings per Page", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Pagination Method', 'listdom'),
         'for' => 'lsd_display_options_skin_table_pagination',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
+        <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_table_pagination',
             'name' => 'lsd[display][table][pagination]',
-            'value' => $table['pagination'] ?? ((isset($table['load_more']) and $table['load_more'] == 0) ? 'disabled' : 'loadmore'),
-            'options' => array(
+            'value' => $table['pagination'] ?? (isset($table['load_more']) && $table['load_more'] == 0 ? 'disabled' : 'loadmore'),
+            'options' => [
                 'loadmore' => esc_html__('Load More Button', 'listdom'),
                 'scroll' => esc_html__('Infinite Scroll', 'listdom'),
                 'disabled' => esc_html__('Disabled', 'listdom'),
-            ),
-        )); ?>
-        <p class="description"><?php esc_html_e("Navigation method", 'listdom'); ?></p>
+            ],
+        ]); ?>
+        <p class="description"><?php esc_html_e('Navigation method', 'listdom'); ?></p>
     </div>
 </div>
 
 <?php if($this->isPro()): ?>
 <div class="lsd-form-row">
-    <div class="lsd-col-2"><?php echo LSD_Form::label(array(
+    <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Listing Link', 'listdom'),
         'for' => 'lsd_display_options_skin_table_listing_link',
-    )); ?></div>
+    ]); ?></div>
     <div class="lsd-col-6">
-        <?php echo LSD_Form::select(array(
+        <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_table_listing_link',
             'name' => 'lsd[display][table][listing_link]',
             'value' => $table['listing_link'] ?? 'normal',
-            'options' => array(
+            'options' => [
                 'normal' => esc_html__('Same Window', 'listdom'),
                 'blank' => esc_html__('New Window', 'listdom'),
                 'disabled' => esc_html__('Disabled', 'listdom'),
-            ),
-        )); ?>
+            ],
+        ]); ?>
         <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
     </div>
 </div>

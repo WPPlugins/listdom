@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('Listdom')):
 
@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '3.0.4';
+	public $version = '3.1.0';
     
     /**
 	 * The single instance of the class.
@@ -44,24 +44,6 @@ final class Listdom
         
         // Return the instance
 		return self::$instance;
-	}
-
-	/**
-	 * Cloning is forbidden.
-	 * @since 1.0.0
-	 */
-	public function __clone()
-    {
-		_doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
-	}
-
-	/**
-	 * Un-serializing instances of this class is forbidden.
-	 * @since 1.0.0
-	 */
-	public function __wakeup()
-    {
-		_doing_it_wrong(__FUNCTION__, esc_html__('Cheating huh?', 'listdom'), '1.0.0');
 	}
     
     /**
@@ -137,112 +119,110 @@ final class Listdom
         LSD_Plugin_Hooks::instance();
 
         // Life Cycle
-        $LifeCycle = new LSD_LifeCycle();
-        $LifeCycle->init();
+        $life_cycle = new LSD_LifeCycle();
+        $life_cycle->init();
 
         // Listdom Kses
-        $Kses = new LSD_Kses();
-        $Kses->init();
+        $kses = new LSD_Kses();
+        $kses->init();
         
         // Listdom Menus
-        $Menus = new LSD_Menus();
-        $Menus->init();
+        $menus = new LSD_Menus();
+        $menus->init();
         
         // Listdom Post Types
-        $PTypes = new LSD_PTypes();
-        $PTypes->init();
+        $post_types = new LSD_PTypes();
+        $post_types->init();
 
         // Listdom Taxonomies
-        $Taxonomies = new LSD_Taxonomies();
-        $Taxonomies->init();
+        $taxonomies = new LSD_Taxonomies();
+        $taxonomies->init();
 
         // Listdom Author
-        $Author = new LSD_Author();
-        $Author->init();
+        $author = new LSD_Author();
+        $author->init();
 
         // Listdom Actions / Filters
-        $Hooks = new LSD_Hooks();
-        $Hooks->init();
+        $hooks = new LSD_Hooks();
+        $hooks->init();
 
         // Flush WordPress rewrite rules only if needed
         LSD_RewriteRules::flush();
 
         // Listdom Assets
-        $Assets = new LSD_Assets();
-        $Assets->init();
+        $assets = new LSD_Assets();
+        $assets->init();
 
         // Listdom Social Networks
-        $Socials = new LSD_Socials();
-        $Socials->init();
+        $socials = new LSD_Socials();
+        $socials->init();
 
         // Listdom Skins
-        $Skins = new LSD_Skins();
-        $Skins->init();
+        $skins = new LSD_Skins();
+        $skins->init();
 
         // Listdom Shortcodes
-        $Shortcodes = new LSD_Shortcodes();
-        $Shortcodes->init();
+        $shortcodes = new LSD_Shortcodes();
+        $shortcodes->init();
 
         // Listdom Widgets
-        $Widgets = new LSD_Widgets();
-        $Widgets->init();
+        $widgets = new LSD_Widgets();
+        $widgets->init();
 
-        // Listdom Addons
-        $Addons = new LSD_Addons();
-        $Addons->init();
+        // Listdom Integrations
+        $integrations = new LSD_Integrations();
+        $integrations->init();
 
         // Listdom Endpoints
-        $Endpoints = new LSD_Endpoints();
-        $Endpoints->init();
+        $endpoints = new LSD_Endpoints();
+        $endpoints->init();
 
         // Listdom Compatibility
-        $Compatibility = new LSD_Compatibility();
-        $Compatibility->init();
+        $compatibility = new LSD_Compatibility();
+        $compatibility->init();
 
         // Listdom Internationalization
         $i18n = new LSD_i18n();
         $i18n->init();
 
         // Listdom Notifications
-        $Notifications = new LSD_Notifications();
-        $Notifications->init();
+        $notifications = new LSD_Notifications();
+        $notifications->init();
 
         // Listdom AJAX
-        $Ajax = new LSD_Ajax();
-        $Ajax->init();
+        $ajax = new LSD_Ajax();
+        $ajax->init();
 
         // Listdom Dummy Data
-        $Dummy = new LSD_Dummy();
-        $Dummy->init();
+        $dummy = new LSD_Dummy();
+        $dummy->init();
 
         // Listdom Search
-        $Search = new LSD_Search();
-        $Search->init();
+        $search = new LSD_Search();
+        $search->init();
 
         // Dashboard
-        $Dashboard = new LSD_Dashboard();
-        $Dashboard->init();
+        $dashboard = new LSD_Dashboard();
+        $dashboard->init();
 
         // Upgrade
-        $Upgrade = new LSD_Upgrade();
-        $Upgrade->init();
+        $upgrade = new LSD_Upgrade();
+        $upgrade->init();
 
-        // Initialize Pro Features
-        if($main->isPro())
-        {
-            $Pro = new LSD_Pro();
-            $Pro->init();
-        }
+        // License Activation
+        $activation = new LSD_Activation();
+        $activation->init();
+
+        // Listing Statuses
+        $statuses = new LSD_Statuses();
+        $statuses->init();
+
         // Initialize Lite Features
-        else
+        if($main->isLite())
         {
-            $Lite = new LSD_Lite();
-            $Lite->init();
+            $lite = new LSD_Lite();
+            $lite->init();
         }
-
-        // REST API
-        $API = new LSD_API();
-        $API->init();
     }
 
     /**
@@ -278,29 +258,6 @@ final class Listdom
         // We found the class!
         if(file_exists($file_path)) require_once $file_path;
     }
-    
-    /**
-	 * What type of request is this?
-	 *
-	 * @param string $type admin, ajax, cron or frontend.
-	 * @return bool
-	 */
-	public function is_request(string $type): bool
-    {
-		switch($type)
-        {
-			case 'admin':
-				return is_admin();
-			case 'ajax':
-				return defined('DOING_AJAX');
-			case 'cron':
-				return defined('DOING_CRON');
-			case 'frontend':
-				return (!is_admin() || defined('DOING_AJAX')) && !defined('DOING_CRON');
-            default:
-                return false;
-		}
-	}
 }
 
 endif;

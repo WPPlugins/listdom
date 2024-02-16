@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Shortcodes_Dashboard')):
 
@@ -232,15 +232,15 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function menus()
     {
         // Default Menus
-        $menus = array(
-            'manage' => array('label' => esc_html__('Dashboard', 'listdom'), 'id' => 'lsd_dashboard_menus_manage', 'url' => $this->url, 'icon' => 'fas fa-tachometer-alt'),
-        );
+        $menus = [
+            'manage' => ['label' => esc_html__('Dashboard', 'listdom'), 'id' => 'lsd_dashboard_menus_manage', 'url' => $this->url, 'icon' => 'fas fa-tachometer-alt'],
+        ];
 
         // Add Listing Menu
-        if(current_user_can('edit_posts') or $this->guest_status) $menus['form'] = array('label' => esc_html__('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'far fa-plus-square');
+        if(current_user_can('edit_posts') or $this->guest_status) $menus['form'] = ['label' => esc_html__('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'far fa-plus-square'];
 
         // Logout Menu
-        if(get_current_user_id()) $menus['logout'] = array('label' => esc_html__('Logout', 'listdom'), 'id' => 'lsd_dashboard_menus_logout', 'url' => wp_logout_url(), 'icon' => 'fas fa-sign-out-alt');
+        if(get_current_user_id()) $menus['logout'] = ['label' => esc_html__('Logout', 'listdom'), 'id' => 'lsd_dashboard_menus_logout', 'url' => wp_logout_url(), 'icon' => 'fas fa-sign-out-alt'];
 
         // Apply Filters
         $menus = apply_filters('lsd_dashboard_menus', $menus, $this);
@@ -275,37 +275,37 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function save()
     {
         // Nonce is not set!
-        if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
+        if(!isset($_POST['_wpnonce'])) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')]);
 
         // Nonce is not valid!
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')]);
 
         $g_recaptcha_response = isset($_POST['g-recaptcha-response']) ? sanitize_text_field($_POST['g-recaptcha-response']) : null;
-        if(!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(array('success' => 0, 'message' => esc_html__("Google recaptcha is invalid.", 'listdom')));
+        if(!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(['success' => 0, 'message' => esc_html__("Google recaptcha is invalid.", 'listdom')]);
 
         // Registration Method
         $guest_registration = $this->settings['submission_guest_registration'] ?? 'approval';
 
         // Additional Validations
         $valid = apply_filters('lsd_dashboard_validate_request', true);
-        if($valid !== true) $this->response(array('success' => 0, 'message' => $valid));
+        if($valid !== true) $this->response(['success' => 0, 'message' => $valid]);
 
-        $id = isset($_POST['id']) ? ((int) sanitize_text_field($_POST['id'])) : 0;
+        $id = isset($_POST['id']) ? (int) sanitize_text_field($_POST['id']) : 0;
         $lsd = $_POST['lsd'] ?? [];
         $social = $lsd['sc'] ?? []; // Social
-        $tax = (isset($_POST['tax_input']) and is_array($_POST['tax_input'])) ? $_POST['tax_input'] : [];
+        $tax = isset($_POST['tax_input']) && is_array($_POST['tax_input']) ? $_POST['tax_input'] : [];
 
         $post_title = isset($lsd['title']) ? sanitize_text_field($lsd['title']) : '';
         $post_content = $lsd['content'] ?? '';
 
-        if(!trim($post_title)) $this->response(array('success' => 0, 'message' => esc_html__('Please fill listing title field!', 'listdom')));
+        if(!trim($post_title)) $this->response(['success' => 0, 'message' => esc_html__('Please fill listing title field!', 'listdom')]);
 
         $guest_email = $lsd['guest_email'] ?? '';
-        if(!get_current_user_id() and !trim($guest_email)) $this->response(array('success' => 0, 'message' => esc_html__('Please insert your email!', 'listdom')));
+        if(!get_current_user_id() && !trim($guest_email)) $this->response(['success' => 0, 'message' => esc_html__('Please insert your email!', 'listdom')]);
 
         // Password Validation
         $guest_password = $lsd['guest_password'] ?? '';
-        if(!get_current_user_id() and $guest_registration === 'submission' and strlen($guest_password) < 8) $this->response(array('success' => 0, 'message' => esc_html__('Please insert your password! It should be at-least 8 characters.', 'listdom')));
+        if(!get_current_user_id() && $guest_registration === 'submission' && strlen($guest_password) < 8) $this->response(['success' => 0, 'message' => esc_html__('Please insert your password! It should be at-least 8 characters.', 'listdom')]);
 
         // Required Fields
         $fields = (new LSD_Dashboard())->fields();
@@ -321,13 +321,13 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             $module = $field['module'] ?? null;
 
             // Related module is not enabled
-            if($module and !$this->is_enabled($module)) continue;
+            if($module && !$this->is_enabled($module)) continue;
 
             // Needed Capability
             $capability = $field['capability'] ?? null;
 
             // Current user is not permitted
-            if($capability and !current_user_can($capability)) continue;
+            if($capability && !current_user_can($capability)) continue;
 
             $value = null;
             if(isset($lsd[$f])) $value = $lsd[$f];
@@ -340,7 +340,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         }
 
         // There are some Errors
-        if(count($errors)) $this->response(array('success' => 0, 'message' => '<ul><li>'.implode('</li><li>', $errors).'</li></ul>'));
+        if(count($errors)) $this->response(['success' => 0, 'message' => '<ul><li>'.implode('</li><li>', $errors).'</li></ul>']);
 
         // Trigger Event
         do_action('lsd_dashboard_validation', $lsd, $id);
@@ -356,11 +356,11 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Create New Listing
         if($id <= 0)
         {
-            $post = array('post_title'=>$post_title, 'post_content'=>$post_content, 'post_type'=>LSD_Base::PTYPE_LISTING, 'post_status'=>$status);
+            $post = ['post_title'=>$post_title, 'post_content'=>$post_content, 'post_type'=>LSD_Base::PTYPE_LISTING, 'post_status'=>$status];
             $id = wp_insert_post($post);
         }
 
-        wp_update_post(array('ID'=>$id, 'post_title'=>$post_title, 'post_content'=>$post_content));
+        wp_update_post(['ID'=>$id, 'post_title'=>$post_title, 'post_content'=>$post_content]);
 
         // Tags
         if($this->is_enabled('tags'))
@@ -372,21 +372,21 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Locations
         if($this->is_enabled('locations'))
         {
-            $locations = (isset($tax[LSD_Base::TAX_LOCATION]) and is_array($tax[LSD_Base::TAX_LOCATION])) ? $tax[LSD_Base::TAX_LOCATION] : [];
+            $locations = isset($tax[LSD_Base::TAX_LOCATION]) && is_array($tax[LSD_Base::TAX_LOCATION]) ? $tax[LSD_Base::TAX_LOCATION] : [];
             wp_set_post_terms($id, $locations, LSD_Base::TAX_LOCATION);
         }
 
         // Features
         if($this->is_enabled('features'))
         {
-            $features = (isset($tax[LSD_Base::TAX_FEATURE]) and is_array($tax[LSD_Base::TAX_FEATURE])) ? $tax[LSD_Base::TAX_FEATURE] : [];
+            $features = isset($tax[LSD_Base::TAX_FEATURE]) && is_array($tax[LSD_Base::TAX_FEATURE]) ? $tax[LSD_Base::TAX_FEATURE] : [];
             wp_set_post_terms($id, LSD_Taxonomies::name($features, LSD_Base::TAX_FEATURE), LSD_Base::TAX_FEATURE);
         }
 
         // Labels
         if($this->is_enabled('labels'))
         {
-            $labels = (isset($tax[LSD_Base::TAX_LABEL]) and is_array($tax[LSD_Base::TAX_LABEL])) ? $tax[LSD_Base::TAX_LABEL] : [];
+            $labels = isset($tax[LSD_Base::TAX_LABEL]) && is_array($tax[LSD_Base::TAX_LABEL]) ? $tax[LSD_Base::TAX_LABEL] : [];
             wp_set_post_terms($id, LSD_Taxonomies::name($labels, LSD_Base::TAX_LABEL), LSD_Base::TAX_LABEL);
         }
 
@@ -432,7 +432,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         do_action('lsd_dashboard_save', $id, $lsd);
 
         // Response
-        $this->response(array('success' => 1, 'message' => $message, 'data' => array('id' => $id)));
+        $this->response(['success' => 1, 'message' => $message, 'data' => ['id' => $id]]);
     }
 
     public function upload()
@@ -452,17 +452,17 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $image = $_FILES['file'] ?? null;
 
         // No file
-        if(!$image) $this->response(array('success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')));
+        if(!$image) $this->response(['success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')]);
 
-        $allowed = array('jpeg', 'jpg', 'png', 'webp');
+        $allowed = ['jpeg', 'jpg', 'png', 'webp'];
 
         $ex = explode('.', $image['name']);
         $extension = end($ex);
 
         // Invalid Extension
-        if(!in_array(strtolower($extension), $allowed)) $this->response(array('success' => 0, 'message' => esc_html__('Only JPG and PNG images are allowed!', 'listdom')));
+        if(!in_array(strtolower($extension), $allowed)) $this->response(['success' => 0, 'message' => esc_html__('Only JPG and PNG images are allowed!', 'listdom')]);
 
-        $uploaded = wp_handle_upload($image, array('test_form' => false));
+        $uploaded = wp_handle_upload($image, ['test_form' => false]);
 
         $success = 0;
         $data = [];
@@ -472,12 +472,12 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             $success = 1;
             $message = esc_html__('The image is uploaded!', 'listdom');
 
-            $attachment = array(
+            $attachment = [
                 'post_mime_type' => $uploaded['type'],
                 'post_title' => '',
                 'post_content' => '',
                 'post_status' => 'inherit'
-            );
+            ];
 
             // Add as Attachment
             $attachment_id = wp_insert_attachment($attachment, $uploaded['file']);
@@ -494,18 +494,18 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             $message = $uploaded['error'];
         }
 
-        $this->response(array('success'=>$success, 'message'=>$message, 'data'=>$data));
+        $this->response(['success'=>$success, 'message'=>$message, 'data'=>$data]);
     }
 
     public function delete()
     {
         // Nonce is not set!
-        if(!isset($_POST['_lsdnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
+        if(!isset($_POST['_lsdnonce'])) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')]);
 
         // Nonce is not valid!
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_dashboard')) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')]);
 
-        $id = isset($_POST['id']) ? ((int) sanitize_text_field($_POST['id'])) : 0;
+        $id = isset($_POST['id']) ? (int) sanitize_text_field($_POST['id']) : 0;
         $listing = get_post($id);
 
         // Listing not Found!
@@ -524,13 +524,13 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function gallery()
     {
         // User is not allowed to upload files
-        if(!current_user_can('upload_files')) $this->response(array('success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')));
+        if(!current_user_can('upload_files')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
 
         // Nonce is not set!
-        if(!isset($_POST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')));
+        if(!isset($_POST['_wpnonce'])) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')]);
 
         // Nonce is not valid!
-        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(array('success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')]);
 
         // Include the function
         if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
@@ -538,10 +538,10 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $images = (isset($_FILES['files']) and is_array($_FILES['files'])) ? $_FILES['files'] : [];
 
         // No images
-        if(!count($images)) $this->response(array('success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')));
+        if(!count($images)) $this->response(['success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')]);
 
         // Allowed Extensions
-        $allowed = array('jpeg', 'jpg', 'png', 'webp');
+        $allowed = ['jpeg', 'jpg', 'png', 'webp'];
 
         $success = 0;
         $data = [];
@@ -549,13 +549,13 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $count = count($images['name']);
         for($i = 0; $i < $count; $i++)
         {
-            $image = array(
+            $image = [
                 'name' => $images['name'][$i],
                 'type' => $images['type'][$i],
                 'tmp_name' => $images['tmp_name'][$i],
                 'error' => $images['error'][$i],
                 'size' => $images['size'][$i],
-            );
+            ];
 
             $ex = explode('.', $image['name']);
             $extension = end($ex);

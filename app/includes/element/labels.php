@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Element_Labels')):
 
@@ -13,17 +13,19 @@ if(!class_exists('LSD_Element_Labels')):
 class LSD_Element_Labels extends LSD_Element
 {
     public $key = 'labels';
+    public $style = 'tags';
     public $label;
 
     /**
 	 * Constructor method
 	 */
-	public function __construct()
+	public function __construct($style = 'tags')
     {
         // Call the parent constructor
         parent::__construct();
 
         $this->label = esc_html__('Labels', 'listdom');
+        $this->style = $style;
 	}
 
 	public function get($post_id = null)

@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_Kses')):
 
@@ -16,8 +16,9 @@ class LSD_Kses extends LSD_Base
     static $allowed_html_element = null;
     static $allowed_html_rich = null;
     static $allowed_html_embed = null;
+    static $allowed_html_full = null;
     static $allowed_html_page = null;
-    static $allowed_attrs = array(
+    static $allowed_attrs = [
         'data-*' => 1,
         'aria-*' => 1,
         'type' => 1,
@@ -61,14 +62,14 @@ class LSD_Kses extends LSD_Base
         'label' => 1,
         'align' => 1,
         'accept-charset' => 1,
-    );
+    ];
 
-    static $schema_attr = array(
+    static $schema_attr = [
         'itemtype' => 1,
         'itemscope' => 1,
         'itemprop' => 1,
         'content' => 1,
-    );
+    ];
 
     public function __construct()
     {
@@ -77,7 +78,8 @@ class LSD_Kses extends LSD_Base
 
     public function init()
     {
-        add_filter('lsd_kses_tags', array($this, 'tags'), 10, 2);
+        add_filter('lsd_kses_tags', [$this, 'tags'], 10, 2);
+        add_filter('safe_style_css', [$this, 'styles']);
     }
 
     public static function page($html): string
@@ -144,9 +146,32 @@ class LSD_Kses extends LSD_Base
         return wp_kses($html, self::$allowed_html_embed);
     }
 
+    /**
+     * Full Page
+     *
+     * @param $html
+     * @return string
+     */
+    public static function full($html): string
+    {
+        if(is_null(self::$allowed_html_full))
+        {
+            $allowed = wp_kses_allowed_html('post');
+            self::$allowed_html_full = apply_filters('lsd_kses_tags', $allowed, 'full');
+        }
+
+        return wp_kses($html, self::$allowed_html_full);
+    }
+
+    public function styles($styles)
+    {
+        if(!in_array('display', $styles)) $styles[] = 'display';
+        return $styles;
+    }
+
     public static function tags($tags, $context)
     {
-        if(in_array($context, array('form', 'page')))
+        if(in_array($context, ['form', 'page', 'full']))
         {
             $tags['form'] = self::$allowed_attrs;
             $tags['label'] = self::$allowed_attrs;
@@ -160,9 +185,15 @@ class LSD_Kses extends LSD_Base
             $tags['output'] = self::$allowed_attrs;
         }
 
-        if(in_array($context, array('embed', 'rich')))
+        if(in_array($context, ['embed', 'rich', 'full']))
         {
             if(!isset($tags['iframe'])) $tags['iframe'] = self::$allowed_attrs;
+        }
+
+        if($context === 'full')
+        {
+            if(!isset($tags['style'])) $tags['style'] = self::$allowed_attrs;
+            if(!isset($tags['script'])) $tags['script'] = self::$allowed_attrs;
         }
 
         // Add Schema Attributes

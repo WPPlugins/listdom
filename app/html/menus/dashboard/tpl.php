@@ -1,16 +1,14 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var LSD_Menus_Dashboard $this */
 ?>
 <div class="wrap about-wrap lsd-wrap">
     <h1><?php echo sprintf(($this->isLite() ? esc_html__('Listdom %s', 'listdom') : esc_html__('Listdom Pro %s', 'listdom')), '<span>v'.LSD_VERSION.'</span>'); ?></h1>
 
-    <?php if($this->isLite() and $this->isPastFromInstallationTime(604800)): // 7 days ?>
-    <p>
-        <?php echo LSD_Base::alert($this->upgradeMessage(), 'error'); ?>
-    </p>
+    <?php if($this->isLite() && $this->isPastFromInstallationTime(604800)): // 7 days ?>
+    <p><?php echo LSD_Base::alert($this->upgradeMessage(), 'warning'); ?></p>
     <?php endif; ?>
 
     <div class="about-text">

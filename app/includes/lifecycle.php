@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 if(!class_exists('LSD_LifeCycle')):
 
@@ -33,12 +33,12 @@ class LSD_LifeCycle extends LSD_Base
 
         add_action('wp_body_open', function()
         {
-            self::$body_started = true;
+            self::setBodyStarted(true);
         });
 
         if(function_exists('wp_is_block_theme') && wp_is_block_theme())
         {
-            self::$body_started = true;
+            self::setBodyStarted(true);
         }
     }
 
@@ -54,12 +54,12 @@ class LSD_LifeCycle extends LSD_Base
 
     public static function isBodyStarted(): bool
     {
-        return self::$body_started;
+        return apply_filters('lsd_lifecycle_is_body_started', self::$body_started);
     }
 
     public static function isContentPrinted(): bool
     {
-        return self::$content_printed;
+        return apply_filters('lsd_lifecycle_is_content_printed', self::$content_printed);
     }
 }
 

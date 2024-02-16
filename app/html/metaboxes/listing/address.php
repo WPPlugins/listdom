@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('ABSPATH') or die();
+defined('ABSPATH') || die();
 
 /** @var WP_Post $post */
 
@@ -26,11 +26,11 @@ $shape_paths = get_post_meta($post->ID, 'lsd_shape_paths', true);
 $shape_radius = get_post_meta($post->ID, 'lsd_shape_radius', true);
 
 // Get Shape
-$shape = LSD_Shape::get(array(
+$shape = LSD_Shape::get([
     'type' => $shape_type,
     'paths' => $shape_paths,
     'radius' => $shape_radius,
-));
+]);
 ?>
 <div class="lsd-metabox lsd-listing-module-address">
 
