@@ -16,11 +16,9 @@ $walker = new LSD_Walker_Taxonomy();
 <div class="lsd-metabox lsd-metabox-filter-options">
     <p class="description lsd-m-4"><?php esc_html_e('Use the following options to filter the listings that you want to display ...', 'listdom'); ?></p>
     <div class="lsd-accordion-title lsd-accordion-active">
-        <div class="lsd-form-row">
-            <div class="lsd-col-11">
-                <h3><?php esc_html_e('Categories', 'listdom'); ?></h3>
-            </div>
-            <div class="lsd-col-1 lsd-accordion-icons">
+        <div class="lsd-flex lsd-flex-row lsd-py-2">
+            <h3><?php esc_html_e('Categories', 'listdom'); ?></h3>
+            <div class="lsd-accordion-icons">
                 <i class="lsd-icon fa fa-plus"></i>
                 <i class="lsd-icon fa fa-minus"></i>
             </div>
@@ -46,11 +44,9 @@ $walker = new LSD_Walker_Taxonomy();
         </div>
     </div>
     <div class="lsd-accordion-title">
-        <div class="lsd-form-row">
-            <div class="lsd-col-11">
-                <h3><?php esc_html_e('Locations', 'listdom'); ?></h3>
-            </div>
-            <div class="lsd-col-1 lsd-accordion-icons">
+        <div class="lsd-flex lsd-flex-row lsd-py-2">
+            <h3><?php esc_html_e('Locations', 'listdom'); ?></h3>
+            <div class="lsd-accordion-icons">
                 <i class="lsd-icon fa fa-plus"></i>
                 <i class="lsd-icon fa fa-minus"></i>
             </div>
@@ -76,11 +72,9 @@ $walker = new LSD_Walker_Taxonomy();
         </div>
     </div>
     <div class="lsd-accordion-title">
-        <div class="lsd-form-row">
-            <div class="lsd-col-11">
-                <h3><?php esc_html_e('Tags', 'listdom'); ?></h3>
-            </div>
-            <div class="lsd-col-1 lsd-accordion-icons">
+        <div class="lsd-flex lsd-flex-row lsd-py-2">
+            <h3><?php esc_html_e('Tags', 'listdom'); ?></h3>
+            <div class="lsd-accordion-icons">
                 <i class="lsd-icon fa fa-plus"></i>
                 <i class="lsd-icon fa fa-minus"></i>
             </div>
@@ -95,11 +89,9 @@ $walker = new LSD_Walker_Taxonomy();
         </div>
     </div>
     <div class="lsd-accordion-title">
-        <div class="lsd-form-row">
-            <div class="lsd-col-11">
-                <h3><?php esc_html_e('Features', 'listdom'); ?></h3>
-            </div>
-            <div class="lsd-col-1 lsd-accordion-icons">
+        <div class="lsd-flex lsd-flex-row lsd-py-2">
+            <h3><?php esc_html_e('Features', 'listdom'); ?></h3>
+            <div class="lsd-accordion-icons">
                 <i class="lsd-icon fa fa-plus"></i>
                 <i class="lsd-icon fa fa-minus"></i>
             </div>
@@ -125,11 +117,9 @@ $walker = new LSD_Walker_Taxonomy();
         </div>
     </div>
     <div class="lsd-accordion-title">
-        <div class="lsd-form-row">
-            <div class="lsd-col-11">
-                <h3><?php esc_html_e('Labels', 'listdom'); ?></h3>
-            </div>
-            <div class="lsd-col-1 lsd-accordion-icons">
+        <div class="lsd-flex lsd-flex-row lsd-py-2">
+            <h3><?php esc_html_e('Labels', 'listdom'); ?></h3>
+            <div class="lsd-accordion-icons">
                 <i class="lsd-icon fa fa-plus"></i>
                 <i class="lsd-icon fa fa-minus"></i>
             </div>
@@ -155,11 +145,9 @@ $walker = new LSD_Walker_Taxonomy();
         </div>
     </div>
     <div class="lsd-accordion-title">
-        <div class="lsd-form-row">
-            <div class="lsd-col-11">
-                <h3><?php esc_html_e('Authors', 'listdom'); ?></h3>
-            </div>
-            <div class="lsd-col-1 lsd-accordion-icons">
+        <div class="lsd-flex lsd-flex-row lsd-py-2">
+            <h3><?php esc_html_e('Authors', 'listdom'); ?></h3>
+            <div class="lsd-accordion-icons">
                 <i class="lsd-icon fa fa-plus"></i>
                 <i class="lsd-icon fa fa-minus"></i>
             </div>

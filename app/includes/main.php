@@ -212,7 +212,7 @@ class LSD_Main extends LSD_Base
         // Last Name
         $last_name = implode(' ', $ex);
 
-        return array($first_name, $last_name);
+        return [$first_name, $last_name];
     }
 
     public function is_geo_request()

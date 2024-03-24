@@ -52,7 +52,7 @@ jQuery(document).ready(function()
         <div class="lsd-row">
            <div class="lsd-col-9 lsd-search-sandbox">
                 <?php foreach($meta_fields as $i=>$row): $i = $i + 1; ?>
-                <div class="<?php echo ($row['type'] == 'more_options' ? 'lsd-search-more-options' : 'lsd-search-row'); ?>" id="lsd_search_row_<?php echo esc_attr($i); ?>" data-i="<?php echo esc_attr($i); ?>">
+                <div class="<?php echo ($row['type'] === 'more_options' ? 'lsd-search-more-options' : 'lsd-search-row'); ?>" id="lsd_search_row_<?php echo esc_attr($i); ?>" data-i="<?php echo esc_attr($i); ?>">
                     <input type="hidden" name="lsd[fields][<?php echo esc_attr($i); ?>][type]" value="<?php echo (isset($row['type']) and trim($row['type'])) ? $row['type'] : 'row'; ?>">
 
                     <div class="lsd-search-filters">

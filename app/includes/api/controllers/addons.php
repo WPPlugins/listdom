@@ -23,13 +23,13 @@ class LSD_API_Controllers_Addons extends LSD_API_Controller
     public function get(WP_REST_Request $request)
     {
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
                 'addons' => LSD_API_Resources_Addon::all(),
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
     }
 }
 

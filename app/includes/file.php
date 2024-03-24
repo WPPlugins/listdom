@@ -25,7 +25,7 @@ class LSD_File extends LSD_Base
         return file_get_contents($path);
     }
 
-    public static function exists($path)
+    public static function exists($path): bool
     {
         return file_exists($path);
     }
@@ -40,16 +40,17 @@ class LSD_File extends LSD_Base
         return file_put_contents($path, $content, FILE_APPEND);
     }
 
-    public static function delete($path)
+    public static function delete($path): bool
     {
         return unlink($path);
     }
 
-    public static function download($url)
+    public static function download($url, $body = null)
     {
         $request = wp_remote_get($url, [
             'sslverify' => false,
             'timeout' => 15,
+            'body' => $body
         ]);
 
         $type = wp_remote_retrieve_header($request, 'content-type');

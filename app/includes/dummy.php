@@ -182,14 +182,14 @@ class LSD_Dummy extends LSD_Base
         }
 
         // Shortcodes
-        $shortcodes = array(
-            array(
-                'title'=>'List',
-                'meta'=>array(
-                    'lsd_skin'=>'list',
-                    'lsd_display'=>array(
+        $shortcodes = [
+            [
+                'title' => 'List',
+                'meta' => [
+                    'lsd_skin' => 'list',
+                    'lsd_display' => [
                         'skin' => 'list',
-                        'list' => array(
+                        'list' => [
                             'style' => 'style1',
                             'map_position' => 'top',
                             'clustering' => 1,
@@ -201,20 +201,20 @@ class LSD_Dummy extends LSD_Base
                             'load_more' => 1,
                             'display_labels' => 1,
                             'display_share_buttons' => 1,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'Grid',
-                'meta'=>array(
-                    'lsd_skin'=>'grid',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'Grid',
+                'meta' => [
+                    'lsd_skin' => 'grid',
+                    'lsd_display' => [
                         'skin' => 'grid',
-                        'grid' => array(
+                        'grid' => [
                             'style' => 'style1',
                             'map_position' => 'top',
                             'clustering' => 1,
@@ -227,39 +227,39 @@ class LSD_Dummy extends LSD_Base
                             'load_more' => 1,
                             'display_labels' => 1,
                             'display_share_buttons' => 1,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'Single Map',
-                'meta'=>array(
-                    'lsd_skin'=>'singlemap',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'Single Map',
+                'meta' => [
+                    'lsd_skin' => 'singlemap',
+                    'lsd_display' => [
                         'skin' => 'singlemap',
-                        'singlemap' => array(
+                        'singlemap' => [
                             'clustering' => 1,
                             'clustering_images' => 'img/cluster2/m',
                             'mapobject_onclick' => 'infowindow',
                             'mapsearch' => 1,
                             'maplimit' => 300,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'List + Grid',
-                'meta'=>array(
-                    'lsd_skin'=>'listgrid',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'List + Grid',
+                'meta' => [
+                    'lsd_skin' => 'listgrid',
+                    'lsd_display' => [
                         'skin' => 'listgrid',
-                        'listgrid' => array(
+                        'listgrid' => [
                             'style' => 'style1',
                             'map_position' => 'top',
                             'clustering' => 1,
@@ -273,20 +273,20 @@ class LSD_Dummy extends LSD_Base
                             'load_more' => 1,
                             'display_labels' => 1,
                             'display_share_buttons' => 1,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'Halfmap',
-                'meta'=>array(
-                    'lsd_skin'=>'halfmap',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'Halfmap',
+                'meta' => [
+                    'lsd_skin' => 'halfmap',
+                    'lsd_display' => [
                         'skin' => 'halfmap',
-                        'halfmap' => array(
+                        'halfmap' => [
                             'style' => 'style1',
                             'map_position' => 'left',
                             'clustering' => 1,
@@ -300,102 +300,102 @@ class LSD_Dummy extends LSD_Base
                             'load_more' => 1,
                             'display_labels' => 1,
                             'display_share_buttons' => 1,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'Table',
-                'meta'=>array(
-                    'lsd_skin'=>'table',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'Table',
+                'meta' => [
+                    'lsd_skin' => 'table',
+                    'lsd_display' => [
                         'skin' => 'table',
-                        'table' => array(
+                        'table' => [
                             'style' => 'style1',
                             'limit' => 12,
                             'load_more' => 1,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'Masonry',
-                'meta'=>array(
-                    'lsd_skin'=>'masonry',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'Masonry',
+                'meta' => [
+                    'lsd_skin' => 'masonry',
+                    'lsd_display' => [
                         'skin' => 'masonry',
-                        'masonry' => array(
+                        'masonry' => [
                             'style' => 'style1',
                             'filter_by' => 'listdom-category',
                             'columns' => 3,
                             'limit' => 12,
                             'display_labels' => 1,
                             'display_share_buttons' => 1,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'Carousel',
-                'meta'=>array(
-                    'lsd_skin'=>'carousel',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'Carousel',
+                'meta' => [
+                    'lsd_skin' => 'carousel',
+                    'lsd_display' => [
                         'skin' => 'carousel',
-                        'carousel' => array(
+                        'carousel' => [
                             'style' => 'style1',
                             'columns' => 3,
                             'limit' => 8,
                             'display_labels' => 1,
                             'display_share_buttons' => 1,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'Slider',
-                'meta'=>array(
-                    'lsd_skin'=>'slider',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'Slider',
+                'meta' => [
+                    'lsd_skin' => 'slider',
+                    'lsd_display' => [
                         'skin' => 'slider',
-                        'slider' => array(
+                        'slider' => [
                             'style' => 'style1',
                             'limit' => 8,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-            array(
-                'title'=>'Cover',
-                'meta'=>array(
-                    'lsd_skin'=>'cover',
-                    'lsd_display'=>array(
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+            [
+                'title' => 'Cover',
+                'meta' => [
+                    'lsd_skin' => 'cover',
+                    'lsd_display' => [
                         'skin' => 'cover',
-                        'cover' => array(
+                        'cover' => [
                             'style' => 'style1',
                             'listing' => null,
-                        )
-                    ),
-                    'lsd_filter'=>[],
-                    'lsd_mapcontrols'=>LSD_Options::defaults('mapcontrols'),
-                    'lsd_sorts'=>LSD_Options::defaults('sorts')
-                )
-            ),
-        );
+                        ]
+                    ],
+                    'lsd_filter' => [],
+                    'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                    'lsd_sorts' => LSD_Options::defaults('sorts')
+                ]
+            ],
+        ];
 
         foreach($shortcodes as $shortcode)
         {
@@ -413,90 +413,90 @@ class LSD_Dummy extends LSD_Base
         }
 
         // Searches
-        $searches = array(
-            array(
-                'title'=>'Default Search',
-                'meta'=>array(
-                    'lsd_form'=>array(
-                        'style'=>'default',
-                        'page'=>'',
-                        'shortcode'=>'',
-                    ),
-                    'lsd_fields'=>array(
-                        1=>array(
-                            'type'=>'row',
-                            'filters'=>array(
-                                's'=>array(
-                                    'key'=>'s',
-                                    'title'=>'Text Search',
-                                    'method'=>'text-input',
-                                    'placeholder'=>'',
-                                    'max_placeholder'=>'',
-                                    'default_value'=>'',
-                                    'max_default_value'=>'',
-                                    'min'=>'0',
-                                    'max'=>'100',
-                                    'increment'=>'10',
-                                    'th_separator'=>'1',
-                                ),
-                            ),
-                            'buttons'=>'1',
-                        ),
-                        2=>array(
-                            'type'=>'more_options',
-                        ),
-                        3=>array(
-                            'type'=>'row',
-                            'filters'=>array(
-                                'listdom-category'=>array(
-                                    'key'=>'listdom-category',
-                                    'title'=>'Categories',
-                                    'method'=>'dropdown',
-                                    'hide_empty'=>'1',
-                                    'placeholder'=>'',
-                                    'max_placeholder'=>'',
-                                    'default_value'=>'',
-                                    'max_default_value'=>'',
-                                    'min'=>'0',
-                                    'max'=>'100',
-                                    'increment'=>'10',
-                                    'th_separator'=>'1',
-                                ),
-                                'listdom-location'=>array(
-                                    'key'=>'listdom-location',
-                                    'title'=>'Locations',
-                                    'method'=>'dropdown',
-                                    'hide_empty'=>'1',
-                                    'placeholder'=>'',
-                                    'max_placeholder'=>'',
-                                    'default_value'=>'',
-                                    'max_default_value'=>'',
-                                    'min'=>'0',
-                                    'max'=>'100',
-                                    'increment'=>'10',
-                                    'th_separator'=>'1',
-                                ),
-                                'listdom-label'=>array(
-                                    'key'=>'listdom-label',
-                                    'title'=>'Labels',
-                                    'method'=>'dropdown',
-                                    'hide_empty'=>'1',
-                                    'placeholder'=>'',
-                                    'max_placeholder'=>'',
-                                    'default_value'=>'',
-                                    'max_default_value'=>'',
-                                    'min'=>'0',
-                                    'max'=>'100',
-                                    'increment'=>'10',
-                                    'th_separator'=>'1',
-                                ),
-                            ),
-                            'buttons'=>'0',
-                        ),
-                    ),
-                )
-            ),
-        );
+        $searches = [
+            [
+                'title' => 'Default Search',
+                'meta' => [
+                    'lsd_form' => [
+                        'style' => 'default',
+                        'page' => '',
+                        'shortcode' => '',
+                    ],
+                    'lsd_fields' => [
+                        1 => [
+                            'type' => 'row',
+                            'filters' => [
+                                's' => [
+                                    'key' => 's',
+                                    'title' => 'Text Search',
+                                    'method' => 'text-input',
+                                    'placeholder' => '',
+                                    'max_placeholder' => '',
+                                    'default_value' => '',
+                                    'max_default_value' => '',
+                                    'min' => '0',
+                                    'max' => '100',
+                                    'increment' => '10',
+                                    'th_separator' => '1',
+                                ],
+                            ],
+                            'buttons' => '1',
+                        ],
+                        2 => [
+                            'type' => 'more_options',
+                        ],
+                        3 => [
+                            'type' => 'row',
+                            'filters' => [
+                                'listdom-category' => [
+                                    'key' => 'listdom-category',
+                                    'title' => 'Categories',
+                                    'method' => 'dropdown',
+                                    'hide_empty' => '1',
+                                    'placeholder' => '',
+                                    'max_placeholder' => '',
+                                    'default_value' => '',
+                                    'max_default_value' => '',
+                                    'min' => '0',
+                                    'max' => '100',
+                                    'increment' => '10',
+                                    'th_separator' => '1',
+                                ],
+                                'listdom-location' => [
+                                    'key' => 'listdom-location',
+                                    'title' => 'Locations',
+                                    'method' => 'dropdown',
+                                    'hide_empty' => '1',
+                                    'placeholder' => '',
+                                    'max_placeholder' => '',
+                                    'default_value' => '',
+                                    'max_default_value' => '',
+                                    'min' => '0',
+                                    'max' => '100',
+                                    'increment' => '10',
+                                    'th_separator' => '1',
+                                ],
+                                'listdom-label' => [
+                                    'key' => 'listdom-label',
+                                    'title' => 'Labels',
+                                    'method' => 'dropdown',
+                                    'hide_empty' => '1',
+                                    'placeholder' => '',
+                                    'max_placeholder' => '',
+                                    'default_value' => '',
+                                    'max_default_value' => '',
+                                    'min' => '0',
+                                    'max' => '100',
+                                    'increment' => '10',
+                                    'th_separator' => '1',
+                                ],
+                            ],
+                            'buttons' => '0',
+                        ],
+                    ],
+                ]
+            ],
+        ];
 
         foreach($searches as $search)
         {

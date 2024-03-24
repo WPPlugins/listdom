@@ -38,8 +38,8 @@ class LSD_PTypes_Search extends LSD_PTypes
         add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
         add_action('save_post', [$this, 'save'], 10, 2);
 
-        add_action('wp_ajax_lsd_search_builder_params', array($this, 'params'));
-        add_action('wp_ajax_lsd_search_builder_row_params', array($this, 'row'));
+        add_action('wp_ajax_lsd_search_builder_params', [$this, 'params']);
+        add_action('wp_ajax_lsd_search_builder_row_params', [$this, 'row']);
     }
     
     public function register_post_type()
@@ -103,9 +103,9 @@ class LSD_PTypes_Search extends LSD_PTypes
     
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_form', esc_html__('Form', 'listdom'), array($this, 'metabox_form'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_shortcode', esc_html__('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_fields', esc_html__('Fields', 'listdom'), array($this, 'metabox_fields'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_form', esc_html__('Form', 'listdom'), [$this, 'metabox_form'], $this->PT, 'side');
+        add_meta_box('lsd_metabox_shortcode', esc_html__('Shortcode', 'listdom'), [$this, 'metabox_shortcode'], $this->PT, 'side');
+        add_meta_box('lsd_metabox_fields', esc_html__('Fields', 'listdom'), [$this, 'metabox_fields'], $this->PT, 'normal', 'high');
     }
 
     public function metabox_shortcode($post)
@@ -138,20 +138,20 @@ class LSD_PTypes_Search extends LSD_PTypes
         if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_search_cpt')) return;
 
         // We don't need to do anything on post auto save
-        if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
+        if(defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
 
         // Get Listdom Data
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
+        $lsd = $_POST['lsd'] ?? [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
         // Fields Options
-        $fields = isset($lsd['fields']) ? $lsd['fields'] : [];
+        $fields = $lsd['fields'] ?? [];
         update_post_meta($post_id, 'lsd_fields', $fields);
 
         // Form Options
-        $form = isset($lsd['form']) ? $lsd['form'] : [];
+        $form = $lsd['form'] ?? [];
         update_post_meta($post_id, 'lsd_form', $form);
     }
 
@@ -162,10 +162,9 @@ class LSD_PTypes_Search extends LSD_PTypes
         $title = isset($_POST['title']) ? trim(sanitize_text_field($_POST['title'])) : null;
 
         $builder = new LSD_Search_Builder();
-        $html = $builder->params($key, array('title'=>$title), $i);
+        $html = $builder->params($key, ['title' => $title], $i);
 
-        $response = array('success'=>1, 'html'=>$html);
-        $this->response($response);
+        $this->response(['success' => 1, 'html' => $html]);
     }
 
     public function row()
@@ -173,12 +172,11 @@ class LSD_PTypes_Search extends LSD_PTypes
         $i = isset($_POST['i']) ? sanitize_text_field($_POST['i']) : 1;
 
         $builder = new LSD_Search_Builder();
-        $html = $builder->row(array(
+        $html = $builder->row([
             'buttons' => 0
-        ), $i);
+        ], $i);
 
-        $response = array('success'=>1, 'html'=>$html);
-        $this->response($response);
+        $this->response(['success' => 1, 'html' => $html]);
     }
 }
 

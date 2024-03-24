@@ -3,8 +3,8 @@
 defined('ABSPATH') || die();
 ?>
 <div class="lsd-dummy-data-wrap">
+    <h2 class="lsd-mt-5"><?php esc_html_e('Dummy Data', 'listdom'); ?></h2>
     <form id="lsd_dummy_data_form">
-        <h3><?php esc_html_e('Dummy Data', 'listdom'); ?></h3>
         <p class="description"><?php esc_html_e("Do you need dummy data? We can import sample categories, tags, labels, locations, shortcodes etc for you. You're able to remove them if you don't need them!", 'listdom'); ?></p>
         <div class="lsd-form-row lsd-mt-4">
             <div class="lsd-col-12">
@@ -36,7 +36,7 @@ jQuery('#lsd_dummy_data_form').on('submit', function(event)
     // Add loading Class to the button
     jQuery("#lsd_dummy_data_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
-    var dummy = jQuery("#lsd_dummy_data_form").serialize();
+    const dummy = jQuery("#lsd_dummy_data_form").serialize();
     jQuery.ajax(
     {
         type: "POST",

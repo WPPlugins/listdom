@@ -25,7 +25,7 @@ class LSD_API_Resources_Embed extends LSD_API_Resource
         return apply_filters('lsd_api_resource_embed', $embed);
 	}
 
-    public static function collection($embeds)
+    public static function collection($embeds): array
     {
         $items = [];
         foreach($embeds as $embed) $items[] = self::get($embed);

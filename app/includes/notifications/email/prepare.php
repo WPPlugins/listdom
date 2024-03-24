@@ -23,16 +23,16 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
     public function init()
     {
         // Contact Email
-        add_action('lsd_contact_owner', array($this, 'contact'));
+        add_action('lsd_contact_owner', [$this, 'contact']);
 
         // New Listing
-        add_action('lsd_new_listing', array($this, 'new_listing'));
+        add_action('lsd_new_listing', [$this, 'new_listing']);
 
         // Listing Status Changed
-        add_action('lsd_listing_status_changed', array($this, 'listing_status_changed'), 10, 2);
+        add_action('lsd_listing_status_changed', [$this, 'listing_status_changed'], 10, 2);
 
         // Listing Status Changed
-        add_action('lsd_listing_report_abuse', array($this, 'abuse'), 10, 2);
+        add_action('lsd_listing_report_abuse', [$this, 'abuse'], 10, 2);
 	}
 
 	public function contact($args)
@@ -77,10 +77,10 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
 
             // Trigger Action
-            do_action('lsd_send_notification', $this->admin_id(), array(
+            do_action('lsd_send_notification', $this->admin_id(), [
                 'owner_name' => $owner_name,
                 'owner_email' => $owner_email,
-            ), $notification->ID, $listing_id);
+            ], $notification->ID, $listing_id);
         }
 
         return $mails;
@@ -121,7 +121,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             // Specific Placeholders
             foreach(['content', 'subject'] as $item)
             {
-                $$item = str_replace('#previous_status#', (isset($status->label) ? $status->label : ''), $$item);
+                $$item = str_replace('#previous_status#', $status->label ?? '', $$item);
                 $$item = str_replace('#owner_name#', $owner_name, $$item);
                 $$item = str_replace('#owner_email#', $owner_email, $$item);
             }
@@ -130,11 +130,11 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
 
             // Trigger Action
-            do_action('lsd_send_notification', $owner_id, array(
-                'previous_status' => (isset($status->label) ? $status->label : ''),
+            do_action('lsd_send_notification', $owner_id, [
+                'previous_status' => $status->label ?? '',
                 'owner_name' => $owner_name,
                 'owner_email' => $owner_email,
-            ), $notification->ID, $listing_id);
+            ], $notification->ID, $listing_id);
         }
 
         return $mails;
@@ -147,13 +147,13 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
 
     public function form($args, $hook)
     {
-        $listing_id = isset($args['post_id']) ? $args['post_id'] : null;
+        $listing_id = $args['post_id'] ?? null;
         $owner_id = get_post_field('post_author', $listing_id);
 
-        $name = isset($args['name']) ? $args['name'] : '';
-        $email = isset($args['email']) ? $args['email'] : '';
-        $phone = isset($args['phone']) ? $args['phone'] : '';
-        $message = isset($args['message']) ? $args['message'] : '';
+        $name = $args['name'] ?? '';
+        $email = $args['email'] ?? '';
+        $phone = $args['phone'] ?? '';
+        $message = $args['message'] ?? '';
 
         // Results
         $mails = [];
@@ -192,12 +192,12 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
 
             // Trigger Action
-            do_action('lsd_send_notification', ($hook === 'lsd_listing_report_abuse' ? $this->admin_id() : $owner_id), array(
+            do_action('lsd_send_notification', ($hook === 'lsd_listing_report_abuse' ? $this->admin_id() : $owner_id), [
                 'name' => $name,
                 'email' => $email,
                 'phone' => $phone,
                 'message' => $message,
-            ), $notification->ID, $listing_id);
+            ], $notification->ID, $listing_id);
         }
 
         return $mails;

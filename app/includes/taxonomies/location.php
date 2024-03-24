@@ -36,35 +36,35 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
 
     public function register()
     {
-        $args = array(
-            'label'=>esc_html__('Locations', 'listdom'),
-            'labels'=>array(
-                'name'=>esc_html__('Locations', 'listdom'),
-                'singular_name'=>esc_html__('Location', 'listdom'),
-                'all_items'=>esc_html__('All Locations', 'listdom'),
-                'edit_item'=>esc_html__('Edit Location', 'listdom'),
-                'view_item'=>esc_html__('View Location', 'listdom'),
-                'update_item'=>esc_html__('Update Location', 'listdom'),
-                'add_new_item'=>esc_html__('Add New Location', 'listdom'),
-                'new_item_name'=>esc_html__('New Location Name', 'listdom'),
-                'popular_items'=>esc_html__('Popular Locations', 'listdom'),
-                'search_items'=>esc_html__('Search Locations', 'listdom'),
-                'separate_items_with_commas'=>esc_html__('Separate locations with commas', 'listdom'),
-                'add_or_remove_items'=>esc_html__('Add or remove locations', 'listdom'),
-                'choose_from_most_used'=>esc_html__('Choose from the most used locations', 'listdom'),
-                'not_found'=>esc_html__('No locations found.', 'listdom'),
-                'back_to_items'=>esc_html__('← Back to Locations', 'listdom'),
-                'parent_item'=>esc_html__('Parent Location', 'listdom'),
-                'parent_item_colon'=>esc_html__('Parent Location:', 'listdom'),
-                'no_terms'=>esc_html__('No Locations', 'listdom'),
-            ),
-            'public'=>true,
-            'show_ui'=>true,
-            'show_in_rest'=>false,
-            'hierarchical'=>true,
-            'has_archive'=>true,
-            'rewrite'=>array('slug'=>LSD_Options::location_slug()),
-        );
+        $args = [
+            'label' => esc_html__('Locations', 'listdom'),
+            'labels' => [
+                'name' => esc_html__('Locations', 'listdom'),
+                'singular_name' => esc_html__('Location', 'listdom'),
+                'all_items' => esc_html__('All Locations', 'listdom'),
+                'edit_item' => esc_html__('Edit Location', 'listdom'),
+                'view_item' => esc_html__('View Location', 'listdom'),
+                'update_item' => esc_html__('Update Location', 'listdom'),
+                'add_new_item' => esc_html__('Add New Location', 'listdom'),
+                'new_item_name' => esc_html__('New Location Name', 'listdom'),
+                'popular_items' => esc_html__('Popular Locations', 'listdom'),
+                'search_items' => esc_html__('Search Locations', 'listdom'),
+                'separate_items_with_commas' => esc_html__('Separate locations with commas', 'listdom'),
+                'add_or_remove_items' => esc_html__('Add or remove locations', 'listdom'),
+                'choose_from_most_used' => esc_html__('Choose from the most used locations', 'listdom'),
+                'not_found' => esc_html__('No locations found.', 'listdom'),
+                'back_to_items' => esc_html__('← Back to Locations', 'listdom'),
+                'parent_item' => esc_html__('Parent Location', 'listdom'),
+                'parent_item_colon' => esc_html__('Parent Location:', 'listdom'),
+                'no_terms' => esc_html__('No Locations', 'listdom'),
+            ],
+            'public' => true,
+            'show_ui' => true,
+            'show_in_rest' => false,
+            'hierarchical' => true,
+            'has_archive' => true,
+            'rewrite' => ['slug' => LSD_Options::location_slug()],
+        ];
 
         register_taxonomy(
             LSD_Base::TAX_LOCATION,
@@ -80,11 +80,11 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
         ?>
         <div class="form-field">
             <label for="lsd_image"><?php esc_html_e('Image', 'listdom'); ?></label>
-            <?php echo LSD_Form::imagepicker(array(
+            <?php echo LSD_Form::imagepicker([
                 'name'=>'lsd_image',
                 'id'=>'lsd_image',
                 'value'=>'',
-            )); ?>
+            ]); ?>
         </div>
         <?php
     }
@@ -98,22 +98,22 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
                 <label for="lsd_image"><?php esc_html_e('Image', 'listdom'); ?></label>
             </th>
             <td>
-                <?php echo LSD_Form::imagepicker(array(
+                <?php echo LSD_Form::imagepicker([
                     'name'=>'lsd_image',
                     'id'=>'lsd_image',
                     'value'=>$image,
-                )); ?>
+                ]); ?>
             </td>
         </tr>
         <?php
     }
 
-    public function save_metadata($term_id)
+    public function save_metadata($term_id): bool
     {
         // It's quick edit
         if(!isset($_POST['lsd_image'])) return false;
 
-        $image = isset($_POST['lsd_image']) ? sanitize_text_field($_POST['lsd_image']) : '';
+        $image = sanitize_text_field($_POST['lsd_image']);
         update_term_meta($term_id, 'lsd_image', $image);
 
         return true;
@@ -121,17 +121,17 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
 
     public function get_terms()
     {
-        return get_terms(array(
+        return get_terms([
             'taxonomy' => LSD_Base::TAX_LOCATION,
             'hide_empty' => false,
-        ));
+        ]);
     }
 
     public function filter_columns($columns)
     {
-        $name = isset($columns['name']) ? $columns['name'] : null;
-        $slug = isset($columns['slug']) ? $columns['slug'] : null;
-        $posts = isset($columns['posts']) ? $columns['posts'] : null;
+        $name = $columns['name'] ?? null;
+        $slug = $columns['slug'] ?? null;
+        $posts = $columns['posts'] ?? null;
 
         unset($columns['name']);
         unset($columns['description']);
@@ -152,7 +152,7 @@ class LSD_Taxonomies_Location extends LSD_Taxonomies
         {
             case 'image':
 
-                $content = wp_get_attachment_image(get_term_meta($term_id, 'lsd_image', true), array(50, 50));
+                $content = wp_get_attachment_image(get_term_meta($term_id, 'lsd_image', true), [50, 50]);
                 break;
 
             default:

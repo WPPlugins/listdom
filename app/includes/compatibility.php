@@ -29,25 +29,25 @@ class LSD_Compatibility extends LSD_Base
     public function init()
     {
         // Add Taxonomy Template Filters
-        foreach(array(
+        foreach([
             LSD_Base::TAX_LOCATION,
             LSD_Base::TAX_CATEGORY,
             LSD_Base::TAX_TAG,
             LSD_Base::TAX_FEATURE,
             LSD_Base::TAX_LABEL,
-        ) as $TX)
+        ] as $TX)
         {
-            add_filter($TX.'_html_tag', array($this, 'tx_html_tag'));
-            add_filter($TX.'_show_title', array($this, 'tx_show_title'));
-            add_filter($TX.'_html_id', array($this, 'tx_html_id'));
-            add_filter($TX.'_html_class', array($this, 'tx_html_class'));
+            add_filter($TX.'_html_tag', [$this, 'tx_html_tag']);
+            add_filter($TX.'_show_title', [$this, 'tx_show_title']);
+            add_filter($TX.'_html_id', [$this, 'tx_html_id']);
+            add_filter($TX.'_html_class', [$this, 'tx_html_class']);
         }
 
         // Body Class
-        add_filter( 'body_class', array($this, 'body_class'));
+        add_filter( 'body_class', [$this, 'body_class']);
 
         // Init the Theme Compatibility
-        add_action('init', array($this, 'theme_compatibility'));
+        add_action('init', [$this, 'theme_compatibility']);
     }
 
     public function theme_compatibility()
@@ -59,24 +59,24 @@ class LSD_Compatibility extends LSD_Base
         {
             case 'logitrans':
 
-                $this->tx_html_class = array('wrapper');
+                $this->tx_html_class = ['wrapper'];
                 break;
 
             case 'porto':
 
-                $this->tx_html_class = array('m-t-lg', 'm-b-xl');
+                $this->tx_html_class = ['m-t-lg', 'm-b-xl'];
                 break;
 
             case 'twentyseventeen':
 
                 $this->tx_html_id = '';
-                $this->tx_html_class = array('wrap');
+                $this->tx_html_class = ['wrap'];
                 break;
 
             case 'twentysixteen':
 
                 $this->tx_html_id = 'primary';
-                $this->tx_html_class = array('content-area');
+                $this->tx_html_class = ['content-area'];
                 break;
 
             case 'twentyfifteen':
@@ -84,18 +84,18 @@ class LSD_Compatibility extends LSD_Base
                 $this->tx_title_status = false;
                 $this->tx_html_tag = 'article';
                 $this->tx_html_id = '';
-                $this->tx_html_class = array('hentry', 'lsd-p-4', 'lsd-mt-5');
+                $this->tx_html_class = ['hentry', 'lsd-p-4', 'lsd-mt-5'];
                 break;
 
             case 'phlox':
 
                 $this->tx_title_status = false;
-                $this->tx_html_class = array('aux-container', 'aux-fold', 'clearfix', 'lsd-mt-5', 'lsd-mb-5');
+                $this->tx_html_class = ['aux-container', 'aux-fold', 'clearfix', 'lsd-mt-5', 'lsd-mb-5'];
                 break;
 
             case 'bridge':
 
-                $this->tx_html_class = array('container_inner', 'default_template_holder', 'clearfix');
+                $this->tx_html_class = ['container_inner', 'default_template_holder', 'clearfix'];
                 break;
         }
     }
@@ -130,7 +130,7 @@ class LSD_Compatibility extends LSD_Base
         $template = get_template();
 
         // Listdom Classes
-        $listdom = array_merge($this->body_classes, array('lsd-theme-'.strtolower($template)));
+        $listdom = array_merge($this->body_classes, ['lsd-theme-'.strtolower($template)]);
 
         // Merge Classes
         return array_merge($classes, $listdom);

@@ -25,12 +25,12 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
 
     public function hooks()
     {
-        add_action('lsd_listings', array($this, 'do_listings'), 10, 3);
+        add_action('lsd_listings', [$this, 'do_listings'], 10, 3);
 	}
 
     public function unhook()
     {
-        remove_action('lsd_listings', array($this, 'do_listings'), 10);
+        remove_action('lsd_listings', [$this, 'do_listings'], 10);
     }
     
     public function render_map_objects($post_ids = [], $args = [])
@@ -60,11 +60,11 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
                 $shape_radius = get_post_meta($post_id, 'lsd_shape_radius', true);
 
                 // Get Shape
-                $object = LSD_Shape::get(array(
+                $object = LSD_Shape::get([
                     'type' => $shape_type,
                     'paths' => $shape_paths,
                     'radius' => $shape_radius,
-                ));
+                ]);
 
                 $object['marker'] = null;
                 $object['fill_color'] = $entity->get_shape_fill_color();

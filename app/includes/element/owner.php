@@ -84,12 +84,23 @@ class LSD_Element_Owner extends LSD_Element
                     </select>
                 </div>
                 <div class="lsd-col-2">
+                    <label for="lsd_elements_'.esc_attr($this->key).'_display_form">'.esc_html__('Contact Form', 'listdom').'</label>
+                    '.LSD_Form::switcher([
+                        'id' => 'lsd_elements_'.esc_attr($this->key).'_display_form',
+                        'name' => 'lsd[elements]['.esc_attr($this->key).'][display_form]',
+                        'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
+                        'value' => $data['display_form'] ?? 1,
+                    ]).'
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_display_tel">'.esc_html__('Tel', 'listdom').'</label>
                     '.LSD_Form::switcher([
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_display_tel',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][display_tel]',
                         'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
-                        'value' => (isset($data['display_tel']) ? $data['display_tel'] : 1),
+                        'value' => $data['display_tel'] ?? 1,
                     ]).'
                 </div>
                 <div class="lsd-col-2">
@@ -98,7 +109,7 @@ class LSD_Element_Owner extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_display_email',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][display_email]',
                         'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
-                        'value' => (isset($data['display_email']) ? $data['display_email'] : 1),
+                        'value' => $data['display_email'] ?? 1,
                     ]).'
                 </div>
                 <div class="lsd-col-2">
@@ -107,7 +118,7 @@ class LSD_Element_Owner extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_display_mobile',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][display_mobile]',
                         'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
-                        'value' => (isset($data['display_mobile']) ? $data['display_mobile'] : 1),
+                        'value' => $data['display_mobile'] ?? 1,
                     ]).'
                 </div>
                 <div class="lsd-col-2">
@@ -116,16 +127,16 @@ class LSD_Element_Owner extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_display_website',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][display_website]',
                         'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
-                        'value' => (isset($data['display_website']) ? $data['display_website'] : 0),
+                        'value' => $data['display_website'] ?? 0,
                     ]).'
                 </div>
                 <div class="lsd-col-2">
                     <label for="lsd_elements_'.esc_attr($this->key).'_display_fax">'.esc_html__('Fax', 'listdom').'</label>
-                    '.LSD_Form::switcher([
+                        '.LSD_Form::switcher([
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_display_fax',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][display_fax]',
                         'options' => ['1' => esc_html__('Yes', 'listdom'), '0' => esc_html__('No', 'listdom')],
-                        'value' => (isset($data['display_fax']) ? $data['display_fax'] : 1),
+                        'value' => $data['display_fax'] ?? 1,
                     ]).'
                 </div>
             </div>

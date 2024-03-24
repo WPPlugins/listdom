@@ -25,7 +25,7 @@ class LSD_API_Resource extends LSD_API
         return [];
 	}
 
-    public static function collection($ids)
+    public static function collection($ids): array
     {
         $items = [];
         foreach($ids as $id) $items[] = self::get($id);

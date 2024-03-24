@@ -1,9 +1,13 @@
 <?php
 // no direct access
 defined('ABSPATH') || die();
+
+/** @var LSD_Menus_IX $this */
 ?>
 <div class="lsd-ix-wrap">
 
+    <?php if($this->isLite()): echo LSD_Base::alert($this->missFeatureMessage(esc_html__('JSON Import / Export', 'listdom')), 'warning'); ?>
+    <?php else: ?>
     <h3><?php esc_html_e('Export', 'listdom'); ?></h3>
     <div class="lsd-form-row">
         <div class="lsd-col-12">
@@ -37,6 +41,7 @@ defined('ABSPATH') || die();
             </div>
         </div>
     </form>
+    <?php endif; ?>
 
 </div>
 <script>

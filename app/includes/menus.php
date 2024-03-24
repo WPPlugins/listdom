@@ -47,16 +47,19 @@ class LSD_Menus extends LSD_Base
     {
         $icon = $this->lsd_asset_url('img/listdom-icon.svg');
 
-        add_menu_page(esc_html__('Listdom', 'listdom'), esc_html__('Listdom', 'listdom'), 'manage_options', 'listdom', [$this->dashboard, 'output'], $icon, 26);
+        $title = esc_html__('Listdom', 'listdom');
+        if($b = apply_filters('lsd_backend_main_badge', 0)) $title .= ' <span class="update-plugins count-'.$b.'"><span class="update-count">'.$b.'</span></span>';
+
+        add_menu_page(esc_html__('Listdom', 'listdom'), $title, 'manage_options', 'listdom', [$this->dashboard, 'output'], $icon, 26);
         add_submenu_page('listdom', esc_html__('Shortcodes', 'listdom'), esc_html__('Shortcodes', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE, null, 2);
-        add_submenu_page('listdom', esc_html__('Search Builder', 'listdom'), esc_html__('Search Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH, null, 3);
+        add_submenu_page('listdom', esc_html__('Search Builder', 'listdom'), esc_html__('Search and Filter Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH, null, 3);
         add_submenu_page('listdom', esc_html__('Notifications', 'listdom'), esc_html__('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION, null, 4);
         add_submenu_page('listdom', esc_html__('Settings', 'listdom'), esc_html__('Settings', 'listdom'), 'manage_options', 'listdom-settings', [$this->settings, 'output'], 5);
         add_submenu_page('listdom', esc_html__('Import / Export', 'listdom'), esc_html__('Import / Export', 'listdom'), 'manage_options', 'listdom-ix', [$this->ix, 'output'], 6);
         add_submenu_page('listdom', esc_html__('Addons', 'listdom'), '<span style="color: #ffd700; font-weight: bold;">'.esc_html__('Addons', 'listdom').'</span>', 'manage_options', 'listdom-addons', [$this->addons, 'output'], 6);
 
-        add_submenu_page('listdom', esc_html__('Documentation', 'listdom'), esc_html__('Documentation', 'listdom'), 'manage_options', 'https://webilia.com/docs/doc-category/listdom/', null, 30);
-        add_submenu_page('listdom', esc_html__('Support', 'listdom'), esc_html__('Support', 'listdom'), 'manage_options', 'https://webilia.com/support/', null, 31);
+        add_submenu_page('listdom', esc_html__('Documentation', 'listdom'), esc_html__('Documentation', 'listdom'), 'manage_options', LSD_Base::getListdomDocsURL(), null, 30);
+        add_submenu_page('listdom', esc_html__('Support', 'listdom'), esc_html__('Support', 'listdom'), 'manage_options', LSD_Base::getSupportURL(), null, 31);
     }
 
     public function mainmenu_selection($parent_file)
@@ -139,14 +142,14 @@ class LSD_Menus extends LSD_Base
         // Add First Separator
         if($do_start) $menu = array_merge(
             array_slice($menu, 0, $start),
-            array($sep),
+            [$sep],
             array_slice($menu, $start)
         );
 
         // Add Second Separator
         if($do_end) $menu = array_merge(
             array_slice($menu, 0, $end),
-            array($sep),
+            [$sep],
             array_slice($menu, $end)
         );
 

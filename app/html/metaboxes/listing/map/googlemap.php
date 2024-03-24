@@ -3,6 +3,7 @@
 defined('ABSPATH') || die();
 
 /** @var array $settings */
+/** @var array $shape */
 ?>
 <script>
 var bounds;

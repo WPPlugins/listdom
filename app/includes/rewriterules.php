@@ -31,7 +31,7 @@ class LSD_RewriteRules extends LSD_Base
         if(!get_option('lsd_todo_flush', 0)) return;
 
         // Perform the flush on WordPress init hook
-        add_action('init', array('LSD_RewriteRules', 'perform'));
+        add_action('init', ['LSD_RewriteRules', 'perform']);
 	}
 
     public static function perform()

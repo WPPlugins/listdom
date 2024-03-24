@@ -102,7 +102,7 @@ class LSD_Search_Builder extends LSD_Base
                 $key = 'att-'.$attribute->term_id;
 
                 // Skip URL, Email and Separator Fields
-                if(in_array($type, array('url', 'email', 'separator'))) continue;
+                if(in_array($type, ['url', 'email', 'separator'])) continue;
                 if(in_array($key, $existings)) continue;
 
                 $fields[] = [

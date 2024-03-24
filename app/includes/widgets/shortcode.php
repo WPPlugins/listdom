@@ -19,7 +19,9 @@ class LSD_Widgets_Shortcode extends WP_Widget
 	 */
 	public function __construct()
     {
-        parent::__construct('LSD_Widgets_Shortcode', esc_html__('(Listdom) Shortcode', 'listdom'), array('description'=>esc_html__('Put desired Listdom shortcodes into a sidebar/widget area.', 'listdom')));
+        parent::__construct('LSD_Widgets_Shortcode', esc_html__('(Listdom) Shortcode', 'listdom'), [
+            'description' => esc_html__('Put desired Listdom shortcodes into a sidebar/widget area.', 'listdom')
+        ]);
 
         // Listdom Object
         $this->LSD = new LSD_Widgets();
@@ -73,7 +75,7 @@ class LSD_Widgets_Shortcode extends WP_Widget
         }
     }
 
-    public function update($new_instance, $old_instance)
+    public function update($new_instance, $old_instance): array
     {
         $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';

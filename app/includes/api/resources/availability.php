@@ -39,17 +39,17 @@ class LSD_API_Resources_Availability extends LSD_API_Resource
             }
             elseif(isset($availability[$daycode]) and isset($availability[$daycode]['hours'])) $hours = $availability[$daycode]['hours'];
 
-            $rendered[$daycode] = array(
+            $rendered[$daycode] = [
                 'day' => esc_html__($weekday['day'], 'listdom'),
                 'hours' => $hours,
                 'off' => $off,
-            );
+            ];
         }
 
         return apply_filters('lsd_api_resource_availability', $rendered, $id);
 	}
 
-    public static function collection($ids)
+    public static function collection($ids): array
     {
         $items = [];
         foreach($ids as $id) $items[] = self::get($id);

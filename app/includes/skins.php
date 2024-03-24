@@ -583,11 +583,7 @@ class LSD_Skins extends LSD_Base
         $output = ob_get_clean();
 
         // No Listing Found
-        if(trim($output) === '')
-        {
-            if(isset($this->settings['no_listings_message']) and trim($this->settings['no_listings_message'])) $output = do_shortcode(stripslashes($this->settings['no_listings_message']));
-            else $output = $this->alert(esc_html__('No Listing Found!', 'listdom'));
-        }
+        if(trim($output) === '') $output = $this->get_not_found_message();
 
         return $output;
     }
@@ -683,6 +679,13 @@ class LSD_Skins extends LSD_Base
         }
         // Link is Disabled
         else return LSD_Kses::element($listing->get_title());
+    }
+
+    public function get_not_found_message(): string
+    {
+        if(isset($this->settings['no_listings_message']) && trim($this->settings['no_listings_message'])) return do_shortcode(stripslashes($this->settings['no_listings_message']));
+
+        return $this->alert(esc_html__('No Listing Found!', 'listdom'));
     }
 
     public function get_listing_link_method()

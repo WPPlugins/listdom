@@ -48,10 +48,10 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
             {
                 foreach($row['filters'] as $k => $f)
                 {
-                    $method = isset($f['method']) ? $f['method'] : 'dropdown';
+                    $method = $f['method'] ?? 'dropdown';
 
                     // Filter Params
-                    $keys = array('sf-'.$f['key']);
+                    $keys = ['sf-'.$f['key']];
                     $values = [];
 
                     $type = $helper->get_type_by_key($f['key']);
@@ -59,24 +59,24 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
                     {
                         case 'taxonomy':
 
-                            if($method == 'dropdown-multiple' or $method == 'checkboxes') $keys = array('sf-'.$f['key'].'[]');
+                            if($method == 'dropdown-multiple' || $method == 'checkboxes') $keys = ['sf-'.$f['key'].'[]'];
 
                             $controller = new LSD_API_Controllers_Taxonomies();
 
-                            $terms = $controller->hierarchy($f['key'], 0, (isset($f['hide_empty']) ? $f['hide_empty'] : null));
+                            $terms = $controller->hierarchy($f['key'], 0, $f['hide_empty'] ?? null);
                             $values = LSD_API_Resources_Taxonomy::collection($terms);
 
                             break;
 
                         case 'text':
 
-                            $keys = array('sf-'.$f['key'].'-lk');
+                            $keys = ['sf-'.$f['key'].'-lk'];
                             break;
 
                         case 'number':
 
-                            $keys = array('sf-'.$f['key'].'-eq');
-                            if($method == 'dropdown-plus') $keys = array('sf-'.$f['key'].'-grq');
+                            $keys = ['sf-'.$f['key'].'-eq'];
+                            if($method == 'dropdown-plus') $keys = ['sf-'.$f['key'].'-grq'];
 
                             $values = $helper->get_terms($f, true);
 
@@ -84,8 +84,8 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
 
                         case 'dropdown':
 
-                            $keys = array('sf-'.$f['key'].'-eq');
-                            if($method == 'dropdown-multiple' or $method == 'checkboxes') $keys = array('sf-'.$f['key'].'-in[]');
+                            $keys = ['sf-'.$f['key'].'-eq'];
+                            if($method == 'dropdown-multiple' or $method == 'checkboxes') $keys = ['sf-'.$f['key'].'-in[]'];
 
                             $values = $helper->get_terms($f, true);
 
@@ -93,20 +93,20 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
 
                         case 'price':
 
-                            if($method == 'dropdown-plus') $keys = array('sf-att-'.$f['key'].'-grq');
+                            if($method == 'dropdown-plus') $keys = ['sf-att-'.$f['key'].'-grq'];
                             elseif($method == 'mm-input')
                             {
-                                $keys = array(
+                                $keys = [
                                     'sf-att-'.$f['key'].'-bt-min',
                                     'sf-att-'.$f['key'].'-bt-max'
-                                );
+                                ];
                             }
 
                             break;
 
                         case 'address':
 
-                            $keys = array('sf-att-'.$f['key'].'-lk');
+                            $keys = ['sf-att-'.$f['key'].'-lk'];
                             break;
                     }
 
@@ -117,31 +117,31 @@ class LSD_API_Resources_SearchModule extends LSD_API_Resource
                 }
             }
 
-            $fields[$r] = array(
-                'type' => (isset($row['type']) ? $row['type'] : 'row'),
-            );
+            $fields[$r] = [
+                'type' => $row['type'] ?? 'row',
+            ];
 
             if(isset($row['filters'])) $fields[$r]['filters'] = $filters;
             if(isset($row['buttons'])) $fields[$r]['buttons'] = $row['buttons'];
         }
 
-        return apply_filters('lsd_api_resource_searchmodule', array(
+        return apply_filters('lsd_api_resource_searchmodule', [
             'id' => $search->ID,
-            'data' => array(
+            'data' => [
                 'ID' => $search->ID,
                 'title' => get_the_title($search),
                 'status' => $search->post_status,
-                'form' => array(
-                    'style' => (isset($form['style']) ? $form['style'] : null),
-                    'page' => ((isset($form['page']) and trim($form['page'])) ? get_permalink($form['page']) : null),
-                    'shortcode' => (isset($form['shortcode']) ? $form['shortcode'] : null),
-                ),
+                'form' => [
+                    'style' => $form['style'] ?? null,
+                    'page' => isset($form['page']) && trim($form['page']) ? get_permalink($form['page']) : null,
+                    'shortcode' => $form['shortcode'] ?? null,
+                ],
                 'fields' => $fields,
-            )
-        ), $id);
+            ]
+        ], $id);
 	}
 
-    public static function collection($ids)
+    public static function collection($ids): array
     {
         $items = [];
         foreach($ids as $id) $items[] = self::get($id);

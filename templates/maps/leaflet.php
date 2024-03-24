@@ -3,6 +3,7 @@
 defined('ABSPATH') || die();
 
 /** @var array $listings */
+/** @var array $args */
 
 // Include Leaflet Assets to the page
 $assets = new LSD_Assets();

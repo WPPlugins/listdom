@@ -31,12 +31,12 @@ class LSD_API_Controllers_Logout extends LSD_API_Controller
         do_action('lsd_api_user_loggedout', $user_id, $request);
 
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
 	}
 }
 

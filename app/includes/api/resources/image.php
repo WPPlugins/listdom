@@ -22,13 +22,13 @@ class LSD_API_Resources_Image extends LSD_API_Resource
 
     public static function get($id)
     {
-        return apply_filters('lsd_api_resource_image', array(
+        return apply_filters('lsd_api_resource_image', [
             'id' => $id,
             'url' => wp_get_attachment_url($id)
-        ), $id);
+        ], $id);
 	}
 
-    public static function collection($ids)
+    public static function collection($ids): array
     {
         $items = [];
         foreach($ids as $id) $items[] = self::get($id);

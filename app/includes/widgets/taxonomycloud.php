@@ -19,7 +19,9 @@ class LSD_Widgets_TaxonomyCloud extends WP_Widget
 	 */
 	public function __construct()
     {
-        parent::__construct('LSD_Widgets_TaxonomyCloud', esc_html__('(Listdom) Cloud', 'listdom'), array('description'=>esc_html__('Put tag cloud of Listdom taxonomies into a sidebar/widget area.', 'listdom')));
+        parent::__construct('LSD_Widgets_TaxonomyCloud', esc_html__('(Listdom) Cloud', 'listdom'), [
+            'description' => esc_html__('Put tag cloud of Listdom taxonomies into a sidebar/widget area.', 'listdom')
+        ]);
 
         // Listdom Object
         $this->LSD = new LSD_Widgets();

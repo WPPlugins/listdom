@@ -315,11 +315,11 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         if($method === 'dropdown')
         {
-            $output .= $this->helper->dropdown($filter, array(
+            $output .= $this->helper->dropdown($filter, [
                 'id' => $id,
                 'name' => $name,
                 'current' => $current,
-            ));
+            ]);
         }
         elseif($method === 'dropdown-multiple')
         {
@@ -365,11 +365,11 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         }
         elseif($method === 'hierarchical' and $this->isPro())
         {
-            $output .= $this->helper->hierarchical($filter, array(
+            $output .= $this->helper->hierarchical($filter, [
                 'id' => $id,
                 'name' => $name,
                 'current' => $current,
-            ));
+            ]);
         }
 
         $output .= '</div>';

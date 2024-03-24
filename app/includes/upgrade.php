@@ -22,8 +22,8 @@ class LSD_Upgrade extends LSD_Base
     
     public function init()
     {
-        // Plugin is not installed yet or doing an AJAX call!
-        if(!get_option('lsd_installation_time', 0)) return;
+        // Plugin is not installed yet!
+        if(!get_option('lsd_settings', 0)) return;
 
         // Run the Upgrade
         add_action('wp_loaded', [$this, 'upgrade']);
@@ -48,6 +48,7 @@ class LSD_Upgrade extends LSD_Base
         if(version_compare($version, '2.2.0', '<')) $this->v220();
         if(version_compare($version, '2.4.0', '<')) $this->v240();
         if(version_compare($version, '2.5.1', '<')) $this->v251();
+        if(version_compare($version, '3.2.0', '<')) $this->v320();
     }
 
     private function socials()
@@ -565,6 +566,21 @@ class LSD_Upgrade extends LSD_Base
     private function v251()
     {
         $this->socials();
+    }
+
+    private function v320()
+    {
+        // Change Name of Installation Time Option
+        $installed_at = get_option('lsd_installation_time', null);
+
+        // Validate Time
+        if(!$installed_at) $installed_at = current_time('timestamp');
+
+        // Update New Option
+        update_option('lsd_installed_at', $installed_at);
+
+        // Delete Previous Option
+        delete_option('lsd_installation_time');
     }
 }
 

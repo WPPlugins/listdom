@@ -38,12 +38,12 @@ class LSD_API_Controllers_Register extends LSD_API_Controller
         if(strlen($password) < 6) return new WP_Error('short_password', esc_html__('Password should be at-least 6 characters!', 'listdom'));
 
         // Registration
-        $response = wp_insert_user(array(
+        $response = wp_insert_user([
             'display_name' => $name,
             'user_login' => sanitize_user($email),
             'user_email '=> sanitize_email($email),
             'user_pass' => $password
-        ));
+        ]);
 
         // Invalid Credentials
         if(is_wp_error($response)) return $response;
@@ -52,14 +52,14 @@ class LSD_API_Controllers_Register extends LSD_API_Controller
         do_action('lsd_api_user_registered', $response, $request);
 
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
                 'id' => $response,
                 'token' => $this->getUserToken($response),
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
 	}
 }
 

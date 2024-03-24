@@ -28,148 +28,150 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         // Taxonomy API Controller
         $taxonomies = new LSD_API_Controllers_Taxonomies();
 
-        $form = array(
-            'general' => array(
-                'section' => array(
+        $form = [
+            'general' => [
+                'section' => [
                     'title' => esc_html__('General', 'listdom'),
-                ),
-                'fields' => array(
-                    'title' => array(
+                ],
+                'fields' => [
+                    'title' => [
                         'key' => 'title',
                         'method' => 'text-input',
                         'label' => esc_html__('Title', 'listdom'),
                         'required' => true,
-                    ),
-                    'content' => array(
+                    ],
+                    'content' => [
                         'key' => 'content',
                         'method' => 'editor',
                         'label' => esc_html__('Description', 'listdom'),
                         'required' => false,
-                    )
-                )
-            ),
-            'category' => array(
-                'section' => array(
+                    ]
+                ]
+            ],
+            'category' => [
+                'section' => [
                     'title' => esc_html__('Category', 'listdom'),
-                ),
-                'fields' => array(
-                    'category' => array(
+                ],
+                'fields' => [
+                    'category' => [
                         'key' => 'listing_category',
                         'method' => 'dropdown',
                         'label' => esc_html__('Category', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_CATEGORY)),
                         'required' => true,
-                    )
-                )
-            ),
-        );
+                    ]
+                ]
+            ],
+        ];
 
         // Locations
         if(self::is_enabled('locations'))
         {
-            $form['locations'] = array(
-                'section' => array(
+            $form['locations'] = [
+                'section' => [
                     'title' => esc_html__('Locations', 'listdom'),
-                ),
-                'fields' => array(
-                    'locations' => array(
+                ],
+                'fields' => [
+                    'locations' => [
                         'key' => 'taxonomies['.LSD_Base::TAX_LOCATION.']',
                         'method' => 'checkboxes',
                         'label' => esc_html__('Locations', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LOCATION)),
                         'required' => false,
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Tags
         if(self::is_enabled('tags'))
         {
-            $form['tags'] = array(
-                'section' => array(
+            $form['tags'] = [
+                'section' => [
                     'title' => esc_html__('Tags', 'listdom'),
-                ),
-                'fields' => array(
-                    'tags' => array(
+                ],
+                'fields' => [
+                    'tags' => [
                         'key' => 'taxonomies['.LSD_Base::TAX_TAG.']',
                         'method' => 'textarea',
                         'label' => esc_html__('Tags', 'listdom'),
                         'placeholder' => esc_html__('Tag1,Tag2,Tag3', 'listdom'),
-                        'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_TAG)),
+                        'values' => LSD_API_Resources_Taxonomy::collection(
+                            $taxonomies->hierarchy(LSD_Base::TAX_TAG)
+                        ),
                         'required' => false,
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Features
         if(self::is_enabled('features'))
         {
-            $form['features'] = array(
-                'section' => array(
+            $form['features'] = [
+                'section' => [
                     'title' => esc_html__('Features', 'listdom'),
-                ),
-                'fields' => array(
-                    'features' => array(
+                ],
+                'fields' => [
+                    'features' => [
                         'key' => 'taxonomies['.LSD_Base::TAX_FEATURE.']',
                         'method' => 'checkboxes',
                         'label' => esc_html__('Features', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_FEATURE)),
                         'required' => false,
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Labels
         if(self::is_enabled('labels'))
         {
-            $form['labels'] = array(
-                'section' => array(
+            $form['labels'] = [
+                'section' => [
                     'title' => esc_html__('Labels', 'listdom'),
-                ),
-                'fields' => array(
-                    'labels' => array(
+                ],
+                'fields' => [
+                    'labels' => [
                         'key' => 'taxonomies['.LSD_Base::TAX_LABEL.']',
                         'method' => 'checkboxes',
                         'label' => esc_html__('Labels', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LABEL)),
                         'required' => false,
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Featured Image
         if(self::is_enabled('image'))
         {
-            $form['image'] = array(
-                'section' => array(
+            $form['image'] = [
+                'section' => [
                     'title' => esc_html__('Featured Image', 'listdom'),
-                ),
-                'fields' => array(
-                    'featured_image' => array(
+                ],
+                'fields' => [
+                    'featured_image' => [
                         'key' => 'featured_image',
                         'method' => 'file',
                         'label' => esc_html__('Featured Image', 'listdom'),
                         'required' => false,
                         'developer' => esc_html__('You should upload image and send the attachment ID of image!', 'listdom'),
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Address & Map
         if(self::is_enabled('address'))
         {
-            $form['address'] = array(
-                'section' => array(
+            $form['address'] = [
+                'section' => [
                     'title' => esc_html__('Address / Map', 'listdom'),
-                ),
-                'fields' => array(
-                    'address' => array(
-                        'keys' => array(
+                ],
+                'fields' => [
+                    'address' => [
+                        'keys' => [
                             'address',
                             'latitude',
                             'longitude',
@@ -178,14 +180,14 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                             'shape_type',
                             'shape_paths',
                             'shape_radius',
-                        ),
+                        ],
                         'method' => 'embed',
                         'label' => esc_html__('Address / Map', 'listdom'),
                         'required' => false,
                         'developer' => 'GET /listings/<id>/map-upsert',
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Price
@@ -194,38 +196,38 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
             $currencies = [];
             foreach(LSD_Base::get_currencies() as $symbol=>$currency) $currencies[$currency] = $symbol;
 
-            $form['price'] = array(
-                'section' => array(
+            $form['price'] = [
+                'section' => [
                     'title' => esc_html__('Price Options', 'listdom'),
-                ),
-                'fields' => array(
-                    'currency' => array(
+                ],
+                'fields' => [
+                    'currency' => [
                         'key' => 'currency',
                         'method' => 'dropdown',
                         'label' => esc_html__('Currency', 'listdom'),
                         'values' => $currencies,
                         'required' => false,
-                    ),
-                    'price' => array(
+                    ],
+                    'price' => [
                         'key' => 'price',
                         'method' => 'text-input',
                         'label' => esc_html__('Price', 'listdom'),
                         'required' => false,
-                    ),
-                    'price_max' => array(
+                    ],
+                    'price_max' => [
                         'key' => 'price_max',
                         'method' => 'text-input',
                         'label' => esc_html__('Price (Max)', 'listdom'),
                         'required' => false,
-                    ),
-                    'price_after' => array(
+                    ],
+                    'price_after' => [
                         'key' => 'price_after',
                         'method' => 'text-input',
                         'label' => esc_html__('Price Description', 'listdom'),
                         'required' => false,
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Availability
@@ -235,127 +237,127 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
             foreach(LSD_Main::get_weekdays() as $weekday)
             {
                 $daycode = $weekday['code'];
-                $ava_fields['ava_'.$daycode.'_hour'] = array(
+                $ava_fields['ava_'.$daycode.'_hour'] = [
                     'key' => 'ava['.$daycode.'][hours]',
                     'method' => 'text-input',
                     'label' => esc_html__($weekday['day'], 'listdom'),
                     'placeholder' => esc_html__('9 - 18, 9 AM to 9 PM', 'listdom'),
                     'required' => false,
-                );
+                ];
 
-                $ava_fields['ava_'.$daycode.'_off'] = array(
+                $ava_fields['ava_'.$daycode.'_off'] = [
                     'key' => 'ava['.$daycode.'][off]',
                     'method' => 'checkbox',
                     'label' => esc_html__('Off', 'listdom'),
-                    'values' => array(0, 1),
+                    'values' => [0, 1],
                     'required' => false,
-                );
+                ];
             }
 
-            $form['availability'] = array(
-                'section' => array(
+            $form['availability'] = [
+                'section' => [
                     'title' => esc_html__('Work Hours', 'listdom'),
-                ),
+                ],
                 'fields' => $ava_fields
-            );
+            ];
         }
 
         // Contact
         if(self::is_enabled('contact'))
         {
-            $form['contact'] = array(
-                'section' => array(
+            $form['contact'] = [
+                'section' => [
                     'title' => esc_html__('Contact Details', 'listdom'),
-                ),
-                'fields' => array(
-                    'email' => array(
+                ],
+                'fields' => [
+                    'email' => [
                         'key' => 'email',
                         'method' => 'email-input',
                         'label' => esc_html__('Email', 'listdom'),
                         'placeholder' => esc_html__('Email', 'listdom'),
                         'required' => false,
-                    ),
-                    'phone' => array(
+                    ],
+                    'phone' => [
                         'key' => 'phone',
                         'method' => 'tel-input',
                         'label' => esc_html__('Phone', 'listdom'),
                         'placeholder' => esc_html__('Phone', 'listdom'),
                         'required' => false,
-                    ),
-                    'link' => array(
+                    ],
+                    'link' => [
                         'key' => 'link',
                         'method' => 'url-input',
                         'label' => esc_html__('Listing Link', 'listdom'),
                         'placeholder' => 'https://anothersite.com/listing-page/',
                         'guide' => esc_html__('If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!', 'listdom'),
                         'required' => false,
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Remark
         if(self::is_enabled('remark'))
         {
-            $form['remark'] = array(
-                'section' => array(
+            $form['remark'] = [
+                'section' => [
                     'title' => esc_html__('Remark', 'listdom'),
-                ),
-                'fields' => array(
-                    'remark' => array(
+                ],
+                'fields' => [
+                    'remark' => [
                         'key' => 'remark',
                         'method' => 'textarea',
                         'label' => esc_html__('Owner Message', 'listdom'),
                         'placeholder' => esc_html__('Owner message to the visitors ...', 'listdom'),
                         'required' => false,
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Gallery
         if(self::is_enabled('gallery'))
         {
-            $form['gallery'] = array(
-                'section' => array(
+            $form['gallery'] = [
+                'section' => [
                     'title' => esc_html__('Gallery', 'listdom'),
-                ),
-                'fields' => array(
-                    'gallery' => array(
+                ],
+                'fields' => [
+                    'gallery' => [
                         'key' => 'gallery[]',
                         'method' => 'file',
                         'label' => esc_html__('Gallery', 'listdom'),
                         'required' => false,
                         'developer' => esc_html__('You should upload images and send an array of attachment IDs!', 'listdom'),
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Embed
         if(self::is_enabled('embed'))
         {
-            $form['embeds'] = array(
-                'section' => array(
+            $form['embeds'] = [
+                'section' => [
                     'title' => esc_html__('Embed Codes', 'listdom'),
-                ),
-                'fields' => array(
-                    'embeds_name' => array(
+                ],
+                'fields' => [
+                    'embeds_name' => [
                         'key' => 'embeds[][name]',
                         'method' => 'text-input',
                         'label' => esc_html__('Title', 'listdom'),
                         'placeholder' => esc_html__('Title', 'listdom'),
                         'required' => false,
-                    ),
-                    'embeds_code' => array(
+                    ],
+                    'embeds_code' => [
                         'key' => 'embeds[][code]',
                         'method' => 'textarea',
                         'label' => esc_html__('Code', 'listdom'),
                         'placeholder' => esc_html__('Code', 'listdom'),
                         'required' => false,
-                    ),
-                )
-            );
+                    ],
+                ]
+            ];
         }
 
         // Attributes
@@ -368,7 +370,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
             foreach($terms as $term)
             {
                 $type = get_term_meta($term->term_id, 'lsd_field_type', true);
-                if(in_array($type, array('text', 'number', 'email', 'url'))) $type = $type.'-input';
+                if(in_array($type, ['text', 'number', 'email', 'url'])) $type = $type.'-input';
 
                 // Get all category status
                 $all_categories = get_term_meta($term->term_id, 'lsd_all_categories', true);
@@ -376,13 +378,13 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
 
                 // Get specific categories
                 $categories = get_term_meta($term->term_id, 'lsd_categories', true);
-                if($all_categories or !is_array($categories)) $categories = [];
+                if($all_categories || !is_array($categories)) $categories = [];
 
                 $values = [];
                 $values_str = get_term_meta($term->term_id, 'lsd_values', true);
                 if(trim($values_str)) foreach(explode(',', trim($values_str, ', ')) as $value) $values[$value] = $value;
 
-                $attributes[$term->term_id] = array(
+                $attributes[$term->term_id] = [
                     'key' => 'attributes['.$term->term_id.']',
                     'method' => $type,
                     'label' => $term->name,
@@ -390,72 +392,72 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                     'all_categories' => $all_categories,
                     'categories' => array_keys($categories),
                     'required' => false,
-                );
+                ];
             }
 
-            $form['attributes'] = array(
-                'section' => array(
+            $form['attributes'] = [
+                'section' => [
                     'title' => esc_html__('Attributes', 'listdom'),
-                ),
+                ],
                 'fields' => $attributes
-            );
+            ];
         }
 
         // Listdom Options
         $settings = LSD_Options::settings();
 
         // Guest Fields
-        if(isset($settings['submission_guest']) and $settings['submission_guest'])
+        if(isset($settings['submission_guest']) && $settings['submission_guest'])
         {
             // Registration Method
             $guest_registration = $settings['submission_guest_registration'] ?? 'approval';
 
-            $guest_fields = array(
-                'guest_email' => array(
+            $guest_fields = [
+                'guest_email' => [
                     'key' => 'guest_email',
                     'method' => 'email-input',
                     'label' => esc_html__('Email', 'listdom'),
                     'placeholder' => esc_html__('Your Email', 'listdom'),
                     'required' => true,
-                ),
-                'guest_message' => array(
+                ],
+                'guest_message' => [
                     'key' => 'guest_message',
                     'method' => 'textarea',
                     'label' => esc_html__('Message', 'listdom'),
                     'placeholder' => esc_html__('Message to Reviewer', 'listdom'),
                     'required' => false,
-                ),
-            );
+                ],
+            ];
 
             if($guest_registration)
             {
-                $guest_fields['guest_fullname'] = array(
+                $guest_fields['guest_fullname'] = [
                     'key' => 'guest_fullname',
                     'method' => 'text-input',
                     'label' => esc_html__('Full Name', 'listdom'),
                     'placeholder' => esc_html__('Please insert your full name', 'listdom'),
                     'required' => false,
-                );
+                ];
             }
 
             if($guest_registration === 'submission')
             {
-                $guest_fields['guest_password'] = array(
+                $guest_fields['guest_password'] = [
                     'key' => 'guest_password',
                     'method' => 'password-input',
                     'label' => esc_html__('Password', 'listdom'),
                     'placeholder' => esc_html__('Should be at-least 8 characters', 'listdom'),
                     'required' => true,
-                );
+                ];
             }
 
-            $form['guest'] = array(
-                'section' => array(
+            $form['guest'] = [
+                'section' => [
                     'title' => esc_html__('To Reviewer', 'listdom'),
                     'guest' => true,
-                ),
+                ],
                 'fields' => $guest_fields
-            );
+            ];
         }
 
         return apply_filters('lsd_api_resource_fields', $form);

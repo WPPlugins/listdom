@@ -11,6 +11,7 @@ $display_email = !isset($this->args['display_email']) || $this->args['display_em
 $display_mobile = !isset($this->args['display_mobile']) || $this->args['display_mobile'];
 $display_website = isset($this->args['display_website']) && $this->args['display_website'];
 $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
+$display_form = !isset($this->args['display_form']) || $this->args['display_form'];
 ?>
 <?php if($this->layout == 'image-name'): $size = $this->args['size'] ?? 48; ?>
 <div class="lsd-owner-image-name">
@@ -104,6 +105,7 @@ $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 		</div>
 	</div>
 </div>
+<?php if($display_form): ?>
 <div class="lsd-owner-contact-form-wrapper">
 	<form class="lsd-owner-contact-form" id="lsd_owner_contact_form_<?php echo esc_attr($post_id); ?>" data-id="<?php echo esc_attr($post_id); ?>">
 		
@@ -138,4 +140,5 @@ $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 
     <div class="lsd-owner-contact-form-alert"></div>
 </div>
+<?php endif; ?>
 <?php endif;

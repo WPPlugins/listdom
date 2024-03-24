@@ -264,7 +264,11 @@ class LSD_IX_Mapping extends LSD_IX
                 $row = fgetcsv($fh, 0, $delimiter);
                 if($row !== false)
                 {
-                    foreach($row as $k => $v) $fields[$k] = utf8_encode($this->unbom($v));
+                    foreach($row as $k => $v)
+                    {
+                        $v = $this->unbom($v);
+                        $fields[$k] = mb_convert_encoding($v, 'UTF-8', mb_detect_encoding($v));
+                    }
                 }
 
                 fclose($fh);

@@ -221,7 +221,7 @@ class LSD_Form extends LSD_Base
         if(!count($args)) return false;
 
         $image_id = $args['value'] ?? '';
-        $image = $image_id ? wp_get_attachment_image($image_id, array('400', '266')) : '';
+        $image = $image_id ? wp_get_attachment_image($image_id, ['400', '266']) : '';
 
         return '<div id="'.esc_attr($args['id']).'_img" class="lsd-imagepicker-image-placeholder lsd-mb-2">'.(trim($image) ? $image : '').'</div>
         <input type="hidden" name="'.esc_attr($args['name']).'" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" value="'.esc_attr($image_id).'">
@@ -275,18 +275,18 @@ class LSD_Form extends LSD_Base
         if(!count($args)) return false;
 
         $options = '';
-        $query = array('post_type'=>LSD_Base::PTYPE_SHORTCODE, 'posts_per_page'=>'-1');
+        $query = ['post_type' => LSD_Base::PTYPE_SHORTCODE, 'posts_per_page' => '-1'];
 
         // Show Only Archive Skins
         if(isset($args['only_archive_skins']) and $args['only_archive_skins'])
         {
-            $query['meta_query'] = array(
-                array(
+            $query['meta_query'] = [
+                [
                     'key'     => 'lsd_skin',
-                    'value'   => array('list', 'grid', 'halfmap', 'listgrid', 'masonry', 'singlemap', 'table'),
+                    'value'   => ['list', 'grid', 'halfmap', 'listgrid', 'masonry', 'singlemap', 'table'],
                     'compare' => 'IN',
-                ),
-            );
+                ],
+            ];
         }
 
         $shortcodes = get_posts($query);
@@ -344,7 +344,7 @@ class LSD_Form extends LSD_Base
         // Add Disabled Option
         if(isset($args['disabled']) and $args['disabled'])
         {
-            $args['options'] = array('0' => esc_html__('Disabled', 'listdom')) + $args['options'];
+            $args['options'] = ['0' => esc_html__('Disabled', 'listdom')] + $args['options'];
         }
 
         // Dropdown Field
@@ -354,12 +354,12 @@ class LSD_Form extends LSD_Base
     public static function taxonomy($taxonomy, $args = [])
     {
         // Get Terms
-        $terms = get_terms(array(
+        $terms = get_terms([
             'taxonomy' => $taxonomy,
             'orderby' => $args['orderby'] ?? 'name',
             'order' => $args['order'] ?? 'ASC',
             'hide_empty' => $args['hide_empty'] ?? false,
-        ));
+        ]);
 
         $options = [];
         foreach($terms as $term) $options[$term->term_id] = $term->name;
@@ -398,21 +398,21 @@ class LSD_Form extends LSD_Base
         if(!count($args)) return false;
 
         // Get Products
-        $products = wc_get_products(array(
+        $products = wc_get_products([
             'posts_per_page' => -1,
             'orderby' => 'title',
             'order' => 'ASC',
-        ));
+        ]);
 
         $options = [];
         foreach($products as $product) $options[$product->get_id()] = $product->get_title();
 
         $args['options'] = $options;
 
-        $checkbox = (isset($args['checkboxes']) and $args['checkboxes']);
+        $checkbox = isset($args['checkboxes']) && $args['checkboxes'];
 
         // Dropdown Field
-        return ($checkbox ? self::checkboxes($args) : self::select($args));
+        return $checkbox ? self::checkboxes($args) : self::select($args);
     }
 
     public static function searches($args)
@@ -421,7 +421,7 @@ class LSD_Form extends LSD_Base
 
         $options = '';
 
-        $query = array('post_type'=>LSD_Base::PTYPE_SEARCH, 'posts_per_page'=>'-1');
+        $query = ['post_type' => LSD_Base::PTYPE_SEARCH, 'posts_per_page' => '-1'];
         $searches = get_posts($query);
 
         // Show Empty Option
@@ -478,7 +478,7 @@ class LSD_Form extends LSD_Base
         if(!class_exists('LSDADDSUB_Base')) return false;
 
         $options = '';
-        $query = array('post_type'=>LSDADDSUB_Base::PTYPE_PACKAGE, 'posts_per_page'=>'-1');
+        $query = ['post_type' => LSDADDSUB_Base::PTYPE_PACKAGE, 'posts_per_page' => '-1'];
         $packages = get_posts($query);
 
         // Show Empty Option
@@ -700,10 +700,10 @@ class LSD_Form extends LSD_Base
         $tax_query = [];
         if(isset($args['category']) and trim($args['category']))
         {
-            $tax_query[] = array(
+            $tax_query[] = [
                 'taxonomy' => LSD_Base::TAX_CATEGORY,
                 'terms' => (int) $args['category'],
-            );
+            ];
         }
 
         // Get Listings

@@ -352,35 +352,97 @@ class LSD_Base
         ];
     }
 
-    public static function isPro()
+    public static function isPro(): bool
     {
         // Include Function
         if(!function_exists('is_plugin_active')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-        return is_plugin_active('listdom-pro/listdom.php');
+        return is_plugin_active('listdom-pro/listdom.php')
+            && LSD_Licensing::isValid('listdom-pro/listdom.php', 'lsd');
     }
 
-    public static function isLite()
+    public static function isLite(): bool
     {
         return !LSD_Base::isPro();
     }
 
     public static function upgradeMessage($type = 'long')
     {
-        if($type === 'short') return sprintf(esc_html__("Upgrade to the %s first!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
-        elseif($type === 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Upgrade', 'listdom').'</strong></a>');
-        else return sprintf(esc_html__("You're using %s of listdom. You should upgrade to the %s to enjoy all features of listdom!", 'listdom'), '<strong>'.esc_html__('Basic Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+        // Include Function
+        if(!function_exists('is_plugin_active')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+        // Whether Listdom Pro installed or Not
+        $installed = is_plugin_active('listdom-pro/listdom.php');
+        if($installed)
+        {
+            if($type === 'short') return sprintf(esc_html__("Activate to the %s first!", 'listdom'), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
+            elseif($type === 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('License activation', 'listdom').'</strong></a>');
+            else return sprintf(esc_html__("You're using %s of listdom. You should activate the %s to enjoy all features!", 'listdom'), '<strong>'.esc_html__('Basic Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
+        }
+        else
+        {
+            if($type === 'short') return sprintf(esc_html__("Upgrade to the %s first!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+            elseif($type === 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Upgrade', 'listdom').'</strong></a>');
+            else return sprintf(esc_html__("You're using %s of listdom. You should upgrade to the %s to enjoy all features of listdom!", 'listdom'), '<strong>'.esc_html__('Basic Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+        }
     }
 
     public static function missFeatureMessage($feature = null, $multiple = false)
     {
-        if($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You can upgrade to the %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
-        else return sprintf(esc_html__('%s is included in the pro add-on. You can upgrade to the %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+        // Whether Listdom Pro installed or Not
+        $installed = is_plugin_active('listdom-pro/listdom.php');
+        if($installed)
+        {
+            if($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You should activate the %s now to enjoy all features!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
+            else return sprintf(esc_html__('%s is included in the pro add-on. You should activate the %s now to enjoy all features!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
+        }
+        else
+        {
+            if($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You can upgrade to the %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+            else return sprintf(esc_html__('%s is included in the pro add-on. You can upgrade to the %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+        }
+    }
+
+    public static function getActivationURL(): string
+    {
+        return admin_url('admin.php?page=listdom&tab=activation');
     }
 
     public static function getUpgradeURL(): string
     {
         return 'https://api.webilia.com/go/buy-listdom-pro';
+    }
+
+    public static function getWebiliaShopURL(): string
+    {
+        return 'https://api.webilia.com/go/shop';
+    }
+
+    public static function getManageLicensesURL(): string
+    {
+        return 'https://api.webilia.com/go/login';
+    }
+
+    public static function getSupportURL(): string
+    {
+        return self::addUtmParameters('https://webilia.com/support/');
+    }
+
+    public static function getListdomDocsURL(): string
+    {
+        return self::addUtmParameters('https://webilia.com/docs/doc-category/listdom');
+    }
+
+    public static function addUtmParameters(string $url): string
+    {
+        // Main
+        $main = new LSD_Main();
+
+        return $main->add_qs_vars([
+            'utm_source' => 'Listdom+dashboard',
+            'utm_medium' => 'text',
+            'utm_campaign' => 'Listdom+dashboard',
+        ], $url);
     }
 
     /**
@@ -425,7 +487,7 @@ class LSD_Base
 
     public static function isPastFromInstallationTime($seconds = 86400)
     {
-        $installation_time = get_option('lsd_installation_time', null);
+        $installation_time = get_option('lsd_installed_at', null);
         if(!$installation_time) return false;
 
         return ($installation_time + $seconds) < time();
@@ -583,7 +645,7 @@ class LSD_Base
         return get_option('time_format');
     }
 
-    public static function datetime_format()
+    public static function datetime_format(): string
     {
         return LSD_Base::date_format().' '.LSD_Base::time_format();
     }

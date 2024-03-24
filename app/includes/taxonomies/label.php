@@ -32,35 +32,35 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
 
     public function register()
     {
-        $args = array(
-            'label'=>esc_html__('Labels', 'listdom'),
-            'labels'=>array(
-                'name'=>esc_html__('Labels', 'listdom'),
-                'singular_name'=>esc_html__('Label', 'listdom'),
-                'all_items'=>esc_html__('All Labels', 'listdom'),
-                'edit_item'=>esc_html__('Edit Label', 'listdom'),
-                'view_item'=>esc_html__('View Label', 'listdom'),
-                'update_item'=>esc_html__('Update Label', 'listdom'),
-                'add_new_item'=>esc_html__('Add New Label', 'listdom'),
-                'new_item_name'=>esc_html__('New Label Name', 'listdom'),
-                'popular_items'=>esc_html__('Popular Labels', 'listdom'),
-                'search_items'=>esc_html__('Search Labels', 'listdom'),
-                'separate_items_with_commas'=>esc_html__('Separate labels with commas', 'listdom'),
-                'add_or_remove_items'=>esc_html__('Add or remove labels', 'listdom'),
-                'choose_from_most_used'=>esc_html__('Choose from the most used labels', 'listdom'),
-                'not_found'=>esc_html__('No labels found.', 'listdom'),
-                'back_to_items'=>esc_html__('← Back to Labels', 'listdom'),
-                'parent_item'=>esc_html__('Parent Label', 'listdom'),
-                'parent_item_colon'=>esc_html__('Parent Label:', 'listdom'),
-                'no_terms'=>esc_html__('No Labels', 'listdom'),
-            ),
-            'public'=>true,
-            'show_ui'=>true,
-            'show_in_rest'=>false,
-            'hierarchical'=>false,
-            'has_archive'=>true,
-            'rewrite'=>array('slug'=>LSD_Options::label_slug()),
-        );
+        $args = [
+            'label' => esc_html__('Labels', 'listdom'),
+            'labels' => [
+                'name' => esc_html__('Labels', 'listdom'),
+                'singular_name' => esc_html__('Label', 'listdom'),
+                'all_items' => esc_html__('All Labels', 'listdom'),
+                'edit_item' => esc_html__('Edit Label', 'listdom'),
+                'view_item' => esc_html__('View Label', 'listdom'),
+                'update_item' => esc_html__('Update Label', 'listdom'),
+                'add_new_item' => esc_html__('Add New Label', 'listdom'),
+                'new_item_name' => esc_html__('New Label Name', 'listdom'),
+                'popular_items' => esc_html__('Popular Labels', 'listdom'),
+                'search_items' => esc_html__('Search Labels', 'listdom'),
+                'separate_items_with_commas' => esc_html__('Separate labels with commas', 'listdom'),
+                'add_or_remove_items' => esc_html__('Add or remove labels', 'listdom'),
+                'choose_from_most_used' => esc_html__('Choose from the most used labels', 'listdom'),
+                'not_found' => esc_html__('No labels found.', 'listdom'),
+                'back_to_items' => esc_html__('← Back to Labels', 'listdom'),
+                'parent_item' => esc_html__('Parent Label', 'listdom'),
+                'parent_item_colon' => esc_html__('Parent Label:', 'listdom'),
+                'no_terms' => esc_html__('No Labels', 'listdom'),
+            ],
+            'public' => true,
+            'show_ui' => true,
+            'show_in_rest' => false,
+            'hierarchical' => false,
+            'has_archive' => true,
+            'rewrite' => ['slug' => LSD_Options::label_slug()],
+        ];
 
         register_taxonomy(
             LSD_Base::TAX_LABEL,
@@ -76,12 +76,12 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
         ?>
         <div class="form-field">
             <label for="lsd_color"><?php esc_html_e('Color', 'listdom'); ?></label>
-            <?php echo LSD_Form::colorpicker(array(
+            <?php echo LSD_Form::colorpicker([
                 'name'=>'lsd_color',
                 'id'=>'lsd_color',
                 'default'=>'#1d7ed3',
                 'value'=>'#1d7ed3',
-            )); ?>
+            ]); ?>
         </div>
         <?php
     }
@@ -95,12 +95,12 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
                 <label for="lsd_color"><?php esc_html_e('Color', 'listdom'); ?></label>
             </th>
             <td>
-                <?php echo LSD_Form::colorpicker(array(
+                <?php echo LSD_Form::colorpicker([
                     'name'=>'lsd_color',
                     'id'=>'lsd_color',
                     'default'=>'#1d7ed3',
                     'value'=>$color,
-                )); ?>
+                ]); ?>
             </td>
         </tr>
         <?php
@@ -117,10 +117,10 @@ class LSD_Taxonomies_Label extends LSD_Taxonomies
 
     public function get_terms()
     {
-        return get_terms(array(
+        return get_terms([
             'taxonomy' => LSD_Base::TAX_LABEL,
             'hide_empty' => false,
-        ));
+        ]);
     }
 }
 

@@ -43,7 +43,7 @@ class LSD_Map_Provider extends LSD_Base
         else
         {
             return [
-                LSD_MP_LEAFLET=>esc_html__('Leaflet', 'listdom'),
+                LSD_MP_LEAFLET=>esc_html__('Leaflet (OpenStreetMap)', 'listdom'),
                 LSD_MP_GOOGLE=>esc_html__('Google Maps', 'listdom')
             ];
         }

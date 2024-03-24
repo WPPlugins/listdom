@@ -34,150 +34,150 @@ class LSD_Query extends LSD_Base
         {
             case 'eq':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => '='
-                );
+                ];
 
                 break;
 
             case 'neq':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => '!='
-                );
+                ];
 
                 break;
 
             case 'gr':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => '>',
                     'type' => 'NUMERIC'
-                );
+                ];
 
                 break;
 
             case 'grq':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => '>=',
                     'type' => 'NUMERIC'
-                );
+                ];
 
                 break;
 
             case 'lw':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => '<',
                     'type' => 'NUMERIC'
-                );
+                ];
 
                 break;
 
             case 'lwq':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => '<=',
                     'type' => 'NUMERIC'
-                );
+                ];
 
                 break;
 
             case 'lk':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => 'LIKE'
-                );
+                ];
 
                 break;
 
             case 'nlk':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => 'NOT LIKE'
-                );
+                ];
 
                 break;
 
             case 'in':
 
                 // Force to Array
-                if(!is_array($value)) $value = array($value);
+                if(!is_array($value)) $value = [$value];
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => 'IN'
-                );
+                ];
 
                 break;
 
             case 'nin':
 
                 // Force to Array
-                if(!is_array($value)) $value = array($value);
+                if(!is_array($value)) $value = [$value];
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => $value,
                     'compare' => 'NOT IN'
-                );
+                ];
 
                 break;
 
             case 'bt':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => explode(':', $value),
                     'type' => 'NUMERIC',
                     'compare' => 'BETWEEN'
-                );
+                ];
 
                 break;
 
             case 'nbt':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'value'   => explode(':', $value),
                     'compare' => 'NOT BETWEEN'
-                );
+                ];
 
                 break;
 
             case 'ex':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'compare' => 'EXISTS'
-                );
+                ];
 
                 break;
 
             case 'nex':
 
-                $query = array(
+                $query = [
                     'key'     => $field,
                     'compare' => 'NOT EXISTS'
-                );
+                ];
 
                 break;
         }

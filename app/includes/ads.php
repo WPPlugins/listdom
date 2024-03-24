@@ -31,7 +31,13 @@ class LSD_Ads extends LSD_Base
         $ads = get_transient('lsd_ads');
         if(!$ads)
         {
-            $JSON = LSD_File::download('https://api.webilia.com/ads');
+            $JSON = LSD_File::download('https://api.webilia.com/ads', [
+                'solution' => 'Listdom',
+                'platform' => 'WordPress',
+                'premium' => LSD_Base::isPro() ? 1 : 0,
+                'url' => get_site_url(),
+            ]);
+
             if(!$JSON or !trim($JSON)) return false;
 
             $response = json_decode($JSON, true);

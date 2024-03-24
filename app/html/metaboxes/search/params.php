@@ -56,7 +56,7 @@ $th_separator = $data['th_separator'] ?? 1;
                 </select>
             </div>
 
-            <?php if($type == 'taxonomy' or strpos($key, 'att') !== false): ?>
+            <?php if($type === 'taxonomy' or strpos($key, 'att') !== false): ?>
             <div class="lsd-search-field-param">
                 <label for="lsd_fields_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_hide_empty"><?php esc_html_e('Hide Empty Terms', 'listdom'); ?></label>
                 <select class="widefat" name="lsd[fields][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][hide_empty]" title="<?php esc_attr_e('Only display those terms that have listings', 'listdom'); ?>">
@@ -124,7 +124,7 @@ $th_separator = $data['th_separator'] ?? 1;
                 </select>
             </div>
 
-            <?php if($type == 'taxonomy'): ?>
+            <?php if($type === 'taxonomy'): ?>
             <div class="lsd-search-method-dependant lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-hierarchical lsd-search-method-checkboxes lsd-search-method-radio">
                 <div class="lsd-search-field-param lsd-search-field-all-terms">
                     <label for="lsd_fields_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_all_terms"><?php esc_html_e('Terms Method', 'listdom'); ?></label>

@@ -22,8 +22,8 @@ class LSD_Author extends LSD_Base
     
     public function init()
     {
-        add_action('show_user_profile', array($this, 'form'));
-        add_action('edit_user_profile', array($this, 'form'));
+        add_action('show_user_profile', [$this, 'form']);
+        add_action('edit_user_profile', [$this, 'form']);
 
         add_action('personal_options_update', [$this, 'save']);
         add_action('edit_user_profile_update', [$this, 'save']);

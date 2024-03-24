@@ -94,15 +94,15 @@ class LSD_PTypes_Notification extends LSD_PTypes
             $hook = get_post_meta($post_id, 'lsd_hook', true);
             $hooks = LSD_Notifications::get_notification_hooks();
 
-            echo (isset($hooks[$hook]) ? $hooks[$hook] : 'N/A');
+            echo $hooks[$hook] ?? 'N/A';
         }
     }
     
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_placeholders', esc_html__('Placeholders', 'listdom'), array($this, 'metabox_placeholders'), $this->PT, 'side', 'default');
-        add_meta_box('lsd_metabox_recipients', esc_html__('Recipients', 'listdom'), array($this, 'metabox_recipients'), $this->PT, 'side', 'low');
-        add_meta_box('lsd_metabox_content', esc_html__('Content', 'listdom'), array($this, 'metabox_content'), $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_placeholders', esc_html__('Placeholders', 'listdom'), [$this, 'metabox_placeholders'], $this->PT, 'side');
+        add_meta_box('lsd_metabox_recipients', esc_html__('Recipients', 'listdom'), [$this, 'metabox_recipients'], $this->PT, 'side', 'low');
+        add_meta_box('lsd_metabox_content', esc_html__('Content', 'listdom'), [$this, 'metabox_content'], $this->PT, 'normal', 'high');
     }
 
     public function metabox_placeholders($post)
@@ -138,13 +138,13 @@ class LSD_PTypes_Notification extends LSD_PTypes
         if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
 
         // Get Listdom Data
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
+        $lsd = $_POST['lsd'] ?? [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
         // Hook
-        $hook = isset($lsd['hook']) ? $lsd['hook'] : '';
+        $hook = $lsd['hook'] ?? '';
         update_post_meta($post_id, 'lsd_hook', $hook);
 
         // Content
@@ -152,7 +152,7 @@ class LSD_PTypes_Notification extends LSD_PTypes
         update_post_meta($post_id, 'lsd_content', $content);
 
         // Original Receiver
-        $original_to = isset($lsd['original_to']) ? $lsd['original_to'] : 1;
+        $original_to = $lsd['original_to'] ?? 1;
         update_post_meta($post_id, 'lsd_original_to', $original_to);
 
         // To

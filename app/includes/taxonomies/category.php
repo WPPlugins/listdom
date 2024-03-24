@@ -79,7 +79,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' '.LSD_Base::REQ_HTML, array($this, 'metabox_category'), LSD_Base::PTYPE_LISTING, 'side', 'low');
+        add_meta_box('lsd_metabox_category', esc_html__('Category', 'listdom').' '.LSD_Base::REQ_HTML, [$this, 'metabox_category'], LSD_Base::PTYPE_LISTING, 'side', 'low');
     }
 
     public function metabox_category($post)
@@ -140,19 +140,19 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             ]); ?>
             <p class="description"><?php esc_html_e("The image used for category views/shortcodes.", 'listdom'); ?></p>
         </div>
-        <?php if(!$this->isPro()): echo LSD_Base::alert($this->missFeatureMessage(esc_html__('SEO Schema', 'listdom')), 'warning'); ?>
-        <?php else: ?>
         <div class="form-field">
-            <label for="lsd_schema"><?php esc_html_e('Schema Type', 'listdom'); ?></label>
-            <?php echo LSD_Form::url([
-                'name' => 'lsd_schema',
-                'id' => 'lsd_schema',
-                'value' => 'https://schema.org/LocalBusiness',
-                'placeholder' => 'https://schema.org/LocalBusiness',
-            ]); ?>
-            <p class="description"><?php esc_html_e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
+            <?php if(!$this->isPro()): echo LSD_Base::alert($this->missFeatureMessage(esc_html__('SEO Schema', 'listdom')), 'warning'); ?>
+            <?php else: ?>
+                <label for="lsd_schema"><?php esc_html_e('Schema Type', 'listdom'); ?></label>
+                <?php echo LSD_Form::url([
+                    'name' => 'lsd_schema',
+                    'id' => 'lsd_schema',
+                    'value' => 'https://schema.org/LocalBusiness',
+                    'placeholder' => 'https://schema.org/LocalBusiness',
+                ]); ?>
+                <p class="description"><?php esc_html_e("Schema Item Type (https://schema.org/)", 'listdom'); ?></p>
+            <?php endif; ?>
         </div>
-        <?php endif; ?>
         <?php
     }
 
@@ -242,10 +242,10 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
 
     public static function get_terms()
     {
-        return get_terms(array(
+        return get_terms([
             'taxonomy' => LSD_Base::TAX_CATEGORY,
             'hide_empty' => false,
-        ));
+        ]);
     }
 
     public function filter_columns($columns)
@@ -274,7 +274,7 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
         {
             case 'image':
 
-                $content = wp_get_attachment_image(get_term_meta($term_id, 'lsd_image', true), array(50, 50));
+                $content = wp_get_attachment_image(get_term_meta($term_id, 'lsd_image', true), [50, 50]);
                 break;
 
             case 'icon':

@@ -24,11 +24,11 @@ class LSD_IX extends LSD_Base
 
     protected function data(): array
     {
-        $listings = get_posts(array(
+        $listings = get_posts([
             'post_type' => LSD_Base::PTYPE_LISTING,
-            'post_status' => array('publish', 'pending', 'draft', 'future', 'private'),
+            'post_status' => ['publish', 'pending', 'draft', 'future', 'private'],
             'posts_per_page' => '-1',
-        ));
+        ]);
 
         $data = [];
         foreach($listings as $listing)
@@ -40,21 +40,21 @@ class LSD_IX extends LSD_Base
             $listing_id = $listing['ID'];
 
             // Remove Useless Keys
-            foreach(array(
+            foreach([
                 'ID', 'comment_count', 'comment_status', 'filter', 'guid',
                 'menu_order', 'ping_status', 'pinged', 'to_ping', 'post_content_filtered',
                 'post_parent', 'post_mime_type'
-            ) as $key) unset($listing[$key]);
+            ] as $key) unset($listing[$key]);
 
             $metas = $this->get_post_meta($listing_id);
 
             // Remove Useless Keys
             foreach($metas as $key => $value)
             {
-                if(in_array($key, array(
+                if(in_array($key, [
                     '_edit_last', '_edit_lock', '_thumbnail_id',
                     'lsd_attributes', 'lsd_gallery',
-                )) or strpos($key, 'lsd_attribute_') !== false) unset($metas[$key]);
+                ]) or strpos($key, 'lsd_attribute_') !== false) unset($metas[$key]);
             }
 
             // Meta Values
@@ -185,11 +185,11 @@ class LSD_IX extends LSD_Base
                 else
                 {
                     // Create Term
-                    $wpt = wp_insert_term($term['name'], $taxonomy, array(
+                    $wpt = wp_insert_term($term['name'], $taxonomy, [
                         'description' => $term['description'] ?? '',
                         'parent' => $term['parent'] ?? 0,
                         'slug' => $term['slug'] ?? ''
-                    ));
+                    ]);
 
                     // An Error Occurred
                     if(!is_array($wpt)) continue;
@@ -250,11 +250,11 @@ class LSD_IX extends LSD_Base
                 else
                 {
                     // Create Term
-                    $wpt = wp_insert_term($term['name'], LSD_Base::TAX_ATTRIBUTE, array(
+                    $wpt = wp_insert_term($term['name'], LSD_Base::TAX_ATTRIBUTE, [
                         'description' => $term['description'] ?? '',
                         'parent' => $term['parent'] ?? 0,
                         'slug' => $term['slug'] ?? ''
-                    ));
+                    ]);
 
                     // An Error Occurred
                     if(!is_array($wpt)) continue;
@@ -277,7 +277,7 @@ class LSD_IX extends LSD_Base
         }
 
         // Metas
-        $metas = (isset($listing['meta']) && is_array($listing['meta'])) ? $listing['meta'] : [];
+        $metas = isset($listing['meta']) && is_array($listing['meta']) ? $listing['meta'] : [];
 
         // Prepare Data
         $data = [
@@ -353,18 +353,18 @@ class LSD_IX extends LSD_Base
             $term = (array) get_term($id);
 
             // Remove Useless Keys
-            foreach(array(
+            foreach([
                 'count', 'filter', 'term_group',
                 'term_id', 'term_taxonomy_id',
-            ) as $key) unset($term[$key]);
+            ] as $key) unset($term[$key]);
 
             // Meta Values
             $term['meta'] = $this->get_term_meta($id);
 
-            $attr = array(
+            $attr = [
                 'value' => $value,
                 'term' => $term,
-            );
+            ];
 
             $attributes[] = $attr;
         }
@@ -376,13 +376,13 @@ class LSD_IX extends LSD_Base
     {
         $taxonomies = [];
 
-        foreach(array(
+        foreach([
             LSD_Base::TAX_CATEGORY,
             LSD_Base::TAX_LABEL,
             LSD_Base::TAX_LOCATION,
             LSD_Base::TAX_FEATURE,
             LSD_Base::TAX_TAG,
-        ) as $taxonomy)
+        ] as $taxonomy)
         {
             $terms = get_the_terms($post_id, $taxonomy);
             if($terms and !is_wp_error($terms))
@@ -397,10 +397,10 @@ class LSD_IX extends LSD_Base
                     $term_id = $term['term_id'];
 
                     // Remove Useless Keys
-                    foreach(array(
+                    foreach([
                         'count', 'filter',
                         'term_group', 'term_taxonomy_id',
-                    ) as $key) unset($term[$key]);
+                    ] as $key) unset($term[$key]);
 
                     // Metas
                     $metas = $this->get_term_meta($term_id);

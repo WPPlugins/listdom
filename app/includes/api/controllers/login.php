@@ -28,11 +28,11 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
         $password = isset($vars['password']) ? base64_decode($vars['password']) : null;
 
         // Login
-        $response = wp_signon(array(
+        $response = wp_signon([
             'user_login' => $username,
             'user_password' => $password,
             'remember' => false
-        ), is_ssl());
+        ], is_ssl());
 
         // Invalid Credentials
         if(is_wp_error($response)) return $response;
@@ -41,26 +41,26 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
         do_action('lsd_api_user_loggedin', $response->ID, $request);
 
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
                 'id' => $response->ID,
                 'token' => $this->getUserToken($response->ID),
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
 	}
 
     public function key(WP_REST_Request $request)
     {
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
                 'key' => $this->getLoginKey(get_current_user_id()),
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
 	}
 
     public function redirect(WP_REST_Request $request)
@@ -80,10 +80,10 @@ class LSD_API_Controllers_Login extends LSD_API_Controller
         $user = reset($users);
 
         // Not Found!
-        if(!$user or ($user and !$user->ID)) return $this->response(array(
+        if(!$user || !$user->ID) return $this->response([
             'data' => new WP_Error('404', esc_html__('User not found!', 'listdom')),
             'status' => 404,
-        ));
+        ]);
 
         // Login
         wp_set_current_user($user->ID, $user->user_login);

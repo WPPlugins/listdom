@@ -31,7 +31,7 @@ class LSD_PTypes extends LSD_Base
         $Shortcode->init();
         
         // Render No Item Screen
-        add_action('manage_posts_extra_tablenav', array($this, 'create_first_item'));
+        add_action('manage_posts_extra_tablenav', [$this, 'create_first_item']);
     }
     
     public function create_first_item($which)

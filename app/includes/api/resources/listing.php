@@ -31,10 +31,10 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
         // Meta Values
         $metas = $resource->get_post_meta($id);
 
-        $min_price = (isset($metas['lsd_price']) ? $metas['lsd_price'] : null);
-        $max_price = (isset($metas['lsd_price_max']) ? $metas['lsd_price_max'] : null);
-        $text_price = (isset($metas['lsd_price_after']) ? $metas['lsd_price_after'] : null);
-        $currency = (isset($metas['lsd_currency']) ? $metas['lsd_currency'] : null);
+        $min_price = $metas['lsd_price'] ?? null;
+        $max_price = $metas['lsd_price_max'] ?? null;
+        $text_price = $metas['lsd_price_after'] ?? null;
+        $currency = $metas['lsd_currency'] ?? null;
 
         $price = $resource->render_price($min_price, $currency);
         if($max_price) $price .= ' - '.$resource->render_price($max_price, $currency);
@@ -42,41 +42,41 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
 
         // Media
         $thumbnail_id = get_post_thumbnail_id($listing);
-        $gallery = (isset($metas['lsd_gallery']) and is_array($metas['lsd_gallery'])) ? $metas['lsd_gallery'] : [];
-        $embeds = (isset($metas['lsd_embeds']) and is_array($metas['lsd_embeds'])) ? $metas['lsd_embeds'] : [];
+        $gallery = isset($metas['lsd_gallery']) && is_array($metas['lsd_gallery']) ? $metas['lsd_gallery'] : [];
+        $embeds = isset($metas['lsd_embeds']) && is_array($metas['lsd_embeds']) ? $metas['lsd_embeds'] : [];
 
         $status = get_post_status_object($listing->post_status);
 
-        return apply_filters('lsd_api_resource_listing', array(
+        return apply_filters('lsd_api_resource_listing', [
             'id' => $listing->ID,
-            'data' => array(
+            'data' => [
                 'ID' => $listing->ID,
                 'title' => get_the_title($listing),
                 'content' => apply_filters('the_content', $listing->post_content),
                 'excerpt' => $listing->post_excerpt,
                 'date' => $listing->post_date,
-                'status' => array(
+                'status' => [
                     'key' => $listing->post_status,
                     'label' => $status->label,
-                ),
-                'address' => (isset($metas['lsd_address']) ? $metas['lsd_address'] : null),
+                ],
+                'address' => $metas['lsd_address'] ?? null,
                 'price' => $price,
-                'latitude' => (isset($metas['lsd_latitude']) ? $metas['lsd_latitude'] : null),
-                'longitude' => (isset($metas['lsd_longitude']) ? $metas['lsd_longitude'] : null),
-                'zoomlevel' => (isset($metas['lsd_zoomlevel']) ? $metas['lsd_zoomlevel'] : null),
-                'object_type' => (isset($metas['lsd_object_type']) ? $metas['lsd_object_type'] : 'marker'),
-                'shape_type' => (isset($metas['lsd_shape_type']) ? $metas['lsd_shape_type'] : null),
-                'shape_paths' => (isset($metas['lsd_shape_paths']) ? $metas['lsd_shape_paths'] : null),
-                'shape_radius' => (isset($metas['lsd_shape_radius']) ? $metas['lsd_shape_radius'] : null),
-                'link' => (isset($metas['lsd_link']) ? $metas['lsd_link'] : null),
-                'email' => (isset($metas['lsd_email']) ? $metas['lsd_email'] : null),
-                'phone' => (isset($metas['lsd_phone']) ? $metas['lsd_phone'] : null),
-                'remark' => (isset($metas['lsd_remark']) ? $metas['lsd_remark'] : null),
+                'latitude' => $metas['lsd_latitude'] ?? null,
+                'longitude' => $metas['lsd_longitude'] ?? null,
+                'zoomlevel' => $metas['lsd_zoomlevel'] ?? null,
+                'object_type' => $metas['lsd_object_type'] ?? 'marker',
+                'shape_type' => $metas['lsd_shape_type'] ?? null,
+                'shape_paths' => $metas['lsd_shape_paths'] ?? null,
+                'shape_radius' => $metas['lsd_shape_radius'] ?? null,
+                'link' => $metas['lsd_link'] ?? null,
+                'email' => $metas['lsd_email'] ?? null,
+                'phone' => $metas['lsd_phone'] ?? null,
+                'remark' => $metas['lsd_remark'] ?? null,
                 'availability' => LSD_API_Resources_Availability::get($listing->ID),
                 'favorite' => apply_filters('lsd_is_favorite', 0, $listing->ID),
                 'claimed' => apply_filters('lsd_is_claimed', 0, $listing->ID),
-            ),
-            'raw' => array(
+            ],
+            'raw' => [
                 'content' => strip_tags(apply_filters('the_content', $listing->post_content)),
                 'price' => $min_price,
                 'price_max' => $max_price,
@@ -84,19 +84,19 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
                 'currency' => $currency,
                 'featured_image' => $thumbnail_id,
                 'gallery' => $gallery,
-            ),
+            ],
             'taxonomies' => LSD_API_Resources_Taxonomy::listing($listing->ID),
             'attributes' => LSD_API_Resources_Attribute::listing($listing->ID),
-            'media' => array(
+            'media' => [
                 'featured_image' => LSD_API_Resources_Image::get($thumbnail_id),
                 'gallery' => LSD_API_Resources_Image::collection($gallery),
                 'embed' => LSD_API_Resources_Embed::collection($embeds),
-            ),
+            ],
             'user' => LSD_API_Resources_User::minify($listing->post_author),
-        ), $id);
+        ], $id);
 	}
 
-    public static function collection($ids)
+    public static function collection($ids): array
     {
         $items = [];
         foreach($ids as $id) $items[] = self::get($id);
@@ -115,20 +115,20 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
         // Listing Status
         $status = get_post_status_object($listing->post_status);
 
-        return apply_filters('lsd_api_resource_listing', array(
+        return apply_filters('lsd_api_resource_listing', [
             'id' => $listing->ID,
-            'data' => array(
+            'data' => [
                 'ID' => $listing->ID,
                 'title' => get_the_title($listing),
-                'status' => array(
+                'status' => [
                     'key' => $listing->post_status,
                     'label' => $status->label,
-                ),
-            ),
-            'media' => array(
+                ],
+            ],
+            'media' => [
                 'featured_image' => LSD_API_Resources_Image::get($thumbnail_id),
-            ),
-        ), $id);
+            ],
+        ], $id);
     }
 
     public static function pagination($skin)
@@ -143,14 +143,14 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
         if($current_page >= $total_pages) $next_page = null;
         if($current_page <= 1) $previous_page = null;
 
-        return apply_filters('lsd_api_resource_pagination', array(
+        return apply_filters('lsd_api_resource_pagination', [
             'found_listings' => $found,
             'listings_per_page' => $skin->limit,
             'total_pages' => $total_pages,
             'previous_page' => $previous_page,
             'current_page' => $current_page,
             'next_page' => $next_page,
-        ), $skin);
+        ], $skin);
     }
 }
 

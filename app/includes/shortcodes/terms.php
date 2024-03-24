@@ -52,7 +52,7 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
 
                 echo '<form action="'.esc_url(home_url()).'" method="get" class="lsd-terms-dropdown">';
 
-                wp_dropdown_categories(array(
+                wp_dropdown_categories([
                     'show_option_none' => esc_html__('Select Category', 'listdom'),
                     'id' => $id,
                     'name' => $taxonomy,
@@ -60,7 +60,7 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
                     'hierarchical' => $hierarchical,
                     'show_count' => $show_count,
                     'taxonomy' => $taxonomy
-                ));
+                ]);
 
                 echo '</form>';
 
@@ -69,13 +69,13 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
 
                 echo '<ul>';
 
-                wp_list_categories(array(
+                wp_list_categories([
                     'orderby' => 'name',
                     'title_li' => '',
                     'hierarchical' => $hierarchical,
                     'show_count' => $show_count,
                     'taxonomy' => $taxonomy
-                ));
+                ]);
 
                 echo '</ul>';
         }

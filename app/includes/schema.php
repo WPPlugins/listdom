@@ -49,7 +49,7 @@ class LSD_Schema extends LSD_Base
         return $string;
     }
 
-    public function scope()
+    public function scope(): LSD_Schema
     {
         if($this->pro) $this->schema[] = 'itemscope';
         return $this;
@@ -60,7 +60,7 @@ class LSD_Schema extends LSD_Base
      * @param WP_Term $category
      * @return $this
      */
-    public function type($type = null, $category = null)
+    public function type($type = null, $category = null): LSD_Schema
     {
         if($this->pro)
         {
@@ -79,90 +79,90 @@ class LSD_Schema extends LSD_Base
         return $this;
     }
 
-    public function attr($name, $value)
+    public function attr($name, $value): LSD_Schema
     {
         if($this->pro) $this->schema[] = $name.'="'.esc_attr($value).'"';
         return $this;
     }
 
-    public function meta($name, $value)
+    public function meta($name, $value): LSD_Schema
     {
         if($this->pro) $this->schema[] = '<meta itemprop="'.esc_attr($name).'" content="'.esc_attr($value).'">';
         return $this;
     }
 
-    public function prop($name)
+    public function prop($name): LSD_Schema
     {
         if($this->pro) $this->schema[] = 'itemprop="'.esc_attr($name).'"';
         return $this;
     }
 
-    public function name()
+    public function name(): LSD_Schema
     {
         return $this->prop('name');
     }
 
-    public function url()
+    public function url(): LSD_Schema
     {
         return $this->prop('url');
     }
 
-    public function address()
+    public function address(): LSD_Schema
     {
         return $this->prop('address');
     }
 
-    public function priceRange()
+    public function priceRange(): LSD_Schema
     {
         return $this->prop('priceRange');
     }
 
-    public function telephone()
+    public function telephone(): LSD_Schema
     {
         return $this->prop('telephone');
     }
 
-    public function email()
+    public function email(): LSD_Schema
     {
         return $this->prop('email');
     }
 	
-	public function description()
+	public function description(): LSD_Schema
     {
         return $this->prop('description');
     }
 	
-	public function jobTitle()
+	public function jobTitle(): LSD_Schema
     {
         return $this->prop('jobTitle');
     }
 	
-	public function faxNumber()
+	public function faxNumber(): LSD_Schema
     {
         return $this->prop('faxNumber');
     }
 	
-	public function openingHours()
+	public function openingHours(): LSD_Schema
     {
         return $this->prop('openingHours');
     }
 	
-	public function category()
+	public function category(): LSD_Schema
     {
         return $this->prop('category');
     }
 	
-	public function subjectOf()
+	public function subjectOf(): LSD_Schema
     {
         return $this->prop('subjectOf');
     }
 	
-	public function commentText()
+	public function commentText(): LSD_Schema
     {
         return $this->prop('commentText');
     }
 	
-	public function associatedMedia()
+	public function associatedMedia(): LSD_Schema
     {
         return $this->prop('associatedMedia');
     }

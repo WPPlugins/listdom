@@ -26,16 +26,16 @@ class LSD_API_Controllers_Password extends LSD_API_Controller
         $password_confirmation = $request->get_param('password_confirmation');
 
         // Password is Too Short
-        if(strlen($password) < 6) return $this->response(array(
+        if(strlen($password) < 6) return $this->response([
             'data' => new WP_Error('400', esc_html__("Password is too short! It should be at-least 6 characters.", 'listdom')),
             'status' => 400
-        ));
+        ]);
 
         // Password do not Match
-        if($password != $password_confirmation) return $this->response(array(
+        if($password != $password_confirmation) return $this->response([
             'data' => new WP_Error('400', esc_html__("Password do not match with its confirmation.", 'listdom')),
             'status' => 400
-        ));
+        ]);
 
         // Update Password
         wp_set_password($password, get_current_user_id());
@@ -44,12 +44,12 @@ class LSD_API_Controllers_Password extends LSD_API_Controller
         do_action('lsd_api_user_password_changed', get_current_user_id(), $request);
 
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
     }
 
     public function forgot(WP_REST_Request $request)
@@ -61,12 +61,12 @@ class LSD_API_Controllers_Password extends LSD_API_Controller
         if(is_wp_error($response)) return $response;
 
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => (int) $response,
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
 	}
 
 	public function send($username)

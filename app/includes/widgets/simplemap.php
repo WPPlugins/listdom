@@ -68,25 +68,25 @@ class LSD_Widgets_SimpleMap extends WP_Widget
 
         echo '<p class="lsd-widget-row">
             <label for="'.$this->get_field_id('map_provider').'">'.esc_html__('Map Provider', 'listdom').'</label>
-            '.LSD_Form::providers(array(
+            '.LSD_Form::providers([
                 'id' => $this->get_field_id('map_provider'),
                 'name' => $this->get_field_name('map_provider'),
                 'class' => 'widefat lsd-map-provider-toggle',
                 'value' => $provider,
-                'attributes' => array(
+                'attributes' => [
                     'data-parent' => '#'.$this->get_field_id('lsd_wrapper')
-                )
-            )).'
+                ]
+            ]).'
         </p>';
 
         echo '<p class="lsd-widget-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
             <label for="'.$this->get_field_id('style').'">'.esc_html__('Style', 'listdom').'</label>
-            '.LSD_Form::mapstyle(array(
+            '.LSD_Form::mapstyle([
                 'id' => $this->get_field_id('style'),
                 'name' => $this->get_field_name('style'),
                 'class' => 'widefat',
                 'value' => $instance['style'] ?? ''
-            )).'
+            ]).'
         </p>';
 
         echo '<p class="lsd-widget-row">
@@ -96,12 +96,12 @@ class LSD_Widgets_SimpleMap extends WP_Widget
 
         echo '<p class="lsd-widget-row">
             <label for="'.$this->get_field_id('zoomlevel').'">'.esc_html__('Map Zoom Level', 'listdom').'</label>
-            '.LSD_Form::select(array(
+            '.LSD_Form::select([
                 'id' => $this->get_field_id('zoomlevel'),
                 'name' => $this->get_field_name('zoomlevel'),
                 'class' => 'widefat',
                 'value' => $instance['zoomlevel'] ?? 14,
-                'options' => array(
+                'options' => [
                     5 => 5,
                     6 => 6,
                     7 => 7,
@@ -115,8 +115,8 @@ class LSD_Widgets_SimpleMap extends WP_Widget
                     15 => 15,
                     16 => 16,
                     17 => 17,
-                ),
-            )).'
+                ],
+            ]).'
         </p>';
 
         echo '</div>';

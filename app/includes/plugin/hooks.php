@@ -129,7 +129,7 @@ class LSD_Plugin_Hooks
         LSD_Personalize::generate();
 
         // Save Installation Time
-        update_option('lsd_installation_time', time());
+        add_option('lsd_installed_at', current_time('timestamp'));
     }
 
     public function db_update()
@@ -229,7 +229,7 @@ class LSD_Plugin_Hooks
             delete_option('lsd_styles');
             delete_option('lsd_addons');
             delete_option('lsd_todo_flush');
-            delete_option('lsd_installation_time');
+            delete_option('lsd_installed_at');
             delete_option('lsd_purchase_code');
             delete_option('lsd_activation_id');
             delete_option('lsd_version');

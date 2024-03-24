@@ -31,7 +31,12 @@ class LSD_Menus_Addons extends LSD_Menus
         $addons = get_transient('lsd_addons');
         if(!$addons)
         {
-            $JSON = LSD_File::download('https://api.webilia.com/products?platform=WordPress&solution=Listdom&'.rand(0, 10000));
+            $JSON = LSD_File::download('https://api.webilia.com/products', [
+                'platform' => 'WordPress',
+                'solution' => 'Listdom',
+                'url' => get_site_url()
+            ]);
+
             if(!$JSON or !trim($JSON)) return false;
 
             $response = json_decode($JSON);

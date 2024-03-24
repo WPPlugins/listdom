@@ -39,7 +39,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         if($method == 'dropdown')
         {
             $args['multiple'] = true;
-            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : [];
+            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], ['fields' => 'ids']) : [];
 			$args['class'] = 'lsd-select-multiple';
 
             $output = LSD_Dashboard_Terms::dropdown($args);
@@ -61,7 +61,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         if($method == 'dropdown')
         {
             $args['multiple'] = true;
-            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : [];
+            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], ['fields' => 'ids']) : [];
 			$args['class'] = 'lsd-select-multiple';
 			
             $output = LSD_Dashboard_Terms::dropdown($args);
@@ -83,14 +83,14 @@ class LSD_Dashboard_Terms extends LSD_Base
     public static function checkboxes($args, $selected = null)
     {
         $a = $args;
-        foreach(array('id', 'name', 'post_id', 'class') as $key) if(isset($a[$key])) unset($a[$key]);
+        foreach(['id', 'name', 'post_id', 'class'] as $key) if(isset($a[$key])) unset($a[$key]);
 
         // Field Name
         $name = $args['name'] ?? '';
         $pre = $args['pre'] ?? '-';
 
         // Current Values
-        if(is_null($selected)) $selected = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], array('fields' => 'ids')) : [];
+        if(is_null($selected)) $selected = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], ['fields' => 'ids']) : [];
 
         // Available Terms
         $terms = self::terms($a);
@@ -124,7 +124,7 @@ class LSD_Dashboard_Terms extends LSD_Base
     public static function dropdown($args = [])
     {
         $a = $args;
-        foreach(array('id', 'name', 'selected', 'class') as $key) if(isset($a[$key])) unset($a[$key]);
+        foreach(['id', 'name', 'selected', 'class'] as $key) if(isset($a[$key])) unset($a[$key]);
 
         $name = $args['name'] ?? '';
         $id = $args['id'] ?? '';

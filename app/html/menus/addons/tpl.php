@@ -35,11 +35,11 @@ $addons = $this->get();
 					
 					<div class="lsd-buy-and-install">
 					<?php if(!$installed): ?>
-						<a class="button" href="<?php echo esc_url($addon->url); ?>" target="_blank"><?php esc_html_e('Details & Buy'); ?></a>
+						<a class="button button-primary" href="<?php echo esc_url($addon->url); ?>" target="_blank"><?php esc_html_e('Download'); ?></a>
 						
 						<?php echo ($recommended ? '<div class="lsd-addons-recommended-badge">'.esc_html__('Recommended', 'listdom').'</div>' : ''); ?>
 					<?php else: ?>
-						<a class="button" href="<?php echo esc_url($addon->documentation); ?>" target="_blank"><?php esc_html_e('Documentation'); ?></a>
+						<a class="button" href="<?php echo esc_url(LSD_Base::addUtmParameters($addon->documentation)); ?>" target="_blank"><?php esc_html_e('Documentation'); ?></a>
 					<?php endif; ?>
 					</div>
 					

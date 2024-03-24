@@ -11,54 +11,20 @@ if(!class_exists('LSD_IX_Template')):
  * @class LSD_IX_Template
  * @version	1.0.0
  */
-abstract class LSD_IX_Template
+abstract class LSD_IX_Template extends LSD_Collections
 {
-    protected $key;
-
-    public function all()
+    public function manage($action): string
     {
-        return get_option($this->key, []);
-    }
+        // Main Library
+        $main = new LSD_Main();
 
-    public function get($key)
-    {
-        $templates = $this->all();
-        return $templates[$key] ?? [];
-    }
-
-    public function add($template = [])
-    {
-        $templates = $this->all();
-        $templates = [time() => $template] + $templates;
-
-        $this->save($templates);
-    }
-
-    /**
-     * @param $templates
-     * @return void
-     */
-    public function save($templates)
-    {
-        update_option($this->key, $templates, false);
-    }
-
-    /**
-     * @param array $args
-     * @return false|string
-     */
-    public function dropdown(array $args)
-    {
-        $templates = $this->all();
-
-        $options = [];
-        foreach($templates as $key => $template)
-        {
-            $options[$key] = $template['name'];
-        }
-
-        $args['options'] = $options;
-        return LSD_Form::select($args);
+        return $main->include_html_file('menus/ix/mappings/manage.php', [
+            'return_output' => true,
+            'parameters' => [
+                'template' => $this,
+                'action' => $action
+            ],
+        ]);
     }
 }
 

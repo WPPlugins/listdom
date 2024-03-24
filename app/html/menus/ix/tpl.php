@@ -13,19 +13,11 @@ defined('ABSPATH') || die();
     <?php LSD_Ads::display('ix-top'); ?>
 
     <?php
-        // Upgrade Message
-        if($this->isLite())
-        {
-            echo LSD_Base::alert($this->missFeatureMessage(esc_html__('Import / Export', 'listdom')), 'warning');
-        }
-        else
-        {
-            // IX Tabs
-            $this->include_html_file('menus/ix/tabs.php');
+        // IX Tabs
+        $this->include_html_file('menus/ix/tabs.php');
 
-            // IX Content
-            $this->include_html_file('menus/ix/content.php');
-        }
+        // IX Content
+        $this->include_html_file('menus/ix/content.php');
     ?>
 
     <?php LSD_Ads::display('ix-bottom'); ?>

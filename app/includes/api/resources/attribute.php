@@ -50,13 +50,13 @@ class LSD_API_Resources_Attribute extends LSD_API_Resource
             // This attribute is not specified for listing category
             if(!$all_categories and (count($categories) and !isset($categories[$category->term_id]))) continue;
 
-            $attributes[] = array(
+            $attributes[] = [
                 'id' => $attribute_id,
                 'name' => $term->name,
                 'value' => $value,
                 'type' => $type,
                 'values' => $values,
-            );
+            ];
         }
 
         return apply_filters('lsd_api_resource_attribute', $attributes, $id);

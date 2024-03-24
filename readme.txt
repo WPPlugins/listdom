@@ -1,140 +1,273 @@
 === Listdom – Business Directory and Classified Ads Listings WordPress Plugin ===
 Contributors: webilia
 Donate link: https://webilia.com/
-Tags: Business Directory, Listings, Classifieds, Directory Plugin, Store Locator
+Tags: business directory plugin, listing plugin, classified plugin, local business directory plugin, store locator plugin
 Requires at least: 4.0.0
 Requires PHP: 7.0
-Tested up to: 6.4.3
-Stable tag: 3.1.0
+Tested up to: 6.5
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Listdom is the king of WordPress directory and listing plugins that allows you to create an advanced classifieds website to showcase the listings in over 80 different skins and styles.
+WordPress directory and listing plugin for advanced classifieds with 80+ skins and styles, compatible with OpenStreetMaps, Google Maps, and reCAPTCHA.
 
 == Description ==
 
-Listdom is a powerful WordPress directory and listing plugin which is a free tool to create listing, directory and classifieds websites with modern and simple tools. Listdom has more than 80 different skins and views which are responsive, mobile-friendly, and free. Also, it has so many features which cannot find all of them in a free plugin and one package. Using Listdom listing plugin is as simple as WordPress, and it is following all standards that this CMS has, On the other hand it is fully compatible with other plugins that follow WordPress rules.
+Listdom by Webilia stands out as a powerful free WordPress directory plugin. It establishes a detailed business directory on your WordPress site, transforming it into a central hub of information and interaction. Even if you’re not tech-savvy, this user-friendly WordPress business directory plugin allows you to get started quickly without any need for developer expertise.
+Listdom has more than 80 different skins and views that are responsive and mobile-friendly. This plugin offers so many features for business directories and classified ads listing sites in one package.
 
 ✅ [Demo](https://demo.webilia.com/listdom/)
-✅ [Documentation](https://webilia.com/docs/)
-✅ [Support](https://webilia.com/support/)
-✅ [Live Chat](https://Webilia.com/)
+✅ [Documentation](https://webilia.com/docs/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository)
+✅ [Support](https://webilia.com/support/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository)
+✅ [Live Chat](https://webilia.com/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository)
 
-👉 **WordPress Listing Plugin**
+[youtube https://www.youtube.com/watch?v=t0SSLJTgRpI]
 
-[Listdom](https://webilia.com/directory-classified-listing-for-wordpress/) has been developed according to latest best practices, design patterns, trending design methods and technologies. We are offering all the advanced [features](https://webilia.com/directory-classified-listing-for-wordpress/) that a directory and listing plugin need in [Listdom Pro](https://webilia.com/directory-classified-listing-for-wordpress/), our pro and lite version has so many features which you can use to create listing, directory and classifieds website as you want.
-Listdom Lite offers you everything that you need to create amazing listings and show them in more than 80 different ways.
+== Listdom; The WordPress Directory Plugin by Webilia ==
 
-As you know, WordPress does not have any built-in feature that you create a listing and directory website, so Listdom is here to help you to create a website as you wish. Listdom is an amazing plugin which allows you to create your website so simple, and it is compatible with WordPress and all plugins that follow WordPress standards. Listdom is compatible with all themes, and you do not need to have extra CSS for that.
+Listdom is a robust WordPress directory plugin developed by Webilia. This [WordPress classified plugin](https://webilia.com/products/listdom-directory-classified-listings-plugin/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Wordpress+classified+plugin) enables you to create a fully functional directory and listing site. Designed with user-friendliness in mind, it helps users with varying levels of coding expertise. With Listdom, you can create a WordPress business directory that aligns with your specific needs and preferences.
 
-**Amazing Documentation and Support**
+== Free WordPress Listing Plugin Features ==
 
-Listdom has an amazing documentation which explains everything about this powerful WordPress listing plugin. We are explaining the features step by step, and you can see everything here.
-Also, we have Support and Live Chat which you can contact us, and we will address everything as soon as possible.
+**👉 Display Features with Fully Customizable Tools**
 
-Demo Link: [https://demo.webilia.com/listdom/](https://demo.webilia.com/listdom/)
-Support: [https://webilia.com/support/](https://webilia.com/support/)
-Live Chat: [https://webilia.com/](https://webilia.com/)
-
-Here you can have a look on some of Listdom features:
-
-👉 **Developer Features**
-
-*   Full developers friendly
-*   Support changing archive page and single page structure in the active them
-*   100% use of WordPress structure
-*   Override the skins and styles in the active theme
-*   Define different filters for shortcodes to show different views
-*   Ability to fire custom functions using WordPress actions API
-
-👉 **Key Features**
-
-*   Different skins including [list](https://demo.webilia.com/listdom/list-view/style-1-of-list-view-listing-first/), [grid](https://demo.webilia.com/listdom/grid-view/style-1-listing-first-grid-view/), [masonry](https://demo.webilia.com/listdom/masonry-view/masonry-view-style-1-categories/), [single map](https://demo.webilia.com/listdom/single-map/default-map-style/), [halfmap](https://demo.webilia.com/listdom/half-map-split-view/style-1-half-map-right-map/), [carousel](https://demo.webilia.com/listdom/carousel-view/style-1-carousel-view/), [slider](https://demo.webilia.com/listdom/listdom-slider/slider-style-1/) and many more!
-*   [Listing Frontend Submission](https://demo.webilia.com/listdom/dashboard/) [PRO]
-*   Listing Owner Module
-*   Contact Owner
-*   Social Share Module
-*   [Advanced Price Module](https://webilia.com/docs/listdom/setting-up-listing/price-options)
-*   [Image Gallery Module](https://webilia.com/docs/listdom/setting-up-listing/gellery)
-*   [Listing Contact Information](https://webilia.com/docs/listdom/setting-up-listing/contact-details)
-*   [Advanced Availability Time Module](https://webilia.com/docs/listdom/setting-up-listing/work-hours)
-*   [Nice Remark Module](https://webilia.com/docs/listdom/setting-up-listing/remark)
-*   [Custom Fields](https://webilia.com/docs/listdom/setup-features/attributes) [PRO]
-*   [Location Tools](https://webilia.com/docs/listdom/setup-features/locations)
-*   [Powerful Shortcodes Generator](https://webilia.com/docs/listdom/setting-up-shortcodes/make-advanced-shortcodes)
-*   [Advanced Map Search Feature](https://demo.webilia.com/listdom/grid-view/style-1-map-first-grid-view/) [PRO]
-*   [Draw Tools on Map for Search](https://demo.webilia.com/listdom/list-view/style-1-of-list-view-map-first/) [PRO]
-*   [Map GPS Search](https://demo.webilia.com/listdom/list-grid-view/style-1-of-gridlist-map-first/) [PRO]
-*   Sort Module on All Applicable Skins
-*   Ability to Change Default Sort Parameters
-*   [Easy Auto Updates](https://webilia.com/docs/listdom/installation/how-to-auto-update-plugin)
-*   [Advanced Configuration Options](https://webilia.com/docs/listdom/settings/general-settings)
-*   [Google Recaptcha](https://webilia.com/docs/listdom/settings/general-settings)
-*   Advanced [Label](https://webilia.com/docs/listdom/setup-features/labels) and [Tagging](https://webilia.com/docs/listdom/setup-features/tags) System for Listings
-*   [Google Maps](https://demo.webilia.com/listdom/single-map/facebook-map-style/)
-*   [OpenStreetMap](https://demo.webilia.com/listdom/single-map/openstreetmap-free-free-map/) [PRO]
-*   Advanced Marker Clustering
-*   Color Manager
-*   [Custom Styles](https://webilia.com/docs/listdom/settings/custom-styles-classifieds)
-*   [Friendly Slug Manager](https://webilia.com/docs/listdom/settings/slugs)
-*   [Ability to Override Archive Page](https://webilia.com/docs/listdom/settings/archive-pages-classifieds)
-*   [Ability to Change Style and Modules per Listing](https://webilia.com/docs/listdom/settings/details-page) [PRO]
-*   Translation Ready
-*   Multilingual Ready
-*   Page Builders Compatibility
-*   Cache Plugins Compatibility
-*   Multi-Site Compatibility
-*   SEO Plugins Compatibility
-*   Block Editor Compatibility
-*   WPML Compatible
-*   [Claim Feature](https://webilia.com/docs/listdom/addons-documentation/claim-addon-documentation) [ADDON]
-*   [Topup Listings](https://webilia.com/docs/listdom/addons-documentation/top-up-addon-documentation) [ADDON]
-*   [Bookmarks Listings](https://webilia.com/docs/listdom/addons-documentation/favorite-addon-documentation) [ADDON]
-*   [CSV Importer](https://webilia.com/docs/listdom/addons-documentation/csv-importer-documentation) [ADDON]
-*   [Rank Addon](https://webilia.com/docs/listdom/addons-documentation/rank-addon-documentation) [ADDON]
-*   [Rate and Reviews](https://webilia.com/docs/listdom/addons-documentation/reviews-addon-documentation) [ADDON]
-*   [Subscriptions](https://webilia.com/docs/listdom/addons-documentation/subscriptions-addon-documentation) [ADDON]
-*   [Labelize](https://webilia.com/docs/listdom/addons-documentation/labelize-addon-documentation) [ADDON]
-*   [Advanced Map](https://webilia.com/docs/listdom/addons-documentation/advanced-map) [ADDON]
-
-👉 Official Facebook Page: [Follow on Facebook](https://www.facebook.com/webilia)
-👉 Official X Account: [Follow on X](https://twitter.com/Webilia_Inc)
-👉 Official LinkedIn: [Follow on Linkedin](https://www.linkedin.com/company/webilia)
-
-**Display Features**
-
-*	[Half Map / Split View](https://demo.webilia.com/listdom/half-map-split-view/)
-*	[List + Grid View](https://demo.webilia.com/listdom/list-grid-view/)
-*   [List Views](https://demo.webilia.com/listdom/list-view/)
-*   [Grid Views](https://demo.webilia.com/listdom/grid-view/)
-*   [Table views](https://demo.webilia.com/listdom/table-view/)
-*   [Masonry views](https://demo.webilia.com/listdom/masonry-view/)
-*   [Archive Pages](https://demo.webilia.com/listdom/archive-pages/)
+*   Wonderful 80 different skins
+*   Display listings in Half Map / Split views
+*   Display listings in List + Grid views
+*   Display listings in List views
+*   Display listings in Grid views
+*   Display listings in Carousel views
+*   Display listings in Table views
+*   Display listings in Masonry views
+*   Display listings in Cover views
+*   Display listings in Slider views
+*   Display views anywhere with a powerful shortcode generator
+*   Use shortcodes in all page builders
+*   Assign multiple shortcodes to one page
+*   Practical sort module on all applicable skins
+*   Ability to change default sort parameters
+*   Show listings on [Google Maps](https://demo.webilia.com/listdom/half-map-split-view/style-2-half-map-right-map/) based on their location with full map module options
+*   Show listing details as a modal box on the map
+*   Advanced marker clustering
+*   [Override archive page design](https://webilia.com/docs/listdom/settings/archive-pages-classifieds?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Override+Archive+Page+Design)
 *   Font Awesome icons
-*   [Define colors for the skins as you wish](https://webilia.com/docs/listdom/settings/general-settings)
-*   [Use predefined colors](https://webilia.com/docs/listdom/settings/general-settings)
-*   [Map views](https://demo.webilia.com/listdom/single-map/)
-*   [Mixed views](https://demo.webilia.com/listdom/shortcodes/multiple-shortcodes/)
-*   [Cover views](https://demo.webilia.com/listdom/cover-view/)
-*   Support different skins for views
-*   [Carousel Views](https://demo.webilia.com/listdom/carousel-view/)
-*   [Slider views](https://demo.webilia.com/listdom/listdom-slider/)
-*   Show listings on the [Google Maps](https://demo.webilia.com/listdom/half-map-split-view/style-2-half-map-right-map/) based on their location
+*   [Define colors for the skins as you wish](https://webilia.com/docs/listdom/settings/general-settings?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Define+colors+for+the+skins+as+you+wish)
+*   [Use predefined colors](https://webilia.com/docs/listdom/settings/general-settings?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Use+predefined+colors)
+*   Font manager
+*   [Stunning map styles](https://demo.webilia.com/listdom/single-map/) (Apple, Facebook, Ultralight, Dark and many more map styles)
+*   Several [mixed views](https://demo.webilia.com/listdom/shortcodes/multiple-shortcodes/) on one page
+*   Different styles for views and skins
+*   Different styles for listing detail page
 *   Custom color for settings
 *   Category filter option
 *   Location filter option
 *   Tags filter option
 *   Features filter option
 *   Author filter options
-*   [Search option](https://demo.webilia.com/listdom/listing-directory-search/)
+*   Social network buttons manager
+*   Show listing owner data
+*   Contact listing owner
+*   Listing details elements manager (Enable/disable listing elements)
+*   Available widgets for sidebars
+*   Show shortcodes with widgets
 
-👉 **Upcoming Features!**
+**👉 Directory Management**
 
-*   Excel Import / Export
-*   Currency Management
+*   Unlimited number of directories
+*   Image gallery module
+*   Address module and Google map support
+*   [Advanced availability time module](https://webilia.com/docs/listdom/setting-up-listing/work-hours?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Advanced+availability+time+module) (Work hours and off days)
+*   Advanced price module
+*   Global and per listing currency manager
+*   Define [contact information](https://webilia.com/docs/listdom/setting-up-listing/contact-details?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Listing+contact+information) for a listing
+*   [Nice remark module](https://webilia.com/docs/listdom/setting-up-listing/remark?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Nice+remark+module)
+*   Categories in unlimited levels
+*   Add several [locations](https://webilia.com/docs/listdom/setup-features/locations?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Location+tools) to one listing
+*   Label tools
+*   Tag tools
+*   Feature tools
+*   Listing owner module
+*   Contact owner
+*   Social share module
+*   WordPress block editor compatibility
+*   Page builders compatibility
+*   Listing image
+*   Comment for listings
+
+**👉 Search and Filter Options of Listdom WordPress Directory Plugin**
+
+*   Complete search form builder
+*   Fully customizable different filters to show listings
+*   Search form shortcode
+
+**👉 Advanced Management Tools**
+
+*   Powerful notifications manager (Admin and user notification emails)
+*   [Custom CSS styles](https://webilia.com/docs/listdom/settings/custom-styles-classifieds?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Custom+CSS+styles)
+*   [Google Recaptcha](https://webilia.com/docs/listdom/settings/general-settings?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Google+Recaptcha)
+*   Multi-Site compatibility
+*   [Advanced configuration options](https://webilia.com/docs/listdom/settings/general-settings?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Advanced+configuration+options)
+*   Disable Font Awesome package
+*   Visual Composer support
+*   King Composer support
+*   Compatible with Membership plugins
+
+**👉 Seo Ready**
+*   [Friendly slug manager](https://webilia.com/docs/listdom/settings/slugs?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Friendly+slug+manager) (Change the slug of listings, categories, features, tags, attributes, labels, locations)
+*   Compatible with popular SEO plugins e.g. Yoast SEO, RankMath, AIOSEO
+
+**👉 Functionality**
+
+*   Easy online plugin update (no FTP required)
+*   Cache plugins compatibility
+
+**👉 Development Ready**
+
+*   RTL-ready!
+*   Translation ready (WPML and PolyLang support for building a multilingual directory)
+
+**👉 Developer Features**
+
+*   Full developers-friendly
+*   Support changing the archive page and single page structure in the active theme
+*   100% use of WordPress structure
+*   Override the skins and styles in the active theme
+*   Define different filters for shortcodes to show different views
+*   Ability to trigger custom functions using WordPress actions API
+*   Use Listdom APIs
+*   Customize features
+
+== The Premium Version of Listdom Classified Listing Plugin ==
+
+For users seeking additional features and capabilities for a [WordPress directory plugin](https://webilia.com/products/listdom-directory-classified-listings-plugin/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Wordpress+directory+plugin), Webilia offers Listdom Pro, the premium version of Listdom. Listdom Pro provides advanced functionalities, enhancing the user experience and offering more control and customization options. It’s an excellent choice for those looking to take their business directory site to the next level.
+
+**👉 Pro Features of Listdom Classified Listing Plugin**
+
+*   Schema option
+*   Map GPS search
+*   [Listing frontend submission](https://demo.webilia.com/listdom/dashboard/)
+*   Guest posting without user registration
+*   [Custom fields/attributes](https://webilia.com/docs/listdom/setup-features/attributes?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Custom+fields%2Fattributes)
+*   Search and filter by custom fields/attributes
+*   Embed elements in listings
+*   [Advanced map search feature](https://demo.webilia.com/listdom/grid-view/style-1-map-first-grid-view/)
+*   Advanced [search option](https://demo.webilia.com/listdom/listing-directory-search/)
+*   [Draw tools on the map for search](https://demo.webilia.com/listdom/list-view/style-1-of-list-view-map-first/)
+*   [OpenStreetMap](https://demo.webilia.com/listdom/single-map/openstreetmap-free-free-map/) (Display maps using OpenStreetMap with Leaflet.js - 100% free)
+*   Mapbox tiles support
+*   [Change style and modules per listing](https://webilia.com/docs/listdom/settings/details-page?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Change+Style+and+Modules+per+Listing)
+*   JSON importer and exporter
+*   Display listings in Side-by-Side view
+*   API support
+
+Listdom as a classified listing plugin has been developed according to the latest best practices, design patterns, trending design methods, and technologies. We offer all the advanced features that a WordPress directory plugin needs in Listdom.
+
+== Bring Your Ideas in Action with Listdom WordPress Listing Plugin ==
+
+Listdom can be used for everything from restaurant listings to local directories and classified ads sites. It enhances user engagement, boosts customer retention, and generates revenue. Beyond business listings, it allows for the creation of any type of WordPress directory, including team or employee directories, company directories, medical directories, and more.
+
+*   Local Business Directory (like Yelp, Yellow Pages, Justdial)
+*   Classified Ads Listing (like ebay)
+*   Hotels and Apartments (like Airbnb)
+*   Medical Directory (like ZocDoc)
+*   Lawyer & Consultation (like Avvo, Justia)
+*   Services Directory (like HomeAdvisor, Needto)
+*   Real Estate Directory (like Zillow, Trulia, Realtor)
+*   Book Review Sites (like Goodreads)
+*   Software Review Site (like Capterra, TrustPilot, G2)
+*   Event Ticket Booking (like EventBookings)
+*   Restaurant Directory (like Yelp, Zomato, Foursquare)
+*   Provider Directory
+*   Yellow-Pages-Style Directory
+*   Staff Directory or Employee Directory
+*   Address Book or Contact Manager
+*   Store Locator or Dealer Locator
+*   Nightlife Directory
+*   Spa Directory
+*   Beauty Salon Directory
+*   Shop Directory or Mall Directory
+*   Church Directory
+*   Schools Directory
+*   College Directory
+*   Services Directory
+*   Public Services Directory
+*   Automotive Directory
+*   Pet Shop Directory
+*   and More…
+
+Our [WordPress directory plugin](https://webilia.com/products/listdom-directory-classified-listings-plugin/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Wordpress+directory+plugin) is actively utilized by our community to build relationships, support communities, and enhance web traffic in a variety of ways. For instance,
+
+*   Help individuals discover resources in a city or small community, such as listings for sports clubs, a church directory, local farms offering produce, and the Chamber of Commerce.
+*   Set up a listing manager service for professionals such as therapists, electricians, plumbers, house cleaners, locksmiths, wedding vendors, veterinarians, consultants, photographers, artists, authors, and so on.
+*   Develop a review-based site similar to Yelp to connect travelers with local businesses, hotels, tours, and other points of interest.
+*   Promote businesses and sell listings to their owners.
+*   Offer listings as a benefit of membership.
+*   Enable students to connect with study groups and an academic staff directory.
+*   Create an online directory to become the go-to resource in your niche.
+
+You might need a pro version and addons to completely make some of these sites.
+
+== Amazing Support as a WordPress Listing Plugin ==
+
+Listdom prides itself on its exceptional support. Whether you need assistance via online chat, email, or tickets, our responsive support team is ready to assist you promptly. We’re committed to ensuring a smooth experience for all users to achieve the best of their WordPress business directory website.
+
+== Step-By-Step Documentation ==
+
+Listdom, the robust WordPress directory plugin, offers comprehensive documentation. Our step-by-step guides cover all features, ensuring a smooth experience for users. Whether you’re setting up your directory for the first time or looking to explore advanced features, our documentation of the WordPress listing plugin is there to guide you every step of the way.
+
+== The Best WordPress Business Directory Plugin Addons ==
+
+Listdom also offers about 30 addons to enhance the functionality of your WordPress directory listing further. These add-ons include features like Claim Feature, Topup Listings, Bookmarks Listings, CSV Importer, Rank Addon, Reviews, Subscriptions, Labelize, and Advanced Map. These addons provide additional layers of interactivity and customization, allowing you to tailor your classified site to your specific needs.
+
+*   Claim Listings Feature (Claim existing listings with full Woocommerce support)
+*   Topup Listings
+*   Bookmarks and Favorite Listings
+*   Excel Addon
+*   CSV Importer Addon
+*   Rank Addon
+*   Reviews Addon (Customizable multi-criteria 5-star rating reviews)
+*   Subscriptions (Charge users for submitting new listings with full WooCommerce support)
+*   Labelize Addon
+*   Booking Addon
+*   Team Addon
+*   Multiple Categories
+*   Advanced Icon
+*   KML Addon (FREE)
+*   Auction Addon
+*   Stats Addon
+*   APS Addon
+*   Compare Addon
+*   Franchise Addon
+*   Jobs Addon
+*   SMS Addon
+*   ADS Addon (FREE)
+*   Divi Addon
+*   Elementor Addon
+*   Advanced Map
+*   Visibility Addon
+*   BuddyPress profile page integration
+*   Advanced Custom (ACF) support
+
+You can see the details of the addons on [Webilia](https://webilia.com/pricing/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Webilia) website.
+
+== Listdomer: The Compatible WordPress Directory Theme by Webilia ==
+
+In addition to Listdom, Webilia offers [Listdomer](https://wordpress.org/themes/listdomer/), a WordPress directory theme designed to complement the functionality of the Listdom plugin. This theme provides a visually appealing and user-friendly layout for your  WordPress directory site. It includes a variety of design options, enabling you to customize your directory’s aesthetics to match your brand identity.
+
+== PRO Versions Pricing ==
+
+While Listdom and Listdomer both offer free versions, they also provide enhanced features through their respective Pro versions, which are available for purchase. Listdom Pro add-ons are also paid. However, Webilia offers a cost-effective solution through its All-Pass plans. By subscribing to these plans, users can access all products at a significantly reduced cost, **saving up to 85%** with a 30-day money-back guarantee. This provides a comprehensive solution for users seeking to leverage the full potential of this WordPress directory plugin while also ensuring affordability.
+
+👉 Official Facebook Page: [Follow on Facebook](https://www.facebook.com/webilia)
+👉 Official X Account: [Follow on X](https://twitter.com/Webilia_Inc)
+👉 Official LinkedIn: [Follow on LinkedIn](https://www.linkedin.com/company/webilia)
+
+== Upcoming Features! ==
+
+*   Gateways Direct Support
+*   Mailchimp Integration
+*   Login/Register Widget
 *   And many more ...
-
-Do you have a right to left website?! Do not worry! Listdom is RTL ready!
 
 == Installation ==
 
@@ -151,38 +284,46 @@ Absolutely! Listdom supports Google Maps! Also, Listdom PRO includes OpenStreetM
 
 = Does Listdom support custom fields? =
 
-Yes, of course! You're able to create your desired custom fields using Attributes in Listdom Pro. Even you're able to create category specific fields!
+Yes, of course! You're able to create your desired custom fields using Attributes in Listdom Pro. You're even able to create category-specific fields!
 
-= Is it possible to manage Listing details page modules? =
+= Is it possible to manage listing details page modules? =
 
-Yes, using our advanced configuration options you're able to disable / enable the modules on listing details page, and also you're able to change their positions if you're using Style 1.
+Yes, using our advanced configuration options you're able to disable/enable the modules on the listing details page, and also you're able to change their positions if you're using Style 1.
 
 = Do I have to use Google Maps? it's a little expensive! =
 
-Listdom PRO supports free OpenStreetMap! Also, it's possible to use both of them at once! For example in details page you can use Google Maps but in List, Grid and other skins you can use OpenStreetMap.
+Listdom PRO supports free OpenStreetMap! Also, it's possible to use both of them at once! For example in the details page you can use Google Maps but in List, Grid and other skins you can use OpenStreetMap.
 
 = I like to use OpenStreetMap but with more beautiful tiles! What can I do? =
 
-You're able to insert your mapbox API key in configuration options and use mapbox tiles instead of OpenStreetMap tiles.
+You're able to insert your Mapbox API key in configuration options and use Mapbox tiles instead of OpenStreetMap tiles.
 
 == Screenshots ==
 
-1. Listing Details (Style 1)
-2. Listing Details (Style 2)
-3. Halfmap Skin
-4. Grid Skin
-5. List Skin
-6. Table Skin
-7. Masonry Skin
-8. Cover Skin
-9. Frontend dashboard
-10. Add / Edit Listing Page
-11. Powerful Shortcode Builder
-12. Advanced Configuration Options
-13. OpenStreetMap (Completely Free)
-14. Powerful Search Bars
+1. Listdom Carousel View
+2. Listdom Grid View
+3. Listdom List View
+4. Listing Details (Style 2)
+5. Listing Details (Style 1)
+6. Listdom Slider View
+7. Listdom Half map View
+8. Listdom Table View
+9. Listdom Masonry View
+10. Listdom Cover View
+11. Listdom Frontend dashboard
+12. Add / Edit Listing Page
+13. Powerful Shortcode Builder
+14. Advanced Configuration Options
+15. OpenStreetMap (Completely Free)
+16. Powerful Search or Filter Bars
 
 == Changelog ==
+
+= 3.2.0 =
+* Added an option to disable contact form of owner element.
+* Improved listdom interfaces in WordPress backend.
+* Improved the license activation section.
+* Fixed an issue in single map skin.
 
 = 3.1.0 =
 * [PRO] Added side by side skin.

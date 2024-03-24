@@ -23,16 +23,16 @@ class LSD_Ajax extends LSD_Base
     public function init()
     {
         // Get Map Objects
-        add_action('wp_ajax_lsd_ajax_search', array($this, 'search'));
-        add_action('wp_ajax_nopriv_lsd_ajax_search', array($this, 'search'));
+        add_action('wp_ajax_lsd_ajax_search', [$this, 'search']);
+        add_action('wp_ajax_nopriv_lsd_ajax_search', [$this, 'search']);
 
         // AutoSuggest
-        add_action('wp_ajax_lsd_autosuggest', array($this, 'autosuggest'));
-        add_action('wp_ajax_nopriv_lsd_autosuggest', array($this, 'autosuggest'));
+        add_action('wp_ajax_lsd_autosuggest', [$this, 'autosuggest']);
+        add_action('wp_ajax_nopriv_lsd_autosuggest', [$this, 'autosuggest']);
 
         // Hierarchical Dropdowns
-        add_action('wp_ajax_lsd_hierarchical_terms', array($this, 'terms'));
-        add_action('wp_ajax_nopriv_lsd_hierarchical_terms', array($this, 'terms'));
+        add_action('wp_ajax_lsd_hierarchical_terms', [$this, 'terms']);
+        add_action('wp_ajax_nopriv_lsd_hierarchical_terms', [$this, 'terms']);
     }
 
     public function search()
@@ -74,7 +74,7 @@ class LSD_Ajax extends LSD_Base
         $objects = $archive->render_map_objects($SKO->search(), $args);
 
         // Change the limit
-        $SKO->setLimit('listings');
+        $SKO->setLimit();
 
         // Get Listings
         $IDs = $SKO->search();
@@ -84,16 +84,22 @@ class LSD_Ajax extends LSD_Base
         $total = $SKO->getField('found_listings');
         $next_page = $SKO->getField('next_page');
 
-        $this->response(array('objects'=>$objects, 'listings'=>LSD_Kses::page($listings), 'next_page'=>$next_page, 'count'=>count($IDs), 'total'=>$total));
+        $this->response([
+            'objects' => $objects,
+            'listings' => LSD_Kses::page($listings),
+            'next_page' => $next_page,
+            'count' => count($IDs),
+            'total' => $total
+        ]);
     }
 
     public function autosuggest()
     {
         // Check if security nonce is set
-        if(!isset($_REQUEST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__("Security nonce is required.", 'listdom')));
+        if(!isset($_REQUEST['_wpnonce'])) $this->response(['success' => 0, 'message' => esc_html__("Security nonce is required.", 'listdom')]);
 
         // Verify that the nonce is valid
-        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_autosuggest')) $this->response(array('success' => 0, 'message' => esc_html__("Security nonce is invalid.", 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_autosuggest')) $this->response(['success' => 0, 'message' => esc_html__("Security nonce is invalid.", 'listdom')]);
 
         $term = isset($_REQUEST['term']) ? sanitize_text_field($_REQUEST['term']) : '';
         $source = isset($_REQUEST['source']) ? sanitize_text_field($_REQUEST['source']) : '';
@@ -103,11 +109,11 @@ class LSD_Ajax extends LSD_Base
 
         if($source === 'users')
         {
-            $users = get_users(array(
+            $users = get_users([
                 'search' => '*'.$term.'*',
-                'search_columns' => array('user_email', 'display_name'),
+                'search_columns' => ['user_email', 'display_name'],
                 'number' => 10,
-            ));
+            ]);
 
             foreach($users as $user)
             {
@@ -117,12 +123,12 @@ class LSD_Ajax extends LSD_Base
         }
         else
         {
-            $posts = get_posts(array(
+            $posts = get_posts([
                 'post_type' => $source,
                 's' => $term,
                 'numberposts' => 10,
                 'post_status' => 'publish'
-            ));
+            ]);
 
             foreach($posts as $post)
             {
@@ -133,48 +139,48 @@ class LSD_Ajax extends LSD_Base
 
         $items .= '</ul>';
 
-        $this->response(array(
+        $this->response([
             'success' => ((int) $found),
             'items' => $items,
-        ));
+        ]);
     }
 
     public function terms()
     {
         // Check if security nonce is set
-        if(!isset($_REQUEST['_wpnonce'])) $this->response(array('success' => 0, 'message' => esc_html__("Security nonce is required.", 'listdom')));
+        if(!isset($_REQUEST['_wpnonce'])) $this->response(['success' => 0, 'message' => esc_html__("Security nonce is required.", 'listdom')]);
 
         // Verify that the nonce is valid
-        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_search_form')) $this->response(array('success' => 0, 'message' => esc_html__("Security nonce is invalid.", 'listdom')));
+        if(!wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'lsd_search_form')) $this->response(['success' => 0, 'message' => esc_html__("Security nonce is invalid.", 'listdom')]);
 
         // Taxonomy
-        $taxonomy = (isset($_REQUEST['taxonomy']) ? $_REQUEST['taxonomy'] : LSD_Base::TAX_LOCATION);
-        $hide_empty = (isset($_REQUEST['hide_empty']) ? $_REQUEST['hide_empty'] : 0);
-        $parent = (isset($_REQUEST['parent']) ? $_REQUEST['parent'] : 0);
+        $taxonomy = $_REQUEST['taxonomy'] ?? LSD_Base::TAX_LOCATION;
+        $hide_empty = $_REQUEST['hide_empty'] ?? 0;
+        $parent = $_REQUEST['parent'] ?? 0;
 
-        $terms = get_terms(array(
+        $terms = get_terms([
             'taxonomy' => $taxonomy,
             'parent' => $parent,
             'hide_empty' => $hide_empty,
             'orderby' => 'name',
             'order' => 'ASC',
-        ));
+        ]);
 
         $items = [];
         foreach($terms as $term)
         {
-            $items[] = array(
+            $items[] = [
                 'id' => $term->term_id,
                 'name' => $term->name,
                 'parent' => $term->parent,
-            );
+            ];
         }
 
-        $this->response(array(
+        $this->response([
             'success' => 1,
-            'found' => (count($terms) ? 1 : 0),
+            'found' => count($terms) ? 1 : 0,
             'items' => $items,
-        ));
+        ]);
     }
 }
 

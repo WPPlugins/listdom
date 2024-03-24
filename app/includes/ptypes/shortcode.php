@@ -102,13 +102,13 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
 
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_shortcode', esc_html__('Shortcode', 'listdom'), array($this, 'metabox_shortcode'), $this->PT, 'side');
-        add_meta_box('lsd_metabox_search', esc_html__('Search', 'listdom'), array($this, 'metabox_search'), $this->PT, 'side');
-        add_meta_box('lsd_metabox_default_sort', esc_html__('Default Sort', 'listdom'), array($this, 'metabox_default_sort'), $this->PT, 'side');
-        add_meta_box('lsd_metabox_sort_options', esc_html__('Sort Options', 'listdom'), array($this, 'metabox_sort_options'), $this->PT, 'side');
-        add_meta_box('lsd_metabox_map_controls', esc_html__('Map Controls', 'listdom'), array($this, 'metabox_map_controls'), $this->PT, 'side');
-        add_meta_box('lsd_metabox_display_options', esc_html__('Display Options', 'listdom'), array($this, 'metabox_display_options'), $this->PT, 'normal');
-        add_meta_box('lsd_metabox_filter_options', esc_html__('Filter Options', 'listdom'), array($this, 'metabox_filter_options'), $this->PT, 'normal');
+        add_meta_box('lsd_metabox_shortcode', esc_html__('Shortcode', 'listdom'), [$this, 'metabox_shortcode'], $this->PT, 'side');
+        add_meta_box('lsd_metabox_search', esc_html__('Search', 'listdom'), [$this, 'metabox_search'], $this->PT, 'side');
+        add_meta_box('lsd_metabox_default_sort', esc_html__('Default Sort', 'listdom'), [$this, 'metabox_default_sort'], $this->PT, 'side');
+        add_meta_box('lsd_metabox_sort_options', esc_html__('Sort Options', 'listdom'), [$this, 'metabox_sort_options'], $this->PT, 'side');
+        add_meta_box('lsd_metabox_map_controls', esc_html__('Map Controls', 'listdom'), [$this, 'metabox_map_controls'], $this->PT, 'side');
+        add_meta_box('lsd_metabox_display_options', esc_html__('Display Options', 'listdom'), [$this, 'metabox_display_options'], $this->PT, 'normal');
+        add_meta_box('lsd_metabox_filter_options', esc_html__('Filter Options', 'listdom'), [$this, 'metabox_filter_options'], $this->PT, 'normal');
     }
 
     public function metabox_shortcode($post)
@@ -168,32 +168,32 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
 
         // Get Listdom Data
-        $lsd = isset($_POST['lsd']) ? $_POST['lsd'] : [];
+        $lsd = $_POST['lsd'] ?? [];
 
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
 
         // Display Options
-        $display = isset($lsd['display']) ? $lsd['display'] : [];
+        $display = $lsd['display'] ?? [];
         update_post_meta($post_id, 'lsd_display', $display);
 
         // Search Options
-        $search = isset($lsd['search']) ? $lsd['search'] : [];
+        $search = $lsd['search'] ?? [];
         update_post_meta($post_id, 'lsd_search', $search);
 
         // Skin
-        update_post_meta($post_id, 'lsd_skin', (isset($display['skin']) ? $display['skin'] : ''));
+        update_post_meta($post_id, 'lsd_skin', $display['skin'] ?? '');
 
         // Filter Options
-        $filter = isset($lsd['filter']) ? $lsd['filter'] : [];
+        $filter = $lsd['filter'] ?? [];
         update_post_meta($post_id, 'lsd_filter', $filter);
 
         // Map Control Options
-        $mapcontrols = isset($lsd['mapcontrols']) ? $lsd['mapcontrols'] : [];
+        $mapcontrols = $lsd['mapcontrols'] ?? [];
         update_post_meta($post_id, 'lsd_mapcontrols', $mapcontrols);
 
         // Sort Options
-        $sorts = isset($lsd['sorts']) ? $lsd['sorts'] : [];
+        $sorts = $lsd['sorts'] ?? [];
         update_post_meta($post_id, 'lsd_sorts', $sorts);
     }
 }

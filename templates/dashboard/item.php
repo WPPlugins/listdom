@@ -3,6 +3,7 @@
 defined('ABSPATH') || die();
 
 /** @var LSD_Shortcodes_Dashboard $this */
+/** @var WP_Post $listing */
 
 $status = get_post_status_object(get_post_status($listing->ID));
 ?>

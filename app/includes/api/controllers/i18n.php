@@ -23,13 +23,13 @@ class LSD_API_Controllers_I18n extends LSD_API_Controller
     public function languages(WP_REST_Request $request)
     {
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
                 'languages' => LSD_i18n::languages(),
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
 	}
 }
 

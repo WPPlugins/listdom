@@ -35,12 +35,12 @@ class LSD_API_Controllers_Search extends LSD_API_Controller
         $skin = new LSD_Skins_List();
 
         // Start the skin
-        $skin->start(array(
-            'lsd_filter' => array(
-                'authors' => array($user->ID),
-                'status' => array('publish', 'pending', 'draft', 'future', 'private', 'trash', LSD_Base::STATUS_HOLD, LSD_Base::STATUS_EXPIRED)
-            )
-        ));
+        $skin->start([
+            'lsd_filter' => [
+                'authors' => [$user->ID],
+                'status' => ['publish', 'pending', 'draft', 'future', 'private', 'trash', LSD_Base::STATUS_HOLD, LSD_Base::STATUS_EXPIRED]
+            ]
+        ]);
 
         $skin->after_start();
 
@@ -54,14 +54,14 @@ class LSD_API_Controllers_Search extends LSD_API_Controller
         $skin->fetch();
 
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
                 'listings' => LSD_API_Resources_Listing::collection($skin->listings),
                 'pagination' => LSD_API_Resources_Listing::pagination($skin),
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
 	}
 
     public function search(WP_REST_Request $request)
@@ -89,14 +89,14 @@ class LSD_API_Controllers_Search extends LSD_API_Controller
         $skin->fetch();
 
         // Response
-        return $this->response(array(
-            'data' => array(
+        return $this->response([
+            'data' => [
                 'success' => 1,
                 'listings' => LSD_API_Resources_Listing::collection($skin->listings),
                 'pagination' => LSD_API_Resources_Listing::pagination($skin),
-            ),
+            ],
             'status' => 200
-        ));
+        ]);
     }
 }
 

@@ -129,7 +129,7 @@ class LSD_db extends LSD_Base
 		// Get WordPress DB object
 		$database = $this->get_DBO();
 		
-		if($selects != '*' and !is_array($selects)) return $database->get_var($query);
+		if($selects != '*' && !is_array($selects)) return $database->get_var($query);
 		elseif($return_object) return $database->get_row($query);
 		else return $database->get_row($query, ARRAY_A);
 	}

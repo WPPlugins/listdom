@@ -31,23 +31,23 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         $listing = get_post($id);
 
         // Not Found!
-        if(!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response(array(
+        if(!$listing || (isset($listing->post_type) && $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response([
             'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
-        ));
+        ]);
 
         // Details Page options
         $details_page_options = LSD_Options::details_page();
 
         $entity = new LSD_Entity_Listing($listing);
         $map = $entity->get_map([
-            'provider' => (isset($details_page_options['elements']['map']['map_provider']) ? $details_page_options['elements']['map']['map_provider'] : LSD_Map_Provider::def()),
-            'style' => (isset($details_page_options['elements']['map']['style']) ? $details_page_options['elements']['map']['style'] : null),
-            'gplaces' => (isset($details_page_options['elements']['map']['gplaces']) ? $details_page_options['elements']['map']['gplaces'] : 0),
+            'provider' => $details_page_options['elements']['map']['map_provider'] ?? LSD_Map_Provider::def(),
+            'style' => $details_page_options['elements']['map']['style'] ?? null,
+            'gplaces' => $details_page_options['elements']['map']['gplaces'] ?? 0,
             'mapcontrols' => [
-                'zoom' => (isset($details_page_options['elements']['map']['control_zoom']) ? $details_page_options['elements']['map']['control_zoom'] : 'RIGHT_BOTTOM'),
-                'maptype' => (isset($details_page_options['elements']['map']['control_maptype']) ? $details_page_options['elements']['map']['control_maptype'] : 'TOP_LEFT'),
-                'streetview' => (isset($details_page_options['elements']['map']['control_streetview']) ? $details_page_options['elements']['map']['control_streetview'] : 'RIGHT_BOTTOM'),
+                'zoom' => $details_page_options['elements']['map']['control_zoom'] ?? 'RIGHT_BOTTOM',
+                'maptype' => $details_page_options['elements']['map']['control_maptype'] ?? 'TOP_LEFT',
+                'streetview' => $details_page_options['elements']['map']['control_streetview'] ?? 'RIGHT_BOTTOM',
                 'scale' => 0,
                 'fullscreen' => 0,
             ],
@@ -72,10 +72,10 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         $listing = get_post($id);
 
         // Not Found!
-        if($id and (!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING))) return $this->response(array(
+        if($id and (!$listing or ($listing and isset($listing->post_type) and $listing->post_type !== LSD_Base::PTYPE_LISTING))) return $this->response([
             'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
             'status' => 404,
-        ));
+        ]);
 
         // Include Map Assets
         LSD_Assets::map(true);
@@ -119,9 +119,9 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         $skin->apply_search($vars);
 
         // Fetch the listings
-        $listings = $skin->search(array(
-            'posts_per_page' => ((isset($vars['maplimit']) and $vars['maplimit'] > 0) ? $vars['maplimit'] : 300)
-        ));
+        $listings = $skin->search([
+            'posts_per_page' => isset($vars['maplimit']) && $vars['maplimit'] > 0 ? $vars['maplimit'] : 300
+        ]);
 
         // Include Map Assets
         LSD_Assets::map();
@@ -130,7 +130,7 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
         LSD_Assets::api();
 
         // Map Controls
-        $vars['mapcontrols'] = array_merge(LSD_Options::defaults('mapcontrols'), array('draw' => '0'));
+        $vars['mapcontrols'] = array_merge(LSD_Options::defaults('mapcontrols'), ['draw' => '0']);
 
         // Disable Marker Click
         $vars['onclick'] = 'none';

@@ -19,7 +19,9 @@ class LSD_Widgets_Terms extends WP_Widget
 	 */
 	public function __construct()
     {
-        parent::__construct('LSD_Widgets_Terms', esc_html__('(Listdom) Terms', 'listdom'), array('description'=>esc_html__('Put list or dropdown of Listdom taxonomies into a sidebar/widget area. Works exactly like WordPress Categories widget.', 'listdom')));
+        parent::__construct('LSD_Widgets_Terms', esc_html__('(Listdom) Terms', 'listdom'), [
+            'description' => esc_html__('Put list or dropdown of Listdom taxonomies into a sidebar/widget area. Works exactly like WordPress Categories widget.', 'listdom')
+        ]);
 
         // Listdom Object
         $this->LSD = new LSD_Widgets();

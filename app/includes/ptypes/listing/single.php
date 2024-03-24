@@ -36,16 +36,16 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function hooks()
     {
-        add_filter('the_content', array($this, 'filter_content'));
-        add_filter('lsd_ptype_listing_supports', array($this, 'add_comments_support'));
-        add_filter('template_include', array($this, 'template'));
+        add_filter('the_content', [$this, 'filter_content']);
+        add_filter('lsd_ptype_listing_supports', [$this, 'add_comments_support']);
+        add_filter('template_include', [$this, 'template']);
     }
 
     public function unhook()
     {
-        remove_filter('the_content', array($this, 'filter_content'));
-        remove_filter('lsd_ptype_listing_supports', array($this, 'add_comments_support'));
-        remove_filter('template_include', array($this, 'template'));
+        remove_filter('the_content', [$this, 'filter_content']);
+        remove_filter('lsd_ptype_listing_supports', [$this, 'add_comments_support']);
+        remove_filter('template_include', [$this, 'template']);
 	}
 
     public static function preview()
@@ -58,12 +58,12 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         else
         {
             // Listings
-            $listings = get_posts(array(
+            $listings = get_posts([
                 'post_type' => LSD_Base::PTYPE_LISTING,
-                'post_status' => array('publish'),
+                'post_status' => ['publish'],
                 'posts_per_page' => 1,
                 'orderby' => 'rand'
-            ));
+            ]);
 
             // Sample Listing
             $listing = $listings[0];
@@ -363,13 +363,13 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
     public function builders()
     {
         // Remove Loop
-        remove_filter('the_content', array($this, 'filter_content'));
+        remove_filter('the_content', [$this, 'filter_content']);
 
         // Build and Return
         $output = (new LSD_Builders())->single($this)->build($this->style);
 
         // Add Filter
-        add_filter('the_content', array($this, 'filter_content'));
+        add_filter('the_content', [$this, 'filter_content']);
 
         // Wrap the content
         return $this->wrapper($output);
@@ -597,9 +597,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function gallery()
     {
-        $gallery = $this->entity->get_gallery(array(
+        $gallery = $this->entity->get_gallery([
             'lightbox' => $this->details_page_options['elements']['gallery']['lightbox'] ?? 1
-        ));
+        ]);
 
         // Don't show anything when there is no Gallery!
         if(!trim($gallery)) return '';
@@ -654,7 +654,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
         $output = '';
         if($this->details_page_options['elements']['price']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Price', 'listdom').'</div>';
-        $output .= '<div class="lsd-single-element lsd-single-price lsd-color-m-bg ' . $this->get_text_class() . '" '.$schema.'>'.$price.'</div>';
+        $output .= '<div class="lsd-single-element lsd-single-price" '.$schema.'><div class="lsd-color-m-bg ' . $this->get_text_class() . '">'.$price.'</div></div>';
 
         return $output;
     }

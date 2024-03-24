@@ -122,7 +122,7 @@ class LSD_Shape extends LSD_Base
         foreach($points as $point)
         {
             $geo = explode(',', trim($point, '(), '));
-            $latlng = array(trim($geo[0]), trim($geo[1]));
+            $latlng = [trim($geo[0]), trim($geo[1])];
 
             if(!$first_point) $first_point = $latlng;
             $polygon[] = $latlng;

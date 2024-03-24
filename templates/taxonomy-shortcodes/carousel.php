@@ -60,5 +60,4 @@ jQuery(document).on("ready", function()
         <?php endforeach; ?>
     </div>
     <?php endif; ?>
-
 </div>

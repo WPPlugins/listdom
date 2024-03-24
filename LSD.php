@@ -17,7 +17,7 @@ final class Listdom
 	 *
 	 * @var string
 	 */
-	public $version = '3.1.0';
+	public $version = '3.2.0';
     
     /**
 	 * The single instance of the class.

@@ -410,13 +410,19 @@ class LSD_Assets extends LSD_Base
             if(trim($post_type) && in_array($post_type, $this->postTypes())) return true;
 
             // It's one of Listdom pages or the pages that Listdom should work fine
-            if(trim($base) && in_array($base, [
-                'listdom_page_listdom-settings',
-                'listdom_page_listdom-ix',
-                'listdom_page_listdom-addons',
-                'toplevel_page_listdom',
-                'widgets',
-            ])) return true;
+            if(trim($base))
+            {
+                foreach ([
+                    'listdom-settings',
+                    'listdom-ix',
+                    'listdom-addons',
+                    'toplevel_page_listdom',
+                    'widgets',
+                ] as $menu_id)
+                {
+                    if(strpos($base, $menu_id) !== false) return true;
+                }
+            }
 
             return apply_filters('lsd_should_include_backend', false);
         }

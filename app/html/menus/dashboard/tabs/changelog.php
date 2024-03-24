@@ -3,6 +3,21 @@
 defined('ABSPATH') || die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v3.2.0 <span>March 23th, 2024</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added an option to disable contact form of owner element.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved listdom interfaces in WordPress backend.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved the license activation section.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue in single map skin.', 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v3.1.0 <span>February 15th, 2024</span></h2>
     <ul class="lsd-changelog">
         <li>

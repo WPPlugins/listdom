@@ -32,22 +32,22 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
         $metas = $resource->get_term_meta($id);
 
         // Data
-        $data = array(
+        $data = [
             'id' => $id,
             'name' => $term->name,
             'description' => $term->description,
             'parent' => $term->parent,
             'count' => $term->count,
             'slug' => $term->slug,
-        );
+        ];
 
         // Colors
         if(isset($metas['lsd_color']))
         {
-            $data['color'] = array(
+            $data['color'] = [
                 'bg' => $metas['lsd_color'],
                 'text' => $resource->get_text_color($metas['lsd_color'])
-            );
+            ];
         }
 
         if(isset($metas['lsd_required'])) $data['required'] = $metas['lsd_required'];
@@ -68,10 +68,10 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
             $rendered = [];
             foreach($values as $value)
             {
-                $rendered[] = array(
+                $rendered[] = [
                     'key' => $value,
                     'label' => $value,
-                );
+                ];
             }
 
             $data['values'] = $rendered;
@@ -80,7 +80,7 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
         return apply_filters('lsd_api_resource_taxonomy', $data, $id);
     }
 
-    public static function collection($terms)
+    public static function collection($terms): array
     {
         $items = [];
 
@@ -108,19 +108,19 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
         $metas = $resource->get_term_meta($id);
 
         // Data
-        $data = array(
+        $data = [
             'id' => $id,
             'name' => $term->name,
             'description' => $term->description,
-        );
+        ];
 
         // Colors
         if(isset($metas['lsd_color']))
         {
-            $data['color'] = array(
+            $data['color'] = [
                 'bg' => $metas['lsd_color'],
                 'text' => $resource->get_text_color($metas['lsd_color'])
-            );
+            ];
         }
 
         if(isset($metas['lsd_required'])) $data['required'] = $metas['lsd_required'];
@@ -135,13 +135,13 @@ class LSD_API_Resources_Taxonomy extends LSD_API_Resource
     public static function listing($id)
     {
         $taxonomies = [];
-        foreach(array(
+        foreach([
             LSD_Base::TAX_CATEGORY,
             LSD_Base::TAX_LABEL,
             LSD_Base::TAX_LOCATION,
             LSD_Base::TAX_FEATURE,
             LSD_Base::TAX_TAG,
-        ) as $taxonomy)
+        ] as $taxonomy)
         {
             $terms = get_the_terms($id, $taxonomy);
             if($terms and !is_wp_error($terms))

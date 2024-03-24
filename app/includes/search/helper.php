@@ -32,14 +32,14 @@ class LSD_Search_Helper extends LSD_Base
         elseif($key == 'class') return 'class';
         elseif($key == 'address') return 'address';
         elseif($key == 'period') return 'period';
-        elseif(in_array($key, array('adults', 'children'))) return 'numeric';
+        elseif(in_array($key, ['adults', 'children'])) return 'numeric';
 
         return 'textsearch';
     }
 
     public function get_terms_hierarchy(array &$elements, $parent_id = 0): array
     {
-        $branch = array();
+        $branch = [];
         foreach($elements as $key => $element)
         {
             if($element['parent'] == $parent_id)

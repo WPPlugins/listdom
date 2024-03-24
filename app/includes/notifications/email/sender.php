@@ -73,7 +73,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
     public function send()
     {
         // Set Email Type to HTML
-        add_filter('wp_mail_content_type', array($this, 'html'));
+        add_filter('wp_mail_content_type', [$this, 'html']);
 
         // Headers
         $headers = $this->headers();
@@ -85,7 +85,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         $response = wp_mail($this->to, html_entity_decode(stripslashes($this->subject), ENT_HTML5), stripslashes($this->content), $headers, $attachments);
 
         // Remove the HTML Email filter
-        remove_filter('wp_mail_content_type', array($this, 'html'));
+        remove_filter('wp_mail_content_type', [$this, 'html']);
 
         // Trigger Action
         do_action('lsd_email_notification_sent', $this->id, $this->listing_id);
@@ -130,7 +130,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
             $listing_title = get_the_title($listing);
         }
 
-        foreach(array('subject', 'content') as $item)
+        foreach(['subject', 'content'] as $item)
         {
             // Website Placeholders
             $this->{$item} = str_replace('#site_name#', $site_name, $this->{$item});
