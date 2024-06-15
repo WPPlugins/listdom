@@ -15,10 +15,10 @@ if(!trim($zoomlevel)) $zoomlevel = $this->settings['map_backend_zl'];
 
 $address = get_post_meta($post->ID, 'lsd_address', true);
 
-$latitude = get_post_meta($post->ID, 'lsd_latitude', true);
+$latitude = (float) get_post_meta($post->ID, 'lsd_latitude', true);
 if(!trim($latitude)) $latitude = $this->settings['map_backend_lt'];
 
-$longitude = get_post_meta($post->ID, 'lsd_longitude', true);
+$longitude = (float) get_post_meta($post->ID, 'lsd_longitude', true);
 if(!trim($longitude)) $longitude = $this->settings['map_backend_ln'];
 
 $shape_type = get_post_meta($post->ID, 'lsd_shape_type', true);

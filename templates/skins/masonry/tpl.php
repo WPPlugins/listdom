@@ -36,7 +36,7 @@ jQuery(document).ready(function()
 
         <div class="lsd-masonry-view-listings-wrapper">
             <div class="lsd-listing-wrapper lsd-row">
-                <?php echo LSD_Kses::page($listings_html); ?>
+                <?php echo LSD_Kses::full($listings_html); ?>
             </div>
         </div>
     </div>

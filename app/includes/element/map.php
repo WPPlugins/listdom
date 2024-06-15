@@ -36,15 +36,15 @@ class LSD_Element_Map extends LSD_Element
 
         // Generate output
         $HTML = lsd_map([$post_id], [
-            'provider' => (isset($args['provider']) ? $args['provider'] : LSD_Map_Provider::def()),
+            'provider' => $args['provider'] ?? LSD_Map_Provider::def(),
             'clustering' => false,
             'id' => $post_id,
             'canvas_class' => 'lsd-map-canvas',
-            'mapstyle' => (isset($args['style']) ? $args['style'] : null),
-            'gplaces' => (isset($args['gplaces']) ? $args['gplaces'] : 0),
-            'onclick' => ((isset($args['onclick']) and $args['onclick'] === 'none') ? $args['onclick'] : 'infowindow'),
-            'mapcontrols' => (isset($args['mapcontrols']) ? $args['mapcontrols'] : []),
-            'args' => (isset($args['args']) ? $args['args'] : []),
+            'mapstyle' => $args['style'] ?? null,
+            'gplaces' => $args['gplaces'] ?? 0,
+            'onclick' => isset($args['onclick']) && $args['onclick'] === 'none' ? $args['onclick'] : 'infowindow',
+            'mapcontrols' => $args['mapcontrols'] ?? [],
+            'args' => $args['args'] ?? [],
             'direction' => apply_filters('lsd_map_direction', 0),
         ]);
 
@@ -97,7 +97,7 @@ class LSD_Element_Map extends LSD_Element
                     '.LSD_Form::providers([
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_map_provider',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][map_provider]',
-                        'value' => (isset($data['map_provider']) ? $data['map_provider'] : LSD_Map_Provider::def()),
+                        'value' => $data['map_provider'] ?? LSD_Map_Provider::def(),
                         'class' => 'lsd-map-provider-toggle',
                         'attributes' => [
                             'data-parent' => '#lsd_options_map'
@@ -109,7 +109,7 @@ class LSD_Element_Map extends LSD_Element
                     '.LSD_Form::mapstyle([
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_style',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][style]',
-                        'value' => (isset($data['style']) ? $data['style'] : ''),
+                        'value' => $data['style'] ?? '',
                     ]).'
                 </div>
                 <div class="lsd-col-2 lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
@@ -118,7 +118,7 @@ class LSD_Element_Map extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_gplaces',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][gplaces]',
                         'options' => ['0'=>esc_html__('Disabled', 'listdom'), '1'=>esc_html__('Enabled', 'listdom')],
-                        'value' => (isset($data['gplaces']) ? $data['gplaces'] : 0),
+                        'value' => $data['gplaces'] ?? 0,
                     ]).'
                 </div>
             </div>
@@ -129,7 +129,7 @@ class LSD_Element_Map extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_control_zoom',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][control_zoom]',
                         'options' => $map_control_options,
-                        'value' => (isset($data['control_zoom']) ? $data['control_zoom'] : 'RIGHT_BOTTOM'),
+                        'value' => $data['control_zoom'] ?? 'RIGHT_BOTTOM',
                     ]).'
                 </div>
                 <div class="lsd-col-2">
@@ -138,7 +138,7 @@ class LSD_Element_Map extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_control_maptype',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][control_maptype]',
                         'options' => $map_control_options,
-                        'value' => (isset($data['control_maptype']) ? $data['control_maptype'] : 'TOP_LEFT'),
+                        'value' => $data['control_maptype'] ?? 'TOP_LEFT',
                     ]).'
                 </div>
                 <div class="lsd-col-2">
@@ -147,7 +147,7 @@ class LSD_Element_Map extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_control_streetview',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][control_streetview]',
                         'options' => $map_control_options,
-                        'value' => (isset($data['control_streetview']) ? $data['control_streetview'] : 'RIGHT_BOTTOM'),
+                        'value' => $data['control_streetview'] ?? 'RIGHT_BOTTOM',
                     ]).'
                 </div>
                 <div class="lsd-col-2">
@@ -156,7 +156,7 @@ class LSD_Element_Map extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_control_scale',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][control_scale]',
                         'options' => ['0'=>esc_html__('Disabled', 'listdom'), '1'=>esc_html__('Enabled', 'listdom')],
-                        'value' => (isset($data['control_scale']) ? $data['control_scale'] : '0'),
+                        'value' => $data['control_scale'] ?? '0',
                     ]).'
                 </div>
                 <div class="lsd-col-2">
@@ -165,7 +165,7 @@ class LSD_Element_Map extends LSD_Element
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_control_fullscreen',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][control_fullscreen]',
                         'options' => ['0'=>esc_html__('Disabled', 'listdom'), '1'=>esc_html__('Enabled', 'listdom')],
-                        'value' => (isset($data['control_fullscreen']) ? $data['control_fullscreen'] : '1'),
+                        'value' => $data['control_fullscreen'] ?? '1',
                     ]).'
                 </div>
             </div>

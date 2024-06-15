@@ -51,34 +51,35 @@ class LSD_Base
         if(!file_exists($path)) return esc_html__('HTML file is not exists! Check the file path please.', 'listdom');
         
         // Return the File Path
-        if(isset($args['return_path']) and $args['return_path']) return $path;
+        if(isset($args['return_path']) && $args['return_path']) return $path;
 
         // Parameters passed
-        if(isset($args['parameters']) and is_array($args['parameters']) and count($args['parameters'])) extract($args['parameters']);
+        if(isset($args['parameters']) && is_array($args['parameters']) && count($args['parameters'])) extract($args['parameters']);
 
         // Start buffering
         ob_start();
         
         // Include Once
-        if(isset($args['include_once']) and $args['include_once']) include_once $path;
+        if(isset($args['include_once']) && $args['include_once']) include_once $path;
         else include $path;
-        
+
         // Get Buffer
         $output = ob_get_clean();
             
         // Return the File OutPut
-        if(isset($args['return_output']) and $args['return_output']) return $output;
+        if(isset($args['return_output']) && $args['return_output']) return $output;
         
         // Print the output
         echo trim($output);
+        return '';
     }
     
-    public function get_listdom_path()
+    public function get_listdom_path(): string
     {
         return LSD_ABSPATH;
     }
 
-    public function get_upload_path()
+    public function get_upload_path(): string
     {
         // Create
         LSD_Folder::create(LSD_UP_DIR);
@@ -86,24 +87,24 @@ class LSD_Base
         return LSD_UP_DIR;
     }
 
-    public function get_upload_url()
+    public function get_upload_url(): string
     {
         // WordPress Upload Directory
         $upload_dir = wp_upload_dir();
         return $upload_dir['baseurl'].'/listdom/';
     }
     
-    public function lsd_url()
+    public function lsd_url(): string
     {
         return plugins_url().'/'.LSD_DIRNAME;
     }
     
-    public function lsd_asset_url($asset)
-	{
+    public function lsd_asset_url($asset): string
+    {
 		return $this->lsd_url().'/assets/'.trim($asset, '/ ');
 	}
 
-    public function lsd_asset_path($asset)
+    public function lsd_asset_path($asset): string
     {
         return $this->get_listdom_path().'/assets/'.trim($asset, '/ ');
     }
@@ -117,7 +118,7 @@ class LSD_Base
         return $ip;
     }
 
-    public function get_post_meta($post_id)
+    public function get_post_meta($post_id): array
     {
         $raw_data = get_post_meta($post_id, '', true);
 
@@ -127,7 +128,7 @@ class LSD_Base
         return $data;
     }
 
-    public function get_term_meta($term_id)
+    public function get_term_meta($term_id): array
     {
         $raw_data = get_term_meta($term_id, '', true);
 
@@ -137,7 +138,7 @@ class LSD_Base
         return $data;
     }
 
-    public function get_user_meta($user_id)
+    public function get_user_meta($user_id): array
     {
         $raw_data = get_user_meta($user_id, '', true);
 
@@ -147,7 +148,7 @@ class LSD_Base
         return $data;
     }
 
-    public function get_map_control_positions()
+    public function get_map_control_positions(): array
     {
         // Positions
         return [
@@ -215,13 +216,13 @@ class LSD_Base
         return apply_filters('lsd_sort_options', $options);
     }
 
-    public static function alert($message, $type = 'info')
+    public static function alert($message, $type = 'info'): string
     {
         if(!trim($message)) return '';
         return '<div class="lsd-alert lsd-'.esc_attr($type).'">'.$message.'</div>';
     }
 
-    public static function parse_args($a, $b)
+    public static function parse_args($a, $b): array
     {
         $a = (array) $a;
         $b = (array) $b;
@@ -236,12 +237,12 @@ class LSD_Base
         return $result;
     }
 
-    public static function get_text_color($bg_color = null)
+    public static function get_text_color($bg_color = null): string
     {
         return LSD_Color::text_color($bg_color);
     }
 
-    public static function get_text_class($color = 'main')
+    public static function get_text_class($color = 'main'): string
     {
         return LSD_Color::text_class($color);
     }
@@ -331,7 +332,7 @@ class LSD_Base
         return count($sf) ? $sf : $default;
     }
 
-    public function taxonomies()
+    public function taxonomies(): array
     {
         return [
             LSD_Base::TAX_CATEGORY,
@@ -342,7 +343,7 @@ class LSD_Base
         ];
     }
 
-    public function postTypes()
+    public function postTypes(): array
     {
         return [
             LSD_Base::PTYPE_LISTING,
@@ -366,7 +367,7 @@ class LSD_Base
         return !LSD_Base::isPro();
     }
 
-    public static function upgradeMessage($type = 'long')
+    public static function upgradeMessage($type = 'long'): string
     {
         // Include Function
         if(!function_exists('is_plugin_active')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -377,7 +378,7 @@ class LSD_Base
         {
             if($type === 'short') return sprintf(esc_html__("Activate to the %s first!", 'listdom'), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
             elseif($type === 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('License activation', 'listdom').'</strong></a>');
-            else return sprintf(esc_html__("You're using %s of listdom. You should activate the %s to enjoy all features!", 'listdom'), '<strong>'.esc_html__('Basic Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
+            else return sprintf(esc_html__("You're using %s of listdom. You should activate the %s to enjoy all the features!", 'listdom'), '<strong>'.esc_html__('Basic Version', 'listdom').'</strong>', '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
         }
         else
         {
@@ -387,19 +388,19 @@ class LSD_Base
         }
     }
 
-    public static function missFeatureMessage($feature = null, $multiple = false)
+    public static function missFeatureMessage($feature = null, $multiple = false): string
     {
         // Whether Listdom Pro installed or Not
         $installed = is_plugin_active('listdom-pro/listdom.php');
         if($installed)
         {
-            if($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You should activate the %s now to enjoy all features!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
-            else return sprintf(esc_html__('%s is included in the pro add-on. You should activate the %s now to enjoy all features!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
+            if($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You should activate the %s now to enjoy all the features!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
+            else return sprintf(esc_html__('%s is included in the pro add-on. You should activate the %s now to enjoy all the features!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getActivationURL().'"><strong>'.esc_html__('Listdom Pro', 'listdom').'</strong></a>');
         }
         else
         {
-            if($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You can upgrade to the %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
-            else return sprintf(esc_html__('%s is included in the pro add-on. You can upgrade to the %s now to enjoy all features of listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+            if($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You can upgrade to the %s now to enjoy all of the features of the Listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
+            else return sprintf(esc_html__('%s is included in the pro add-on. You can upgrade to the %s now to enjoy all of the features of the Listdom!', 'listdom'), ($feature ? '<strong>'.esc_html($feature).'</strong>' : esc_html__('This feature', 'listdom')), '<a href="'.LSD_Base::getUpgradeURL().'" target="_blank"><strong>'.esc_html__('Pro Add-on', 'listdom').'</strong></a>');
         }
     }
 
@@ -463,7 +464,7 @@ class LSD_Base
         return apply_filters('lsd_products', []);
     }
 
-    public static function getShortcodes($minified = false)
+    public static function getShortcodes($minified = false): array
     {
         $query = ['post_type' => LSD_Base::PTYPE_SHORTCODE, 'posts_per_page' => '-1'];
         $shortcodes = get_posts($query);
@@ -485,7 +486,7 @@ class LSD_Base
         return $shortcodes;
     }
 
-    public static function isPastFromInstallationTime($seconds = 86400)
+    public static function isPastFromInstallationTime($seconds = 86400): bool
     {
         $installation_time = get_option('lsd_installed_at', null);
         if(!$installation_time) return false;
@@ -493,7 +494,7 @@ class LSD_Base
         return ($installation_time + $seconds) < time();
     }
 
-    public function current_url()
+    public function current_url(): string
     {
         // get $_SERVER
         $server = $_SERVER;
@@ -519,21 +520,21 @@ class LSD_Base
         return remove_query_arg($key, $url);
     }
 
-    public function add_qs_var($key, $value, $url = '')
+    public function add_qs_var($key, $value, $url = ''): string
     {
         if(trim($url) == '') $url = $this->current_url();
 
         return add_query_arg($key, $value, $url);
     }
 
-    public function add_qs_vars($vars, $url = '')
+    public function add_qs_vars($vars, $url = ''): string
     {
         if(trim($url) == '') $url = $this->current_url();
 
         return add_query_arg($vars, $url);
     }
 
-    public static function str_random($length)
+    public static function str_random($length): string
     {
         $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $count = strlen($characters);
@@ -544,7 +545,7 @@ class LSD_Base
         return $string;
     }
 
-    public function tax_checkboxes($args)
+    public function tax_checkboxes($args): string
     {
         $taxonomy = $args['taxonomy'] ?? LSD_Base::TAX_CATEGORY;
         $hide_empty = isset($args['hide_empty']) && $args['hide_empty'];
@@ -595,14 +596,12 @@ class LSD_Base
     public static function minimize($number)
     {
         if($number < 1000) return round($number);
-        elseif($number >= 1000 and $number < 100000) return round($number/1000, 1).'K';
-        elseif($number >= 100000 and $number < 1000000) return round($number/1000).'K';
-        elseif($number >= 1000000) return round($number/1000000, 2).'M';
-
-        return round($number);
+        elseif($number < 100000) return round($number/1000, 1).'K';
+        elseif($number < 1000000) return round($number/1000).'K';
+        else return round($number/1000000, 2).'M';
     }
 
-    public static function indexify($array)
+    public static function indexify($array): array
     {
         $trimmed = [];
         foreach($array as $key => $value)
@@ -623,12 +622,12 @@ class LSD_Base
         return $obj->label;
     }
 
-    public static function stars($stars)
+    public static function stars($stars): string
     {
         // Rounded Stars
         $rounded = round($stars);
 
-        $output = '<span class="lsd-stars" title="'.sprintf(esc_html__('%s from 5', 'listdom'), $stars).'">';
+        $output = '<span class="lsd-stars" title="'.($stars ? sprintf(esc_html__('%s from 5', 'listdom'), $stars) : '').'">';
         for($i = 1; $i <= 5; $i++) $output .= '<span><i class="lsd-icon '.($rounded >= $i ? 'fas fa-star' : 'far fa-star').'"></i></span>';
         $output .= '</span>';
 
@@ -652,7 +651,7 @@ class LSD_Base
 
     public static function date($time, $format = null)
     {
-        if(!is_numeric($time)) $time = strtotime($time);
+        if(!is_numeric($time)) $time = LSD_Base::strtotime($time);
         if(is_null($format)) $format = LSD_Base::date_format();
 
         if(function_exists('wp_date')) return wp_date($format, $time);
@@ -661,7 +660,7 @@ class LSD_Base
 
     public static function time($time, $format = null)
     {
-        if(!is_numeric($time)) $time = strtotime($time);
+        if(!is_numeric($time)) $time = LSD_Base::strtotime($time);
         if(is_null($format)) $format = LSD_Base::time_format();
 
         if(function_exists('wp_date')) return wp_date($format, $time);
@@ -670,11 +669,24 @@ class LSD_Base
 
     public static function datetime($time, $format = null)
     {
-        if(!is_numeric($time)) $time = strtotime($time);
+        if(!is_numeric($time)) $time = LSD_Base::strtotime($time);
         if(is_null($format)) $format = LSD_Base::datetime_format();
 
         if(function_exists('wp_date')) return wp_date($format, $time);
-        else return date($format, $time);
+        return date($format, $time);
+    }
+
+    public static function strtotime($time)
+    {
+        try
+        {
+            $date = new DateTime($time, wp_timezone());
+            return $date->format('U');
+        }
+        catch (Exception $ex)
+        {
+            return strtotime($time);
+        }
     }
 
     public static function diff($start, $end, $type = 'days')
@@ -705,7 +717,7 @@ class LSD_Base
      * @param int $id
      * @return mixed|void
      */
-    public function get_edit_post_link($id = 0)
+    public function get_edit_post_link(int $id = 0)
     {
         $post = get_post($id);
         $post_type_object = get_post_type_object($post->post_type);
@@ -714,7 +726,7 @@ class LSD_Base
         return apply_filters('get_edit_post_link', $link, $post->ID, 'display');
     }
 
-    public function render_price($price, $currency, $minimized = false)
+    public function render_price($price, $currency, $minimized = false): string
     {
         // Return Free if price is 0
         if($price == '0') return esc_html__('Free', 'listdom');
@@ -763,7 +775,7 @@ class LSD_Base
      * Returns Listdom currencies
      * @return array
      */
-    public static function get_currencies()
+    public static function get_currencies(): array
     {
         $currencies = [
             '$'=>'USD',
@@ -930,7 +942,7 @@ class LSD_Base
         return apply_filters('lsd_currencies', $currencies);
     }
 
-	public static function get_font_icons()
+	public static function get_font_icons(): array
     {
         return [
             'fas fa-glass-martini'                      => 'f000',
@@ -1778,7 +1790,17 @@ class LSD_Base
         return apply_filters('lsd_clustering_icons', $icons);
     }
 
-    public static function get_fonts()
+    public static function get_listing_link_methods(): array
+    {
+        return [
+            'normal' => esc_html__('Same Window', 'listdom'),
+            'blank' => esc_html__('New Window', 'listdom'),
+            'lightbox' => esc_html__('Open in Lightbox', 'listdom'),
+            'disabled' => esc_html__('Disabled', 'listdom'),
+        ];
+    }
+
+    public static function get_fonts(): array
     {
         return [
             'lato' => [
@@ -1809,7 +1831,7 @@ class LSD_Base
         ];
     }
 
-    public static function get_colors()
+    public static function get_colors(): array
     {
         return [
             '#f2cc0c',

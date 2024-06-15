@@ -11,7 +11,7 @@ $side = $options['side'] ?? [];
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
-        <p class="description"><?php echo sprintf(esc_html__('Using the %s skin allows you to display listings on one side and the details page on the other side.', 'listdom'), '<strong>'.esc_html__('Side by Side', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__('Using the %s skin allows you to display a list of the directories and listings on one side and the details page on the other side.', 'listdom'), '<strong>'.esc_html__('Side by Side', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <?php if($this->isLite()): ?>
@@ -30,6 +30,7 @@ $side = $options['side'] ?? [];
         <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_side_style',
             'name' => 'lsd[display][side][style]',
+            'class' => 'lsd-display-options-style-selector',
             'options' => LSD_Styles::side(),
             'value' => $side['style'] ?? 'style1'
         ]); ?>
@@ -84,7 +85,7 @@ $side = $options['side'] ?? [];
                 'disabled' => esc_html__('Disabled', 'listdom'),
             ],
         ]); ?>
-        <p class="description"><?php esc_html_e('Navigation method', 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e('Choose how to load additional listings more than the default limit.', 'listdom'); ?></p>
     </div>
 </div>
 

@@ -135,7 +135,7 @@ class LSD_PTypes_Notification extends LSD_PTypes
         if(!wp_verify_nonce(sanitize_text_field($_POST['_lsdnonce']), 'lsd_notification_cpt')) return;
 
         // We don't need to do anything on post auto save
-        if(defined('DOING_AUTOSAVE') and DOING_AUTOSAVE) return;
+        if(defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
 
         // Get Listdom Data
         $lsd = $_POST['lsd'] ?? [];

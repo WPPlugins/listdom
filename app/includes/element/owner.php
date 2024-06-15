@@ -22,7 +22,7 @@ class LSD_Element_Owner extends LSD_Element
      * @param array $args
      * @param string $layout
 	 */
-	public function __construct($layout = 'details', $args = [])
+	public function __construct(string $layout = 'details', array $args = [])
     {
         // Call the parent constructor
         parent::__construct();

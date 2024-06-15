@@ -122,7 +122,7 @@ class LSD_Widgets_SimpleMap extends WP_Widget
         echo '</div>';
     }
 
-    public function update($new_instance, $old_instance)
+    public function update($new_instance, $old_instance): array
     {
         $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';

@@ -21,7 +21,7 @@ jQuery(document).ready(function()
 <div class="lsd-dashboard" id="lsd_dashboard">
 
     <div class="lsd-row">
-        <div class="lsd-col-2">
+        <div class="lsd-col-2 lsd-dashboard-menus-wrapper">
             <?php echo LSD_Kses::element($this->menus()); ?>
         </div>
         <div class="lsd-col-10">

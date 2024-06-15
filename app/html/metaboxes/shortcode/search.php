@@ -21,12 +21,12 @@ $search = get_post_meta($post->ID, 'lsd_search', true);
                 'show_empty' => true,
                 'value' => $search['shortcode'] ?? ''
             ]); ?>
-            <p class="description lsd-mb-0"><?php esc_html_e("Include a search form to the skin. Search Form is disabled by default.", 'listdom'); ?></p>
+            <p class="description lsd-mb-0"><?php esc_html_e("Add a Search Form to this shortcode. It's disabled by default.", 'listdom'); ?></p>
         </div>
     </div>
     <div class="lsd-form-row">
         <div class="lsd-col-12"><?php echo LSD_Form::label([
-            'title' => esc_html__('Search Position', 'listdom'),
+            'title' => esc_html__('Search Form Position', 'listdom'),
             'for' => 'lsd_search_position',
         ]); ?></div>
         <div class="lsd-col-12">
@@ -38,7 +38,7 @@ $search = get_post_meta($post->ID, 'lsd_search', true);
                     'bottom' => esc_html__('Show on bottom', 'listdom'),
                     'left' => esc_html__('Show on left', 'listdom'),
                     'right' => esc_html__('Show on right', 'listdom'),
-                    'before_listings' => esc_html__('Show before listings', 'listdom')
+                    'before_listings' => esc_html__('Show before the listings', 'listdom')
                 ],
                 'value' => $search['position'] ?? 'top'
             ]); ?>

@@ -62,6 +62,9 @@ class LSD_Kses extends LSD_Base
         'label' => 1,
         'align' => 1,
         'accept-charset' => 1,
+        'viewBox' => 1,
+        'd' => 1,
+        'xmlns' => 1
     ];
 
     static $schema_attr = [
@@ -183,6 +186,8 @@ class LSD_Kses extends LSD_Base
             $tags['button'] = self::$allowed_attrs;
             $tags['fieldset'] = self::$allowed_attrs;
             $tags['output'] = self::$allowed_attrs;
+            $tags['svg'] = self::$allowed_attrs;
+            $tags['path'] = self::$allowed_attrs;
         }
 
         if(in_array($context, ['embed', 'rich', 'full']))

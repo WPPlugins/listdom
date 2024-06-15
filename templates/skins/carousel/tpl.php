@@ -47,7 +47,9 @@ jQuery(document).ready(function()
 
     <div class="lsd-carousel-view-listings-wrapper">
         <div class="lsd-listing-wrapper">
-            <?php echo LSD_Kses::page($listings_html); ?>
+            <div class="lsd-skin-<?php echo esc_attr($this->id); ?>-carousel lsd-owl-carousel">
+                <?php echo LSD_Kses::full($listings_html); ?>
+            </div>
         </div>
     </div>
 

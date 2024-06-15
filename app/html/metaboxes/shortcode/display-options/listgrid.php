@@ -11,7 +11,7 @@ $listgrid = $options['listgrid'] ?? [];
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
-        <p class="description"><?php echo sprintf(esc_html__('Using %s skin, you can show a list and grid view of the listings. You can include Google Maps to the view as well.', 'listdom'), '<strong>'.esc_html__('List+Grid', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__('Using the %s skin, you can show the directories and listings in either grid or list format with one shortcode. Also, you can include a map too.', 'listdom'), '<strong>'.esc_html__('List+Grid', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -22,6 +22,7 @@ $listgrid = $options['listgrid'] ?? [];
     <div class="lsd-col-6">
         <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_listgrid_style',
+            'class' => 'lsd-display-options-style-selector',
             'name' => 'lsd[display][listgrid][style]',
             'options' => LSD_Styles::listgrid(),
             'value' => $listgrid['style'] ?? 'style1'
@@ -57,8 +58,8 @@ $listgrid = $options['listgrid'] ?? [];
                 'id' => 'lsd_display_options_skin_listgrid_map_position',
                 'name' => 'lsd[display][listgrid][map_position]',
                 'options' => [
-                    'top' => esc_html__('Show before list + grid view', 'listdom'),
-                    'bottom' => esc_html__('Show after list + grid view', 'listdom')
+                    'top' => esc_html__('Show before the List + Grid view', 'listdom'),
+                    'bottom' => esc_html__('Show after the List + Grid view', 'listdom')
                 ],
                 'value' => $listgrid['map_position'] ?? 'top'
             ]); ?>
@@ -121,12 +122,12 @@ $listgrid = $options['listgrid'] ?? [];
                 'options' => [
                     'infowindow' => esc_html__('Open Infowindow', 'listdom'),
                     'redirect' => esc_html__('Redirect to Listing Details Page', 'listdom'),
-                    'lightbox' => esc_html__('Open Listing Details in Lightbox', 'listdom'),
+                    'lightbox' => esc_html__('Open Listing Details in a Lightbox', 'listdom'),
                     'none' => esc_html__('None', 'listdom')
                 ],
                 'value' => $listgrid['mapobject_onclick'] ?? 'infowindow'
             ]); ?>
-            <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on Marker or Shape on the map or open the listing details page directly.", 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on a marker or shape on the map or open the listing details page directly. Also it's possible to show the details on a Lightbox without reloading the page.", 'listdom'); ?></p>
         </div>
     </div>
     <div class="lsd-form-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
@@ -158,7 +159,7 @@ $listgrid = $options['listgrid'] ?? [];
                 'name' => 'lsd[display][listgrid][maplimit]',
                 'value' => $listgrid['maplimit'] ?? '300'
             ]); ?>
-            <p class="description"><?php esc_html_e("It's for Map. If you increase the limit to more than 300, then the page may loads pretty slow. We suggest you to use filter options to filter only the listings that you want to show.", 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e("This option contrlos the number of the items showed on the map. If you increase the limit to more than 300, then the page may load pretty slow. We suggest you to use filter options to filter only the listings that you want to include in this shortcode.", 'listdom'); ?></p>
         </div>
     </div>
 
@@ -182,7 +183,7 @@ $listgrid = $options['listgrid'] ?? [];
             ],
             'value' => $listgrid['default_view'] ?? 'grid'
         ]); ?>
-        <p class="description"><?php esc_html_e("You can change the default view that will show on the page.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Choose the default view of the shortcode.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -197,7 +198,7 @@ $listgrid = $options['listgrid'] ?? [];
             'options' => ['2' => 2, '3' => 3, '4' => 4, '6' => 6],
             'value' => $listgrid['columns'] ?? '3'
         ]); ?>
-        <p class="description"><?php esc_html_e("It used for grid view.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Set the count of the listing cards per row for the Grid view.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -211,7 +212,7 @@ $listgrid = $options['listgrid'] ?? [];
             'name' => 'lsd[display][listgrid][limit]',
             'value' => $listgrid['limit'] ?? '12'
         ]); ?>
-        <p class="description"><?php echo sprintf(esc_html__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__("Number of the Listings per page. It should be a multiple of the %s option. For example if the %s is set to 3, then you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -230,7 +231,7 @@ $listgrid = $options['listgrid'] ?? [];
                 'disabled' => esc_html__('Disabled', 'listdom'),
             ],
         ]); ?>
-        <p class="description"><?php esc_html_e('Navigation method', 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e('Choose how to load additional listings more than the default limit.', 'listdom'); ?></p>
     </div>
 </div>
 
@@ -245,11 +246,7 @@ $listgrid = $options['listgrid'] ?? [];
             'id' => 'lsd_display_options_skin_listgrid_listing_link',
             'name' => 'lsd[display][listgrid][listing_link]',
             'value' => $listgrid['listing_link'] ?? 'normal',
-            'options' => [
-                'normal' => esc_html__('Same Window', 'listdom'),
-                'blank' => esc_html__('New Window', 'listdom'),
-                'disabled' => esc_html__('Disabled', 'listdom'),
-            ],
+            'options' => LSD_Base::get_listing_link_methods(),
         ]); ?>
         <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
     </div>
@@ -307,7 +304,7 @@ $listgrid = $options['listgrid'] ?? [];
             'name' => 'lsd[display][listgrid][display_labels]',
             'value' => $listgrid['display_labels'] ?? '0'
         ]); ?>
-        <p class="description"><?php esc_html_e("Display listing labels on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Activate to display the listing labels on the image.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -321,6 +318,6 @@ $listgrid = $options['listgrid'] ?? [];
             'name' => 'lsd[display][listgrid][display_share_buttons]',
             'value' => $listgrid['display_share_buttons'] ?? '0'
         ]); ?>
-        <p class="description"><?php esc_html_e("Display share buttons.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Activate to display the share buttons.", 'listdom'); ?></p>
     </div>
 </div>

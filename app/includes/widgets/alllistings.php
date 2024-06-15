@@ -43,7 +43,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
 
         // Print the skin output
         $shortcode = new LSD_Shortcodes_Listdom();
-        echo LSD_Kses::page($shortcode->skin('singlemap', [
+        echo LSD_Kses::full($shortcode->skin('singlemap', [
             'lsd_display' => [
                 'singlemap' => [
                     'map_provider' => $map_provider,
@@ -119,7 +119,7 @@ class LSD_Widgets_Alllistings extends WP_Widget
         echo '</div>';
     }
 
-    public function update($new_instance, $old_instance)
+    public function update($new_instance, $old_instance): array
     {
         $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';

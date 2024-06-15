@@ -48,7 +48,7 @@ jQuery(document).ready(function()
 
         <div class="lsd-list-view-listings-wrapper lsd-viewstyle-list">
             <div class="lsd-listing-wrapper">
-                <?php echo LSD_Kses::page($listings_html); ?>
+                <?php echo LSD_Kses::full($listings_html); ?>
             </div>
         </div>
 

@@ -26,15 +26,15 @@ jQuery(document).ready(function()
 });
 </script>');
 ?>
-<div class="lsd-dashboard lsd-dashboard-form" id="lsd_dashboard">
+<div class="lsd-dashboard lsd-dashboard-form" id="lsd_dashboard" data-job-addon-installed="<?php echo class_exists('LSDADDJOB_Addon') ? 1 : 0; ?>">
 
     <div class="lsd-row">
-        <div class="lsd-col-3">
+        <div class="lsd-col-2 lsd-dashboard-menus-wrapper">
             <?php echo LSD_Kses::element($this->menus()); ?>
         </div>
-        <div class="lsd-col-9">
+        <div class="lsd-col-10">
 
-            <div class="lsd-util-hide" id="lsd_dashboard_form_message"></div>
+            <div id="lsd_dashboard_form_message"></div>
             <form class="lsd-dashboard-form" id="lsd_dashboard_form" enctype="multipart/form-data">
                 <div class="lsd-row">
                     <div class="lsd-col-8">
@@ -136,7 +136,8 @@ jQuery(document).ready(function()
                                         'selected' => $category && isset($category->term_id) ? $category->term_id : null,
                                         'hierarchical' => 0,
                                         'id' => 'lsd_listing_category',
-                                        'name' => 'lsd[listing_category]'
+                                        'name' => 'lsd[listing_category]',
+                                        'required' => true
                                     ]);
 
                                     // Additional Categories
@@ -212,7 +213,7 @@ jQuery(document).ready(function()
                         </div>
                         <?php endif; ?>
 
-                        <?php if($this->is_enabled('image') && current_user_can('upload_files')): ?>
+                        <?php if($this->is_enabled('image') && ($this->guest_status || LSD_Capability::can('upload_files'))): ?>
                         <div class="lsd-dashboard-box lsd-dashboard-featured-image">
                             <h4><?php esc_html_e('Featured Image', 'listdom'); ?><?php $this->required_html('featured_image'); ?></h4>
                             <div>

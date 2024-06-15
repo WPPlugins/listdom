@@ -42,7 +42,7 @@ jQuery(document).ready(function()
         ?>
     </form>
     <?php else: ?>
-    <?php echo (current_user_can('administrator') ? $this->alert(sprintf(esc_html__("No filter specified for this search form. You can add some using %s.", 'listdom'), '<a href="'.get_edit_post_link($this->id).'">'.esc_html__('search builder', 'listdom').'</a>')) : ''); ?>
+    <?php echo current_user_can('administrator') ? $this->alert(sprintf(esc_html__("No filter specified for this search form. You can add some using %s.", 'listdom'), '<a href="'.get_edit_post_link($this->id).'">'.esc_html__('search builder', 'listdom').'</a>')) : ''; ?>
     <?php endif; ?>
 
 </div>

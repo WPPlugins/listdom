@@ -86,7 +86,7 @@ class LSD_Skins extends LSD_Base
         $this->id = LSD_id::get((isset($this->atts['id']) ? sanitize_text_field($this->atts['id']) : mt_rand(100, 999)));
 
         // Skin Options
-        $this->skin_options = (isset($this->atts['lsd_display']) and isset($this->atts['lsd_display'][$this->skin])) ? $this->atts['lsd_display'][$this->skin] : [];
+        $this->skin_options = $this->atts['lsd_display'][$this->skin] ?? [];
 
         // Search Options
         $this->search_options = $this->atts['lsd_search'] ?? [];
@@ -101,27 +101,27 @@ class LSD_Skins extends LSD_Base
         $this->mapcontrols = $this->atts['lsd_mapcontrols'] ?? [];
 
         // Default Options
-        $this->map_provider = (isset($this->skin_options['map_provider']) and $this->skin_options['map_provider']) ? sanitize_text_field($this->skin_options['map_provider']) : false;
-        $this->style = (isset($this->skin_options['style']) and $this->skin_options['style']) ? sanitize_text_field($this->skin_options['style']) : $this->default_style;
-        $this->display_image = ($this->isLite() or !isset($this->skin_options['display_image']) or $this->skin_options['display_image']);
-        $this->image_method = (isset($this->skin_options['image_method']) and $this->skin_options['image_method']) ? $this->skin_options['image_method'] : 'cover';
-        $this->load_more = (isset($this->skin_options['load_more']) and $this->skin_options['load_more']);
+        $this->map_provider = isset($this->skin_options['map_provider']) && $this->skin_options['map_provider'] ? sanitize_text_field($this->skin_options['map_provider']) : false;
+        $this->style = isset($this->skin_options['style']) && $this->skin_options['style'] ? sanitize_text_field($this->skin_options['style']) : $this->default_style;
+        $this->display_image = $this->isLite() || !isset($this->skin_options['display_image']) || $this->skin_options['display_image'];
+        $this->image_method = isset($this->skin_options['image_method']) && $this->skin_options['image_method'] ? $this->skin_options['image_method'] : 'cover';
+        $this->load_more = isset($this->skin_options['load_more']) && $this->skin_options['load_more'];
         $this->pagination = $this->skin_options['pagination'] ?? (!$this->load_more ? 'disabled' : 'loadmore');
-        $this->display_labels = (isset($this->skin_options['display_labels']) and $this->skin_options['display_labels']);
-        $this->display_share_buttons = (isset($this->skin_options['display_share_buttons']) and $this->skin_options['display_share_buttons']);
-        $this->columns = (isset($this->skin_options['columns']) and $this->skin_options['columns']) ? sanitize_text_field($this->skin_options['columns']) : 1;
+        $this->display_labels = isset($this->skin_options['display_labels']) && $this->skin_options['display_labels'];
+        $this->display_share_buttons = isset($this->skin_options['display_share_buttons']) && $this->skin_options['display_share_buttons'];
+        $this->columns = isset($this->skin_options['columns']) && $this->skin_options['columns'] ? sanitize_text_field($this->skin_options['columns']) : 1;
         $this->default_view = isset($this->skin_options['default_view']) ? sanitize_text_field($this->skin_options['default_view']) : 'grid';
 
         // Map Search Options
-        $this->mapsearch = (isset($this->skin_options['mapsearch']) and $this->skin_options['mapsearch']);
-        $this->autoGPS = (isset($this->skin_options['auto_gps']) and $this->skin_options['auto_gps']);
-        $this->maxBounds = apply_filters('lsd_map_max_bounds', ((isset($this->skin_options['max_bounds']) and is_array($this->skin_options['max_bounds'])) ? $this->skin_options['max_bounds'] : []));
+        $this->mapsearch = isset($this->skin_options['mapsearch']) && $this->skin_options['mapsearch'];
+        $this->autoGPS = isset($this->skin_options['auto_gps']) && $this->skin_options['auto_gps'];
+        $this->maxBounds = apply_filters('lsd_map_max_bounds', (isset($this->skin_options['max_bounds']) && is_array($this->skin_options['max_bounds']) ? $this->skin_options['max_bounds'] : []));
 
         // HTML Class
-        $this->html_class = (isset($this->atts['html_class']) and trim($this->atts['html_class'])) ? sanitize_text_field($this->atts['html_class']) : '';
+        $this->html_class = isset($this->atts['html_class']) && trim($this->atts['html_class']) ? sanitize_text_field($this->atts['html_class']) : '';
 
         // Is it Widget?
-        $this->widget = (isset($this->atts['widget']) and $this->atts['widget']);
+        $this->widget = isset($this->atts['widget']) && $this->atts['widget'];
 
         // Disable Pro features
         if($this->isLite())
@@ -195,7 +195,7 @@ class LSD_Skins extends LSD_Base
         return $this->filter_options['status'] ?? ['publish'];
     }
 
-    public function query_tax()
+    public function query_tax(): array
     {
         $tax_query = ['relation' => 'AND'];
 
@@ -243,7 +243,7 @@ class LSD_Skins extends LSD_Base
         return $tax_query;
     }
 
-    public function query_meta()
+    public function query_meta(): array
     {
         $meta_query = [];
 
@@ -264,7 +264,7 @@ class LSD_Skins extends LSD_Base
         return $meta_query;
     }
 
-    public function query_author()
+    public function query_author(): string
     {
         $authors = '';
 
@@ -403,7 +403,7 @@ class LSD_Skins extends LSD_Base
         return $where;
     }
 
-    public function search($params = [])
+    public function search($params = []): array
     {
         $args = wp_parse_args($params, $this->args);
 
@@ -450,7 +450,7 @@ class LSD_Skins extends LSD_Base
      * @param string $limitType
      * @return array
      */
-    public function apply_search($search, $limitType = 'listings')
+    public function apply_search(array $search, string $limitType = 'listings'): array
     {
         // Search Args
         $args = [];
@@ -549,7 +549,7 @@ class LSD_Skins extends LSD_Base
         // Generate the output
         $output = $this->listings_html();
 
-        $response = ['success'=>1, 'html'=>LSD_Kses::page($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings, 'seed'=>$this->atts['seed'] ?? null];
+        $response = ['success'=>1, 'html'=>LSD_Kses::full($output), 'next_page'=>$this->next_page, 'count'=>count($this->listings), 'total'=>$this->found_listings, 'seed'=>$this->atts['seed'] ?? null];
         $this->response($response);
     }
 
@@ -612,7 +612,7 @@ class LSD_Skins extends LSD_Base
         ]);
     }
 
-    public function get_search_module()
+    public function get_search_module(): string
     {
         global $post;
 
@@ -631,7 +631,7 @@ class LSD_Skins extends LSD_Base
 
     public function get_pagination()
     {
-        if($this->found_listings <= $this->limit and !$this->sm_ajax) return '';
+        if($this->found_listings <= $this->limit && !$this->sm_ajax) return '';
 
         if($this->pagination === 'loadmore') return $this->get_loadmore_button();
         elseif($this->pagination === 'scroll') return $this->get_scroll_pagination();
@@ -663,22 +663,10 @@ class LSD_Skins extends LSD_Base
      * @param LSD_Entity_Listing $listing
      * @return string
      */
-    public function get_title_tag($listing)
+    public function get_title_tag(LSD_Entity_Listing $listing): string
     {
-        $listing_link_method = $this->get_listing_link_method();
-
-        // Link is Enabled
-        if(in_array($listing_link_method, ['normal', 'blank']))
-        {
-            return '<a
-                data-listing-id="'.esc_attr($listing->id()).'"
-                href="'.esc_url(get_the_permalink($listing->post->ID)).'"
-                '.($listing_link_method === 'blank' ? 'target="_blank"' : '').'
-                '.lsd_schema()->url().'
-            >'.LSD_Kses::element($listing->get_title()).'</a>';
-        }
-        // Link is Disabled
-        else return LSD_Kses::element($listing->get_title());
+        $method = $this->get_listing_link_method();
+        return $listing->get_title_tag($method);
     }
 
     public function get_not_found_message(): string

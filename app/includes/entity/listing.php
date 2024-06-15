@@ -15,10 +15,6 @@ class LSD_Entity_Listing extends LSD_Entity
     public $post;
     public $schema;
 
-    /**
-	 * Constructor method
-     * @param int|object $post
-	 */
 	public function __construct($post = null)
     {
         // Call Parent Constructor
@@ -40,7 +36,7 @@ class LSD_Entity_Listing extends LSD_Entity
         $db = new LSD_db();
 
         // Category is valid
-        if(trim($category) and !empty($term) and !is_wp_error($term))
+        if(trim($category) && !empty($term) && !is_wp_error($term))
         {
             // Append Category
             $append = apply_filters('lsd_is_addcat_installed', false);
@@ -155,10 +151,10 @@ class LSD_Entity_Listing extends LSD_Entity
         do_action('lsd_listing_saved', $this->post, $data, !$data_id);
 
         // New Listing Action
-        if($trigger_actions and !$data_id) do_action('lsd_new_listing', $this->post->ID);
+        if($trigger_actions && !$data_id) do_action('lsd_new_listing', $this->post->ID);
     }
 
-    public function id()
+    public function id(): int
     {
         return $this->post->ID;
     }
@@ -191,7 +187,7 @@ class LSD_Entity_Listing extends LSD_Entity
     {
         $element = new LSD_Element_Features($show_icons);
 
-        if($method == 'text') return $element->text($this->post->ID);
+        if($method === 'text') return $element->text($this->post->ID);
         else return $element->get($this->post->ID);
     }
 
@@ -225,10 +221,10 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($size, $this->post->ID);
     }
 
-    public function get_cover_image($size = [390, 260])
+    public function get_cover_image($size = [390, 260], $link_method = 'normal')
     {
         $element = new LSD_Element_Image();
-        return $element->cover($size, $this->post->ID);
+        return $element->cover($size, $this->post->ID, $link_method);
     }
 
     public function get_image_slider($size = [390, 260])
@@ -237,15 +233,10 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->slider($size, $this->post->ID);
     }
 
-    /**
-     * @param LSD_Skins $shortcode
-     * @param array $size
-     * @return false|string
-     */
     public function get_image_module($shortcode, $size = [390, 260])
     {
         if($shortcode->image_method === 'slider') return $this->get_image_slider($size);
-        else return $this->get_cover_image($size);
+        else return $this->get_cover_image($size, $shortcode->get_listing_link_method());
     }
 
     public function get_gallery($params = [])
@@ -278,7 +269,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID, $minimized);
     }
 
-    public function get_price_class()
+    public function get_price_class(): string
     {
         $class = (int) get_post_meta($this->post->ID, 'lsd_price_class', true);
         if(!trim($class)) $class = 2;
@@ -319,7 +310,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_phone()
+    public function get_phone(): string
     {
         $phone = get_post_meta($this->post->ID, 'lsd_phone', true);
         if(trim($phone) == '') return '';
@@ -327,7 +318,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return '<i class="lsd-icon fas fa-phone-square-alt" aria-hidden="true"></i> '.esc_html($phone);
     }
 
-    public function get_email()
+    public function get_email(): string
     {
         $email = get_post_meta($this->post->ID, 'lsd_email', true);
         if(trim($email) == '') return '';
@@ -359,7 +350,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_marker()
+    public function get_marker(): string
     {
         $category = $this->get_data_category();
         $icon = isset($category->term_id) ? LSD_Taxonomies::icon($category->term_id) : '';
@@ -407,7 +398,7 @@ class LSD_Entity_Listing extends LSD_Entity
         }
 
         // Get the First Category
-        $terms = wp_get_post_terms($listing_id, LSD_Base::TAX_CATEGORY, []);
+        $terms = wp_get_post_terms($listing_id, LSD_Base::TAX_CATEGORY);
         if(!count($terms)) return null;
 
         return $terms[0];
@@ -432,7 +423,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return apply_filters('lsd_favorite_button', '', $type, $this);
     }
 
-    public function is_claimed()
+    public function is_claimed(): bool
     {
         return $this->is('claimed');
     }
@@ -472,7 +463,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $this->settings['map_shape_stroke_weight'] ?? '2';
     }
 
-    public function image_class_wrapper()
+    public function image_class_wrapper(): string
     {
         return (has_post_thumbnail($this->post->ID) ? 'lsd-has-image' : 'lsd-has-no-image');
     }
@@ -515,13 +506,30 @@ class LSD_Entity_Listing extends LSD_Entity
         return $contacts;
     }
 
+    public function get_title_tag(string $method = 'normal'): string
+    {
+        // Link is Enabled
+        if(in_array($method, ['normal', 'blank', 'lightbox']))
+        {
+            return '<a
+                data-listing-id="'.esc_attr($this->id()).'"
+                href="'.esc_url(get_the_permalink($this->id())).'"
+                '.($method === 'blank' ? 'target="_blank"' : '').'
+                '.($method === 'lightbox' ? 'data-listdom-lightbox' : '').'
+                '.lsd_schema()->url().'
+            >'.LSD_Kses::element($this->get_title()).'</a>';
+        }
+        // Link is Disabled
+        else return LSD_Kses::element($this->get_title());
+    }
+
     public function is($key = null): bool
     {
         // No Key
         if(!trim($key)) return false;
 
         // Claim Status
-        if($key == 'claimed')
+        if($key === 'claimed')
         {
             return (boolean) get_post_meta($this->post->ID, 'lsd_claimed', true);
         }
@@ -529,7 +537,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return false;
     }
 
-    public function get_children($limit = -1)
+    public function get_children($limit = -1): array
     {
         // Get Childs
         return get_posts([

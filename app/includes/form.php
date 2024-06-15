@@ -283,7 +283,7 @@ class LSD_Form extends LSD_Base
             $query['meta_query'] = [
                 [
                     'key'     => 'lsd_skin',
-                    'value'   => ['list', 'grid', 'halfmap', 'listgrid', 'masonry', 'singlemap', 'table'],
+                    'value'   => ['list', 'grid', 'halfmap', 'listgrid', 'masonry', 'singlemap', 'table', 'side'],
                     'compare' => 'IN',
                 ],
             ];

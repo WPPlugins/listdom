@@ -28,37 +28,37 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         parent::__construct();
 	}
 
-    public function boot($id)
+    public function boot($id): LSD_Notifications_Email_Sender
     {
         $this->id = $id;
         return $this;
     }
 
-    public function to($to)
+    public function to($to): LSD_Notifications_Email_Sender
     {
         $this->to = $this->toArray($to);
         return $this;
 	}
 
-    public function cc($cc)
+    public function cc($cc): LSD_Notifications_Email_Sender
     {
         $this->cc = $this->toArray($cc);
         return $this;
     }
 
-    public function bcc($bcc)
+    public function bcc($bcc): LSD_Notifications_Email_Sender
     {
         $this->bcc = $this->toArray($bcc);
         return $this;
     }
 
-    public function subject($subject)
+    public function subject($subject): LSD_Notifications_Email_Sender
     {
         $this->subject = $subject;
         return $this;
     }
 
-    public function content($content)
+    public function content($content): LSD_Notifications_Email_Sender
     {
         // Auto Paragraph
         $content = wpautop($content);
@@ -93,7 +93,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         return $response;
 	}
 
-    public function html()
+    public function html(): string
     {
         return 'text/html';
     }

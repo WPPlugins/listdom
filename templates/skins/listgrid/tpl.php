@@ -50,7 +50,7 @@ jQuery(document).ready(function()
 
         <div class="lsd-listgrid-view-listings-wrapper lsd-viewstyle-<?php echo esc_attr($this->default_view); ?>">
             <div class="lsd-listing-wrapper">
-                <?php echo LSD_Kses::page($listings_html); ?>
+                <?php echo LSD_Kses::full($listings_html); ?>
             </div>
         </div>
 

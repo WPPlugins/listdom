@@ -10,7 +10,7 @@ $ids = $this->listings;
 
     <div class="lsd-listing" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
         <div class="lsd-listing-image">
-            <?php echo LSD_Kses::element($listing->get_cover_image([1100, 550])); ?>
+            <?php echo LSD_Kses::element($listing->get_cover_image([1100, 550], $this->get_listing_link_method())); ?>
 
 			<div class="lsd-listing-detail">
                 <div class="lsd-listing-detail-top">

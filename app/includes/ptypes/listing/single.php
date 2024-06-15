@@ -48,11 +48,12 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         remove_filter('template_include', [$this, 'template']);
 	}
 
-    public static function preview()
+    /**
+     * @param bool $return_listing
+     * @return LSD_Entity_Listing|LSD_PTypes_Listing_Single
+     */
+    public static function preview(bool $return_listing = false)
     {
-        // Self Object
-        $single = new self();
-
         // Current Listing
         if(is_singular(LSD_Base::PTYPE_LISTING)) $listing = get_post();
         else
@@ -69,6 +70,12 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
             $listing = $listings[0];
         }
 
+        // Return listing only
+        if($return_listing) return new LSD_Entity_Listing($listing);
+
+        // Self Object
+        $single = new LSD_PTypes_Listing_Single();
+
         // Bootstrap the Parameters
         $single->bootstrap($listing, $listing->post_content);
 
@@ -81,13 +88,13 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $this->pattern = LSD_Options::details_page_pattern();
 
         // Apply Listing Display Options
-        if($this->isPro() and isset($this->details_page_options['general']['displ']) and $this->details_page_options['general']['displ'])
+        if($this->isPro() && isset($this->details_page_options['general']['displ']) && $this->details_page_options['general']['displ'])
         {
             $displ = get_post_meta($post->ID, 'lsd_displ', true);
             if(!is_array($displ)) $displ = [];
 
             $this->details_page_options['general']['style'] = $displ['style'] ?? $this->details_page_options['general']['style'];
-            if(isset($displ['elements']) and is_array($displ['elements']) and count($displ['elements']))
+            if(isset($displ['elements']) && is_array($displ['elements']) && count($displ['elements']))
             {
                 $this->pattern = '';
                 foreach($displ['elements'] as $key=>$elm)
@@ -112,7 +119,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     public function add_comments_support($supports)
     {
-        $comments = (isset($this->details_page_options['general']) and isset($this->details_page_options['general']['comments']) and $this->details_page_options['general']['comments']);
+        $comments = isset($this->details_page_options['general']['comments']) && $this->details_page_options['general']['comments'];
         if($comments) $supports[] = 'comments';
 
         return $supports;
@@ -123,9 +130,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // We're in an embed post
         if(is_embed()) return $template;
 
-        if(is_single() and get_post_type() == LSD_Base::PTYPE_LISTING)
+        if(is_single() && get_post_type() === LSD_Base::PTYPE_LISTING)
         {
-            $theme_template = (isset($this->details_page_options['general']) and isset($this->details_page_options['general']['theme_template']) and trim($this->details_page_options['general']['theme_template'])) ? $this->details_page_options['general']['theme_template'] : null;
+            $theme_template = isset($this->details_page_options['general']['theme_template']) && trim($this->details_page_options['general']['theme_template']) ? $this->details_page_options['general']['theme_template'] : null;
             if($theme_template)
             {
                 $located_template = locate_template($theme_template);
@@ -182,21 +189,16 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         {
             case 'style2':
 
-                $output = $this->style2();
-                break;
+                return $this->style2();
 
             case 'style1':
 
-                $output = $this->style1();
-                break;
+                return $this->style1();
 
             default:
 
-                $output = $this->builders();
-                break;
+                return $this->builders();
         }
-
-        return $output;
     }
 
     public function style1()
@@ -384,12 +386,10 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $rendered = '<div class="lsd-single-page-wrapper lsd-font-m lsd-single-'.$style.'" '.$schema.'>'.$content.'</div>';
 
         // Remove remained placeholders
-        $rendered = preg_replace('/{.*}/', '', apply_filters('lsd_listing_single_content', $rendered, $this));
-
-        return $rendered;
+        return preg_replace('/{.*}/', '', apply_filters('lsd_listing_single_content', $rendered, $this));
     }
 
-    public function address()
+    public function address(): string
     {
         $address = $this->entity->get_address(false);
 		
@@ -407,7 +407,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function locations()
+    public function locations(): string
     {
         $locations = $this->entity->get_locations();
 
@@ -421,12 +421,12 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function owner()
+    public function owner(): string
     {
         $owner = $this->entity->get_owner('details', $this->details_page_options['elements']['owner']);
 
         // Don't show anything if nothing found
-        if(trim($owner) == '') return '';
+        if(trim($owner) === '') return '';
 
         $output = '<div class="lsd-single-page-section lsd-single-page-owner">';
         if($this->details_page_options['elements']['owner']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Author Info', 'listdom').'</h2>';
@@ -436,7 +436,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function abuse()
+    public function abuse(): string
     {
         $abuse = $this->entity->get_abuse();
 
@@ -451,7 +451,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function attributes()
+    public function attributes(): string
     {
         $show_icons = $this->details_page_options['elements']['attributes']['show_icons'] ?? 0;
         $attributes = $this->entity->get_attributes($show_icons);
@@ -467,7 +467,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function availability()
+    public function availability(): string
     {
         $availability = $this->entity->get_availability();
 
@@ -482,7 +482,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function categories($show_color = true,  $color_method = 'bg')
+    public function categories($show_color = true, $color_method = 'bg'): string
     {
         // Display Main Category or All Categories
         $multiple = apply_filters('lsd_listing_display_multiple_categories', false);
@@ -500,7 +500,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function content($content)
+    public function content($content): string
     {
         $content = $this->entity->get_content($content);
 
@@ -518,14 +518,14 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function remark()
+    public function remark(): string
     {
         $remark = $this->entity->get_remark();
 
         // Don't show anything when there is no remark!
         if(!trim($remark)) return '';
 
-		$schema = lsd_schema()->scope()->type('https://schema.org/UserComments', null);
+		$schema = lsd_schema()->scope()->type('https://schema.org/UserComments');
 
         $output = '<div class="lsd-single-page-section lsd-single-page-section-remark" '.$schema.'>';
         if($this->details_page_options['elements']['remark']['show_title']) $output .= '<h2 class="lsd-single-page-section-title">'.esc_html__('Owner Message', 'listdom').'</h2>';
@@ -535,7 +535,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function features()
+    public function features(): string
     {
         $show_icons = $this->details_page_options['elements']['features']['show_icons'] ?? 0;
         $features = $this->entity->get_features($show_icons);
@@ -551,7 +551,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function map()
+    public function map(): string
     {
         $map = $this->entity->get_map([
             'provider' => $this->details_page_options['elements']['map']['map_provider'] ?? LSD_Map_Provider::def(),
@@ -581,9 +581,9 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function image()
+    public function image(): string
     {
-        $featured_image = $this->entity->get_featured_image('full');
+        $featured_image = $this->entity->get_featured_image();
 
         // Don't show anything when there is no Featured Image!
         if(!trim($featured_image)) return '';
@@ -595,7 +595,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function gallery()
+    public function gallery(): string
     {
         $gallery = $this->entity->get_gallery([
             'lightbox' => $this->details_page_options['elements']['gallery']['lightbox'] ?? 1
@@ -612,7 +612,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function embeds()
+    public function embeds(): string
     {
         $embeds = $this->entity->get_embeds();
 
@@ -627,7 +627,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function labels()
+    public function labels(): string
     {
         $labels = $this->entity->get_labels();
 
@@ -642,7 +642,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function price()
+    public function price(): string
     {
         $price = $this->entity->get_price();
 		
@@ -659,7 +659,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function share()
+    public function share(): string
     {
         $share = $this->entity->get_share_buttons('single');
 
@@ -674,7 +674,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function tags()
+    public function tags(): string
     {
         $tags = $this->entity->get_tags();
 
@@ -689,7 +689,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function title($claim = true, $favorite = true)
+    public function title($claim = true, $favorite = true): string
     {
         $title = $this->entity->get_title();
 
@@ -720,7 +720,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function contact_info()
+    public function contact_info(): string
     {
         $contact = $this->entity->get_contact_info();
 

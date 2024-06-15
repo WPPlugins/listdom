@@ -76,8 +76,8 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
 
             $object['id'] = $post_id;
             $object['infowindow'] = ($onclick === 'infowindow' ? $entity->get_infowindow() : null);
-            $object['latitude'] = get_post_meta($post_id, 'lsd_latitude', true);
-            $object['longitude'] = get_post_meta($post_id, 'lsd_longitude', true);
+            $object['latitude'] = (float) get_post_meta($post_id, 'lsd_latitude', true);
+            $object['longitude'] = (float) get_post_meta($post_id, 'lsd_longitude', true);
             $object['onclick'] = $onclick;
             $object['link'] = ($onclick === 'redirect' ? get_the_permalink($post_id) : null);
             $object['raw'] = ($onclick === 'lightbox' ? trim(get_the_permalink($post_id), '/ ').'/raw' : null);

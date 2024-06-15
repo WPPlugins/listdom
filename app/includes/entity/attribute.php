@@ -34,35 +34,29 @@ class LSD_Entity_Attribute extends LSD_Base
             case 'number':
 
                 return (int) $data;
-                break;
 
             case 'email':
 
                 return '<a href="mailto:'.esc_attr($data).'">'.esc_html($data).'</a>';
-                break;
 
             case 'url':
 
                 return '<a href="'.esc_attr($data).'">'.esc_html($data).'</a>';
-                break;
 
             case 'separator':
 
                 return '<div class="lsd-separator">'.esc_html($data).'</div>';
-                break;
 
             case 'textarea':
 
                 $editor = get_term_meta($this->term_id, 'lsd_editor', true);
 
-                return ($editor ? wpautop($data) : esc_html($data));
-                break;
+                return $editor ? wpautop($data) : esc_html($data);
 
             case 'dropdown':
             default:
 
                 return esc_html($data);
-                break;
         }
     }
 

@@ -11,7 +11,7 @@ $halfmap = $options['halfmap'] ?? [];
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
-        <p class="description"><?php echo sprintf(esc_html__('Using %s skin, you can show a list + grid view of the listings next to a map.', 'listdom'), '<strong>'.esc_html__('Half Map', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__('Using the %s skin, you can show a List+Grid view of the listings beside a map.', 'listdom'), '<strong>'.esc_html__('Half Map', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -23,6 +23,7 @@ $halfmap = $options['halfmap'] ?? [];
         <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_halfmap_style',
             'name' => 'lsd[display][halfmap][style]',
+            'class' => 'lsd-display-options-style-selector',
             'options' => LSD_Styles::halfmap(),
             'value' => $halfmap['style'] ?? 'style1'
         ]); ?>
@@ -102,12 +103,12 @@ $halfmap = $options['halfmap'] ?? [];
             'options' => [
                 'infowindow' => esc_html__('Open Infowindow', 'listdom'),
                 'redirect' => esc_html__('Redirect to Listing Details Page', 'listdom'),
-                'lightbox' => esc_html__('Open Listing Details in Lightbox', 'listdom'),
+                'lightbox' => esc_html__('Open Listing Details in a Lightbox', 'listdom'),
                 'none' => esc_html__('None', 'listdom')
             ],
             'value' => $halfmap['mapobject_onclick'] ?? 'infowindow'
         ]); ?>
-        <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on Marker or Shape on the map or open the listing details page directly.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on a marker or shape on the map or open the listing details page directly. Also it's possible to show the details on a Lightbox without reloading the page.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
@@ -139,7 +140,7 @@ $halfmap = $options['halfmap'] ?? [];
             'name' => 'lsd[display][halfmap][maplimit]',
             'value' => $halfmap['maplimit'] ?? '300'
         ]); ?>
-        <p class="description"><?php esc_html_e("It's for Map. If you increase the limit to more than 300, then the page may loads pretty slow. We suggest you to use filter options to filter only the listings that you want to show.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("This option contrlos the number of the items showed on the map. If you increase the limit to more than 300, then the page may load pretty slow. We suggest you to use filter options to filter only the listings that you want to include in this shortcode.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -170,7 +171,7 @@ $halfmap = $options['halfmap'] ?? [];
             'name' => 'lsd[display][halfmap][map_height]',
             'value' => $halfmap['map_height'] ?? '500'
         ]); ?>
-        <p class="description"><?php esc_html_e("Maps height in pixels. Don't insert any unit like px, etc.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Map height in pixels. Don't insert any unit like px, etc.", 'listdom'); ?></p>
     </div>
 </div>
 
@@ -193,7 +194,7 @@ $halfmap = $options['halfmap'] ?? [];
             ],
             'value' => $halfmap['default_view'] ?? 'grid'
         ]); ?>
-        <p class="description"><?php esc_html_e("You can change the default view that will show on the page.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Choose the default view of the listing cards.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -208,7 +209,7 @@ $halfmap = $options['halfmap'] ?? [];
             'options' => ['2' => 2, '3' => 3, '4' => 4],
             'value' => $halfmap['columns'] ?? '2'
         ]); ?>
-        <p class="description"><?php esc_html_e("It used for grid view.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Set the count of the listing cards per row for the Grid view.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -222,7 +223,7 @@ $halfmap = $options['halfmap'] ?? [];
             'name' => 'lsd[display][halfmap][limit]',
             'value' => $halfmap['limit'] ?? '12'
         ]); ?>
-        <p class="description"><?php echo sprintf(esc_html__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__("Number of the Listings per page. It should be a multiple of the %s option. For example if the %s is set to 3, then you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -241,7 +242,7 @@ $halfmap = $options['halfmap'] ?? [];
                 'disabled' => esc_html__('Disabled', 'listdom'),
             ],
         ]); ?>
-        <p class="description"><?php esc_html_e('Navigation method', 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e('Choose how to load additional listings more than the default limit.', 'listdom'); ?></p>
     </div>
 </div>
 
@@ -256,11 +257,7 @@ $halfmap = $options['halfmap'] ?? [];
             'id' => 'lsd_display_options_skin_halfmap_listing_link',
             'name' => 'lsd[display][halfmap][listing_link]',
             'value' => $halfmap['listing_link'] ?? 'normal',
-            'options' => [
-                'normal' => esc_html__('Same Window', 'listdom'),
-                'blank' => esc_html__('New Window', 'listdom'),
-                'disabled' => esc_html__('Disabled', 'listdom'),
-            ],
+            'options' => LSD_Base::get_listing_link_methods(),
         ]); ?>
         <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
     </div>
@@ -318,7 +315,7 @@ $halfmap = $options['halfmap'] ?? [];
             'name' => 'lsd[display][halfmap][display_labels]',
             'value' => $halfmap['display_labels'] ?? '0'
         ]); ?>
-        <p class="description"><?php esc_html_e("Display listing labels on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Activate to display the listing labels on the image.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -332,6 +329,6 @@ $halfmap = $options['halfmap'] ?? [];
             'name' => 'lsd[display][halfmap][display_share_buttons]',
             'value' => $halfmap['display_share_buttons'] ?? '0'
         ]); ?>
-        <p class="description"><?php esc_html_e("Display share buttons.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Activate to display the share buttons.", 'listdom'); ?></p>
     </div>
 </div>

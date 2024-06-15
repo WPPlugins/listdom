@@ -21,12 +21,12 @@ $networks = LSD_Options::socials();
             <div class="lsd-social-networks lsd-sortable">
                 <?php foreach($networks as $network=>$values): $obj = $SN->get($network, $values); if(!$obj) continue; ?>
                 <div class="lsd-form-row lsd-social-network">
-                    <div class="lsd-col-1 lsd-text-right lsd-cursor-move lsd-pr-4">
+                    <div class="lsd-col-2 lsd-cursor-move">
                         <i class="lsd-icon fas fa-arrows-alt"></i>
-                    </div>
-                    <div class="lsd-col-1 lsd-text-left">
-                        <strong><?php echo esc_html($obj->label()); ?></strong>
-                        <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][key]" value="<?php echo esc_attr($obj->key()); ?>">
+                        <span class="lsd-ml-4">
+                            <strong><?php echo esc_html($obj->label()); ?></strong>
+                            <input type="hidden" name="lsd[<?php echo esc_attr($obj->key()); ?>][key]" value="<?php echo esc_attr($obj->key()); ?>">
+                        </span>
                     </div>
                     <div class="lsd-col-1"></div>
                     <div class="lsd-col-1">
@@ -63,13 +63,19 @@ $networks = LSD_Options::socials();
         </div>
         <div class="lsd-spacer-10"></div>
         <div class="lsd-form-row">
-			<div class="lsd-col-12">
-				<?php LSD_Form::nonce('lsd_socials_form'); ?>
-				<?php echo LSD_Form::submit([
-					'label' => esc_html__('Save', 'listdom'),
-					'id' => 'lsd_socials_save_button',
-                    'class' => 'button button-hero button-primary',
-				]); ?>
+			<div class="lsd-col-12 lsd-flex lsd-gap-3">
+                <div>
+                    <?php LSD_Form::nonce('lsd_socials_form'); ?>
+                    <?php echo LSD_Form::submit([
+                        'label' => esc_html__('Save', 'listdom'),
+                        'id' => 'lsd_socials_save_button',
+                        'class' => 'button button-hero button-primary',
+                    ]); ?>
+                </div>
+                <div>
+                    <p class="lsd-util-hide lsd-settings-success-message lsd-alert lsd-success lsd-m-0"><?php esc_html_e("Options saved successfully.", 'listdom'); ?></p>
+                    <p class="lsd-util-hide lsd-settings-error-message lsd-alert lsd-error lsd-m-0"><?php esc_html_e("Error: Unable to save options.", 'listdom'); ?></p>
+                </div>
 			</div>
         </div>
     </form>
@@ -79,8 +85,15 @@ jQuery('#lsd_socials_form').on('submit', function(event)
 {
     event.preventDefault();
 
-    // Add loading Class to the button
-    jQuery("#lsd_socials_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
+    // Elements
+    const $button = jQuery("#lsd_socials_save_button");
+    const $success = jQuery(".lsd-settings-success-message");
+    const $error = jQuery(".lsd-settings-error-message");
+
+    // Loading Styles
+    $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
+    $success.addClass('lsd-util-hide');
+    $error.addClass('lsd-util-hide');
 
     const socials = jQuery("#lsd_socials_form").serialize();
     jQuery.ajax(
@@ -90,13 +103,15 @@ jQuery('#lsd_socials_form').on('submit', function(event)
         data: "action=lsd_save_socials&" + socials,
         success: function()
         {
-            // Remove loading Class from the button
-            jQuery("#lsd_socials_save_button").removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            // Loading Styles
+            $button.removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            $success.removeClass('lsd-util-hide');
         },
         error: function()
         {
-            // Remove loading Class from the button
-            jQuery("#lsd_socials_save_button").removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            // Loading Styles
+            $button.removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            $error.removeClass('lsd-util-hide');
         }
     });
 });

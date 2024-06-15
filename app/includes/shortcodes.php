@@ -51,20 +51,16 @@ class LSD_Shortcodes extends LSD_Base
         $Terms->init();
     }
 
-    public function get_params($id)
-    {
-    }
-
-    public function parse($post_id, $atts = [])
+    public function parse($post_id, $atts = []): array
     {
         $post_atts = [];
         if($post_id) $post_atts = $this->get_post_meta($post_id);
 
         // Overwrite values passed directly from shortcode
-        $skin = (isset($post_atts['lsd_display']) and isset($post_atts['lsd_display']['skin'])) ? $post_atts['lsd_display']['skin'] : $this->get_default_skin();
-        foreach($atts as $key=>$value)
+        $skin = $post_atts['lsd_display']['skin'] ?? $this->get_default_skin();
+        foreach($atts as $key => $value)
         {
-            if(isset($post_atts['lsd_display'][$skin]) and isset($post_atts['lsd_display'][$skin][$key]))
+            if(isset($post_atts['lsd_display'][$skin][$key]))
             {
                 $post_atts['lsd_display'][$skin][$key] = $value;
             }
@@ -73,7 +69,7 @@ class LSD_Shortcodes extends LSD_Base
         return wp_parse_args($atts, $post_atts);
     }
 
-    public function get_default_skin()
+    public function get_default_skin(): string
     {
         return 'singlemap';
     }

@@ -14,6 +14,8 @@ defined('ABSPATH') || die();
         $basename = $licensing->getBasename();
         $prefix = $licensing->getPrefix();
 
+        $license_key = $licensing->getLicenseKey();
+
         $valid = LSD_Licensing::isValid(
             $basename,
             $prefix
@@ -23,7 +25,7 @@ defined('ABSPATH') || die();
     ?>
     <div class="lsd-accordion-title <?php echo $valid === 1 ? 'lsd-activation-valid' : ''; ?>">
         <div class="lsd-flex lsd-flex-row lsd-py-2">
-            <h3><?php echo esc_html($product['name']); ?><?php echo $valid === 1 ? LSD_Kses::element('<i class="lsd-icon fa fa-check lsd-ml-3"></i>') : LSD_Kses::element('<i class="lsd-icon fa fa-window-close lsd-ml-3"></i>'); ?></h3>
+            <h3><?php echo esc_html($product['name']); ?><i class="lsd-icon fa fa-check lsd-ml-3"></i><i class="lsd-icon fa fa-window-close lsd-ml-3"></i></h3>
             <div class="lsd-accordion-icons">
                 <i class="lsd-icon fa fa-plus"></i>
                 <i class="lsd-icon fa fa-minus"></i>
@@ -34,14 +36,30 @@ defined('ABSPATH') || die();
         <?php if($valid !== 1): ?>
             <div class="lsd-form-row lsd-activation-guide">
                 <div class="lsd-col-12">
-                    <?php echo $this->alert(
-                        sprintf(
-                            esc_html__("To use %s addon you need to activate it first. If you don't have a valid license key or yours has expired, you can obtain one from the %s website.", 'listdom'),
-                            '<strong>'.$product['name'].'</strong>',
-                            '<a href="'.$this->getWebiliaShopURL().'" target="_blank"><strong>Webilia!</strong></a>'
-                        ),
-                        'warning'
-                    ); ?>
+                    <?php
+                    if(trim($license_key))
+                    {
+                        echo $this->alert(
+                            sprintf(
+                                esc_html__("It appears that your license key has expired or is invalid. To continue using the %s addon, you will need to renew your existing license or obtain a new one. You can easily renew your license or get a new one from the %s website.", 'listdom'),
+                                '<strong>'.$product['name'].'</strong>',
+                                '<a href="'.$this->getWebiliaShopURL().'" target="_blank"><strong>Webilia</strong></a>'
+                            ),
+                            'error'
+                        );
+                    }
+                    else
+                    {
+                        echo $this->alert(
+                            sprintf(
+                                esc_html__("To use %s addon you need to activate it first. If you don't have a valid license key or yours has expired, you can obtain one from the %s website.", 'listdom'),
+                                '<strong>'.$product['name'].'</strong>',
+                                '<a href="'.$this->getWebiliaShopURL().'" target="_blank"><strong>Webilia</strong></a>'
+                            ),
+                            'warning'
+                        );
+                    }
+                    ?>
                 </div>
             </div>
             <form class="lsd-activation-form" data-key="<?php echo esc_attr($key); ?>">
@@ -54,7 +72,7 @@ defined('ABSPATH') || die();
                         <?php echo LSD_Form::text([
                             'id' => $key.'_license_key',
                             'name' => 'license_key',
-                            'value' => $licensing->getLicenseKey()
+                            'value' => $license_key
                         ]); ?>
                         <p class="description"><?php esc_html_e("License Key / Purchase Code is required for functionality, auto update, and customer service!", 'listdom'); ?></p>
                     </div>
@@ -174,6 +192,11 @@ jQuery('.lsd-activation-form').on('submit', function(event)
             {
                 $alert.removeClass('lsd-error lsd-success lsd-alert').addClass('lsd-alert lsd-success').html(response.message);
                 $button.hide();
+
+                const $panel = $alert.closest('.lsd-accordion-panel');
+
+                $panel.addClass('lsd-activation-valid');
+                $panel.prev().addClass('lsd-activation-valid');
             }
             else
             {
@@ -230,6 +253,11 @@ jQuery('.lsd-deactivation-form').on('submit', function(event)
             {
                 $alert.removeClass('lsd-error lsd-success lsd-alert').addClass('lsd-alert lsd-success').html(response.message);
                 $wrapper.hide();
+
+                const $panel = $alert.closest('.lsd-accordion-panel');
+
+                $panel.removeClass('lsd-activation-valid');
+                $panel.prev().removeClass('lsd-activation-valid');
             }
             else
             {

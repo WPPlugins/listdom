@@ -24,7 +24,7 @@ class LSD_Element_Categories extends LSD_Element
      * @param boolean $multiple_categories
      * @param string $color_method
 	 */
-	public function __construct($show_color = true, $multiple_categories = false, $color_method = 'bg')
+	public function __construct(bool $show_color = true, bool $multiple_categories = false, string $color_method = 'bg')
     {
         // Call the parent constructor
         parent::__construct();
@@ -54,7 +54,7 @@ class LSD_Element_Categories extends LSD_Element
         else
         {
             // Get All Categories
-            $categories = wp_get_post_terms($post_id, LSD_Base::TAX_CATEGORY, []);
+            $categories = wp_get_post_terms($post_id, LSD_Base::TAX_CATEGORY);
             if(!count($categories)) return '';
         }
 
@@ -71,11 +71,11 @@ class LSD_Element_Categories extends LSD_Element
         );
     }
 
-    public static function styles($category_id, $method = 'bg')
+    public static function styles($category_id, $method = 'bg'): string
     {
         $color = get_term_meta($category_id, 'lsd_color', true);
 
-        if($method == 'text') return 'style="color: '.esc_attr($color).';"';
+        if($method === 'text') return 'style="color: '.esc_attr($color).';"';
         else
         {
             $text = LSD_Base::get_text_color($color);

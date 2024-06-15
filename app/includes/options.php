@@ -20,7 +20,7 @@ class LSD_Options extends LSD_Base
         parent::__construct();
 	}
 
-    public static function settings()
+    public static function settings(): array
     {
         return self::parse_args(
             get_option('lsd_settings', []),
@@ -28,7 +28,7 @@ class LSD_Options extends LSD_Base
         );
 	}
 
-    public static function api()
+    public static function api(): array
     {
         $defaults = self::defaults('api');
         $current = get_option('lsd_api', []);
@@ -42,7 +42,7 @@ class LSD_Options extends LSD_Base
         );
     }
 
-    public static function styles()
+    public static function styles(): array
     {
         return self::parse_args(
             get_option('lsd_styles', []),
@@ -50,7 +50,7 @@ class LSD_Options extends LSD_Base
         );
     }
 
-    public static function details_page()
+    public static function details_page(): array
     {
         return self::parse_args(
             get_option('lsd_details_page', []),
@@ -348,7 +348,7 @@ class LSD_Options extends LSD_Base
         return apply_filters('lsd_default_options', $defaults, $option);
     }
 
-    public static function slug()
+    public static function slug(): string
     {
         $settings = self::settings();
         $slug = $settings['listings_slug'] ?? 'listings';
@@ -356,7 +356,7 @@ class LSD_Options extends LSD_Base
         return sanitize_title($slug);
     }
 
-    public static function location_slug()
+    public static function location_slug(): string
     {
         $settings = self::settings();
         $slug = $settings['location_slug'] ?? 'listing-location';
@@ -364,7 +364,7 @@ class LSD_Options extends LSD_Base
         return sanitize_title($slug);
     }
 
-    public static function category_slug()
+    public static function category_slug(): string
     {
         $settings = self::settings();
         $slug = $settings['category_slug'] ?? 'listing-category';
@@ -372,7 +372,7 @@ class LSD_Options extends LSD_Base
         return sanitize_title($slug);
     }
 
-    public static function tag_slug()
+    public static function tag_slug(): string
     {
         $settings = self::settings();
         $slug = $settings['tag_slug'] ?? 'listing-tag';
@@ -380,7 +380,7 @@ class LSD_Options extends LSD_Base
         return sanitize_title($slug);
     }
 
-    public static function feature_slug()
+    public static function feature_slug(): string
     {
         $settings = self::settings();
         $slug = $settings['feature_slug'] ?? 'listing-feature';
@@ -388,7 +388,7 @@ class LSD_Options extends LSD_Base
         return sanitize_title($slug);
     }
 
-    public static function label_slug()
+    public static function label_slug(): string
     {
         $settings = self::settings();
         $slug = $settings['label_slug'] ?? 'listing-label';
@@ -396,7 +396,7 @@ class LSD_Options extends LSD_Base
         return sanitize_title($slug);
     }
 
-    public static function mapbox_token()
+    public static function mapbox_token(): string
     {
         $settings = self::settings();
         $token = $settings['mapbox_access_token'] ?? '';
@@ -404,7 +404,7 @@ class LSD_Options extends LSD_Base
         return apply_filters('lsd_mapbox_token', trim($token));
     }
 
-    public static function currency()
+    public static function currency(): string
     {
         $settings = self::settings();
         $currency = $settings['default_currency'] ?? 'USD';
@@ -418,7 +418,7 @@ class LSD_Options extends LSD_Base
      * @param bool $return_original
      * @return int
      */
-    public static function post_id($key, $type = 'page', $return_original = true)
+    public static function post_id(string $key, string $type = 'page', bool $return_original = true): int
     {
         $settings = self::settings();
         $post_id = $settings[$key] ?? 0;

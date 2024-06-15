@@ -181,7 +181,7 @@ class LSD_Taxonomies extends LSD_Base
         }
 
         $LSD = new LSD_Shortcodes_Listdom();
-        echo LSD_Kses::page($LSD->output([
+        echo LSD_Kses::full($LSD->output([
             'id'=>$shortcode_id
         ], [
             'lsd_filter'=>$filter

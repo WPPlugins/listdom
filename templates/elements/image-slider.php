@@ -30,8 +30,8 @@ $gallery = array_unique($gallery);
             if(!$image) continue;
         ?>
         <li>
-            <?php if(in_array($listing_link_method, ['normal', 'blank'])): ?>
-            <a data-listing-id="<?php echo esc_attr($post_id); ?>" href="<?php echo esc_url(get_the_permalink($post_id)); ?>" <?php echo ($listing_link_method === 'blank' ? 'target="_blank"' : ''); ?> <?php echo lsd_schema()->url()->scope()->type('https://schema.org/ImageObject'); ?>>
+            <?php if(in_array($listing_link_method, ['normal', 'blank', 'lightbox'])): ?>
+            <a data-listing-id="<?php echo esc_attr($post_id); ?>" <?php echo $listing_link_method === 'lightbox' ? 'data-listdom-lightbox' : ''; ?> href="<?php echo esc_url(get_the_permalink($post_id)); ?>" <?php echo $listing_link_method === 'blank' ? 'target="_blank"' : ''; ?> <?php echo lsd_schema()->url()->scope()->type('https://schema.org/ImageObject'); ?>>
                 <?php echo LSD_Kses::element($image); ?>
             </a>
             <?php else: echo LSD_Kses::element($image); ?>

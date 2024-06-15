@@ -46,15 +46,15 @@ class LSD_PTypes_Search extends LSD_PTypes
     {
         $args = [
             'labels' => [
-                'name' => esc_html__('Search Forms', 'listdom'),
+                'name' => esc_html__('Search and Filter Forms', 'listdom'),
                 'singular_name' => esc_html__('Search Form', 'listdom'),
-                'add_new' => esc_html__('Add Search', 'listdom'),
+                'add_new' => esc_html__('Add a New Form', 'listdom'),
                 'add_new_item' => esc_html__('Add New Search Form', 'listdom'),
                 'edit_item' => esc_html__('Edit Search Form', 'listdom'),
                 'new_item' => esc_html__('New Search Form', 'listdom'),
                 'view_item' => esc_html__('View Search Form', 'listdom'),
                 'view_items' => esc_html__('View Search Forms', 'listdom'),
-                'search_items' => esc_html__('Search Search Forms', 'listdom'),
+                'search_items' => esc_html__('Search The Forms', 'listdom'),
                 'not_found' => esc_html__('No search forms found!', 'listdom'),
                 'not_found_in_trash' => esc_html__('No search forms found in Trash!', 'listdom'),
                 'all_items' => esc_html__('All Search Forms', 'listdom'),

@@ -6,28 +6,28 @@ defined('ABSPATH') || die();
 /** @var array $shape */
 ?>
 <script>
-var bounds;
-var fill_color = '<?php echo esc_js($settings['map_shape_fill_color']); ?>';
-var fill_opacity = '<?php echo esc_js($settings['map_shape_fill_opacity']); ?>';
-var stroke_color = '<?php echo esc_js($settings['map_shape_stroke_color']); ?>';
-var stroke_opacity = '<?php echo esc_js($settings['map_shape_stroke_opacity']); ?>';
-var stroke_weight = '<?php echo esc_js($settings['map_shape_stroke_weight']); ?>';
+let bounds;
+const fill_color = '<?php echo esc_js($settings['map_shape_fill_color']); ?>';
+const fill_opacity = '<?php echo esc_js($settings['map_shape_fill_opacity']); ?>';
+const stroke_color = '<?php echo esc_js($settings['map_shape_stroke_color']); ?>';
+const stroke_opacity = '<?php echo esc_js($settings['map_shape_stroke_opacity']); ?>';
+const stroke_weight = '<?php echo esc_js($settings['map_shape_stroke_weight']); ?>';
 
 jQuery(document).ready(function($)
 {
     listdom_add_googlemaps_callbacks(function()
     {
-        var object_type = $('#lsd_object_type').val();
-        var latitude = $('#lsd_object_type_latitude').val();
-        var longitude = $('#lsd_object_type_longitude').val();
-        var zoomlevel = parseInt($('#lsd_object_type_zoomlevel').val());
-        var overlaysArray = [];
+        const object_type = $('#lsd_object_type').val();
+        const latitude = $('#lsd_object_type_latitude').val();
+        const longitude = $('#lsd_object_type_longitude').val();
+        const zoomlevel = parseInt($('#lsd_object_type_zoomlevel').val());
+        let overlaysArray = [];
 
         bounds = new google.maps.LatLngBounds();
-        var center = new google.maps.LatLng(latitude, longitude);
+        const center = new google.maps.LatLng(latitude, longitude);
 
         // Init map
-        var map = new google.maps.Map(document.getElementById('lsd_address_map'),
+        const map = new google.maps.Map(document.getElementById('lsd_address_map'),
         {
             scrollwheel: false,
             mapTypeId: google.maps.MapTypeId.ROADMAP,
@@ -36,7 +36,7 @@ jQuery(document).ready(function($)
         });
 
         // Define the Marker
-        var marker = new google.maps.Marker(
+        const marker = new google.maps.Marker(
         {
             position: center,
             draggable: true,
@@ -54,7 +54,7 @@ jQuery(document).ready(function($)
         });
 
         // Drawing Tools
-        var drawingManager = new google.maps.drawing.DrawingManager(
+        const drawingManager = new google.maps.drawing.DrawingManager(
         {
             drawingMode: google.maps.drawing.OverlayType.MARKER,
             drawingControl: true,
@@ -115,7 +115,7 @@ jQuery(document).ready(function($)
             lsd_set_boundaries(overlay, event.type);
 
             // Delete Overlays
-            for(var i = 0; i < overlaysArray.length; i++) overlaysArray[i].setMap(null);
+            for(let i = 0; i < overlaysArray.length; i++) overlaysArray[i].setMap(null);
             overlaysArray = [];
 
             // Push to array
@@ -134,7 +134,7 @@ jQuery(document).ready(function($)
          */
         <?php if(is_array($shape)): ?>
 
-        var overlay;
+        const overlay;
         <?php if(isset($shape['type']) and $shape['type'] == 'polyline'): ?>
         overlay = new google.maps.Polyline(
         {
@@ -238,14 +238,14 @@ jQuery(document).ready(function($)
         // Address Changed Manually
         $('#lsd_object_type_address').on('change', function ()
         {
-            var geocoder = new google.maps.Geocoder();
-            var address = $('#lsd_object_type_address').val();
+            const geocoder = new google.maps.Geocoder();
+            const address = $('#lsd_object_type_address').val();
             geocoder.geocode({'address': address}, function(results, status)
             {
                 if(status === 'OK')
                 {
-                    var latitude = $('#lsd_object_type_latitude');
-                    var longitude = $('#lsd_object_type_longitude');
+                    const latitude = $('#lsd_object_type_latitude');
+                    const longitude = $('#lsd_object_type_longitude');
 
                     latitude.val(results[0].geometry.location.lat());
                     longitude.val(results[0].geometry.location.lng());
@@ -258,9 +258,9 @@ jQuery(document).ready(function($)
         // Latitude and Longitude Changed Manually
         $('#lsd_object_type_latitude, #lsd_object_type_longitude').on('change', function()
         {
-            var lat = $('#lsd_object_type_latitude').val();
-            var lng = $('#lsd_object_type_longitude').val();
-            var position = new google.maps.LatLng(lat, lng);
+            const lat = $('#lsd_object_type_latitude').val();
+            const lng = $('#lsd_object_type_longitude').val();
+            const position = new google.maps.LatLng(lat, lng);
 
             marker.setPosition(position);
             map.setCenter(position);
@@ -290,15 +290,15 @@ jQuery(document).ready(function($)
 
 function lsd_set_boundaries(overlay, type)
 {
-    var paths = [];
-    var radius;
+    let paths = [];
+    let radius;
 
     if(type === google.maps.drawing.OverlayType.POLYGON)
     {
-        overlay.getPaths().forEach(function(path, index)
+        overlay.getPaths().forEach(function(path)
         {
-            var points = path.getArray();
-            for(var b in points)
+            const points = path.getArray();
+            for(let b in points)
             {
                 paths.push(new google.maps.LatLng(points[b].lat(), points[b].lng()));
             }
@@ -306,15 +306,15 @@ function lsd_set_boundaries(overlay, type)
     }
     else if(type === google.maps.drawing.OverlayType.POLYLINE)
     {
-        overlay.getPath().forEach(function(path, index)
+        overlay.getPath().forEach(function(path)
         {
             paths.push(new google.maps.LatLng(path.lat(), path.lng()));
         });
     }
     else if(type === google.maps.drawing.OverlayType.RECTANGLE)
     {
-        var ne = overlay.getBounds().getNorthEast();
-        var sw = overlay.getBounds().getSouthWest();
+        const ne = overlay.getBounds().getNorthEast();
+        const sw = overlay.getBounds().getSouthWest();
 
         paths.push(new google.maps.LatLng(ne.lat(), ne.lng()));
         paths.push(new google.maps.LatLng(sw.lat(), sw.lng()));
@@ -335,7 +335,7 @@ function lsd_set_listeners(overlay, type)
     // POLYGON
     if(type === google.maps.drawing.OverlayType.POLYGON)
     {
-        overlay.getPaths().forEach(function(path, index)
+        overlay.getPaths().forEach(function(path)
         {
             google.maps.event.addListener(path, 'insert_at', function()
             {
@@ -399,23 +399,26 @@ function lsd_extend_map_bounds(overlay, type)
     // POLYGON
     if(type === google.maps.drawing.OverlayType.POLYGON)
     {
-        overlay.getPaths().forEach(function(path, index)
+        overlay.getPaths().forEach(function(path)
         {
-            var points = path.getArray();
-            for(var p in points) bounds.extend(points[p]);
+            const points = path.getArray();
+            for(let p in points) bounds.extend(points[p]);
         });
     }
     // POLYLINE
     else if(type === google.maps.drawing.OverlayType.POLYLINE)
     {
-        var path = overlay.getPath();
+        const path = overlay.getPath();
 
-        var slat, blat = path.getAt(0).lat();
-        var slng, blng = path.getAt(0).lng();
+        let slat, blat;
+        slat = blat = path.getAt(0).lat();
 
-        for(var i = 1; i < path.getLength(); i++)
+        let slng, blng;
+        slng = blng = path.getAt(0).lng();
+
+        for(let i = 1; i < path.getLength(); i++)
         {
-            var e = path.getAt(i);
+            const e = path.getAt(i);
 
             slat = (slat < e.lat()) ? slat : e.lat();
             blat = (blat > e.lat()) ? blat : e.lat();

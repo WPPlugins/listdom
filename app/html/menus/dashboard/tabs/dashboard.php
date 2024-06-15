@@ -50,7 +50,7 @@ defined('ABSPATH') || die();
             <img src="<?php echo esc_url_raw($this->lsd_asset_url('img/rating.svg')); ?>" alt="">
             <div class="lsd-flex lsd-flex-col lsd-gap-3 lsd-flex-items-start">
                 <h3 class="lsd-m-0 lsd-bold">Looks Like you are using Listdom for a while.</h3>
-                <p class="lsd-m-0">Can you give a rating on WordPress repository? It’s going to let the Listdom team know their tries are useful for you.</p>
+                <p class="lsd-m-0">Can you give a 5-star rating on the WordPress repository? It’s going to let the Listdom team know their efforts are useful for you.</p>
                 <div class="lsd-ask-review-buttons lsd-flex lsd-flex-row lsd-gap-4 lsd-mt-3">
                     <a class="button button-primary" href="https://api.webilia.com/go/wp-review" target="_blank">
                         <span>Sure, you deserve it</span>

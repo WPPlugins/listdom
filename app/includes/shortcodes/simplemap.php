@@ -31,24 +31,24 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom_simplemap');
         if(trim($pre)) return $pre;
 
-        $lat = $atts['lat'] ?? 0;
-        $lng = $atts['lng'] ?? 0;
+        $lat = isset($atts['lat']) ? (float) $atts['lat'] : 0;
+        $lng = isset($atts['lng']) ? (float) $atts['lng'] : 0;
 
         $address = $atts['address'] ?? '';
         $title = $atts['title'] ?? $address;
 
         // Convert the Address to geo point
-        if((!$lat or !$lng) and trim($address))
+        if((!$lat || !$lng) && trim($address))
         {
             $main = new LSD_Main();
             $geopoint = $main->geopoint($address);
 
-            if(is_array($geopoint) and isset($geopoint[0])) $lat = $geopoint[0];
-            if(is_array($geopoint) and isset($geopoint[1])) $lng = $geopoint[1];
+            if(isset($geopoint[0])) $lat = $geopoint[0];
+            if(isset($geopoint[1])) $lng = $geopoint[1];
         }
 
-        // Return an error if the marker location couldn't found!
-        if(!$lat or !$lng) return $this->alert(esc_html__("The marker location couldn't find. Please specify address or lat/lng parameters.", 'listdom'));
+        // Return an error if the marker location couldn't find!
+        if(!$lat || !$lng) return $this->alert(esc_html__("The marker location couldn't find. Please specify address or lat/lng parameters.", 'listdom'));
 
         $assets = new LSD_Assets();
 
@@ -79,12 +79,12 @@ class LSD_Shortcodes_Simplemap extends LSD_Shortcodes
                     'type' => 'marker',
                     'latitude' => $lat,
                     'longitude' => $lng,
-                    'marker' => '<img src="'.esc_url($icon).'" />',
-                    'infowindow' => '<div class="lsd-infowindow-container">'.esc_html($title).'</div>',
+                    'marker' => '<img src="'.esc_url($icon).'">',
+                    'infowindow' => '<div class="lsd-infowindow-wrapper"><div class="lsd-infowindow-container">'.esc_html($title).'</div></div>',
                     'onclick' => 'infowindow',
                     'lsd' => [
-                        'x_offset' => ($atts['x_offset'] ?? 0),
-                        'y_offset' => ($atts['y_offset'] ?? -40),
+                        'x_offset' => $atts['x_offset'] ?? 0,
+                        'y_offset' => $atts['y_offset'] ?? -40,
                     ]
                 ]
             ]

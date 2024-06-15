@@ -51,9 +51,9 @@ class LSD_Notifications extends LSD_Base
     {
         $placeholders = [
             'lsd_contact_owner' => [
-                'name' => esc_html__('Name field of contact form', 'listdom'),
-                'email' => esc_html__('Email field of contact form', 'listdom'),
-                'phone' => esc_html__('Phone field of contact form', 'listdom'),
+                'name' => esc_html__('Name field of the contact form', 'listdom'),
+                'email' => esc_html__('Email field of the contact form', 'listdom'),
+                'phone' => esc_html__('Phone field of the contact form', 'listdom'),
                 'message' => esc_html__('Sent message', 'listdom'),
                 'listing_link' => esc_html__('Link to the listing', 'listdom'),
             ],
@@ -86,11 +86,11 @@ class LSD_Notifications extends LSD_Base
                 'date' => esc_html__('Current date while sending', 'listdom'),
                 'time' => esc_html__('Current time while sending', 'listdom'),
                 'datetime' => esc_html__('Current date & time while sending', 'listdom'),
-                'admin_email' => esc_html__('Email of website Admin', 'listdom'),
+                'admin_email' => esc_html__('Email of the website admin', 'listdom'),
                 'site_name' => esc_html__('Subject of the website', 'listdom'),
                 'site_url' => esc_html__('Home URL of the website', 'listdom'),
                 'site_description' => esc_html__('Description of the website', 'listdom'),
-                'site_link' => esc_html__('Link to the website. Subject of website will use as link title', 'listdom'),
+                'site_link' => esc_html__('Link to the website. Subject of the website will be used as the link title', 'listdom'),
             ],
         ];
 

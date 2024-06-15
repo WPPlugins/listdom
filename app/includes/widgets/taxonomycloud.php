@@ -40,7 +40,7 @@ class LSD_Widgets_TaxonomyCloud extends WP_Widget
 
         // Print the output
         $shortcode = new LSD_Shortcodes_TaxonomyCloud();
-        echo LSD_Kses::page($shortcode->output($instance));
+        echo LSD_Kses::full($shortcode->output($instance));
 
         // After Widget
         echo ($args['after_widget'] ?? '');
@@ -98,7 +98,7 @@ class LSD_Widgets_TaxonomyCloud extends WP_Widget
         </p>';
     }
 
-    public function update($new_instance, $old_instance)
+    public function update($new_instance, $old_instance): array
     {
         $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';

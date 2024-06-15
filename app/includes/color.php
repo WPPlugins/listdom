@@ -20,7 +20,7 @@ class LSD_Color extends LSD_Base
         parent::__construct();
 	}
 
-    public static function text_color($bg_color = null)
+    public static function text_color($bg_color = null): string
     {
         // Get Main BG color
         if(is_null($bg_color))
@@ -40,7 +40,7 @@ class LSD_Color extends LSD_Base
         return ($yiq >= 130) ? '#000000' : '#ffffff';
     }
 
-    public static function text_class($color = 'main')
+    public static function text_class($color = 'main'): string
     {
         // Get Main or Secondary BG color
         if(in_array($color, ['main', 'secondary']))
@@ -67,7 +67,7 @@ class LSD_Color extends LSD_Base
         return ($yiq >= 130) ? 'lsd-color-black-txt' : 'lsd-color-white-txt';
     }
 
-    public static function brightness($hex, $percent)
+    public static function brightness($hex, $percent): string
     {
         $hex = ltrim($hex, '#');
 
@@ -86,12 +86,12 @@ class LSD_Color extends LSD_Base
         return '#' . implode($hex);
     }
 
-    public static function lighter($color, $percent)
+    public static function lighter($color, $percent): string
     {
         return self::brightness($color, ($percent / 100));
     }
 
-    public static function darker($color, $percent)
+    public static function darker($color, $percent): string
     {
         return self::brightness($color, -($percent / 100));
     }

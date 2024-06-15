@@ -47,10 +47,17 @@ class LSD_Menus extends LSD_Base
     {
         $icon = $this->lsd_asset_url('img/listdom-icon.svg');
 
-        $title = esc_html__('Listdom', 'listdom');
-        if($b = apply_filters('lsd_backend_main_badge', 0)) $title .= ' <span class="update-plugins count-'.$b.'"><span class="update-count">'.$b.'</span></span>';
+        $listdom = esc_html__('Listdom', 'listdom');
+        $home = esc_html__('Home', 'listdom');
 
-        add_menu_page(esc_html__('Listdom', 'listdom'), $title, 'manage_options', 'listdom', [$this->dashboard, 'output'], $icon, 26);
+        if($b = apply_filters('lsd_backend_main_badge', 0))
+        {
+            $listdom .= ' <span class="update-plugins count-'.$b.'"><span class="update-count">'.$b.'</span></span>';
+            $home .= ' <span class="update-plugins count-'.$b.'"><span class="update-count">'.$b.'</span></span>';
+        }
+
+        add_menu_page(esc_html__('Listdom', 'listdom'), $listdom, 'manage_options', 'listdom', null, $icon, 26);
+        add_submenu_page('listdom', esc_html__('Home', 'listdom'), $home, 'manage_options', 'listdom', [$this->dashboard, 'output'], 1);
         add_submenu_page('listdom', esc_html__('Shortcodes', 'listdom'), esc_html__('Shortcodes', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SHORTCODE, null, 2);
         add_submenu_page('listdom', esc_html__('Search Builder', 'listdom'), esc_html__('Search and Filter Builder', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_SEARCH, null, 3);
         add_submenu_page('listdom', esc_html__('Notifications', 'listdom'), esc_html__('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type='.LSD_Base::PTYPE_NOTIFICATION, null, 4);

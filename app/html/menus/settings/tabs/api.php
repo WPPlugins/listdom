@@ -53,7 +53,7 @@ jQuery('#lsd_settings_api_add_token').on('click', function()
 {
     const $button = jQuery("#lsd_settings_api_add_token");
 
-    // Add loading Class to the button
+    // Loading Styles
     $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
 
     jQuery.ajax(
@@ -64,14 +64,14 @@ jQuery('#lsd_settings_api_add_token').on('click', function()
         dataType: "json",
         success: function(response)
         {
-            // Remove loading Class from the button
+            // Loading Styles
             $button.removeClass('loading').html("<?php echo esc_js(esc_attr__('Add Token', 'listdom')); ?>");
 
             if(response.success === 1) location.reload();
         },
         error: function()
         {
-            // Remove loading Class from the button
+            // Loading Styles
             $button.removeClass('loading').html("<?php echo esc_js(esc_attr__('Add Token', 'listdom')); ?>");
         }
     });

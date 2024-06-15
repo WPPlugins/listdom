@@ -20,7 +20,7 @@ class LSD_API_Resources_User extends LSD_API_Resource
         parent::__construct();
 	}
 
-    public static function get($user)
+    public static function get($user): array
     {
         // Get User by ID
         if(is_numeric($user)) $user = get_user_by('id', $user);
@@ -59,7 +59,7 @@ class LSD_API_Resources_User extends LSD_API_Resource
         ], $user);
 	}
 
-    public static function minify($user)
+    public static function minify($user): array
     {
         // Get Full Data
         $data = self::get($user);

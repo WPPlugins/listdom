@@ -36,15 +36,15 @@ class LSD_Map_Provider extends LSD_Base
         if(LSD_Base::isLite())
         {
             return [
-                LSD_MP_GOOGLE=>esc_html__('Google Maps', 'listdom')
+                LSD_MP_GOOGLE => esc_html__('Google Maps', 'listdom')
             ];
         }
         // Map Providers of Full Version
         else
         {
             return [
-                LSD_MP_LEAFLET=>esc_html__('Leaflet (OpenStreetMap)', 'listdom'),
-                LSD_MP_GOOGLE=>esc_html__('Google Maps', 'listdom')
+                LSD_MP_LEAFLET => esc_html__('Leaflet (OpenStreetMap)', 'listdom'),
+                LSD_MP_GOOGLE => esc_html__('Google Maps', 'listdom')
             ];
         }
 	}

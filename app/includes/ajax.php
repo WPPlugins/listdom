@@ -86,7 +86,7 @@ class LSD_Ajax extends LSD_Base
 
         $this->response([
             'objects' => $objects,
-            'listings' => LSD_Kses::page($listings),
+            'listings' => LSD_Kses::full($listings),
             'next_page' => $next_page,
             'count' => count($IDs),
             'total' => $total

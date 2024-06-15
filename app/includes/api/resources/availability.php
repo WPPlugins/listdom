@@ -20,10 +20,10 @@ class LSD_API_Resources_Availability extends LSD_API_Resource
         parent::__construct();
 	}
 
-    public static function get($id)
+    public static function get($id): array
     {
         $availability = get_post_meta($id, 'lsd_ava', true);
-        if(!is_array($availability)) return null;
+        if(!is_array($availability)) return [];
 
         $rendered = [];
         foreach(LSD_Main::get_weekdays() as $weekday)

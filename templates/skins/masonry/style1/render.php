@@ -10,7 +10,7 @@ foreach($ids as $id)
     $listing = new LSD_Entity_Listing($id);
 ?>
 <div class="lsd-col-<?php echo esc_attr((12 / $this->columns)); ?> <?php echo esc_attr($this->filters_classes($id)); ?>">
-    <div class="lsd-listing<?php if(!$this->display_image) echo " lsd-listing-no-image"; ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
+    <div class="lsd-listing<?php if(!$this->display_image) echo ' lsd-listing-no-image'; ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
 
         <?php if($this->display_image): ?>
         <div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">

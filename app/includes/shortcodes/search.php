@@ -98,7 +98,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $value;
     }
 
-    public function row($row)
+    public function row($row): string
     {
         $type = (isset($row['type']) and trim($row['type'])) ? $row['type'] : 'row';
         $filters = (isset($row['filters']) and is_array($row['filters']) and count($row['filters'])) ? $row['filters'] : [];
@@ -129,25 +129,27 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $row;
     }
 
-    public function buttons()
+    public function buttons(): string
     {
+        $main = new LSD_Main();
+
         $buttons = '<div class="lsd-search-buttons '.esc_attr($this->col_button).'">';
 
         // Shortcode Input
         if(isset($this->form['shortcode']) and trim($this->form['shortcode'])) $buttons .= '<input type="hidden" name="sf-shortcode" value="'.esc_attr($this->form['shortcode']).'">';
 
         // Language Input
-        $lang = $this->current('lang', null);
+        $lang = $this->current('lang');
         if($lang) $buttons .= '<input type="hidden" name="lang" value="'.esc_attr($lang).'">';
 
         // Submit Button
-        $buttons .= '<div class="lsd-search-buttons-submit"><button type="submit" class="lsd-search-button">'.esc_html__('Search', 'listdom').'</button></div>';
+        $buttons .= '<div class="lsd-search-buttons-submit"><button type="submit" class="lsd-search-button lsd-color-m-bg '.sanitize_html_class($main->get_text_class()).'">'.esc_html__('Search', 'listdom').'</button></div>';
 
         $buttons .= '</div>';
         return $buttons;
     }
 
-    public function criteria()
+    public function criteria(): string
     {
         // Search Criteria
         $sf = $this->get_sf();
@@ -252,7 +254,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return apply_filters('lsd_search_filter_field', $output, $filter, $this);
     }
 
-    public function field_textsearch($filter)
+    public function field_textsearch($filter): string
     {
         $key = $filter['key'] ?? '';
         $title = $filter['title'] ?? '';
@@ -272,7 +274,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $output;
     }
 
-    public function field_taxonomy_hierarchy($name, $current, $all_terms, $predefined_terms, $terms, $render_type)
+    public function field_taxonomy_hierarchy($name, $current, $all_terms, $predefined_terms, $terms, $render_type): string
     {
         $render = '<ul class="lsd-hierarchy-list">';
         foreach($terms as $key => $term)
@@ -292,7 +294,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $render;
     }
 
-    public function field_taxonomy($filter)
+    public function field_taxonomy($filter): string
     {
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'dropdown';
@@ -376,7 +378,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $output;
     }
 
-    public function field_text($filter)
+    public function field_text($filter): string
     {
         $key = $filter['key'] ?? '';
         $title = $filter['title'] ?? '';
@@ -396,7 +398,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $output;
     }
 
-    public function field_number($filter)
+    public function field_number($filter): string
     {
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'number-input';
@@ -453,7 +455,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $output;
     }
 
-    public function field_dropdown($filter)
+    public function field_dropdown($filter): string
     {
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'dropdown';
@@ -515,7 +517,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $output;
     }
 
-    public function field_price($filter)
+    public function field_price($filter): string
     {
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'dropdown-plus';
@@ -573,7 +575,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $output;
     }
 
-    public function field_class($filter)
+    public function field_class($filter): string
     {
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'dropdown';
@@ -583,7 +585,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         $id = 'lsd_search_'.$this->id.'_'.$key;
 
         $default = $filter['default_value'] ?? '';
-        if(!is_numeric($default)) $default = (int) substr_count($default, '$');
+        if(!is_numeric($default)) $default = substr_count($default, '$');
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
@@ -608,7 +610,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $output;
     }
 
-    public function field_address($filter)
+    public function field_address($filter): string
     {
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'text-input';
@@ -699,7 +701,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $output;
     }
 
-    public function field_period($filter)
+    public function field_period($filter): string
     {
         // Listdom Assets
         $assets = new LSD_Assets();
@@ -724,7 +726,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
         $output = '<div class="lsd-search-filter '.esc_attr($this->col_filter).'">';
         $output .= '<label for="'.esc_attr($id).'">'.esc_html__($title, 'listdom').'</label>';
-        $output .= '<input type="text" class="lsd-date-range-picker" data-format="'.strtoupper(esc_attr($format)).'" data-periods="'.htmlspecialchars(json_encode($months), ENT_QUOTES, 'UTF-8').'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'">';
+        $output .= '<input type="text" class="lsd-date-range-picker" data-format="'.strtoupper(esc_attr($format)).'" data-periods="'.htmlspecialchars(json_encode($months), ENT_QUOTES, 'UTF-8').'" name="'.esc_attr($name).'" id="'.esc_attr($id).'" placeholder="'.esc_attr__($placeholder, 'listdom').'" value="'.esc_attr($current).'" autocomplete="off">';
         $output .= '</div>';
 
         return $output;

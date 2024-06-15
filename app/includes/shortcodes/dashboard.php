@@ -35,15 +35,21 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 	public function __construct()
     {
         parent::__construct();
+
+        // Settings
+        $this->settings = LSD_Options::settings();
+
+        // Guest Status
+        $this->guest_status = isset($this->settings['submission_guest']) && $this->settings['submission_guest'];
+
+        // Registration Method
+        $this->guest_registration = $this->settings['submission_guest_registration'] ?? 'approval';
 	}
 
     public function init()
     {
         // WP Libraries
         if(!function_exists('wp_terms_checklist')) include ABSPATH . 'wp-admin/includes/template.php';
-
-        // Settings
-        $this->settings = LSD_Options::settings();
 
         // Shortcode
         add_shortcode('listdom-dashboard', [$this, 'output']);
@@ -91,12 +97,6 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Mode
         $this->mode = isset($_GET['mode']) ? sanitize_text_field($_GET['mode']) : 'manage';
-
-        // Guest Status
-        $this->guest_status = isset($this->settings['submission_guest']) && $this->settings['submission_guest'];
-
-        // Registration Method
-        $this->guest_registration = $this->settings['submission_guest_registration'] ?? 'approval';
 
         // Payload
         LSD_Payload::set('dashboard', $this);
@@ -165,7 +165,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
     public function form()
     {
-        if(!current_user_can('edit_posts') && !$this->guest_status)
+        if(!LSD_Capability::can('edit_listings', 'edit_posts') && !$this->guest_status)
         {
             return $this->alert(esc_html__("Unfortunately you don't have permission to create or edit listings.", 'listdom'), 'error');
         }
@@ -173,13 +173,13 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $id = isset($_GET['id']) ? (int) sanitize_text_field($_GET['id']) : 0;
 
         // Selected post is not a listing
-        if($id > 0 and get_post_type($id) != LSD_Base::PTYPE_LISTING)
+        if($id > 0 && get_post_type($id) != LSD_Base::PTYPE_LISTING)
         {
             return $this->alert(esc_html__("Sorry! Selected post is not a listing.", 'listdom'), 'error');
         }
 
         // Show a warning to current user if modification of post is not possible for him/her
-        if($id > 0 and !current_user_can('edit_post', $id))
+        if($id > 0 && !LSD_Capability::can('edit_listing', 'edit_post', $id))
         {
             return $this->alert(esc_html__("Sorry! You don't have access to modify this listing.", 'listdom'), 'error');
         }
@@ -204,10 +204,10 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $enabled = true;
 
         // Module is disabled
-        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and !$this->settings['submission_module'][$module]) $enabled = false;
+        if(isset($this->settings['submission_module'][$module]) && !$this->settings['submission_module'][$module]) $enabled = false;
 
         // Module is enabled only for admin and editor
-        if(isset($this->settings['submission_module']) and isset($this->settings['submission_module'][$module]) and $this->settings['submission_module'][$module] == 2 and !current_user_can('edit_others_pages')) $enabled = false;
+        if(isset($this->settings['submission_module'][$module]) && $this->settings['submission_module'][$module] == 2 && !current_user_can('edit_others_pages')) $enabled = false;
 
         // Apply Filters
         return apply_filters('lsd_dashboard_modules_status', $enabled, $module);
@@ -218,7 +218,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $required = false;
 
         // Field is required
-        if(isset($this->settings['submission_fields']) and isset($this->settings['submission_fields'][$field]) and isset($this->settings['submission_fields'][$field]['required']) and $this->settings['submission_fields'][$field]['required']) $required = true;
+        if(isset($this->settings['submission_fields'][$field]['required']) && $this->settings['submission_fields'][$field]['required']) $required = true;
 
         // Apply Filters
         return apply_filters('lsd_dashboard_field_required', $required, $field);
@@ -226,10 +226,10 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
     public function required_html($field)
     {
-        echo ($this->is_required($field) ? ' '.LSD_Base::REQ_HTML : '');
+        echo $this->is_required($field) ? ' '.LSD_Base::REQ_HTML : '';
     }
 
-    public function menus()
+    public function menus(): string
     {
         // Default Menus
         $menus = [
@@ -237,7 +237,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         ];
 
         // Add Listing Menu
-        if(current_user_can('edit_posts') or $this->guest_status) $menus['form'] = ['label' => esc_html__('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'far fa-plus-square'];
+        if(LSD_Capability::can('edit_listings', 'edit_posts') || $this->guest_status) $menus['form'] = ['label' => esc_html__('Add Listing', 'listdom'), 'id' => 'lsd_dashboard_menus_form', 'url' => $this->add_qs_var('mode', 'form', $this->url), 'icon' => 'far fa-plus-square'];
 
         // Logout Menu
         if(get_current_user_id()) $menus['logout'] = ['label' => esc_html__('Logout', 'listdom'), 'id' => 'lsd_dashboard_menus_logout', 'url' => wp_logout_url(), 'icon' => 'fas fa-sign-out-alt'];
@@ -262,7 +262,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         return $output;
     }
 
-	protected function get_form_link($listing_id = null)
+	protected function get_form_link($listing_id = null): string
     {
         $url = $this->add_qs_var('mode', 'form', $this->url);
 
@@ -307,6 +307,20 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $guest_password = $lsd['guest_password'] ?? '';
         if(!get_current_user_id() && $guest_registration === 'submission' && strlen($guest_password) < 8) $this->response(['success' => 0, 'message' => esc_html__('Please insert your password! It should be at-least 8 characters.', 'listdom')]);
 
+        // Gallery
+        if(isset($lsd['_gallery']) && is_array($lsd['_gallery']))
+        {
+            $lsd['gallery'] = $lsd['_gallery'];
+            unset($lsd['_gallery']);
+        }
+
+        // Embeds
+        if(isset($lsd['_embeds']) && is_array($lsd['_embeds']))
+        {
+            $lsd['embeds'] = $lsd['_embeds'];
+            unset($lsd['_embeds']);
+        }
+
         // Required Fields
         $fields = (new LSD_Dashboard())->fields();
 
@@ -327,7 +341,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             $capability = $field['capability'] ?? null;
 
             // Current user is not permitted
-            if($capability && !current_user_can($capability)) continue;
+            if($capability && !LSD_Capability::can($capability)) continue;
 
             $value = null;
             if(isset($lsd[$f])) $value = $lsd[$f];
@@ -335,8 +349,29 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             elseif(isset($social[$f])) $value = $social[$f];
             elseif(isset($_POST[$f])) $value = $_POST[$f];
 
-            if(is_array($value) and !count($value)) $errors[] = sprintf(esc_html__('At-least one value for %s field is required!', 'listdom'), strtolower($field['label']));
-            elseif(trim($value) === '') $errors[] = sprintf(esc_html__('%s field is required!', 'listdom'), $field['label']);
+            if(is_array($value) && !count($value)) $errors[] = sprintf(esc_html__('At-least one value for %s field is required!', 'listdom'), strtolower($field['label']));
+            elseif(!is_array($value) && trim($value) === '') $errors[] = sprintf(esc_html__('%s field is required!', 'listdom'), $field['label']);
+        }
+
+        // Restrictions
+        $restrictions = $this->get_restriction_rules();
+
+        // Maximum Gallery Images
+        if(trim($restrictions['max_gallery_images']) != '' && isset($lsd['gallery']) && is_array($lsd['gallery']) && count($lsd['gallery']) > $restrictions['max_gallery_images'])
+        {
+            $errors[] = sprintf(esc_html__("You can only upload a maximum of %s gallery images. You've uploaded %s.", 'listdom'), $restrictions['max_gallery_images'], count($lsd['gallery']));
+        }
+
+        // Description Length
+        if(trim($restrictions['description_length']) != '' && strlen(trim(strip_tags($post_content))) > $restrictions['description_length'])
+        {
+            $errors[] = sprintf(esc_html__("The maximum length for listing content is %s characters. You've written %s characters.", 'listdom'), $restrictions['description_length'], strlen(trim(strip_tags($post_content))));
+        }
+
+        // Maximum Tags
+        if(trim($restrictions['max_tags']) != '' && $this->is_enabled('tags') && isset($_POST['tags']) && count(explode(',', $_POST['tags'])) > $restrictions['max_tags'])
+        {
+            $errors[] = sprintf(esc_html__("The maximum allowed tags is %s tags. You've added %s tags.", 'listdom'), $restrictions['max_tags'], count(explode(',', $_POST['tags'])));
         }
 
         // There are some Errors
@@ -356,11 +391,11 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Create New Listing
         if($id <= 0)
         {
-            $post = ['post_title'=>$post_title, 'post_content'=>$post_content, 'post_type'=>LSD_Base::PTYPE_LISTING, 'post_status'=>$status];
+            $post = ['post_title' => $post_title, 'post_content' => $post_content, 'post_type' => LSD_Base::PTYPE_LISTING, 'post_status' => $status];
             $id = wp_insert_post($post);
         }
 
-        wp_update_post(['ID'=>$id, 'post_title'=>$post_title, 'post_content'=>$post_content]);
+        wp_update_post(['ID' => $id, 'post_title' => $post_title, 'post_content' => $post_content]);
 
         // Tags
         if($this->is_enabled('tags'))
@@ -401,20 +436,6 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             elseif(has_post_thumbnail($id)) delete_post_thumbnail($id);
         }
 
-        // Gallery
-        if(isset($lsd['_gallery']) && is_array($lsd['_gallery']))
-        {
-            $lsd['gallery'] = $lsd['_gallery'];
-            unset($lsd['_gallery']);
-        }
-
-        // Embeds
-        if(isset($lsd['_embeds']) && is_array($lsd['_embeds']))
-        {
-            $lsd['embeds'] = $lsd['_embeds'];
-            unset($lsd['_embeds']);
-        }
-
         // Publish Listing
         if($status == 'publish' && get_post_status($id) != 'published') wp_publish_post($id);
 
@@ -423,7 +444,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Save the Data
         $entity = new LSD_Entity_Listing($id);
-        $entity->save($lsd, true);
+        $entity->save($lsd);
 
         if($status == 'publish') $message = sprintf(esc_html__('The listing has been published. %s', 'listdom'), '<a href="'.get_permalink($id).'" target="_blank">'.esc_html__('View Listing', 'listdom').'</a>');
         else $message = esc_html__('The listing has been submitted. It will be reviewed as soon as possible.', 'listdom');
@@ -435,10 +456,19 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $this->response(['success' => 1, 'message' => $message, 'data' => ['id' => $id]]);
     }
 
+    public function get_restriction_rules(): array
+    {
+        return apply_filters('lsd_dashboard_restriction_rules', [
+            'max_gallery_images' => $this->settings['submission_max_gallery_images'] ?? '',
+            'description_length' => $this->settings['submission_max_description_length'] ?? '',
+            'max_tags' => $this->settings['submission_max_tags_count'] ?? '',
+        ]);
+    }
+
     public function upload()
     {
         // User is not allowed to upload files
-        if(!current_user_can('upload_files')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
+        if(!$this->guest_status && !LSD_Capability::can('upload_files')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
 
         // Nonce is not set!
         if(!isset($_POST['_wpnonce'])) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')]);
@@ -467,7 +497,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $success = 0;
         $data = [];
 
-        if($uploaded and !isset($uploaded['error']))
+        if($uploaded && !isset($uploaded['error']))
         {
             $success = 1;
             $message = esc_html__('The image is uploaded!', 'listdom');
@@ -512,7 +542,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         if(!isset($listing->ID)) $this->response(['success' => 0]);
 
         // Current User Cannot Remove Listing of Others
-        if($listing->post_author != get_current_user_id() and !current_user_can('delete_others_posts')) $this->response(['success' => 0]);
+        if($listing->post_author != get_current_user_id() && !current_user_can('delete_others_posts')) $this->response(['success' => 0]);
 
         // Delete The Post
         wp_delete_post($id);
@@ -524,7 +554,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function gallery()
     {
         // User is not allowed to upload files
-        if(!current_user_can('upload_files')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
+        if(!$this->guest_status && !LSD_Capability::can('upload_files')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
 
         // Nonce is not set!
         if(!isset($_POST['_wpnonce'])) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')]);
@@ -535,7 +565,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         // Include the function
         if(!function_exists('wp_handle_upload')) require_once ABSPATH.'wp-admin/includes/file.php';
 
-        $images = (isset($_FILES['files']) and is_array($_FILES['files'])) ? $_FILES['files'] : [];
+        $images = isset($_FILES['files']) && is_array($_FILES['files']) ? $_FILES['files'] : [];
 
         // No images
         if(!count($images)) $this->response(['success' => 0, 'message' => esc_html__('Please upload an image!', 'listdom')]);
@@ -565,7 +595,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
             $uploaded = wp_handle_upload($image, ['test_form' => false]);
 
-            if($uploaded and !isset($uploaded['error']))
+            if($uploaded && !isset($uploaded['error']))
             {
                 $success = 1;
                 $attachment = [

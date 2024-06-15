@@ -35,7 +35,7 @@ jQuery(document).ready(function()
             <?php echo LSD_Kses::form($this->get_sortbar()); ?>
             <div class="lsd-side-view-listings-wrapper">
                 <div class="lsd-listing-wrapper">
-                    <?php echo LSD_Kses::page($listings_html); ?>
+                    <?php echo LSD_Kses::full($listings_html); ?>
                 </div>
             </div>
             <?php echo LSD_Kses::element($this->get_pagination()); ?>

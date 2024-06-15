@@ -11,7 +11,7 @@ $listings_html = $this->listings_html();
 
     <div class="lsd-cover-view-listings-wrapper">
         <div class="lsd-listing-wrapper">
-            <?php echo LSD_Kses::page($listings_html); ?>
+            <?php echo LSD_Kses::full($listings_html); ?>
         </div>
     </div>
 

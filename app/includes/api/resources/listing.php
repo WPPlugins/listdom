@@ -20,7 +20,7 @@ class LSD_API_Resources_Listing extends LSD_API_Resource
         parent::__construct();
 	}
 
-    public static function get($id)
+    public static function get($id): array
     {
         // Resource
         $resource = new LSD_API_Resource();

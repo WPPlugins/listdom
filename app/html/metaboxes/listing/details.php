@@ -44,7 +44,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
 ?>
 <div class="lsd-metabox">
 
-    <?php if(current_user_can('edit_others_posts') and isset($post->post_status) and $post->post_status == 'pending' and trim($guest_email)): ?>
+    <?php if(current_user_can('edit_others_posts') && isset($post->post_status) && $post->post_status === 'pending' && trim($guest_email)): ?>
     <div class="lsd-approval lsd-mt-4 lsd-mb-4">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
@@ -119,10 +119,10 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
             </div>
             <div class="lsd-col-9">
                 <select name="lsd[price_class]" id="lsd_price_class">
-                    <option value="1" <?php echo ($price_class == '1' ? 'selected="selected"' : ''); ?>><?php esc_html_e('$ (Cheap)', 'listdom'); ?></option>
-                    <option value="2" <?php echo ($price_class == '2' ? 'selected="selected"' : ''); ?>><?php esc_html_e('$$ (Normal)', 'listdom'); ?></option>
-                    <option value="3" <?php echo ($price_class == '3' ? 'selected="selected"' : ''); ?>><?php esc_html_e('$$$ (High)', 'listdom'); ?></option>
-                    <option value="4" <?php echo ($price_class == '4' ? 'selected="selected"' : ''); ?>><?php esc_html_e('$$$$ (Ultra High)', 'listdom'); ?></option>
+                    <option value="1" <?php echo $price_class == '1' ? 'selected="selected"' : ''; ?>><?php esc_html_e('$ (Cheap)', 'listdom'); ?></option>
+                    <option value="2" <?php echo $price_class == '2' ? 'selected="selected"' : ''; ?>><?php esc_html_e('$$ (Normal)', 'listdom'); ?></option>
+                    <option value="3" <?php echo $price_class == '3' ? 'selected="selected"' : ''; ?>><?php esc_html_e('$$$ (High)', 'listdom'); ?></option>
+                    <option value="4" <?php echo $price_class == '4' ? 'selected="selected"' : ''; ?>><?php esc_html_e('$$$$ (Ultra High)', 'listdom'); ?></option>
                 </select>
             </div>
         </div>
@@ -141,12 +141,12 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
                 <label for="lsd_ava<?php echo esc_attr($daycode); ?>"><?php esc_html_e($weekday['day'], 'listdom'); ?></label>
             </div>
             <div class="lsd-col-7 lsd-ava-hours">
-                <input type="text" name="lsd[ava][<?php echo esc_attr($daycode); ?>][hours]" id="lsd_ava<?php echo esc_attr($daycode); ?>" placeholder="<?php esc_attr_e('9 - 18, 9 AM to 9 PM', 'listdom'); ?>" value="<?php echo ((isset($ava[$daycode]) and isset($ava[$daycode]['hours'])) ? esc_attr($ava[$daycode]['hours']) : ''); ?>" />
+                <input type="text" name="lsd[ava][<?php echo esc_attr($daycode); ?>][hours]" id="lsd_ava<?php echo esc_attr($daycode); ?>" placeholder="<?php esc_attr_e('9 - 18, 9 AM to 9 PM', 'listdom'); ?>" value="<?php echo isset($ava[$daycode]['hours']) ? esc_attr($ava[$daycode]['hours']) : ''; ?>" />
             </div>
             <div class="lsd-col-2">
                 <label>
                     <input type="hidden" name="lsd[ava][<?php echo esc_attr($daycode); ?>][off]" value="0">
-                    <input type="checkbox" name="lsd[ava][<?php echo esc_attr($daycode); ?>][off]" value="1" class="lsd-ava-off" data-daycode="<?php echo esc_attr($daycode); ?>" <?php echo ((isset($ava[$daycode]) and isset($ava[$daycode]['off']) and $ava[$daycode]['off']) ? 'checked="checked"' : ''); ?>>
+                    <input type="checkbox" name="lsd[ava][<?php echo esc_attr($daycode); ?>][off]" value="1" class="lsd-ava-off" data-daycode="<?php echo esc_attr($daycode); ?>" <?php echo isset($ava[$daycode]['off']) && $ava[$daycode]['off'] ? 'checked="checked"' : ''; ?>>
                     <?php esc_html_e('Off', 'listdom'); ?>
                 </label>
             </div>
@@ -197,17 +197,17 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         <?php do_action('lsd_social_networks_listing_form', $post, $dashboard); ?>
     </div>
 
-    <?php if(!isset($this->settings['listing_link_status']) or (isset($this->settings['listing_link_status']) and $this->settings['listing_link_status'])): ?>
+    <?php if(!isset($this->settings['listing_link_status']) || (isset($this->settings['listing_link_status']) && $this->settings['listing_link_status'])): ?>
     <div class="lsd-form-row">
         <div class="lsd-col-3 lsd-text-right">
-            <label for="lsd_link"><?php esc_html_e('Listing Link', 'listdom'); ?></label>
+            <label for="lsd_link"><?php esc_html_e('Listing Custom Link', 'listdom'); ?></label>
         </div>
         <div class="lsd-col-9">
             <input type="url" name="lsd[link]" id="lsd_link" placeholder="<?php esc_attr_e('https://anothersite.com/listing-page/', 'listdom'); ?>" value="<?php echo esc_attr($link); ?>" />
         </div>
 		<div class="lsd-col-3"></div>
 		<div class="lsd-col-9">
-			<p class="description"><?php esc_html_e("If you fill it, then it will be used to override default details page link. You can use it for linking the listing to an external or custom page!", 'listdom'); ?></p>
+			<p class="description"><?php esc_html_e("If you fill it, then it will be used to override the default listing details page link. You can use it for linking the listing to a custom internal or external address.", 'listdom'); ?></p>
 		</div>
     </div>
     <?php else: ?>
@@ -239,17 +239,17 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     </div>
     <?php endif; ?>
 
-    <?php if((!$dashboard || $dashboard->is_enabled('gallery')) && current_user_can('upload_files')): ?>
+    <?php if(!$dashboard || $dashboard->is_enabled('gallery')): ?>
     <div class="lsd-form-group lsd-no-border lsd-mt-0 lsd-listing-gallery-container lsd-listing-module-gallery">
         <div class="lsd-form-row">
             <div class="lsd-col-3"></div>
             <div class="lsd-col-2"><h3 class="lsd-mt-0"><?php esc_html_e('Gallery', 'listdom'); ?><?php $dashboard && $dashboard->required_html('_gallery'); ?></h3></div>
 			<div class="lsd-col-7 lsd-gallery-buttons">
-				<button class="button lsd-color-m-bg <?php echo (($gallery_method == 'wp') ? 'lsd-select-gallery-button' : 'lsd-upload-gallery-button'); ?> <?php echo esc_attr($this->get_text_class()); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php esc_html_e('Add Images', 'listdom'); ?></button>
+				<button class="button lsd-color-m-bg <?php echo $gallery_method === 'wp' && LSD_Capability::can('upload_files') ? 'lsd-select-gallery-button' : 'lsd-upload-gallery-button'; ?> <?php echo esc_attr($this->get_text_class()); ?>" data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]" type="button"><?php esc_html_e('Add Images', 'listdom'); ?></button>
                 <button class="button lsd-remove-gallery-button lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?> <?php echo count($gallery) ? '' : 'lsd-util-hide'; ?>" data-for="#lsd_listing_gallery" type="button"><?php esc_html_e('Remove All Images', 'listdom'); ?></button>
 			</div>
         </div>
-        <?php if(($gallery_method == 'uploader')): ?>
+        <?php if(($gallery_method === 'uploader')): ?>
         <div class="lsd-form-row">
             <div class="lsd-col-12" id="lsd_listing_gallery_uploader_message"></div>
             <input type="file" class="lsd-util-hide" id="lsd_listing_gallery_uploader" multiple data-for="#lsd_listing_gallery" data-name="lsd[_gallery][]">
@@ -262,7 +262,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
                     <?php foreach($gallery as $id): $image = wp_get_attachment_image_src($id, [160, 160]); if(!$image) continue; ?>
                     <li data-id="<?php echo esc_attr($id); ?>">
                         <input type="hidden" name="lsd[_gallery][]" value="<?php echo esc_attr($id); ?>">
-                        <img src="<?php echo esc_url($image[0]); ?>" alt="<?php echo esc_attr($id); ?>" />
+                        <img src="<?php echo esc_url($image[0]); ?>" alt="<?php echo esc_attr($id); ?>">
                         <div class="lsd-gallery-actions"><i class="lsd-icon fas fa-trash-alt lsd-remove-gallery-single-button"></i> <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i></div>
                     </li>
                     <?php endforeach; ?>

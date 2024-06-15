@@ -47,8 +47,8 @@ jQuery(document).ready(function()
         <?php echo LSD_Kses::form($this->get_sortbar()); ?>
 
         <div class="lsd-grid-view-listings-wrapper lsd-viewstyle-grid">
-            <div class="lsd-listing-wrapper">
-                <?php echo LSD_Kses::page($listings_html); ?>
+            <div class="lsd-listing-wrapper lsd-grid lsd-g-<?php echo esc_attr($this->columns); ?>-columns">
+                <?php echo LSD_Kses::full($listings_html); ?>
             </div>
         </div>
 

@@ -55,7 +55,7 @@ class LSD_Assets extends LSD_Base
         if(!$this->should_include()) return;
 
         // Include Listdom frontend script file
-        wp_enqueue_script('lsd-frontend', $this->lsd_asset_url('js/frontend.min.js'),['jquery', 'jquery-ui-core', 'jquery-ui-sortable'], $this->version(), true);
+        wp_enqueue_script('lsd-frontend', $this->lsd_asset_url('js/frontend.min.js'), ['jquery', 'jquery-ui-core', 'jquery-ui-sortable'], $this->version(), true);
 
         // Localize Vars
         wp_localize_script('lsd-frontend','lsd', [
@@ -134,7 +134,7 @@ class LSD_Assets extends LSD_Base
         echo '<style>'.stripslashes($CSS).'</style>';
     }
 
-    public function fontawesome()
+    public function fontawesome(): bool
     {
         // Fontawesome is disabled!
         if(isset($this->settings['fontawesome_status']) && !$this->settings['fontawesome_status']) return false;
@@ -256,7 +256,7 @@ class LSD_Assets extends LSD_Base
         elseif($provider === LSD_MP_LEAFLET) self::leaflet($draw);
     }
 
-    public static function leaflet($draw = false)
+    public static function leaflet($draw = false): bool
     {
         // Include Leaflet Javascript API
         $leaflet_include = apply_filters('lsd_leaflet_include', true);
@@ -300,7 +300,7 @@ class LSD_Assets extends LSD_Base
         return true;
     }
 
-    public static function googlemaps()
+    public static function googlemaps(): bool
     {
         // Listdom Settings
         $settings = LSD_Options::settings();
@@ -316,7 +316,7 @@ class LSD_Assets extends LSD_Base
         else $dependencies[] = 'lsd-frontend';
 
         // Enqueue the API
-        wp_enqueue_script('googlemaps', '//maps.googleapis.com/maps/api/js?libraries=places,drawing&callback=listdom_googlemaps_callback'.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key'])) ? '&key='.urlencode($settings['googlemaps_api_key']) : ''), $dependencies);
+        wp_enqueue_script('googlemaps', '//maps.googleapis.com/maps/api/js?loading=async&libraries=places,drawing&callback=listdom_googlemaps_callback'.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key'])) ? '&key='.urlencode($settings['googlemaps_api_key']) : ''), $dependencies);
 
         return true;
     }
@@ -428,7 +428,7 @@ class LSD_Assets extends LSD_Base
         }
     }
 
-    public static function version()
+    public static function version(): string
     {
         $version = LSD_VERSION;
         if(defined('WP_DEBUG') && WP_DEBUG) $version .= '.'.time();

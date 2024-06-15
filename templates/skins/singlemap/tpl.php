@@ -8,9 +8,9 @@ defined('ABSPATH') || die();
 
     <?php if($this->sm_shortcode && in_array($this->sm_position, ['top', 'left', 'right', 'before_listings'])) echo LSD_Kses::form($this->get_search_module()); ?>
 
-    <?php if(!count($this->listings)) echo LSD_Kses::page($this->get_not_found_message()); ?>
-
     <div class="lsd-singlemap-wrapper">
+        <?php if(!count($this->listings)) echo LSD_Kses::page($this->get_not_found_message()); ?>
+
         <?php echo lsd_map($this->listings, [
             'provider' => $this->map_provider,
             'clustering' => $this->skin_options['clustering'] ?? true,
@@ -23,8 +23,7 @@ defined('ABSPATH') || die();
             'mapsearch' => $this->mapsearch,
             'autoGPS' => $this->autoGPS,
             'max_bounds' => $this->maxBounds,
-        ]);
-        ?>
+        ]); ?>
     </div>
 
     <?php if($this->sm_shortcode && $this->sm_position === 'bottom') echo LSD_Kses::form($this->get_search_module()); ?>

@@ -49,7 +49,7 @@ class LSD_Element_Labels extends LSD_Element
         );
     }
 
-    public static function styles($label_id)
+    public static function styles($label_id): string
     {
         $color = get_term_meta($label_id, 'lsd_color', true);
         $text = LSD_Base::get_text_color($color);

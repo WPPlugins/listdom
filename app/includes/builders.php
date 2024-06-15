@@ -15,7 +15,12 @@ class LSD_Builders extends LSD_Base
     /**
      * @var LSD_PTypes_Listing_Single
      */
-    public $single;
+    private $single;
+
+    /**
+     * @var LSD_Entity_Listing
+     */
+    private $listing;
 
     /**
 	 * Constructor method
@@ -23,13 +28,22 @@ class LSD_Builders extends LSD_Base
 	public function __construct()
     {
         parent::__construct();
+
+        $this->single = null;
+        $this->listing = null;
 	}
 
-    public function single($single)
+    public function single($single): LSD_Builders
     {
         $this->single = $single;
         return $this;
 	}
+
+    public function listing(LSD_Entity_Listing $listing): LSD_Builders
+    {
+        $this->listing = $listing;
+        return $this;
+    }
 
     public function build($template_id)
     {
@@ -46,10 +60,11 @@ class LSD_Builders extends LSD_Base
         return $this->content($template_id);
     }
 
-    public function elementor($template_id)
+    public function elementor($template_id): string
     {
         // Payload
         LSD_Payload::set('single', $this->single);
+        LSD_Payload::set('listing', $this->listing);
 
         // Build Content
         return Elementor\Plugin::instance()

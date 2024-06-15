@@ -20,7 +20,7 @@ class LSD_API_Resources_Embed extends LSD_API_Resource
         parent::__construct();
 	}
 
-    public static function get($embed)
+    public static function get($embed): array
     {
         return apply_filters('lsd_api_resource_embed', $embed);
 	}

@@ -215,8 +215,8 @@ class LSD_Search_Helper extends LSD_Base
         $current = $args['current'] ?? null;
 
         $max_levels = 1;
-        $current_parents = ($current ? LSD_Taxonomies::parents(get_term($current)) : []);
-        $available_parents_for_childs = ($current ? array_merge($current_parents, [$current]) : []);
+        $current_parents = $current ? LSD_Taxonomies::parents(get_term($current)) : [];
+        $available_parents_for_childs = $current ? array_merge($current_parents, [$current]) : [];
 
         $terms = get_terms([
             'taxonomy' => $key,

@@ -93,7 +93,7 @@ class LSD_Widgets_Terms extends WP_Widget
         </p>';
     }
 
-    public function update($new_instance, $old_instance)
+    public function update($new_instance, $old_instance): array
     {
         $instance = [];
         $instance['title'] = isset($new_instance['title']) ? sanitize_text_field($new_instance['title']) : '';

@@ -79,7 +79,7 @@ $availability = isset($elements['availability']['enabled']) && $elements['availa
 		<?php if($share) echo LSD_Kses::element($share); ?>
 
     </div>
-    <div class="lsd-col-4 lsd-single-page-section-right-col">
+    <div class="lsd-col-4 lsd-single-page-section-right-col lsd-flex lsd-flex-col lsd-flex-content-start lsd-flex-items-stretch lsd-gap-4">
 		
 		<?php if($owner) echo LSD_Kses::form($owner); ?>
 		<?php if($features) echo LSD_Kses::element($features); ?>

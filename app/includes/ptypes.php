@@ -65,15 +65,15 @@ class LSD_PTypes extends LSD_Base
             
             case LSD_Base::PTYPE_SHORTCODE:
                 ?>
-                <p class="lsd-blank-state-message"><?php esc_html_e("You can create different shortcodes by selecting the map skin, style and filtering listings.", 'listdom'); ?></p>
+                <p class="lsd-blank-state-message"><?php esc_html_e("Use the shortcodes to show a list of your directories and listings on any page and with your desired skin and style.", 'listdom'); ?></p>
                 <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php esc_html_e('Create your first shortcode', 'listdom'); ?></a>
                 <?php
                 break;
 
             case LSD_Base::PTYPE_SEARCH:
                 ?>
-                <p class="lsd-blank-state-message"><?php esc_html_e("You can create various search form by inserting different fields, rows etc.!", 'listdom'); ?></p>
-                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php esc_html_e('Create your first search form', 'listdom'); ?></a>
+                <p class="lsd-blank-state-message"><?php esc_html_e("You can create various search and filter forms by inserting different fields, rows etc.!", 'listdom'); ?></p>
+                <a class="button button-primary button-hero" href="<?php echo admin_url('post-new.php?post_type='.$post_type); ?>"><?php esc_html_e('Create your first search and filter form', 'listdom'); ?></a>
                 <?php
                 break;
 

@@ -81,7 +81,7 @@ $positions = $this->get_map_control_positions();
                 <option value="0"><?php esc_html_e('Disabled', 'listdom'); ?></option>
                 <option value="1" <?php echo isset($mapcontrols['scale']) && $mapcontrols['scale'] == 1 ? 'selected="selected"' : ''; ?>><?php esc_html_e('Enabled', 'listdom'); ?></option>
             </select>
-            <p class="description"><?php esc_html_e('Displays a map scale element in bottom of map. This control is disabled by default.', 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e('Displays a map scale element in the bottom of the map. This control is disabled by default.', 'listdom'); ?></p>
         </li>
         <li>
             <label for="lsd_map_control_fullscreen"><?php esc_html_e('Fullscreen Control', 'listdom'); ?></label>
@@ -89,7 +89,7 @@ $positions = $this->get_map_control_positions();
                 <option value="0"><?php esc_html_e('Disabled', 'listdom'); ?></option>
                 <option value="1" <?php echo isset($mapcontrols['fullscreen']) && $mapcontrols['fullscreen'] == 1 ? 'selected="selected"' : ''; ?>><?php esc_html_e('Enabled', 'listdom'); ?></option>
             </select>
-            <p class="description"><?php esc_html_e('Offers the option to open the map in fullscreen mode. This control is enabled by default on mobile devices, and is disabled by default on desktop.', 'listdom'); ?></p>
+            <p class="description"><?php esc_html_e('Offers the option to open the map in full screen mode. This control is enabled by default on mobile devices, and is disabled by default on the desktop.', 'listdom'); ?></p>
         </li>
     </ul>
 </div>

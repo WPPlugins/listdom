@@ -37,7 +37,7 @@ if(!count($enableds)) return '';
 			<i class="lsd-icon fas fa-caret-right"></i>
 		</span>
 		<select title="<?php esc_attr_e('Sort By', 'listdom'); ?>">
-			<?php foreach($enableds as $key=>$option): ?>
+			<?php foreach($enableds as $key => $option): ?>
 			<option value="<?php echo esc_attr($key); ?>" data-order="ASC" <?php echo $this->orderby == $key && $this->order == 'ASC' ? 'selected="selected"' : ''; ?>><?php echo esc_html__($option['name'], 'listdom'); ?> &#8593;</option>
 			<option value="<?php echo esc_attr($key); ?>" data-order="DESC" <?php echo $this->orderby == $key && $this->order == 'DESC' ? 'selected="selected"' : ''; ?>><?php echo esc_html__($option['name'], 'listdom'); ?> &#8595;</option>
 			<?php endforeach; ?>

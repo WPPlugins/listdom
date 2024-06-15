@@ -5,6 +5,7 @@ defined('ABSPATH') || die();
 /** @var LSD_Shortcodes_Taxonomy $this */
 
 $grid = $this->atts['grid'] ?? 1;
+if(!in_array($grid, [1, 2, 3, 4, 6])) $grid = 3;
 ?>
 <div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-simple lsd-font-m lsd-columns-<?php echo esc_attr($this->columns); ?>">
     <?php if(!count($this->terms)): ?>

@@ -42,7 +42,7 @@ class LSD_Widgets_Shortcode extends WP_Widget
 
         // Print the skin output
         $shortcode = new LSD_Shortcodes_Listdom();
-        echo LSD_Kses::page($shortcode->widget($shortcode_id));
+        echo LSD_Kses::full($shortcode->widget($shortcode_id));
 
         // After Widget
         echo ($args['after_widget'] ?? '');
@@ -50,7 +50,17 @@ class LSD_Widgets_Shortcode extends WP_Widget
 
     public function form($instance)
     {
-        $shortcodes = get_posts(['post_type'=>LSD_Base::PTYPE_SHORTCODE, 'posts_per_page'=>'-1', 'meta_query'=>[['key'=>'lsd_skin', 'value'=>['singlemap', 'grid', 'list', 'table'], 'compare'=>'IN']]]);
+        $shortcodes = get_posts([
+            'post_type' => LSD_Base::PTYPE_SHORTCODE,
+            'posts_per_page' => '-1',
+            'meta_query' => [
+                [
+                    'key' => 'lsd_skin',
+                    'value' => ['singlemap', 'grid', 'list', 'table', 'slider', 'cover'],
+                    'compare' => 'IN'
+                ]
+            ]
+        ]);
 
         if(count($shortcodes))
         {

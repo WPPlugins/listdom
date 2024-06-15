@@ -28,7 +28,7 @@ class LSD_API_Controller extends LSD_API
         $this->validate = new LSD_API_Validation();
 	}
 
-    public function getUserToken($user_id)
+    public function getUserToken($user_id): string
     {
         $token = $this->str_random(40);
         update_user_meta($user_id, 'lsd_token', $token);
@@ -41,7 +41,7 @@ class LSD_API_Controller extends LSD_API
         delete_user_meta($user_id, 'lsd_token');
 	}
 
-    public function getLoginKey($user_id)
+    public function getLoginKey($user_id): string
     {
         $token = $this->str_random(40);
         update_user_meta($user_id, 'lsd_login', $token);
@@ -84,10 +84,10 @@ class LSD_API_Controller extends LSD_API
         return true;
     }
 
-    public function response(array $response)
+    public function response(array $response): WP_REST_Response
     {
-        $data = isset($response['data']) ? $response['data'] : [];
-        $status = isset($response['status']) ? $response['status'] : 200;
+        $data = $response['data'] ?? [];
+        $status = $response['status'] ?? 200;
 
         $wp = new WP_REST_Response($data);
         $wp->set_status($status);

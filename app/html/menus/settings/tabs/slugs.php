@@ -19,7 +19,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[listings_slug]',
                         'value' => $settings['listings_slug'] ?? ''
                     ]); ?>
-                    <p class="description"><?php echo sprintf(esc_html__("It's for changing single page prefix. For example if you set it to markers, then address of one listing will be something like %s on your website.", 'listdom'), 'https://site.com/markers/blah-blah/'); ?></p>
+                    <p class="description"><?php echo sprintf(esc_html__("This option changes the listing page URL. For example if you set it to Markers, then the address of the listings will be %s.", 'listdom'), 'https://YOURSITE.com/markers/listing-name/'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -95,24 +95,35 @@ $settings = LSD_Options::settings();
         </div>
         <div class="lsd-spacer-10"></div>
         <div class="lsd-form-row">
-			<div class="lsd-col-12">
+			<div class="lsd-col-12 lsd-flex lsd-gap-3">
 				<?php LSD_Form::nonce('lsd_settings_form'); ?>
 				<?php echo LSD_Form::submit([
 					'label' => esc_html__('Save', 'listdom'),
 					'id' => 'lsd_settings_save_button',
                     'class' => 'button button-hero button-primary',
 				]); ?>
+                <div>
+                    <p class="lsd-util-hide lsd-settings-success-message lsd-alert lsd-success lsd-m-0"><?php esc_html_e("Options saved successfully.", 'listdom'); ?></p>
+                    <p class="lsd-util-hide lsd-settings-error-message lsd-alert lsd-error lsd-m-0"><?php esc_html_e("Error: Unable to save options.", 'listdom'); ?></p>
+                </div>
 			</div>
         </div>
     </form>
 </div>
 <script>
-jQuery('#lsd_settings_form').on('submit', function(event)
+jQuery('#lsd_settings_form').on('submit', function(e)
 {
-    event.preventDefault();
+    e.preventDefault();
 
-    // Add loading Class to the button
-    jQuery("#lsd_settings_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
+    // Elements
+    const $button = jQuery("#lsd_settings_save_button");
+    const $success = jQuery(".lsd-settings-success-message");
+    const $error = jQuery(".lsd-settings-error-message");
+
+    // Loading Styles
+    $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
+    $success.addClass('lsd-util-hide');
+    $error.addClass('lsd-util-hide');
 
     const settings = jQuery("#lsd_settings_form").serialize();
     jQuery.ajax(
@@ -122,13 +133,15 @@ jQuery('#lsd_settings_form').on('submit', function(event)
         data: "action=lsd_save_slugs&" + settings,
         success: function()
         {
-            // Remove loading Class from the button
-            jQuery("#lsd_settings_save_button").removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            // Loading Styles
+            $button.removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            $success.removeClass('lsd-util-hide');
         },
         error: function()
         {
-            // Remove loading Class from the button
-            jQuery("#lsd_settings_save_button").removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            // Loading Styles
+            $button.removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            $error.removeClass('lsd-util-hide');
         }
     });
 });

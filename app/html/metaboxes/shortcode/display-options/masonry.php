@@ -11,7 +11,7 @@ $masonry = $options['masonry'] ?? [];
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
-        <p class="description"><?php echo sprintf(esc_html__('Using %s skin, you can show a grid view of the listings with filtering options on top.', 'listdom'), '<strong>'.esc_html__('Masonry', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__('Using the %s skin, you can show a Grid or List view of the listings with a handy filtering option above them.', 'listdom'), '<strong>'.esc_html__('Masonry', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -22,6 +22,7 @@ $masonry = $options['masonry'] ?? [];
     <div class="lsd-col-6">
         <?php echo LSD_Form::select([
             'id' => 'lsd_display_options_skin_masonry_style',
+            'class' => 'lsd-display-options-style-selector',
             'name' => 'lsd[display][masonry][style]',
             'options' => LSD_Styles::masonry(),
             'value' => $masonry['style'] ?? 'style1'
@@ -58,7 +59,7 @@ $masonry = $options['masonry'] ?? [];
             'name' => 'lsd[display][masonry][limit]',
             'value' => $masonry['limit'] ?? '12'
         ]); ?>
-        <p class="description"><?php echo sprintf(esc_html__("Number of Listings Per Page. It should be multiply of %s option. For example if %s is set to 3, you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__("Number of the Listings per page. It should be a multiple of the %s option. For example if the %s is set to 3, then you should set the limit to 3, 6, 9, 12, 30, etc.", 'listdom'), '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>', '<strong>'.esc_html__('Listings Per Row', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -73,7 +74,7 @@ $masonry = $options['masonry'] ?? [];
             'value' => $masonry['list_view'] ?? '0',
             'toggle' => '#lsd_display_options_skin_masonry_listing_per_row_option'
         ]); ?>
-        <p class="description"><?php esc_html_e("Display listings in list view.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Display listings in the List view.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row <?php echo isset($masonry['list_view']) && $masonry['list_view'] ? 'lsd-util-hide' : ''; ?>" id="lsd_display_options_skin_masonry_listing_per_row_option">
@@ -92,7 +93,7 @@ $masonry = $options['masonry'] ?? [];
 </div>
 
 <?php if($this->isPro()): ?>
-<div class="lsd-form-row">
+<div class="lsd-form-row lsd-display-options-builder-option">
     <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Listing Link', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_listing_link',
@@ -102,16 +103,12 @@ $masonry = $options['masonry'] ?? [];
             'id' => 'lsd_display_options_skin_masonry_listing_link',
             'name' => 'lsd[display][masonry][listing_link]',
             'value' => $masonry['listing_link'] ?? 'normal',
-            'options' => [
-                'normal' => esc_html__('Same Window', 'listdom'),
-                'blank' => esc_html__('New Window', 'listdom'),
-                'disabled' => esc_html__('Disabled', 'listdom'),
-            ]
+            'options' => LSD_Base::get_listing_link_methods(),
         ]); ?>
         <p class="description"><?php esc_html_e("Link to listing detail page.", 'listdom'); ?></p>
     </div>
 </div>
-<div class="lsd-form-row">
+<div class="lsd-form-row lsd-display-options-builder-option">
     <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Display Image', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_display_image',
@@ -126,7 +123,7 @@ $masonry = $options['masonry'] ?? [];
         <p class="description"><?php esc_html_e("Display listing image.", 'listdom'); ?></p>
     </div>
 </div>
-<div class="lsd-form-row <?php echo !isset($masonry['display_image']) || $masonry['display_image'] ? '' : 'lsd-util-hide'; ?>" id="lsd_display_options_skin_masonry_image_method">
+<div class="lsd-form-row lsd-display-options-builder-option <?php echo !isset($masonry['display_image']) || $masonry['display_image'] ? '' : 'lsd-util-hide'; ?>" id="lsd_display_options_skin_masonry_image_method">
     <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Image Method', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_image_method',
@@ -153,7 +150,7 @@ $masonry = $options['masonry'] ?? [];
 </div>
 <?php endif; ?>
 
-<div class="lsd-form-row">
+<div class="lsd-form-row lsd-display-options-builder-option">
     <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Display Labels', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_display_labels',
@@ -164,10 +161,10 @@ $masonry = $options['masonry'] ?? [];
             'name' => 'lsd[display][masonry][display_labels]',
             'value' => $masonry['display_labels'] ?? '0'
         ]); ?>
-        <p class="description"><?php esc_html_e("Display listing labels on the image or not.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Activate to display the listing labels on the image.", 'listdom'); ?></p>
     </div>
 </div>
-<div class="lsd-form-row">
+<div class="lsd-form-row lsd-display-options-builder-option">
     <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Display Share Buttons', 'listdom'),
         'for' => 'lsd_display_options_skin_masonry_display_share_buttons',
@@ -178,6 +175,6 @@ $masonry = $options['masonry'] ?? [];
             'name' => 'lsd[display][masonry][display_share_buttons]',
             'value' => $masonry['display_share_buttons'] ?? '0'
         ]); ?>
-        <p class="description"><?php esc_html_e("Display share buttons.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("Activate to display the share buttons.", 'listdom'); ?></p>
     </div>
 </div>

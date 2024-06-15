@@ -133,8 +133,9 @@ class LSD_Dashboard_Terms extends LSD_Base
         $multiple = isset($args['multiple']) && $args['multiple'];
         $none = isset($args['none']) && $args['none'];
         $none_label = $args['none_label'] ?? '-----';
+        $required = $args['required'] ?? false;
 
-        $output = '<select name="'.esc_attr($name).($multiple ? '[]' : '').'" id="'.esc_attr($id).'" class="'.esc_attr($class).'" '.($multiple ? 'multiple' : '').'>';
+        $output = '<select name="'.esc_attr($name).($multiple ? '[]' : '').'" id="'.esc_attr($id).'" class="'.esc_attr($class).'" '.($multiple ? 'multiple' : '').' '.($required ? 'required' : '').'>';
         if($none) $output .= '<option class="level-0" value="">'.$none_label.'</option>';
 
         $output .= self::options($a, 0, $selected, 0);

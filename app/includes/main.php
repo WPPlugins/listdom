@@ -34,7 +34,7 @@ class LSD_Main extends LSD_Base
         return version_compare($installed_db_ver, LSD_Base::DB_VERSION, '<');
     }
 
-    public function geopoint($address)
+    public function geopoint($address): array
     {
         $address = urlencode(apply_filters('lsd_geopoint_address', $address));
 
@@ -75,7 +75,7 @@ class LSD_Main extends LSD_Base
      * Returns weekdays
      * @return array
      */
-    public static function get_weekdays()
+    public static function get_weekdays(): array
     {
         $week_start = LSD_Main::get_first_day_of_week();
 
@@ -129,7 +129,7 @@ class LSD_Main extends LSD_Base
         return '<div class="g-recaptcha '.sanitize_html_class($class).'" data-sitekey="'.esc_attr($sitekey).'"></div>';
     }
 
-    public static function grecaptcha_check($g_recaptcha_response, $remote_ip = null)
+    public static function grecaptcha_check($g_recaptcha_response, $remote_ip = null): bool
     {
         // Listdom Options
         $settings = LSD_Options::settings();
@@ -161,7 +161,7 @@ class LSD_Main extends LSD_Base
         else return false;
     }
 
-    public static function download($url, $args = [])
+    public static function download($url, $args = []): string
     {
         return wp_remote_retrieve_body(wp_remote_get($url, $args));
     }
@@ -186,10 +186,10 @@ class LSD_Main extends LSD_Base
             $date = $d[2].'-'.$d[1].'-'.$d[0];
         }
 
-        return date($to, strtotime($date));
+        return date($to, LSD_Base::strtotime($date));
     }
 
-    public function jstophp_format($js_format = 'yyyy-mm-dd')
+    public function jstophp_format($js_format = 'yyyy-mm-dd'): string
     {
         if($js_format === 'dd-mm-yyyy') $php_format = 'd-m-Y';
         elseif($js_format === 'yyyy/mm/dd') $php_format = 'Y/m/d';
@@ -201,7 +201,7 @@ class LSD_Main extends LSD_Base
         return $php_format;
     }
 
-    public static function get_name_parts($fullname)
+    public static function get_name_parts($fullname): array
     {
         $ex = explode(' ', trim($fullname));
 
@@ -215,12 +215,12 @@ class LSD_Main extends LSD_Base
         return [$first_name, $last_name];
     }
 
-    public function is_geo_request()
+    public function is_geo_request(): bool
     {
         $vars = array_merge($_GET, $_POST);
 
         $sf = isset($vars['sf']) && is_array($vars['sf']) ? $vars['sf'] : [];
-        return (isset($sf['min_latitude'], $sf['max_latitude'], $sf['min_longitude'], $sf['max_longitude']));
+        return isset($sf['min_latitude'], $sf['max_latitude'], $sf['min_longitude'], $sf['max_longitude']);
     }
 
     /**
@@ -228,7 +228,7 @@ class LSD_Main extends LSD_Base
      * @param $value
      * @return int|null
      */
-    public static function get_post_id_by_meta($key, $value)
+    public static function get_post_id_by_meta(string $key, $value)
     {
         $db = new LSD_db();
         return $db->select("SELECT `post_id` FROM `#__postmeta` WHERE `meta_key`='".esc_sql($key)."' AND `meta_value`='".esc_sql($value)."'", 'loadResult');

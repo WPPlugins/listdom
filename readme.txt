@@ -5,7 +5,7 @@ Tags: business directory plugin, listing plugin, classified plugin, local busine
 Requires at least: 4.0.0
 Requires PHP: 7.0
 Tested up to: 6.5
-Stable tag: 3.2.0
+Stable tag: 3.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,7 +104,7 @@ Listdom is a robust WordPress directory plugin developed by Webilia. This [WordP
 
 *   Powerful notifications manager (Admin and user notification emails)
 *   [Custom CSS styles](https://webilia.com/docs/listdom/settings/custom-styles-classifieds?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Custom+CSS+styles)
-*   [Google Recaptcha](https://webilia.com/docs/listdom/settings/general-settings?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Google+Recaptcha)
+*   [Google reCAPTCHA](https://webilia.com/docs/listdom/settings/general-settings?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Google+Recaptcha)
 *   Multi-Site compatibility
 *   [Advanced configuration options](https://webilia.com/docs/listdom/settings/general-settings?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Advanced+configuration+options)
 *   Disable Font Awesome package
@@ -318,6 +318,20 @@ You're able to insert your Mapbox API key in configuration options and use Mapbo
 16. Powerful Search or Filter Bars
 
 == Changelog ==
+
+= 3.3.0 =
+* Added listing author role for ease of user management in frontend submission.
+* [PRO] Added lightbox option to listing link methods.
+* [PRO] Added maximum gallery images to the frontend listing submission.
+* [PRO] Added maximum description length to the frontend listing submission.
+* [PRO] Added maximum number of tags to the frontend listing submission.
+* Improved listdom interfaces in backend and frontend.
+* Improved loading of Google Maps API.
+* Improved listdom settings menu.
+* Fixed some issues in trial and license activation.
+* Fixed an scroll issue in sortbar.
+* Fixed issue of not displaying the success and error messages in listdom dashboard.
+* Fixed an issue when latitude and / or longitude are wrong.
 
 = 3.2.0 =
 * Added an option to disable contact form of owner element.

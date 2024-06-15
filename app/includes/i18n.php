@@ -34,10 +34,10 @@ class LSD_i18n extends LSD_Base
         // Get current locale
         $locale = apply_filters('plugin_locale', get_locale(), 'listdom');
 
-        // WordPress language directory /wp-content/languages/listdom-en_US.mo
+        // WordPress' language directory /wp-content/languages/listdom-en_US.mo
         $language_filepath = WP_LANG_DIR.'/listdom-'.$locale.'.mo';
 
-        // If language file exists on WordPress language directory use it
+        // If language file exists on WordPress' language directory use it
         if($file->exists($language_filepath))
         {
             load_textdomain('listdom', $language_filepath);

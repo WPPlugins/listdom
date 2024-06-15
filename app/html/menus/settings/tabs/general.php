@@ -62,7 +62,7 @@ $settings = LSD_Options::settings();
             </div>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label([
-                    'title' => esc_html__('Listing Link Status', 'listdom'),
+                    'title' => esc_html__('Listing Custom Link', 'listdom'),
                     'for' => 'lsd_settings_listing_link_status',
                 ]); ?></div>
                 <div class="lsd-col-4">
@@ -71,7 +71,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[listing_link_status]',
                         'value' => $settings['listing_link_status'] ?? '1',
                     ]); ?>
-                    <p class="description"><?php esc_html_e("You can disable listing link if needed.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("You can disable the listing custom link field.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -104,7 +104,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[default_currency]',
                         'value' => $settings['default_currency'] ?? ''
                     ]); ?>
-                    <p class="description"><?php esc_html_e("It sets as currency while adding a new listing!", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("Select the default currency used in the listings.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -120,7 +120,7 @@ $settings = LSD_Options::settings();
                         'placeholder' => esc_html__('No Listing Found!', 'listdom'),
                         'value' => $settings['no_listings_message'] ?? ''
                     ]); ?>
-                    <p class="description lsd-mb-0"><?php esc_html_e("It will show instead of search results when nothing found. You can insert HTML and shortcodes.", 'listdom'); ?></p>
+                    <p class="description lsd-mb-0"><?php esc_html_e("It will be displayed instead of the search results when nothing is found. You can insert a text, HTML, or shortcodes.", 'listdom'); ?></p>
                 </div>
             </div>
         </div>
@@ -151,7 +151,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[map_provider]',
                         'value' => $settings['map_provider'] ?? 'leaflet'
                     ]); ?>
-                    <p class="description"><?php esc_html_e("You can change the map provider in certain shortcodes!", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("You can change the map provider in each shortcodes too.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
@@ -166,7 +166,7 @@ $settings = LSD_Options::settings();
                             'name' => 'lsd[googlemaps_api_key]',
                             'value' => $settings['googlemaps_api_key'] ?? ''
                         ]); ?>
-                        <p class="description"><?php esc_html_e("Google API Key is mandatory otherwise Google Maps doesn't work. You can get an API key from Google.", 'listdom'); ?></p>
+                        <p class="description"><?php esc_html_e("Google API Key is mandatory. Otherwise the Google Maps doesn't work. You can get an API key from the Google.", 'listdom'); ?></p>
                     </div>
                 </div>
             </div>
@@ -454,6 +454,62 @@ $settings = LSD_Options::settings();
                 </div>
             </div>
 
+            <h3 class="lsd-mb-4"><?php esc_html_e('Restrictions', 'listdom'); ?></h3>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label([
+                    'title' => esc_html__('Maximum Gallery Images', 'listdom'),
+                    'for' => 'lsd_settings_submission_max_gallery_images',
+                ]); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::number([
+                        'id' => 'lsd_settings_submission_max_gallery_images',
+                        'value' => $settings['submission_max_gallery_images'] ?? '',
+                        'name' => 'lsd[submission_max_gallery_images]',
+                        'attributes' => [
+                            'min' => 0,
+                            'step' => 1
+                        ]
+                    ]); ?>
+                    <p class="description lsd-mb-2"><?php esc_html_e("Leave it empty for unlimited number of images", 'listdom'); ?></p>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label([
+                    'title' => esc_html__('Maximum Description Length', 'listdom'),
+                    'for' => 'lsd_settings_submission_max_description_length',
+                ]); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::number([
+                        'id' => 'lsd_settings_submission_max_description_length',
+                        'value' => $settings['submission_max_description_length'] ?? '',
+                        'name' => 'lsd[submission_max_description_length]',
+                        'attributes' => [
+                            'min' => 0,
+                            'step' => 10
+                        ]
+                    ]); ?>
+                    <p class="description lsd-mb-2"><?php esc_html_e("Leave it empty for unlimited length", 'listdom'); ?></p>
+                </div>
+            </div>
+            <div class="lsd-form-row">
+                <div class="lsd-col-2"><?php echo LSD_Form::label([
+                    'title' => esc_html__('Maximum Number of Tags', 'listdom'),
+                    'for' => 'lsd_settings_submission_max_tags_count',
+                    ]); ?></div>
+                <div class="lsd-col-4">
+                    <?php echo LSD_Form::number([
+                        'id' => 'lsd_settings_submission_max_tags_count',
+                        'value' => $settings['submission_max_tags_count'] ?? '',
+                        'name' => 'lsd[submission_max_tags_count]',
+                        'attributes' => [
+                            'min' => 0,
+                            'step' => 1
+                        ]
+                    ]); ?>
+                    <p class="description lsd-mb-2"><?php esc_html_e("Leave it empty for unlimited number of tags", 'listdom'); ?></p>
+                </div>
+            </div>
+
             <h3 class="lsd-mb-4"><?php esc_html_e('Modules', 'listdom'); ?></h3>
             <?php foreach($dashboard->modules() as $module): ?>
             <div class="lsd-form-row">
@@ -586,7 +642,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[grecaptcha_status]',
                         'toggle' => '#lsd_settings_grecaptcha_options'
                     ]); ?>
-                    <p class="description"><?php esc_html_e("Protect Listdom forms against spammer robots using Google recaptcha feature.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("Protect Listdom forms against spammer robots using Google reCAPTCHA V2.", 'listdom'); ?></p>
                 </div>
             </div>
             <div id="lsd_settings_grecaptcha_options" <?php echo ((isset($settings['grecaptcha_status']) and $settings['grecaptcha_status']) ? '' : 'style="display: none;"'); ?>>
@@ -652,24 +708,35 @@ $settings = LSD_Options::settings();
 
         <div class="lsd-spacer-10"></div>
         <div class="lsd-form-row">
-			<div class="lsd-col-12">
+			<div class="lsd-col-12 lsd-flex lsd-gap-3">
 				<?php LSD_Form::nonce('lsd_settings_form'); ?>
 				<?php echo LSD_Form::submit([
 					'label' => esc_html__('Save', 'listdom'),
 					'id' => 'lsd_settings_save_button',
                     'class' => 'button button-hero button-primary',
 				]); ?>
+                <div>
+                    <p class="lsd-util-hide lsd-settings-success-message lsd-alert lsd-success lsd-m-0"><?php esc_html_e("Options saved successfully.", 'listdom'); ?></p>
+                    <p class="lsd-util-hide lsd-settings-error-message lsd-alert lsd-error lsd-m-0"><?php esc_html_e("Error: Unable to save options.", 'listdom'); ?></p>
+                </div>
 			</div>
         </div>
     </form>
 </div>
 <script>
-jQuery('#lsd_settings_form').on('submit', function(event)
+jQuery('#lsd_settings_form').on('submit', function(e)
 {
-    event.preventDefault();
+    e.preventDefault();
 
-    // Add loading Class to the button
-    jQuery("#lsd_settings_save_button").addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
+    // Elements
+    const $button = jQuery("#lsd_settings_save_button");
+    const $success = jQuery(".lsd-settings-success-message");
+    const $error = jQuery(".lsd-settings-error-message");
+
+    // Loading Styles
+    $button.addClass('loading').html('<i class="lsd-icon fa fa-spinner fa-pulse fa-fw"></i>');
+    $success.addClass('lsd-util-hide');
+    $error.addClass('lsd-util-hide');
 
     const settings = jQuery("#lsd_settings_form").serialize();
     jQuery.ajax(
@@ -679,13 +746,15 @@ jQuery('#lsd_settings_form').on('submit', function(event)
         data: "action=lsd_save_settings&" + settings,
         success: function()
         {
-            // Remove loading Class from the button
-            jQuery("#lsd_settings_save_button").removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            // Loading Styles
+            $button.removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            $success.removeClass('lsd-util-hide');
         },
         error: function()
         {
-            // Remove loading Class from the button
-            jQuery("#lsd_settings_save_button").removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            // Loading Styles
+            $button.removeClass('loading').html("<?php echo esc_js(esc_attr__('Save', 'listdom')); ?>");
+            $error.removeClass('lsd-util-hide');
         }
     });
 });

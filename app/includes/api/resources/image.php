@@ -20,7 +20,7 @@ class LSD_API_Resources_Image extends LSD_API_Resource
         parent::__construct();
 	}
 
-    public static function get($id)
+    public static function get($id): array
     {
         return apply_filters('lsd_api_resource_image', [
             'id' => $id,

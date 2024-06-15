@@ -70,7 +70,7 @@ class LSD_Element extends LSD_Base
     /**
      * @param LSD_Entity_Listing $listing
      */
-    public function set_listing($listing)
+    public function set_listing(LSD_Entity_Listing $listing)
     {
         $this->listing = $listing;
     }

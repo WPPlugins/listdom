@@ -19,10 +19,10 @@ class LSD_Element_Share extends LSD_Element
 
     /**
 	 * Constructor method
-     * @param array $args
      * @param string $layout
+     * @param array $args
 	 */
-	public function __construct($layout = 'full', $args = [])
+	public function __construct(string $layout = 'full', array $args = [])
     {
         // Call the parent constructor
         parent::__construct();

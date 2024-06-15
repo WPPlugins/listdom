@@ -57,7 +57,7 @@ jQuery(document).ready(function()
 						</tr>
 					</thead>
 					<tbody>
-						<?php echo LSD_Kses::page($listings_html); ?>
+						<?php echo LSD_Kses::full($listings_html); ?>
 					</tbody>
 				</table>
 			</div>

@@ -11,7 +11,7 @@ $singlemap = $options['singlemap'] ?? [];
 <div class="lsd-form-row">
     <div class="lsd-col-2"></div>
     <div class="lsd-col-10">
-        <p class="description"><?php echo sprintf(esc_html__('Using %s skin, you can show a simple and clean map of listings in your website.', 'listdom'), '<strong>'.esc_html__('Single Map', 'listdom').'</strong>'); ?></p>
+        <p class="description"><?php echo sprintf(esc_html__('Using the %s skin, you can show a simple and clean map with the directories and listings markers in your website.', 'listdom'), '<strong>'.esc_html__('Single Map', 'listdom').'</strong>'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row">
@@ -88,12 +88,12 @@ $singlemap = $options['singlemap'] ?? [];
             'options' => [
                 'infowindow' => esc_html__('Open Infowindow', 'listdom'),
                 'redirect' => esc_html__('Redirect to Listing Details Page', 'listdom'),
-                'lightbox' => esc_html__('Open Listing Details in Lightbox', 'listdom'),
+                'lightbox' => esc_html__('Open Listing Details in a Lightbox', 'listdom'),
                 'none' => esc_html__('None', 'listdom')
             ],
             'value' => $singlemap['mapobject_onclick'] ?? 'infowindow'
         ]); ?>
-        <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on Marker or Shape on the map or open the listing details page directly.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("You can select to show an infowindow when someone clicks on a marker or shape on the map or open the listing details page directly. Also it's possible to show the details on a Lightbox without reloading the page.", 'listdom'); ?></p>
     </div>
 </div>
 <div class="lsd-form-row lsd-map-provider-dependency lsd-map-provider-dependency-googlemap">
@@ -129,6 +129,6 @@ $singlemap = $options['singlemap'] ?? [];
             'name' => 'lsd[display][singlemap][limit]',
             'value' => $singlemap['limit'] ?? '300'
         ]); ?>
-        <p class="description"><?php esc_html_e("If you increase the limit to more than 300, then the page may loads pretty slow. We suggest you to use filter options to filter only the listings that you want to show.", 'listdom'); ?></p>
+        <p class="description"><?php esc_html_e("This option contrlos the number of the items showed on the map. If you increase the limit to more than 300, then the page may load pretty slow. We suggest you to use filter options to filter only the listings that you want to include in this shortcode.", 'listdom'); ?></p>
     </div>
 </div>

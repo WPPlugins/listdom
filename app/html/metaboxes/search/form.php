@@ -20,8 +20,7 @@ if(!is_array($form)) $form = [];
                 'value' => isset($form['style']) && $form['style'] ? $form['style'] : null,
                 'options' => [
                     'default' => esc_html__('Default', 'listdom'),
-                    'sidebar' => esc_html__('Sidebar', 'listdom'),
-                    'float' => esc_html__('Float', 'listdom')
+                    'sidebar' => esc_html__('Sidebar', 'listdom')
                 ],
                 'class' => 'widefat',
             ]); ?>
@@ -40,7 +39,7 @@ if(!is_array($form)) $form = [];
                 'class' => 'widefat',
                 'show_empty' => true,
             ]); ?>
-            <p class="description"><?php echo esc_html__("If you want to include it in a skin you don't need to select results page and shortcode. You can leave them empty!", 'listdom'); ?></p>
+            <p class="description"><?php echo esc_html__("Select the page that you want to see the search and filter results there. The page should include a Listdom skin shortcode.", 'listdom'); ?></p>
         </div>
     </div>
     <div class="lsd-row">
@@ -57,7 +56,7 @@ if(!is_array($form)) $form = [];
                 'only_archive_skins' => true,
                 'show_empty' => true,
             ]); ?>
-            <p class="description"><?php echo sprintf(esc_html__('The search widget send the query to %s option so you should select the page that you want to see results there! Also if there are multiple shortcode / widgets in your selected page, then you should specify %s too otherwise all the shortcodes / widgets will be filtered!', 'listdom'), '<strong>'.esc_html__('Results Page', 'listdom').'</strong>', '<strong>'.esc_html__('Target Shortcode', 'listdom').'</strong>'); ?></p>
+            <p class="description"><?php echo sprintf(esc_html__("If there are multiple shortcodes/widgets in your selected page, then you should specify the Target Shortcode too. Otherwise all of the shortcodes/widgets will be filtered! Note: Another way to connect this form to a skin shortcode is to choose this form on the desired shortcode setting.", 'listdom'), '<strong>'.esc_html__('Results Page', 'listdom').'</strong>', '<strong>'.esc_html__('Target Shortcode', 'listdom').'</strong>'); ?></p>
         </div>
     </div>
     <div class="lsd-row">

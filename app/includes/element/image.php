@@ -49,7 +49,7 @@ class LSD_Element_Image extends LSD_Element
         );
     }
 
-    public function cover($size = [350, 220], $post_id = null)
+    public function cover($size = [350, 220], $post_id = null, $link_method = 'normal')
     {
         if(is_null($post_id))
         {

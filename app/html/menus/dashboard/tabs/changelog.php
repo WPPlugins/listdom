@@ -3,7 +3,46 @@
 defined('ABSPATH') || die();
 ?>
 <div class="lsd-changelog-wrap">
-    <h2>v3.2.0 <span>March 23th, 2024</span></h2>
+    <h2>v3.3.0 <span>June 14th, 2024</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added listing author role for ease of user management in frontend submission.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added lightbox option to listing link methods.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added maximum gallery images to the frontend listing submission.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added maximum description length to the frontend listing submission.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added maximum number of tags to the frontend listing submission.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved listdom interfaces in backend and frontend.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved loading of Google Maps API.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved listdom settings menu.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some issues in trial and license activation.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an scroll issue in sortbar.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed issue of not displaying the success and error messages in listdom dashboard.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue when latitude and / or longitude are wrong.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v3.2.0 <span>March 23rd, 2024</span></h2>
     <ul class="lsd-changelog">
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added an option to disable contact form of owner element.', 'listdom'); ?></span>

@@ -103,6 +103,8 @@ class LSD_Taxonomies_Category extends LSD_Taxonomies
             'hierarchical' => 1,
             'orderby' => 'name',
             'order' => 'ASC',
+            'required' => true,
+            'option_none_value' => '',
         ]);
 
         // Additional Categories
