@@ -3,7 +3,7 @@
         'name' => 'webilia/listdom',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '92deb64e148f88cc1f7e9ae941f4dcf641502715',
+        'reference' => '3bb0ec19bf32cad96203eaab1916aeb526e08222',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -247,7 +247,7 @@
         'webilia/listdom' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '92deb64e148f88cc1f7e9ae941f4dcf641502715',
+            'reference' => '3bb0ec19bf32cad96203eaab1916aeb526e08222',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

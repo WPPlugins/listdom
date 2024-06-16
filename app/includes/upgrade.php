@@ -50,6 +50,7 @@ class LSD_Upgrade extends LSD_Base
         if(version_compare($version, '2.5.1', '<')) $this->v251();
         if(version_compare($version, '3.2.0', '<')) $this->v320();
         if(version_compare($version, '3.3.0', '<')) $this->v330();
+        if(version_compare($version, '3.3.1', '<')) $this->v331();
     }
 
     private function socials()
@@ -60,6 +61,14 @@ class LSD_Upgrade extends LSD_Base
         );
 
         update_option('lsd_socials', $socials);
+    }
+
+    private function reset_validations()
+    {
+        // Database
+        $db = new LSD_db();
+
+        $db->q("DELETE FROM `#__options` WHERE `option_name` LIKE '%lsd_product_validation_%'");
     }
 
     private function v121()
@@ -593,6 +602,12 @@ class LSD_Upgrade extends LSD_Base
             'edit_listing' => true,
             'upload_files' => true,
         ]);
+    }
+
+    private function v331()
+    {
+        // Reset Validations
+        $this->reset_validations();
     }
 }
 

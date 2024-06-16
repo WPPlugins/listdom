@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Listdom\n"
-"POT-Creation-Date: 2024-06-14 18:05-0700\n"
-"PO-Revision-Date: 2024-06-14 18:05-0700\n"
+"POT-Creation-Date: 2024-06-15 16:53-0700\n"
+"PO-Revision-Date: 2024-06-15 16:53-0700\n"
 "Last-Translator: Totalery <info@totalery.com>\n"
 "Language-Team: Webilia <info@webilia.com>\n"
 "Language: en_US\n"
@@ -139,20 +139,20 @@ msgid ""
 msgstr ""
 
 #: app/html/menus/dashboard/tabs/changelog.php:12
-msgid "[Pro] Added lightbox option to listing link methods."
+msgid "[PRO] Added lightbox option to listing link methods."
 msgstr ""
 
 #: app/html/menus/dashboard/tabs/changelog.php:15
-msgid "[Pro] Added maximum gallery images to the frontend listing submission."
+msgid "[PRO] Added maximum gallery images to the frontend listing submission."
 msgstr ""
 
 #: app/html/menus/dashboard/tabs/changelog.php:18
 msgid ""
-"[Pro] Added maximum description length to the frontend listing submission."
+"[PRO] Added maximum description length to the frontend listing submission."
 msgstr ""
 
 #: app/html/menus/dashboard/tabs/changelog.php:21
-msgid "[Pro] Added maximum number of tags to the frontend listing submission."
+msgid "[PRO] Added maximum number of tags to the frontend listing submission."
 msgstr ""
 
 #: app/html/menus/dashboard/tabs/changelog.php:24
@@ -4652,9 +4652,9 @@ msgstr ""
 
 #: app/includes/plugin/licensing.php:94
 msgid ""
-"The license key is either invalid, not meant for this product, or has "
-"reached its activation limit. Please verify the key or obtain a new one if "
-"needed."
+"The license key is either invalid, expired, not meant for this product, or "
+"has reached its activation limit. Please verify the key or obtain a new one "
+"if needed."
 msgstr ""
 
 #: app/includes/plugin/licensing.php:95
@@ -5658,7 +5658,7 @@ msgstr ""
 msgid "No Tags"
 msgstr ""
 
-#: app/includes/upgrade.php:590
+#: app/includes/upgrade.php:599
 msgid "Listdom Author"
 msgstr ""
 

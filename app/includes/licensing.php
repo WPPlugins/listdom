@@ -58,7 +58,7 @@ class LSD_Licensing extends LSD_Base
             if(!$valid && LSD_Licensing::isTrial($prefix)) $valid = 2;
 
             // Set to Transient
-            set_transient($key, $valid, current_time('timestamp') + DAY_IN_SECONDS);
+            set_transient($key, $valid, DAY_IN_SECONDS);
         }
 
         // Filter Validation
