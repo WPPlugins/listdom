@@ -187,6 +187,18 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
         switch($this->style)
         {
+            case 'dynamic':
+
+                return $this->dynamic();
+
+            case 'style4':
+
+                return $this->style4();
+
+            case 'style3':
+
+                return $this->style3();
+
             case 'style2':
 
                 return $this->style2();
@@ -240,7 +252,14 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
             $embeds = $this->embeds();
             $rendered = str_replace('{embed}', LSD_Kses::rich($embeds), $rendered);
         }
-		
+
+        // Listing Featured Video
+        if(strpos($this->pattern, '{video}') !== false)
+        {
+            $video = $this->featured_video();
+            $rendered = str_replace('{video}', LSD_Kses::rich($video), $rendered);
+        }
+
         // Listing Address
         if(strpos($this->pattern, '{address}') !== false)
         {
@@ -356,6 +375,39 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         // Generate Output
         ob_start();
         include lsd_template('single/style2.php');
+        $output = ob_get_clean();
+
+        // Wrap the content
+        return $this->wrapper($output);
+    }
+
+    public function style3()
+    {
+        // Generate Output
+        ob_start();
+        include lsd_template('single/style3.php');
+        $output = ob_get_clean();
+
+        // Wrap the content
+        return $this->wrapper($output);
+    }
+
+    public function style4()
+    {
+        // Generate Output
+        ob_start();
+        include lsd_template('single/style4.php');
+        $output = ob_get_clean();
+
+        // Wrap the content
+        return $this->wrapper($output);
+    }
+
+    public function dynamic()
+    {
+        // Generate Output
+        ob_start();
+        include lsd_template('single/dynamic.php');
         $output = ob_get_clean();
 
         // Wrap the content
@@ -595,10 +647,11 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function gallery(): string
+    public function gallery($style = ''): string
     {
         $gallery = $this->entity->get_gallery([
-            'lightbox' => $this->details_page_options['elements']['gallery']['lightbox'] ?? 1
+            'lightbox' => $this->details_page_options['elements']['gallery']['lightbox'] ?? 1,
+            'style' => $style ?: ($this->details_page_options['elements']['gallery']['style'] ?? 'lightbox')
         ]);
 
         // Don't show anything when there is no Gallery!
@@ -624,6 +677,21 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         $output .= '<div class="lsd-single-element lsd-single-embed">'.$embeds.'</div>';
 		$output .= '</div></div>';
 		
+        return $output;
+    }
+
+    public function featured_video(): string
+    {
+        $video = $this->entity->get_featured_video();
+
+        // Don't show anything when there is no Embeds!
+        if(!trim($video)) return '';
+
+        $output = '<div class="lsd-single-page-section lsd-single-page-video"><div class="lsd-single-video-box">';
+        if($this->details_page_options['elements']['embed']['show_title']) $output .= '<div class="lsd-single-label">'.esc_html__('Video', 'listdom').'</div>';
+        $output .= '<div class="lsd-single-element lsd-single-video">'.$video.'</div>';
+        $output .= '</div></div>';
+
         return $output;
     }
 
@@ -689,7 +757,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         return $output;
     }
 
-    public function title($claim = true, $favorite = true): string
+    public function title($claim = true, $favorite = true, $compare = true): string
     {
         $title = $this->entity->get_title();
 
@@ -712,6 +780,7 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
         if($claim) $output .= LSD_Kses::element($this->entity->get_claim_button());
 
         // Favorite
+        if($compare) $output .= LSD_Kses::element($this->entity->get_compare_button('icon'));
         if($favorite) $output .= LSD_Kses::element($this->entity->get_favorite_button('button'));
 
         $output .= '</div>';
@@ -733,6 +802,47 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 		$output .= '</div>';
 		
         return $output;
+    }
+
+    public function section(array $elements): string
+    {
+        // Global Element Options
+        $global_elements = $this->details_page_options['elements'] ?? [];
+
+        $content = '';
+        foreach($elements as $key => $element)
+        {
+            $enabled = isset($element['enabled']) && $element['enabled'];
+            if(!$enabled) continue;
+
+            $global_enabled = isset($global_elements[$key]['enabled']) && $global_elements[$key]['enabled'];
+            if(!$global_enabled) continue;
+
+            if($key === 'title') $content .= '<div class="lsd-single-page-section">'.LSD_Kses::element($this->title()).'</div>';
+            elseif($key === 'price') $content .= LSD_Kses::element($this->price());
+            elseif($key === 'address') $content .= LSD_Kses::element($this->address());
+            elseif($key === 'locations') $content .= LSD_Kses::element($this->locations());
+            elseif($key === 'share') $content .= LSD_Kses::element($this->share());
+            elseif($key === 'categories') $content .= LSD_Kses::element($this->categories());
+            elseif($key === 'image') $content .= LSD_Kses::element($this->image());
+            elseif($key === 'gallery') $content .= LSD_Kses::element($this->gallery());
+            elseif($key === 'embed') $content .= LSD_Kses::rich($this->embeds());
+            elseif($key === '$video') $content .= LSD_Kses::rich($this->featured_video());
+            elseif($key === 'labels') $content .= LSD_Kses::element($this->labels());
+            elseif($key === 'content') $content .= LSD_Kses::element($this->content($this->filtered_content));
+            elseif($key === 'remark') $content .= LSD_Kses::element($this->remark());
+            elseif($key === 'tags') $content .= LSD_Kses::element($this->tags());
+            elseif($key === 'contact') $content .= LSD_Kses::element($this->contact_info());
+            elseif($key === 'features') $content .= LSD_Kses::element($this->features());
+            elseif($key === 'attributes') $content .= LSD_Kses::element($this->attributes());
+            elseif($key === 'map') $content .= LSD_Kses::form($this->map());
+            elseif($key === 'owner') $content .= LSD_Kses::form($this->owner());
+            elseif($key === 'abuse') $content .= LSD_Kses::form($this->abuse());
+            elseif($key === 'availability') $content .= LSD_Kses::element($this->availability());
+            else $content .= '{'.$key.'}';
+        }
+
+        return $content;
     }
 }
 

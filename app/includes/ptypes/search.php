@@ -40,6 +40,9 @@ class LSD_PTypes_Search extends LSD_PTypes
 
         add_action('wp_ajax_lsd_search_builder_params', [$this, 'params']);
         add_action('wp_ajax_lsd_search_builder_row_params', [$this, 'row']);
+
+        // Duplicate Search
+        new LSD_Duplicate($this->PT);
     }
     
     public function register_post_type()

@@ -7,7 +7,7 @@ defined('ABSPATH') || die();
 <div class="wrap about-wrap lsd-wrap">
     <h1><?php esc_html_e('Import / Export', 'listdom'); ?></h1>
     <div class="about-text">
-		<?php echo esc_html__("Simply import / export listings in your desired format!", 'listdom'); ?>
+		<?php echo esc_html__('Easily import and export listings in your preferred format!', 'listdom'); ?>
     </div>
 
     <?php LSD_Ads::display('ix-top'); ?>

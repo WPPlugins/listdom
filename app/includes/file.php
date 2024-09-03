@@ -53,6 +53,9 @@ class LSD_File extends LSD_Base
             'body' => $body
         ]);
 
+        $code = wp_remote_retrieve_response_code($request);
+        if($code !== 200) return false;
+
         $type = wp_remote_retrieve_header($request, 'content-type');
         if(!$type) return false;
 

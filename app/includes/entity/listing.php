@@ -57,8 +57,8 @@ class LSD_Entity_Listing extends LSD_Entity
         update_post_meta($this->post->ID, 'lsd_zoomlevel', (isset($data['zoomlevel']) ? sanitize_text_field($data['zoomlevel']) : $this->settings['map_backend_zl']));
 
         // Lat / Long
-        $lat = (isset($data['latitude']) ? sanitize_text_field($data['latitude']) : $this->settings['map_backend_lt']);
-        $lng = (isset($data['longitude']) ? sanitize_text_field($data['longitude']) : $this->settings['map_backend_ln']);
+        $lat = isset($data['latitude']) ? sanitize_text_field($data['latitude']) : $this->settings['map_backend_lt'];
+        $lng = isset($data['longitude']) ? sanitize_text_field($data['longitude']) : $this->settings['map_backend_ln'];
 
         // Geo Point on WP Meta Table
         update_post_meta($this->post->ID, 'lsd_address', (isset($data['address']) ? sanitize_text_field($data['address']) : ''));
@@ -251,6 +251,12 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
+    public function get_featured_video()
+    {
+        $element = new LSD_Element_Video();
+        return $element->get($this->post->ID);
+    }
+
     public function get_address($icon = true)
     {
         $element = new LSD_Element_Address();
@@ -421,6 +427,11 @@ class LSD_Entity_Listing extends LSD_Entity
     public function get_favorite_button($type = 'heart')
     {
         return apply_filters('lsd_favorite_button', '', $type, $this);
+    }
+
+    public function get_compare_button($type = 'icon')
+    {
+        return apply_filters('lsd_compare_button', '', $type, $this);
     }
 
     public function is_claimed(): bool

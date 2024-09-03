@@ -23,10 +23,15 @@ foreach($ids as $id)
     <?php endif; ?>
 
     <div class="lsd-listing-body">
-        <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-            <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
-            <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
-        </h3>
+        <div class="lsd-listing-title-wrapper">
+            <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
+                <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
+            </h3>
+            <div class="lsd-listing-icons-wrapper">
+                <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
+                <?php echo LSD_Kses::element($listing->get_compare_button()); ?>
+            </div>
+        </div>
 
         <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
             <?php echo LSD_Kses::element($listing->get_address(true)); ?>

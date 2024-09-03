@@ -57,7 +57,7 @@ class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
         $args['hide_empty'] = $this->atts['hide_empty'] ?? false;
 
         // Filter by Parent
-        if(isset($this->atts['parent']) and trim($this->atts['parent']))
+        if(isset($this->atts['parent']) && trim($this->atts['parent']))
         {
             $parent = $this->atts['parent'];
 
@@ -75,15 +75,16 @@ class LSD_Shortcodes_TaxonomyCloud extends LSD_Shortcodes
         }
 
         // Term IDs
-        if(isset($this->atts['ids']) and trim($this->atts['ids'])) $args['object_ids'] = explode(',', $this->atts['ids']);
+        if(isset($this->atts['ids']) && trim($this->atts['ids'])) $args['object_ids'] = explode(',', $this->atts['ids']);
 
         // Filter by Keyword
-        if(isset($this->atts['search']) and trim($this->atts['search'])) $args['search'] = $this->atts['search'];
+        if(isset($this->atts['search']) && trim($this->atts['search'])) $args['search'] = $this->atts['search'];
 
         // Order Options
         $args['orderby'] = $this->atts['orderby'] ?? 'name';
 
-        if($args['orderby'] == 'name') $args['order'] = 'ASC';
+        if(isset($this->atts['order'])) $args['order'] = $this->atts['order'];
+        else if($args['orderby'] == 'name') $args['order'] = 'ASC';
         else $args['order'] = 'DESC';
 
         // Limit Options

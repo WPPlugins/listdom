@@ -32,11 +32,17 @@ $ids = $this->listings;
             <?php endif; ?>
 
             <?php echo LSD_Kses::element($listing->get_rate_stars()); ?>
-            <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
 
-            <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-                <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
-            </h3>
+            <div class="lsd-listing-title-wrapper">
+                <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
+                    <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
+                </h3>
+                <div class="lsd-listing-icons-wrapper">
+                    <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
+                    <?php echo LSD_Kses::element($listing->get_compare_button()); ?>
+                </div>
+            </div>
+
             <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
                 <?php echo LSD_Kses::element($listing->get_address(false)); ?>
             </div>
@@ -50,7 +56,7 @@ $ids = $this->listings;
             <div class="lsd-listing-bottom-bar">
                 <?php if($this->display_share_buttons): ?>
                     <div class="lsd-listing-share">
-                        <?php echo LSD_Kses::element($listing->get_share_buttons('archive')); ?>
+                        <?php echo LSD_Kses::element($listing->get_share_buttons()); ?>
                     </div>
                 <?php endif; ?>
                 <div class="lsd-listing-price" <?php echo lsd_schema()->priceRange(); ?>>

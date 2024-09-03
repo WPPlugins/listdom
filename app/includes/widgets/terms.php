@@ -40,7 +40,7 @@ class LSD_Widgets_Terms extends WP_Widget
 
         // Print the output
         $shortcode = new LSD_Shortcodes_Terms();
-        echo '<div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-cloud lsd-font-m">'.$shortcode->output($instance).'</div>';
+        echo '<div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-terms lsd-font-m">'.$shortcode->output($instance).'</div>';
 
         // After Widget
         echo ($args['after_widget'] ?? '');

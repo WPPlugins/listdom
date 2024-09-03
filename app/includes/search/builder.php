@@ -55,7 +55,7 @@ class LSD_Search_Builder extends LSD_Base
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_CATEGORY,
             'title' => esc_html__('Categories', 'listdom'),
-            'methods' => $this->getFieldMethods('taxonomy'),
+            'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_CATEGORY),
         ];
 
         // Location Taxonomy
@@ -63,7 +63,7 @@ class LSD_Search_Builder extends LSD_Base
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_LOCATION,
             'title' => esc_html__('Locations', 'listdom'),
-            'methods' => $this->getFieldMethods('taxonomy'),
+            'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_LOCATION),
         ];
 
         // Tag Taxonomy
@@ -71,7 +71,7 @@ class LSD_Search_Builder extends LSD_Base
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_TAG,
             'title' => esc_html__('Tags', 'listdom'),
-            'methods' => $this->getFieldMethods('taxonomy'),
+            'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_TAG),
         ];
 
         // Feature Taxonomy
@@ -79,7 +79,7 @@ class LSD_Search_Builder extends LSD_Base
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_FEATURE,
             'title' => esc_html__('Features', 'listdom'),
-            'methods' => $this->getFieldMethods('taxonomy'),
+            'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_FEATURE),
         ];
 
         // Label Taxonomy
@@ -87,7 +87,7 @@ class LSD_Search_Builder extends LSD_Base
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_LABEL,
             'title' => esc_html__('Labels', 'listdom'),
-            'methods' => $this->getFieldMethods('taxonomy'),
+            'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_LABEL),
         ];
 
         // Attributes
@@ -142,7 +142,7 @@ class LSD_Search_Builder extends LSD_Base
         return apply_filters('lsd_search_fields', $fields, $existings, $this);
 	}
 
-    public function getFieldMethods($type)
+    public function getFieldMethods($type, $key = '')
     {
         // Methods
         $methods = [
@@ -195,7 +195,8 @@ class LSD_Search_Builder extends LSD_Base
         // Pro Methods
         if($this->isPro())
         {
-            $methods['taxonomy']['hierarchical'] = esc_html__('Hierarchical Dropdowns', 'listdom');
+            if(in_array($key, [LSD_Base::TAX_CATEGORY, LSD_Base::TAX_LOCATION]))
+                $methods['taxonomy']['hierarchical'] = esc_html__('Hierarchical Dropdowns', 'listdom');
             $methods['address']['radius'] = esc_html__('Radius Search', 'listdom');
             $methods['address']['radius-dropdown'] = esc_html__('Radius Search (Dropdown)', 'listdom');
         }
@@ -209,7 +210,7 @@ class LSD_Search_Builder extends LSD_Base
     public function params($key, $data, $index)
     {
         $type = $this->helper->get_type_by_key($key);
-        $methods = $this->getFieldMethods($type);
+        $methods = $this->getFieldMethods($type, $key);
 
         // Generate output
         return $this->include_html_file('metaboxes/search/params.php', [

@@ -12,6 +12,10 @@ $templates = $template->all();
 $datetime_format = LSD_Base::datetime_format();
 ?>
 <div class="lsd-max-w-600">
+    <?php if(!count($templates)): ?>
+    <p class="lsd-alert lsd-info"><?php esc_html_e('There is no mapping template to manage yet. You can save the mappings during the import process and manage them here afterward.', 'listdom'); ?></p>
+    <?php endif; ?>
+
     <?php foreach($templates as $key => $t): ?>
     <div class="lsd-flex lsd-flex-row lsd-flex-items-start lsd-gap-5 lsd-mb-4">
         <div>

@@ -114,6 +114,8 @@ class LSD_IX extends LSD_Base
             $ids[] = $this->save($listing);
         }
 
+        do_action('lsd_import_finished');
+
         return $ids;
     }
 

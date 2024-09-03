@@ -20,7 +20,7 @@ class LSD_API_Validation extends LSD_API
         parent::__construct();
 	}
 
-    public function APIToken(WP_REST_Request $request, $token = null)
+    public function APIToken(WP_REST_Request $request, $token = null): bool
     {
         // Check Token
         if(trim($token))
@@ -40,7 +40,7 @@ class LSD_API_Validation extends LSD_API
         return false;
     }
 
-    public function UserToken(WP_REST_Request $request, $token = null)
+    public function UserToken(WP_REST_Request $request, $token = null): bool
     {
         // Check User
         if(trim($token))
@@ -56,7 +56,7 @@ class LSD_API_Validation extends LSD_API
         return false;
     }
 
-    public function numeric($param, $request, $key)
+    public function numeric($param, $request, $key): bool
     {
         return is_numeric($param);
     }

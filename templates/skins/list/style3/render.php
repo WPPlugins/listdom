@@ -12,6 +12,15 @@ $ids = $this->listings;
         <?php if($this->display_image): ?>
         <div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
             <?php echo LSD_Kses::element($listing->get_image_module($this)); ?>
+
+            <div class="lsd-listing-image-icons-wrapper">
+                <div class="lsd-listing-favorite">
+                    <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
+                </div>
+                <div class="lsd-listing-compare">
+                    <?php echo LSD_Kses::element($listing->get_compare_button()); ?>
+                </div>
+            </div>
         </div>
         <?php endif; ?>
 
@@ -22,10 +31,6 @@ $ids = $this->listings;
                 <?php echo LSD_Kses::element($listing->get_labels()); ?>
             </div>
             <?php endif; ?>
-
-            <div class="lsd-listing-favorite">
-                <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
-            </div>
 
             <div class="lsd-listing-availability">
                 <?php echo LSD_Kses::element($listing->get_availability(true)); ?>

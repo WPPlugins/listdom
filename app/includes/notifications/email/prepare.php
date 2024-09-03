@@ -189,7 +189,14 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             }
 
             $sender = new LSD_Notifications_Email_Sender();
-            $mails[] = $sender->boot($notification->ID)->to($to)->cc($cc)->bcc($bcc)->subject($subject)->content($content)->render($listing_id)->send();
+            $mails[] = $sender->boot($notification->ID)
+                ->to($to)
+                ->cc($cc)
+                ->bcc($bcc)
+                ->subject($subject)
+                ->content($content)
+                ->render($listing_id)
+                ->send();
 
             // Trigger Action
             do_action('lsd_send_notification', ($hook === 'lsd_listing_report_abuse' ? $this->admin_id() : $owner_id), [

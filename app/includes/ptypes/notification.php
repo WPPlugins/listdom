@@ -37,6 +37,9 @@ class LSD_PTypes_Notification extends LSD_PTypes
 
         add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
         add_action('save_post', [$this, 'save'], 10, 2);
+
+        // Duplicate Notification
+        new LSD_Duplicate($this->PT);
     }
     
     public function register_post_type()

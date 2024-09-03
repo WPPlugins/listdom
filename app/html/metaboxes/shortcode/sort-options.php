@@ -55,7 +55,7 @@ else
                     <strong><?php echo esc_html($base['name']); ?></strong>
                     <?php endif; ?>
                 </div>
-                <div class="lsd-col-1 lsd-cursor-pointer lsd-text-right lsd-sort-option-toggle" data-key="<?php echo esc_attr($key); ?>">
+                <div class="lsd-col-2 lsd-cursor-pointer lsd-text-right lsd-sort-option-toggle" data-key="<?php echo esc_attr($key); ?>">
                     <i class="lsd-icon fa fa-<?php echo $status ? 'check' : 'minus-circle'; ?>"></i>
                 </div>
             </div>

@@ -64,7 +64,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         $this->hierarchical = isset($this->atts['hierarchical']) && $this->atts['hierarchical'];
 
         // Parent
-        $parent = ($this->hierarchical ? ((isset($this->atts['parent']) and trim($this->atts['parent']) != '') ? $this->atts['parent'] : 0) : null);
+        $parent = $this->hierarchical ? ((isset($this->atts['parent']) && trim($this->atts['parent']) != '') ? $this->atts['parent'] : 0) : null;
 
         // Terms
         $this->terms = $this->get_terms($parent);
@@ -101,7 +101,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         $args['hide_empty'] = $this->atts['hide_empty'] ?? false;
 
         // Filter by Parent
-        if(is_null($parent) and isset($this->atts['parent']) and trim($this->atts['parent']) != '')
+        if(is_null($parent) && isset($this->atts['parent']) && trim($this->atts['parent']) != '')
         {
             $parent = $this->atts['parent'];
 
@@ -119,7 +119,7 @@ class LSD_Shortcodes_Taxonomy extends LSD_Shortcodes
         if(!is_null($parent)) $args['parent'] = $parent;
 
         // Term IDs
-        if(isset($this->atts['ids']) && trim($this->atts['ids'])) $args['object_ids'] = explode(',', $this->atts['ids']);
+        if(isset($this->atts['ids']) && trim($this->atts['ids'])) $args['include'] = explode(',', $this->atts['ids']);
 
         // Filter by Keyword
         if(isset($this->atts['search']) && trim($this->atts['search'])) $args['search'] = $this->atts['search'];

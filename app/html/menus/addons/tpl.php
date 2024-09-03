@@ -17,7 +17,7 @@ $addons = $this->get();
     <p><?php echo LSD_Main::alert(sprintf(esc_html__('It seems there is a problem to get list of addons from Webilia server. Please try again later or check our website at %s', 'listdom'), '<a href="https://webilia.com" target="_blank"><strong>webilia.com</strong></a>'), 'warning'); ?></p>
     <?php else: ?>
     <div class="lsd-addons">
-        <div class="lsd-row">
+        <div class="lsd-grid lsd-g-3-columns">
             <?php foreach($addons as $addon): ?>
             <?php
                 $basename = ((isset($addon->basename) and trim($addon->basename)) ? $addon->basename : null);
@@ -29,7 +29,7 @@ $addons = $this->get();
                 $classes = ($recommended ? 'lsd-addons-recommended ' : '').($installed ? 'lsd-addons-installed ' : '');
                 $description = strlen($addon->promotional) > 192 ? substr($addon->promotional, 0, 192).' ...' : $addon->promotional;
             ?>
-            <div class="lsd-col-6 <?php echo trim($classes); ?>">
+            <div class="lsd-addon-wrapper <?php echo trim($classes); ?>">
 				<div class="lsd-addon">
 					<?php if(isset($addon->image) and trim($addon->image)): ?><img class="lsd-addon-icon" src="<?php echo esc_url($addon->image); ?>" alt="<?php echo esc_attr($addon->name); ?>"><?php endif; ?>
 					

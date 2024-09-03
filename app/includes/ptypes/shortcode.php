@@ -13,7 +13,7 @@ if(!class_exists('LSD_PTypes_Shortcode')):
 class LSD_PTypes_Shortcode extends LSD_PTypes
 {
     public $PT;
-    
+
     /**
 	 * Constructor method
 	 */
@@ -31,8 +31,14 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         add_filter('manage_'.$this->PT.'_posts_columns', [$this, 'filter_columns']);
         add_action('manage_'.$this->PT.'_posts_custom_column', [$this, 'filter_columns_content'], 10, 2);
 
+        add_action('restrict_manage_posts', [$this, 'skin_dropdown'], 10, 1);
+        add_filter('parse_query', [$this, 'filter_by_skin']);
+
         add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
         add_action('save_post', [$this, 'save'], 10, 2);
+
+        // Duplicate Shortcode
+        new LSD_Duplicate($this->PT);
     }
     
     public function register_post_type()
@@ -72,6 +78,38 @@ class LSD_PTypes_Shortcode extends LSD_PTypes
         ];
 
         register_post_type($this->PT, apply_filters('lsd_ptype_shortcode_args', $args));
+    }
+
+    public function skin_dropdown($post_type)
+    {
+        if($post_type !== $this->PT) return;
+
+        $selected = isset($_GET['skin']) && $_GET['skin'] ? $_GET['skin'] : '';
+        echo LSD_Form::skins([
+            'id' => 'lsd_shortcode_filter_skin',
+            'name' => 'skin',
+            'value' => $selected,
+            'show_empty' => true,
+        ]);
+    }
+
+    public function filter_by_skin($query)
+    {
+        global $pagenow, $typenow;
+    
+        if($typenow === $this->PT && $pagenow == 'edit.php')
+        {
+            if(isset($_GET['skin']) && $_GET['skin'] !== '')
+            {
+                $query->query_vars['meta_query'] = [
+                    [
+                        'key' => 'lsd_skin',
+                        'value' => sanitize_text_field($_GET['skin']),
+                        'compare' => '='
+                    ]
+                ];
+            }
+        }
     }
 
     public function filter_columns($columns)

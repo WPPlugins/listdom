@@ -190,6 +190,7 @@ class LSD_Options extends LSD_Base
                         'labels' => ['enabled' => 1, 'show_title' => 0],
                         'image' => ['enabled' => 1, 'show_title' => 0],
                         'gallery' => ['enabled' => 1, 'show_title' => 0],
+                        'video' => ['enabled' => 0, 'show_title' => 0],
                         'title' => ['enabled' => 1, 'show_title' => 0],
                         'categories' => ['enabled' => 1, 'show_title' => 1],
                         'price' => ['enabled' => 1, 'show_title' => 0],
@@ -261,8 +262,13 @@ class LSD_Options extends LSD_Base
                             'order' => 'DESC',
                         ],
                         'ID' => [
-                            'status' => '1',
+                            'status' => '0',
                             'name' => esc_html__('Listing ID', 'listdom'),
+                            'order' => 'DESC',
+                        ],
+                        'lsd_visits' => [
+                            'status' => '0',
+                            'name' => esc_html__('Most Viewed', 'listdom'),
                             'order' => 'DESC',
                         ],
                     ]
@@ -423,7 +429,7 @@ class LSD_Options extends LSD_Base
         $settings = self::settings();
         $post_id = $settings[$key] ?? 0;
 
-        return apply_filters('wpml_object_id', $post_id, $type, $return_original);
+        return (int) apply_filters('wpml_object_id', $post_id, $type, $return_original);
     }
 }
 

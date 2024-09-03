@@ -25,8 +25,13 @@ foreach($ids as $id)
             </div>
             <?php endif; ?>
 
-            <div class="lsd-listing-favorite">
-                <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
+            <div class="lsd-listing-image-icons-wrapper">
+                <div class="lsd-listing-favorite">
+                    <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
+                </div>
+                <div class="lsd-listing-compare">
+                    <?php echo LSD_Kses::element($listing->get_compare_button()); ?>
+                </div>
             </div>
 
             <div class="lsd-listing-availability">

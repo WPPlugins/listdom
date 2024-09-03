@@ -8,9 +8,6 @@ defined('ABSPATH') || die();
 $max_grid = $this->atts['max_grid'] ?? 8;
 if(!is_numeric($max_grid) || $max_grid > 8 || $max_grid < 1) $max_grid = 8;
 
-// Border Radius
-$border_radius = isset($this->atts['border_radius']) && $this->atts['border_radius'];
-
 $image_sizes = [
     '1' => [500, 300],
     '2' => [500, 500],
@@ -22,7 +19,7 @@ $image_sizes = [
     '8' => [300, 200],
 ];
 ?>
-<div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-image lsd-font-m <?php echo $border_radius ? 'lsd-border-radius' : ''; ?>">
+<div class="lsd-taxonomy-shortcode-wrapper lsd-taxonomy-shortcode-image lsd-font-m">
     <?php if(!count($this->terms)): ?>
         <?php echo LSD_Base::alert(esc_html__('No item found!', 'listdom'), 'warning'); ?>
     <?php else: ?>

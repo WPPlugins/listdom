@@ -1,11 +1,11 @@
-=== Listdom - Business Directory and Classified Ads Listings WordPress Plugin ===
+=== Listdom – Business Directory and Classified Ads Listings WordPress Plugin ===
 Contributors: webilia
 Donate link: https://webilia.com/
 Tags: business directory, listings, classifieds, local business directory, directory plugin
 Requires at least: 4.0.0
 Requires PHP: 7.0
-Tested up to: 6.5
-Stable tag: 3.3.2
+Tested up to: 6.6.1
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,8 +32,9 @@ Listdom is a robust WordPress directory plugin developed by Webilia. This [WordP
 **👉 Display Features with Fully Customizable Tools**
 
 *   Wonderful 80 different skins
-*   Display listings in Half Map / Split views
-*   Display listings in List + Grid views
+*   Display listings on the map with various styles
+*   Display listings in Half Map / Split views (See the demo)
+*   Display listings in List + Grid views (Contains a switch button)
 *   Display listings in List views
 *   Display listings in Grid views
 *   Display listings in Carousel views
@@ -82,10 +83,11 @@ Listdom is a robust WordPress directory plugin developed by Webilia. This [WordP
 *   Define [contact information](https://webilia.com/docs/listdom/setting-up-listing/add-listing#contact?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Listing+contact+information) for a listing
 *   Nice remark module
 *   Categories in unlimited levels
-*   Add several locations to one listing
-*   Label tools
-*   Tag tools
-*   Feature tools
+*   Locations
+*   Labels
+*   Tags
+*   Features
+*   Practical shortcodes to show taxonomies
 *   Listing owner module
 *   Contact owner
 *   Social share module
@@ -139,9 +141,11 @@ Listdom is a robust WordPress directory plugin developed by Webilia. This [WordP
 
 == The Premium Version of Listdom Classified Listing Plugin ==
 
+[youtube https://www.youtube.com/watch?v=VHDCQ6Jj_DM]
+
 For users seeking additional features and capabilities for a [WordPress directory plugin](https://webilia.com/listdom?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Wordpress+directory+plugin), Webilia offers Listdom Pro, the premium version of Listdom. Listdom Pro provides advanced functionalities, enhancing the user experience and offering more control and customization options. It’s an excellent choice for those looking to take their business directory site to the next level.
 
-**👉 Pro Features of Listdom Classified Listing Plugin**
+**👉 Pro Add-on of The Listdom Classified Listing Plugin**
 
 *   Schema option
 *   Map GPS search
@@ -149,10 +153,13 @@ For users seeking additional features and capabilities for a [WordPress director
 *   Guest posting without user registration
 *   [Custom fields/attributes](https://webilia.com/docs/listdom/setting-up-listing/attributes?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Custom+fields%2Fattributes)
 *   Search and filter by custom fields/attributes
+*   Hierarchy Categories
 *   Embed elements in listings
 *   [Advanced intractive map search feature](https://demo.webilia.com/listdom/skins/grid-view/style-1-map-first-grid-view)
-*   Advanced search option
+*   Radius search field
+*   Hierarchical dropdowns search field
 *   [Drawing tools on the map for search](https://demo.webilia.com/listdom/skins/list-view/style-1-of-list-view-map-first/)
+*   Listing cards link options and image status
 *   [OpenStreetMap](https://demo.webilia.com/listdom/single-map/openstreetmap/) (Display maps using OpenStreetMap with Leaflet.js - 100% free)
 *   Mapbox tiles support
 *   Change style and modules per listing
@@ -217,9 +224,11 @@ Listdom, the robust WordPress directory plugin, offers comprehensive documentati
 
 == The Best WordPress Business Directory Plugin Addons ==
 
-Listdom also offers about 30 addons to enhance the functionality of your WordPress directory listing further. These add-ons include features like Claim Feature, Topup Listings, Bookmarks Listings, CSV Importer, Rank Addon, Reviews, Subscriptions, Labelize, and Advanced Map. These addons provide additional layers of interactivity and customization, allowing you to tailor your classified site to your specific needs.
+Listdom also offers about 30 add-ons to enhance the functionality of your WordPress directory listing further. These add-ons include features like Claim Feature, Topup Listings, Bookmarks Listings, CSV Importer, Rank Addon, Reviews, Subscriptions, Labelize, and Advanced Map. These addons provide additional layers of interactivity and customization, allowing you to tailor your classified site to your specific needs.
 
-*   Claim Listings Feature (Claim existing listings with full Woocommerce support)
+*   Pro Addon
+*   Claim Listings (Claim existing listings with full Woocommerce support)
+*   Connect Addon (Manage contact requests)
 *   Topup Listings
 *   Bookmarks and Favorite Listings
 *   Excel Addon
@@ -318,6 +327,21 @@ You're able to insert your Mapbox API key in configuration options and use Mapbo
 16. Powerful Search or Filter Bars
 
 == Changelog ==
+
+= 3.4.0 =
+* Added a design builder for creating flexible and visually appealing listing details pages.
+* Added Style 3 and Style 4 for listing details pages.
+* Added a slider type for the gallery element.
+* Added a new sort option based on listing visits.
+* Added duplicate listing, duplicate shortcode, duplicate notification, and duplicate search features.
+* Added a dedicated key for the Google Geocoding API.
+* [PRO] Added listing featured video element.
+* [PRO] Improved frontend dashboard configurations.
+* Improved the responsive view of skins, lightbox, and the frontend dashboard.
+* Improved search widget styles.
+* Enhanced the dummy data importer.
+* Fixed various UI issues.
+* Resolved some issues in search and filter widgets.
 
 = 3.3.2 =
 * Fixed some visual issues.

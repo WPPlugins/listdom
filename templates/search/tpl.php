@@ -6,8 +6,10 @@ defined('ABSPATH') || die();
 
 $action = isset($this->form['page']) ? get_page_link($this->form['page']) : home_url();
 $shortcode = isset($this->form['shortcode']) && trim($this->form['shortcode']) ? $this->form['shortcode'] : '';
-$style = isset($this->form['style']) && trim($this->form['style']) ? trim(strtolower($this->form['style'])) : 'default';
 $criteria = $this->form['criteria'] ?? 0;
+
+$style = isset($this->form['style']) && trim($this->form['style']) ? trim(strtolower($this->form['style'])) : 'default';
+if(isset($this->atts['style']) && trim($this->atts['style'])) $style = $this->atts['style'];
 
 // Add JS codes to footer
 $assets = new LSD_Assets();

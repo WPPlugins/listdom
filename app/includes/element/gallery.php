@@ -34,9 +34,13 @@ class LSD_Element_Gallery extends LSD_Element
             $post_id = $post->ID;
         }
 
+        // Template
+        $tpl = 'elements/gallery/lightbox.php';
+        if(isset($params['style']) && $params['style'] === 'slider') $tpl = 'elements/gallery/slider.php';
+
         // Generate output
         ob_start();
-        include lsd_template('elements/gallery.php');
+        include lsd_template($tpl);
 
         return $this->content(
             ob_get_clean(),
@@ -83,10 +87,22 @@ class LSD_Element_Gallery extends LSD_Element
                     '.LSD_Form::select([
                         'id' => 'lsd_elements_'.esc_attr($this->key).'_lightbox',
                         'name' => 'lsd[elements]['.esc_attr($this->key).'][lightbox]',
-                        'value' => (isset($data['lightbox']) ? $data['lightbox'] : 1),
+                        'value' => $data['lightbox'] ?? '1',
                         'options' => [
                             '1' => esc_html__('Enabled', 'listdom'),
                             '0' => esc_html__('Disabled', 'listdom')
+                        ]
+                    ]).'
+                </div>
+                <div class="lsd-col-2">
+                    <label for="lsd_elements_'.esc_attr($this->key).'_style">'.esc_html__('Style', 'listdom').'</label>
+                    '.LSD_Form::select([
+                        'id' => 'lsd_elements_'.esc_attr($this->key).'_style',
+                        'name' => 'lsd[elements]['.esc_attr($this->key).'][style]',
+                        'value' => $data['style'] ?? 'lightbox',
+                        'options' => [
+                            'lightbox' => esc_html__('List', 'listdom'),
+                            'slider' => esc_html__('Slider', 'listdom')
                         ]
                     ]).'
                 </div>

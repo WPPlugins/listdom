@@ -194,7 +194,7 @@ abstract class LSD_IX_Array extends LSD_IX
             else $row[] = '';
         }
 
-        return $row;
+        return apply_filters('lsd_export_data', $row, $listing['ID']);
     }
 
     /**

@@ -13,7 +13,7 @@ $api = LSD_Options::api();
         <div class="lsd-settings-form-group">
             <h3><?php esc_html_e('API Tokens', 'listdom'); ?></h3>
             <div class="lsd-mt-4 lsd-mb-5">
-                <p class="description"><?php esc_html_e("Do not remove a token if an application is using it because it will destroy functionality of the application! You can insert a descriptive name for any token.", 'listdom'); ?></p>
+                <p class="description"><?php esc_html_e("Do not remove a token if an application is using it because it will destroy the functionality of that application. Insert a descriptive name for any token.", 'listdom'); ?></p>
                 <button type="button" class="button" id="lsd_settings_api_add_token"><?php esc_html_e('Add Token', 'listdom'); ?></button>
             </div>
             <?php foreach($api['tokens'] as $i => $token): ?>

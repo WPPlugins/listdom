@@ -5,9 +5,82 @@ defined('ABSPATH') || die();
 $details_page = LSD_Options::details_page();
 $styles = LSD_Styles::details();
 
+$current_style = $details_page['general']['style'] ?? 'style1';
+
 $templates = [];
 $templates[''] = esc_html__('Default Layout', 'listdom');
-foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
+foreach(get_page_templates() as $label => $tpl) $templates[$tpl] = $label;
+
+// Dynamic Style
+$box_method = $details_page['builder']['box_method'] ?? '1';
+$title_align = $details_page['builder']['title_align'] ?? 'center';
+
+$head1_elements = $details_page['builder']['head1']['elements'] ?? [];
+$head2_elements = $details_page['builder']['head2']['elements'] ?? [];
+$head3_elements = $details_page['builder']['head3']['elements'] ?? [];
+$col1_elements = $details_page['builder']['col1']['elements'] ?? [];
+$col2_elements = $details_page['builder']['col2']['elements'] ?? [];
+$col3_elements = $details_page['builder']['col3']['elements'] ?? [];
+$foot1_elements = $details_page['builder']['foot1']['elements'] ?? [];
+$foot2_elements = $details_page['builder']['foot2']['elements'] ?? [];
+$foot3_elements = $details_page['builder']['foot3']['elements'] ?? [];
+
+foreach($details_page['elements'] as $key => $element)
+{
+    foreach(['head', 'col', 'foot'] as $s)
+    {
+        for($i = 1; $i <= 3; $i++) if(!isset(${$s.$i.'_elements'}[$key])) ${$s.$i.'_elements'}[$key] = ['enabled' => 0];
+    }
+}
+
+// Style 3 Sections
+$sections = [
+    'head1' => [
+        'label' => esc_html__('Header 1', 'listdom'),
+        'width' => $details_page['builder']['head1']['width'] ?? '2-4',
+        'elements' => $head1_elements
+    ],
+    'head2' => [
+        'label' => esc_html__('Header 2', 'listdom'),
+        'width' => $details_page['builder']['head2']['width'] ?? '1-4',
+        'elements' => $head2_elements
+    ],
+    'head3' => [
+        'label' => esc_html__('Header 3', 'listdom'),
+        'width' => $details_page['builder']['head3']['width'] ?? '1-4',
+        'elements' => $head3_elements
+    ],
+    'col1' => [
+        'label' => esc_html__('Column 1', 'listdom'),
+        'width' => $details_page['builder']['col1']['width'] ?? '1-4',
+        'elements' => $col1_elements
+    ],
+    'col2' => [
+        'label' => esc_html__('Column 2', 'listdom'),
+        'width' => $details_page['builder']['col2']['width'] ?? '2-4',
+        'elements' => $col2_elements
+    ],
+    'col3' => [
+        'label' => esc_html__('Column 3', 'listdom'),
+        'width' => $details_page['builder']['col3']['width'] ?? '1-4',
+        'elements' => $col3_elements
+    ],
+    'foot1' => [
+        'label' => esc_html__('Footer 1', 'listdom'),
+        'width' => $details_page['builder']['foot1']['width'] ?? '2-4',
+        'elements' => $foot1_elements
+    ],
+    'foot2' => [
+        'label' => esc_html__('Footer 2', 'listdom'),
+        'width' => $details_page['builder']['foot2']['width'] ?? '1-4',
+        'elements' => $foot2_elements
+    ],
+    'foot3' => [
+        'label' => esc_html__('Footer 3', 'listdom'),
+        'width' => $details_page['builder']['foot3']['width'] ?? '1-4',
+        'elements' => $foot3_elements
+    ],
+];
 ?>
 <div class="lsd-settings-wrap" id="lsd_settings_details_page_wp">
     <form id="lsd_settings_form">
@@ -22,21 +95,28 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                     <div class="lsd-col-6"><?php echo LSD_Form::select([
                         'id' => 'lsd_details_page_style',
                         'name' => 'lsd[general][style]',
-                        'value' => $details_page['general']['style'] ?? 'style1',
+                        'value' => $current_style,
                         'options' => $styles,
                     ]); ?></div>
                 </div>
-                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style1">
+                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style1 <?php echo $current_style === 'style1' ? '' : 'lsd-util-hide'; ?>">
                     <div class="lsd-col-12">
-                        <p class="description">
-                            <?php esc_html_e('You can change the order and configuration of elements using the right side panel.', 'listdom'); ?>
+                        <p class="lsd-alert lsd-info">
+                            <?php esc_html_e('You can rearrange and configure the page elements using the elements panel on the right side.', 'listdom'); ?>
                         </p>
                     </div>
                 </div>
-                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style2">
+                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style2 lsd-style-dependency-style3 lsd-style-dependency-style4 <?php echo in_array($current_style, ['style2', 'style3', 'style4']) ? '' : 'lsd-util-hide'; ?>">
                     <div class="lsd-col-12">
-                        <p class="description">
-                            <?php esc_html_e("You can disable / enable the elements and change their configuration using the right side panel. Order of elements won't be considered and they will appear on their own position if enabled.", 'listdom'); ?>
+                        <p class="lsd-alert lsd-info">
+                            <?php esc_html_e("You can enable or disable elements and adjust their configuration using the panel on the right. The order of elements won’t be affected; they will appear in their designated positions if enabled.", 'listdom'); ?>
+                        </p>
+                    </div>
+                </div>
+                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-dynamic <?php echo $current_style === 'dynamic' ? '' : 'lsd-util-hide'; ?>">
+                    <div class="lsd-col-12">
+                        <p class="lsd-alert lsd-info">
+                            <?php esc_html_e("You can adjust the configuration of elements using the panel on the right. Additionally, you can modify the position and order of elements using the design builder on the right side.", 'listdom'); ?>
                         </p>
                     </div>
                 </div>
@@ -55,7 +135,7 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                 <div class="lsd-form-row">
                     <div class="lsd-col-12">
                         <p class="description">
-                            <?php echo sprintf(esc_html__("Some themes supports multiple layouts for %s so you can select your desired layout for listing details pages. If you're not sure about this option, just select default. Also don't select an archive layout if your theme supports archive layouts as well.", 'listdom'), '<strong>'.esc_html__('single pages', 'listdom').'</strong>'); ?>
+                            <?php echo sprintf(esc_html__("If the website theme supports multiple layouts for %s, you can select your desired layout for listing details page. If you're not sure about this option, just select the Default Layout. Also, don't select an archive layout if your theme has added this option.", 'listdom'), '<strong>'.esc_html__('single pages', 'listdom').'</strong>'); ?>
                         </p>
                     </div>
                 </div>
@@ -81,7 +161,7 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                     ]); ?></div>
                     <div class="lsd-col-12">
                         <p class="description">
-                            <?php echo esc_html__("You're able to disable / enable elements per listing or select a certain layout for each listing. You can select who can access to the display options here!", 'listdom'); ?>
+                            <?php echo esc_html__("Select who has access to disable or enable the Elements for each listing and can select a certain Style for that.", 'listdom'); ?>
                         </p>
                     </div>
                     <?php endif; ?>
@@ -99,16 +179,85 @@ foreach(get_page_templates() as $label=>$tpl) $templates[$tpl] = $label;
                 </div>
             </div>
             <div class="lsd-col-8">
-                <h3><?php esc_html_e('Elements', 'listdom'); ?></h3>
-                <div class="lsd-form-row">
-                    <div class="lsd-col-12">
-                        <ul class="lsd-elements lsd-sortable">
-                            <?php foreach($details_page['elements'] as $key=>$element): $elm = LSD_Element::instance($key); if(!is_object($elm)) continue; ?>
-                            <li id="lsd_element_<?php echo esc_attr($key); ?>" class="<?php echo !$element['enabled'] ? 'lsd-element-disabled' : ''; ?> <?php echo in_array($key, ['attributes', 'embed']) && $this->isLite() ? 'lsd-element-need-pro' : ''; ?>">
-                                <?php echo LSD_Kses::form($elm->form($element)); ?>
-                            </li>
-                            <?php endforeach; ?>
+                <ul class="lsd-tab-switcher <?php echo $current_style === 'dynamic' ? '' : 'lsd-util-hide'; ?> lsd-sub-tabs lsd-flex lsd-gap-3 lsd-mt-4" id="lsd_dynamic_switcher">
+                    <li data-tab="config" class="<?php echo $current_style !== 'dynamic' ? 'lsd-sub-tabs-active' : ''; ?>"><a href="#"><?php esc_html_e('Configuration', 'listdom'); ?></a></li>
+                    <li data-tab="builder" class="<?php echo $current_style === 'dynamic' ? 'lsd-sub-tabs-active' : ''; ?>"><a href="#"><?php esc_html_e('Design Builder', 'listdom'); ?></a></li>
+                </ul>
+                <div class="lsd-tab-switcher-content <?php echo $current_style !== 'dynamic' ? 'lsd-tab-switcher-content-active' : ''; ?>" id="lsd-tab-switcher-config-content">
+                    <h3><?php esc_html_e('Elements', 'listdom'); ?></h3>
+                    <div class="lsd-form-row">
+                        <div class="lsd-col-12">
+                            <ul class="lsd-elements lsd-sortable">
+                                <?php foreach($details_page['elements'] as $key => $element): $elm = LSD_Element::instance($key); if(!is_object($elm)) continue; ?>
+                                <li id="lsd_element_<?php echo esc_attr($key); ?>" class="<?php echo !$element['enabled'] ? 'lsd-element-disabled' : ''; ?> <?php echo in_array($key, ['attributes', 'embed', 'video']) && $this->isLite() ? 'lsd-element-need-pro' : ''; ?>">
+                                    <?php echo LSD_Kses::form($elm->form($element)); ?>
+                                </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="lsd-tab-switcher-content <?php echo $current_style === 'dynamic' ? 'lsd-tab-switcher-content-active' : ''; ?>" id="lsd-tab-switcher-builder-content">
+                    <h3><?php esc_html_e('Design Builder', 'listdom'); ?></h3>
+                    <div class="lsd-form-row lsd-mt-4">
+                        <div class="lsd-col-2 lsd-flex lsd-flex-content-end lsd-flex-align-items-center">
+                            <label for="lsd-dynamic-box-method"><?php echo esc_html__('Box Method', 'listdom'); ?></label>
+                        </div>
+                        <div class="lsd-col-2">
+                            <select class="lsd-mt-2" name="lsd[builder][box_method]" id="lsd-dynamic-box-method">
+                                <option value="1" <?php echo $box_method === '1' ? 'selected' : ''; ?>><?php esc_html_e('Whole Box', 'listdom'); ?></option>
+                                <option value="2" <?php echo $box_method === '2' ? 'selected' : ''; ?>><?php esc_html_e('Row Box', 'listdom'); ?></option>
+                                <option value="3" <?php echo $box_method === '3' ? 'selected' : ''; ?>><?php esc_html_e('Section Box', 'listdom'); ?></option>
+                                <option value="4" <?php echo $box_method === '4' ? 'selected' : ''; ?>><?php esc_html_e('Element Box', 'listdom'); ?></option>
+                                <option value="5" <?php echo $box_method === '5' ? 'selected' : ''; ?>><?php esc_html_e('No Box', 'listdom'); ?></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="lsd-form-row lsd-mb-4">
+                        <div class="lsd-col-2 lsd-flex lsd-flex-content-end lsd-flex-align-items-center">
+                            <label for="lsd-dynamic-title-align"><?php echo esc_html__('Title Alignment', 'listdom'); ?></label>
+                        </div>
+                        <div class="lsd-col-2">
+                            <select class="lsd-mt-2" name="lsd[builder][title_align]" id="lsd-dynamic-title-align">
+                                <option value="left" <?php echo $title_align === 'left' ? 'selected' : ''; ?>><?php esc_html_e('Left', 'listdom'); ?></option>
+                                <option value="center" <?php echo $title_align === 'center' ? 'selected' : ''; ?>><?php esc_html_e('Center', 'listdom'); ?></option>
+                                <option value="right" <?php echo $title_align === 'right' ? 'selected' : ''; ?>><?php esc_html_e('Right', 'listdom'); ?></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="lsd-alert lsd-info">
+                        <ul class="lsd-unordered lsd-m-0 lsd-ml-4">
+                            <li><?php esc_html_e("You don't need to use all the sections. Use the sections that fit the design you want to create. To disable a section, simply leave all elements unchecked.", 'listdom'); ?></li>
+                            <li><?php esc_html_e("Please ensure that the total width of each row equals 4/4.", 'listdom'); ?></li>
+                            <li><?php esc_html_e("Elements will not appear on the frontend if they are disabled in the configuration tab or listing options.", 'listdom'); ?></li>
+                            <li><?php esc_html_e('The Map element can only be enabled once.', 'listdom'); ?></li>
+                            <li><?php esc_html_e('You can rearrange the order of elements in each section by simply dragging and dropping them.', 'listdom'); ?></li>
                         </ul>
+                    </div>
+                    <div class="lsd-builder-column-wrapper">
+                        <?php foreach($sections as $sec => $section): ?>
+                        <div class="lsd-builder-column lsd-builder-column-<?php echo esc_attr($sec); ?>">
+                            <h3><?php echo esc_html($section['label']); ?></h3>
+                            <div class="lsd-mb-4">
+                                <label for="lsd-dynamic-<?php echo esc_attr($sec); ?>-width"><?php echo esc_html__('Section Width', 'listdom'); ?></label>
+                                <select class="lsd-mt-2" name="lsd[builder][<?php echo esc_attr($sec); ?>][width]" id="lsd-dynamic-<?php echo esc_attr($sec); ?>-width">
+                                    <option value="1-4" <?php echo isset($section['width']) && $section['width'] === '1-4' ? 'selected' : ''; ?>>1/4</option>
+                                    <option value="2-4" <?php echo isset($section['width']) && $section['width'] === '2-4' ? 'selected' : ''; ?>>2/4</option>
+                                    <option value="3-4" <?php echo isset($section['width']) && $section['width'] === '3-4' ? 'selected' : ''; ?>>3/4</option>
+                                    <option value="4-4" <?php echo isset($section['width']) && $section['width'] === '4-4' ? 'selected' : ''; ?>>4/4</option>
+                                </select>
+                            </div>
+                            <ul class="lsd-sortable">
+                                <?php foreach($section['elements'] as $key => $element): $elm = LSD_Element::instance($key); if(!is_object($elm)) continue; $enabled = isset($element['enabled']) && $element['enabled']; ?>
+                                <li class="<?php echo $enabled ? 'lsd-builder-element-enabled' : 'lsd-builder-element-disabled'; ?>" data-key="<?php echo esc_attr($key); ?>">
+                                    <input type="hidden" name="lsd[builder][<?php echo esc_attr($sec); ?>][elements][<?php echo esc_attr($key); ?>][enabled]" value="0">
+                                    <input type="checkbox" name="lsd[builder][<?php echo esc_attr($sec); ?>][elements][<?php echo esc_attr($key); ?>][enabled]" value="1" id="lsd-dynamic-<?php echo esc_attr($sec); ?>-<?php echo esc_attr($key); ?>" <?php echo $enabled ? 'checked' : ''; ?>>
+                                    <label class="lsd-handler" for="lsd-dynamic-<?php echo esc_attr($sec); ?>-<?php echo esc_attr($key); ?>"><?php echo esc_html($elm->label); ?></label>
+                                </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             </div>

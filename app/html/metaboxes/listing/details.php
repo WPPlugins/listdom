@@ -115,7 +115,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
         </div>
         <div class="lsd-form-row">
             <div class="lsd-col-3 lsd-text-right">
-                <label for="lsd_price_class"><?php esc_html_e('Price Class', 'listdom'); ?></label>
+                <label for="lsd_price_class"><?php esc_html_e('Price Class', 'listdom'); ?><?php $dashboard && $dashboard->required_html('price_class'); ?></label>
             </div>
             <div class="lsd-col-9">
                 <select name="lsd[price_class]" id="lsd_price_class">
@@ -200,7 +200,7 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
     <?php if(!isset($this->settings['listing_link_status']) || (isset($this->settings['listing_link_status']) && $this->settings['listing_link_status'])): ?>
     <div class="lsd-form-row">
         <div class="lsd-col-3 lsd-text-right">
-            <label for="lsd_link"><?php esc_html_e('Listing Custom Link', 'listdom'); ?></label>
+            <label for="lsd_link"><?php esc_html_e('Listing Custom Link', 'listdom'); ?><?php $dashboard && $dashboard->required_html('link'); ?></label>
         </div>
         <div class="lsd-col-9">
             <input type="url" name="lsd[link]" id="lsd_link" placeholder="<?php esc_attr_e('https://anothersite.com/listing-page/', 'listdom'); ?>" value="<?php echo esc_attr($link); ?>" />
@@ -291,9 +291,18 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
                         <div class="lsd-row">
                             <div class="lsd-embeds-fields lsd-col-11">
                                 <input type="text" name="lsd[_embeds][<?php echo esc_attr($i); ?>][name]" value="<?php echo $embed['name'] ?? ''; ?>" title="<?php esc_attr_e('Title', 'listdom'); ?>" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
-                                <textarea name="lsd[_embeds][<?php echo esc_attr($i); ?>][code]" title="<?php esc_attr_e('Code', 'listdom'); ?>" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"><?php echo (isset($embed['code']) ? esc_textarea(stripslashes($embed['code'])) : ''); ?></textarea>
+                                <textarea name="lsd[_embeds][<?php echo esc_attr($i); ?>][code]" title="<?php esc_attr_e('Code', 'listdom'); ?>" class="lsd-embed-code" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"><?php echo (isset($embed['code']) ? esc_textarea(stripslashes($embed['code'])) : ''); ?></textarea>
+                                <input type="hidden" name="lsd[_embeds][<?php echo esc_attr($i); ?>][featured]" class="lsd-embed-featured-status" value="<?php echo $embed['featured'] ?? ''; ?>">
                             </div>
-                            <div class="lsd-embeds-actions lsd-col-1"><i class="lsd-icon fas fa-trash-alt lsd-remove-embed-single-button"></i> <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i></div>
+                            <div class="lsd-embeds-actions lsd-col-1 lsd-text-center">
+                                <?php if(!empty($embed['featured']) && $embed['featured'] === '1'): ?>
+                                    <i class="lsd-icon fas fa-star lsd-embed-featured-icon" title="<?php esc_attr_e('Remove From Featured', 'listdom'); ?>" data-featured="1"></i>
+                                <?php else: ?>
+                                    <i class="lsd-icon far fa-star lsd-embed-featured-icon" title="<?php esc_attr_e('Add as Featured Video', 'listdom'); ?>" data-featured="0"></i>
+                                <?php endif; ?>
+                                <i class="lsd-icon fas fa-trash-alt lsd-remove-embed-single-button"></i>
+                                <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i>
+                            </div>
                         </div>
                     </li>
                     <?php $i++; endforeach; ?>
@@ -306,9 +315,14 @@ if(!is_user_logged_in()) $gallery_method = 'uploader';
                 <div class="lsd-row">
                     <div class="lsd-embeds-fields lsd-col-11">
                         <input type="text" name="lsd[_embeds][:i:][name]" value="" title="<?php esc_attr_e('Title', 'listdom'); ?>" placeholder="<?php esc_attr_e('Title', 'listdom'); ?>">
-                        <textarea name="lsd[_embeds][:i:][code]" title="<?php esc_attr_e('Code', 'listdom'); ?>" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"></textarea>
+                        <textarea name="lsd[_embeds][:i:][code]"  class="lsd-embed-code" title="<?php esc_attr_e('Code', 'listdom'); ?>" placeholder="<?php esc_attr_e('Code', 'listdom'); ?>"></textarea>
+                        <input type="hidden" name="lsd[_embeds][:i:][featured]" class="lsd-embed-featured-status" value="0">
                     </div>
-                    <div class="lsd-embeds-actions lsd-col-1"><i class="lsd-icon fas fa-trash-alt lsd-remove-embed-single-button"></i> <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i></div>
+                    <div class="lsd-embeds-actions lsd-col-1 lsd-text-center">
+                        <i class="lsd-icon far fa-star lsd-embed-featured-icon" title="<?php esc_attr_e('Add as Featured Video', 'listdom'); ?>" data-featured="0"></i>
+                        <i class="lsd-icon fas fa-trash-alt lsd-remove-embed-single-button"></i>
+                        <i class="lsd-icon fas fa-arrows-alt lsd-handler"></i>
+                    </div>
                 </div>
             </li>
         </div>

@@ -37,10 +37,10 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
         $this->atts = $atts;
 
         // Parameters
-        $style = (isset($this->atts['dropdown']) and $this->atts['dropdown']) ? 'dropdown' : 'list';
+        $style = isset($this->atts['dropdown']) && $this->atts['dropdown'] ? 'dropdown' : 'list';
         $hierarchical = isset($this->atts['hierarchical']) && $this->atts['hierarchical'];
         $show_count = isset($this->atts['show_count']) && $this->atts['show_count'];
-        $taxonomy = (isset($this->atts['taxonomy']) and in_array($this->atts['taxonomy'], $this->taxonomies())) ? $this->atts['taxonomy'] : LSD_Base::TAX_CATEGORY;
+        $taxonomy = isset($this->atts['taxonomy']) && in_array($this->atts['taxonomy'], $this->taxonomies()) ? $this->atts['taxonomy'] : LSD_Base::TAX_CATEGORY;
         $id = LSD_id::get($this->atts['id'] ?? mt_rand(100, 999));
 
         // Generate output
@@ -53,7 +53,7 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
                 echo '<form action="'.esc_url(home_url()).'" method="get" class="lsd-terms-dropdown">';
 
                 wp_dropdown_categories([
-                    'show_option_none' => esc_html__('Select Category', 'listdom'),
+                    'show_option_none' => esc_html__('Select Item', 'listdom'),
                     'id' => $id,
                     'name' => $taxonomy,
                     'orderby' => 'name',
@@ -69,13 +69,13 @@ class LSD_Shortcodes_Terms extends LSD_Shortcodes
 
                 echo '<ul>';
 
-                wp_list_categories([
-                    'orderby' => 'name',
-                    'title_li' => '',
-                    'hierarchical' => $hierarchical,
-                    'show_count' => $show_count,
-                    'taxonomy' => $taxonomy
-                ]);
+                    wp_list_categories([
+                        'orderby' => 'name',
+                        'title_li' => '',
+                        'hierarchical' => $hierarchical,
+                        'show_count' => $show_count,
+                        'taxonomy' => $taxonomy
+                    ]);
 
                 echo '</ul>';
         }

@@ -182,17 +182,17 @@ class LSD_Base
                 'order' => 'ASC',
             ],
             'modified' => [
-                'status' => 1,
+                'status' => 0,
                 'name' => esc_html__('Last Update', 'listdom'),
                 'order' => 'DESC',
             ],
             'comment_count' => [
-                'status' => 1,
+                'status' => 0,
                 'name' => esc_html__('Comments', 'listdom'),
                 'order' => 'DESC',
             ],
             'ID' => [
-                'status' => 1,
+                'status' => 0,
                 'name' => esc_html__('Listing ID', 'listdom'),
                 'order' => 'DESC',
             ],
@@ -210,7 +210,12 @@ class LSD_Base
                 'status' => 0,
                 'name' => esc_html__('Price', 'listdom'),
                 'order' => 'ASC',
-            ]
+            ],
+            'lsd_visits' => [
+                'status' => 0,
+                'name' => esc_html__('Most Viewed', 'listdom'),
+                'order' => 'DESC',
+            ],
         ];
 
         return apply_filters('lsd_sort_options', $options);
@@ -421,7 +426,7 @@ class LSD_Base
 
     public static function getManageLicensesURL(): string
     {
-        return 'https://api.webilia.com/go/login';
+        return 'https://api.webilia.com/go/my-account';
     }
 
     public static function getSupportURL(): string
@@ -1882,6 +1887,82 @@ class LSD_Base
         // Write to File
         if($append) LSD_File::append($path, $message."\n\n");
         else LSD_File::write($path, $message."\n\n");
+    }
+
+    /**
+     * Checks a post status
+     *
+     * @param int $post_id The ID of the post to check.
+     * @param string $status
+     *
+     * @return bool
+     */
+    public static function is_post(int $post_id, string $status): bool
+    {
+        $post = get_post($post_id);
+        return $post && $post->post_status === $status;
+    }
+
+    /**
+     * un-trash the post
+     *
+     * @param int $post_id The ID of the post to un-trash.
+     */
+    public static function untrash_post(int $post_id)
+    {
+        wp_untrash_post($post_id);
+    }
+
+    /**
+     * updates the post status
+     *
+     * @param int $post_id The ID of the post to check.
+     * @param string $status Optional. The status to set. Defaults to 'publish'.
+     */
+    public static function update_post_status(int $post_id, string $status = 'publish')
+    {
+        wp_update_post(['ID' => $post_id, 'post_status' => $status]);
+    }
+
+    /**
+     * @param string $title
+     * @param string $post_type
+     * @return WP_Post|null
+     */
+    public static function get_post_by_title(string $title, string $post_type = 'post')
+    {
+        $query = new WP_Query([
+            'title' => $title,
+            'post_type' => $post_type,
+            'posts_per_page' => 1,
+        ]);
+
+        $post = null;
+        if($query->have_posts())
+        {
+            while($query->have_posts())
+            {
+                $query->the_post();
+                $post = get_post();
+            }
+        }
+
+        wp_reset_postdata();
+
+        return $post;
+    }
+
+    /**
+     * Disable Post Comments
+     *
+     * @return void
+     */
+    public static function disable_comments()
+    {
+        add_filter('comments_template', function($template)
+        {
+            return lsd_template('empty.php');
+        });
     }
 }
 

@@ -730,6 +730,16 @@ class LSD_Form extends LSD_Base
         return $options;
     }
 
+    public static function skins($args = [])
+    {
+        // Get Available Skins
+        $skin = new LSD_Skins();
+        $args['options'] = $skin->get_skins();
+
+        // Dropdown Field
+        return self::select($args);        
+    }
+
     public static function submit($args = []): string
     {
         return '<button type="submit" id="'.(isset($args['id']) ? esc_attr($args['id']) : '').'" class="'.(isset($args['class']) ? esc_attr($args['class']) : 'button button-primary').'">'.esc_html($args['label']).'</button>';

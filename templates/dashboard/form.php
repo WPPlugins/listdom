@@ -125,7 +125,7 @@ jQuery(document).ready(function()
                         </div>
 
                         <div class="lsd-dashboard-box lsd-dashboard-category">
-                            <h4><?php esc_html_e('Category', 'listdom'); ?><?php $this->required_html('listing_category'); ?></h4>
+                            <h4><?php echo esc_html__('Category', 'listdom').' '.LSD_Base::REQ_HTML; ?></h4>
                             <div>
                                 <?php
                                     echo LSD_Dashboard_Terms::category([

@@ -38,14 +38,14 @@ class LSD_Main extends LSD_Base
     {
         $address = urlencode(apply_filters('lsd_geopoint_address', $address));
 
-        // Listdom Settings
-        $settings = LSD_Options::settings();
+        /**
+         * OSM (OpenStreetMap)
+         */
 
-        $url1 = "https://nominatim.openstreetmap.org/search?format=json&q=".$address;
-        $url2 = "https://maps.googleapis.com/maps/api/geocode/json?address=".$address.((isset($settings['googlemaps_api_key']) and trim($settings['googlemaps_api_key']) != '') ? '?key='.esc_url($settings['googlemaps_api_key']) : '');
+        $url = 'https://nominatim.openstreetmap.org/search?format=json&q='.$address;
 
-        // Getting Geo Point Using First URL
-        $JSON = LSD_Main::download($url1, [
+        // Getting Geo Point
+        $JSON = LSD_Main::download($url, [
             'timeout' => 10,
             'user-agent' => $_SERVER['HTTP_USER_AGENT'],
             'sslverify' => false
@@ -56,8 +56,20 @@ class LSD_Main extends LSD_Base
 
         if(isset($place['lat']) && $place['lat'] && isset($place['lon']) && $place['lon']) return [$place['lat'], $place['lon']];
 
-        // Getting Geo Point Using Second URL
-        $JSON = LSD_Main::download($url2, [
+        // Listdom Settings
+        $settings = LSD_Options::settings();
+
+        /**
+         * Google Geocoding
+         */
+
+        $url = 'https://maps.googleapis.com/maps/api/geocode/json?address='.$address;
+
+        // API Key
+        if(isset($settings['google_geocoding_api_key']) && trim($settings['google_geocoding_api_key']) !== '') $url .= '&key='.$settings['google_geocoding_api_key'];
+
+        // Getting Geo Point
+        $JSON = LSD_Main::download($url, [
             'timeout' => 10,
             'user-agent' => $_SERVER['HTTP_USER_AGENT'],
             'sslverify' => false

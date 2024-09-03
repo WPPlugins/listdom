@@ -140,6 +140,7 @@ $settings = LSD_Options::settings();
             <div class="lsd-mb-5 lsd-alert-no-mt"><?php echo LSD_Base::alert($this->missFeatureMessage(esc_html__('OpenStreetMap & Mapbox', 'listdom'), true), 'warning'); ?></div>
             <?php endif; ?>
 
+            <h3 class="lsd-mb-4 lsd-mt-0"><?php esc_html_e('Map', 'listdom'); ?></h3>
             <div class="lsd-form-row">
                 <div class="lsd-col-2"><?php echo LSD_Form::label([
                     'title' => esc_html__('Default Map Provider', 'listdom'),
@@ -184,7 +185,7 @@ $settings = LSD_Options::settings();
                             'name' => 'lsd[mapbox_access_token]',
                             'value' => $settings['mapbox_access_token'] ?? ''
                         ]); ?>
-                        <p class="description"><?php echo sprintf(esc_html__("If you want to use mapbox tiles you can get one from %s website otherwise OSM tiles will load in the maps.", 'listdom'), '<a href="https://mapbox.com" target="_blank">mapbox.com</a>'); ?></p>
+                        <p class="description"><?php echo sprintf(esc_html__("If you want to use mapbox tiles you can get one from %s website otherwise the OSM tiles will be loaded in the maps.", 'listdom'), '<a href="https://mapbox.com" target="_blank">mapbox.com</a>'); ?></p>
                     </div>
                 </div>
             </div>
@@ -322,6 +323,24 @@ $settings = LSD_Options::settings();
                                 'value' => $settings['map_shape_stroke_weight'] ?? '2',
                             ]); ?>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="lsd-mb-4 lsd-mt-0"><?php esc_html_e('Geo-point', 'listdom'); ?></h3>
+            <div>
+                <div class="lsd-form-row">
+                    <div class="lsd-col-2"><?php echo LSD_Form::label([
+                        'title' => esc_html__('Google Geo-coding API key', 'listdom'),
+                        'for' => 'lsd_settings_google_geocoding_api_key',
+                    ]); ?></div>
+                    <div class="lsd-col-10">
+                        <?php echo LSD_Form::text([
+                            'id' => 'lsd_settings_google_geocoding_api_key',
+                            'name' => 'lsd[google_geocoding_api_key]',
+                            'value' => $settings['google_geocoding_api_key'] ?? ''
+                        ]); ?>
+                        <p class="description lsd-mt-2"><?php esc_html_e("If you don't provide the latitude and longitude when editing a listing, Listdom will automatically attempt to convert the address into a geo-point using OSM and Google Geocoding APIs. To ensure this functionality works smoothly, avoid restricting your API key by domain, as it is used in the backend of your website. Instead, consider using IP restrictions for better security.", 'listdom'); ?></p>
                     </div>
                 </div>
             </div>

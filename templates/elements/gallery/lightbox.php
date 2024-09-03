@@ -17,14 +17,14 @@ if(!count($gallery)) return '';
 
 $imageItemProp = 'itemprop="https://schema.org/image"';
 ?>
-<div class="lsd-image-gallery <?php echo ($lightbox ? 'lsd-image-lightbox' : ''); ?>" <?php echo lsd_schema()->scope()->type('https://schema.org/ImageGallery'); ?>>
+<div class="lsd-image-gallery <?php echo $lightbox ? 'lsd-image-lightbox' : ''; ?>" <?php echo lsd_schema()->scope()->type('https://schema.org/ImageGallery'); ?>>
     <?php
         foreach($gallery as $id)
         {
             $thumb = wp_get_attachment_image_src($id, [$width, $height]);
             $full = wp_get_attachment_image_src($id, 'full');
 
-            if(!$thumb or !$full) continue;
+            if(!$thumb || !$full) continue;
 
             echo '<a href="'.esc_url($full[0]).'" '.lsd_schema()->associatedMedia().'>
                 <img alt="" src="'.esc_url($thumb[0]).'" width="'.esc_attr($width).'" height="'.esc_attr($height).'" '.$imageItemProp.'>

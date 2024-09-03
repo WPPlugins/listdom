@@ -28,7 +28,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         return apply_filters('lsd_dashboard_category_options', $output, $args);
 	}
 
-    public static function locations($args)
+    public static function taxonomy(array $args): string
     {
         // Settings
         $settings = LSD_Options::settings();
@@ -40,11 +40,17 @@ class LSD_Dashboard_Terms extends LSD_Base
         {
             $args['multiple'] = true;
             $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], ['fields' => 'ids']) : [];
-			$args['class'] = 'lsd-select-multiple';
+            $args['class'] = 'lsd-select-multiple';
 
-            $output = LSD_Dashboard_Terms::dropdown($args);
+            return LSD_Dashboard_Terms::dropdown($args);
         }
-        else $output = LSD_Dashboard_Terms::checkboxes($args);
+
+        return LSD_Dashboard_Terms::checkboxes($args);
+    }
+
+    public static function locations($args)
+    {
+        $output = self::taxonomy($args);
 
         // Apply Filters
         return apply_filters('lsd_dashboard_locations_options', $output, $args);
@@ -52,21 +58,7 @@ class LSD_Dashboard_Terms extends LSD_Base
 
     public static function features($args)
     {
-        // Settings
-        $settings = LSD_Options::settings();
-
-        // Field Method
-        $method = (isset($settings['submission_tax_'.$args['taxonomy'].'_method']) and trim($settings['submission_tax_'.$args['taxonomy'].'_method'])) ? $settings['submission_tax_'.$args['taxonomy'].'_method'] : 'checkboxes';
-
-        if($method == 'dropdown')
-        {
-            $args['multiple'] = true;
-            $args['selected'] = isset($args['post_id']) ? wp_get_post_terms($args['post_id'], $args['taxonomy'], ['fields' => 'ids']) : [];
-			$args['class'] = 'lsd-select-multiple';
-			
-            $output = LSD_Dashboard_Terms::dropdown($args);
-        }
-        else $output = LSD_Dashboard_Terms::checkboxes($args);
+        $output = self::taxonomy($args);
 
         // Apply Filters
         return apply_filters('lsd_dashboard_features_options', $output, $args);
@@ -80,7 +72,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         return apply_filters('lsd_dashboard_labels_options', $output, $args);
     }
 
-    public static function checkboxes($args, $selected = null)
+    public static function checkboxes($args, $selected = null): string
     {
         $a = $args;
         foreach(['id', 'name', 'post_id', 'class'] as $key) if(isset($a[$key])) unset($a[$key]);
@@ -95,9 +87,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         // Available Terms
         $terms = self::terms($a);
 
-        $prefix = '';
-        for($i = 0; $i < $args['level']; $i++) $prefix .= $pre;
-
+        $prefix = str_repeat($pre, $args['level']);
         $output = '<ul '.($args['level'] > 0 ? 'class="lsd-children"' : '').'>';
         foreach($terms as $term)
         {
@@ -121,7 +111,7 @@ class LSD_Dashboard_Terms extends LSD_Base
         return $output;
     }
 
-    public static function dropdown($args = [])
+    public static function dropdown($args = []): string
     {
         $a = $args;
         foreach(['id', 'name', 'selected', 'class'] as $key) if(isset($a[$key])) unset($a[$key]);
@@ -138,20 +128,18 @@ class LSD_Dashboard_Terms extends LSD_Base
         $output = '<select name="'.esc_attr($name).($multiple ? '[]' : '').'" id="'.esc_attr($id).'" class="'.esc_attr($class).'" '.($multiple ? 'multiple' : '').' '.($required ? 'required' : '').'>';
         if($none) $output .= '<option class="level-0" value="">'.$none_label.'</option>';
 
-        $output .= self::options($a, 0, $selected, 0);
+        $output .= self::options($a, 0, $selected);
         $output .= '</select>';
 
         return $output;
     }
 
-    public static function options($args, $parent = 0, $selected = null, $level = 0)
+    public static function options($args, $parent = 0, $selected = null, $level = 0): string
     {
         $args['parent'] = $parent;
         $terms = self::terms($args);
 
-        $prefix = '';
-        for($i = 0; $i < $level; $i++) $prefix .= '-';
-
+        $prefix = str_repeat('-', $level);
         $output = '';
         foreach($terms as $term)
         {

@@ -38,15 +38,17 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
         if(!is_array($post_ids)) return false;
 
         // Marker onclick method
-        $onclick = (isset($args['onclick']) ? sanitize_text_field($args['onclick']) : 'infowindow');
+        $onclick = isset($args['onclick']) ? sanitize_text_field($args['onclick']) : 'infowindow';
 
         $objects = [];
         foreach($post_ids as $post_id)
         {
-            $object_type = get_post_meta($post_id, 'lsd_object_type', true);
-
             $entity = new LSD_Entity_Listing($post_id);
 
+            // Include Listing?
+            if(!apply_filters('lsd_map_include_object', true, $entity)) continue;
+
+            $object_type = get_post_meta($post_id, 'lsd_object_type', true);
             if($object_type == 'marker')
             {
                 $object = [];
@@ -75,12 +77,12 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
             }
 
             $object['id'] = $post_id;
-            $object['infowindow'] = ($onclick === 'infowindow' ? $entity->get_infowindow() : null);
+            $object['infowindow'] = $onclick === 'infowindow' ? $entity->get_infowindow() : null;
             $object['latitude'] = (float) get_post_meta($post_id, 'lsd_latitude', true);
             $object['longitude'] = (float) get_post_meta($post_id, 'lsd_longitude', true);
             $object['onclick'] = $onclick;
-            $object['link'] = ($onclick === 'redirect' ? get_the_permalink($post_id) : null);
-            $object['raw'] = ($onclick === 'lightbox' ? trim(get_the_permalink($post_id), '/ ').'/raw' : null);
+            $object['link'] = $onclick === 'redirect' ? get_the_permalink($post_id) : null;
+            $object['raw'] = $onclick === 'lightbox' ? trim(get_the_permalink($post_id), '/ ').'/raw' : null;
 
             // It's required
             $object['lsd'] = [];

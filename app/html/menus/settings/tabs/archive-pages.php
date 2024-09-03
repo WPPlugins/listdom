@@ -22,7 +22,7 @@ $settings = LSD_Options::settings();
                         'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => $settings['location_archive'] ?? ''
                     ]); ?>
-                    <p class="description"><?php esc_html_e("If your theme don't support Listdom location template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your site theme doesn't support the Listdom location template, then Listdom uses its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -39,7 +39,7 @@ $settings = LSD_Options::settings();
                         'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => $settings['category_archive'] ?? ''
                     ]); ?>
-                    <p class="description"><?php esc_html_e("If your theme don't support Listdom category template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your site theme doesn't support the Listdom category template, then Listdom uses its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -56,7 +56,7 @@ $settings = LSD_Options::settings();
                         'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => $settings['tag_archive'] ?? ''
                     ]); ?>
-                    <p class="description"><?php esc_html_e("If your theme don't support Listdom tag template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your site theme doesn't support the Listdom tag template, then Listdom uses its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -73,7 +73,7 @@ $settings = LSD_Options::settings();
                         'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => $settings['feature_archive'] ?? ''
                     ]); ?>
-                    <p class="description"><?php esc_html_e("If your theme don't support Listdom feature template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your site theme doesn't support the Listdom feature template, then Listdom uses its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -90,7 +90,7 @@ $settings = LSD_Options::settings();
                         'empty_label' => esc_html__('Current Theme Style', 'listdom'),
                         'value' => $settings['label_archive'] ?? ''
                     ]); ?>
-                    <p class="description"><?php esc_html_e("If your theme don't support Listdom tag template, then Listdom use its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
+                    <p class="description"><?php esc_html_e("If your site theme doesn't support the Listdom label template, then Listdom uses its own template file which might not be 100% compatible with your theme.", 'listdom'); ?></p>
                 </div>
             </div>
         </div>

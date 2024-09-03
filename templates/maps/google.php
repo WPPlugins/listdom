@@ -46,7 +46,8 @@ else
     $objects = $archive->render_map_objects($listings, $args);
 }
 
-if(count($objects) === 1 && $objects[0]["latitude"] === $latitude && $objects[0]["longitude"] === $longitude) return;
+// No Objects to show or only one object with default location
+if(!count($objects) || (count($objects) === 1 && $objects[0]['latitude'] === $latitude && $objects[0]['longitude'] === $longitude)) return;
 
 // Add Google Maps JS codes to footer
 $assets->footer('<script>
@@ -66,7 +67,7 @@ jQuery(document).ready(function()
             richmarker: "'.$assets->lsd_asset_url('packages/richmarker/richmarker.min.js').'",
             infobox: "'.$assets->lsd_asset_url('js/infobox.min.js').'",
             clustering: '.((isset($args['clustering']) && $args['clustering']) ? '"'.$assets->lsd_asset_url('packages/clusterer/markerclusterer.min.js').'"' : 'false').',
-            clustering_images: "'.$assets->lsd_asset_url(((isset($args['clustering_images']) && trim($args['clustering_images'])) ? $args['clustering_images'] : 'img/cluster1/m')).'",
+            clustering_images: "'.$assets->lsd_asset_url(isset($args['clustering_images']) && trim($args['clustering_images']) ? $args['clustering_images'] : 'img/cluster1/m').'",
             styles: '.(trim($style) != '' ? $assets->get_googlemap_style($style) : "''").',
             mapcontrols: '.json_encode($mapcontrols, JSON_NUMERIC_CHECK).',
             fill_color: "'.$settings['map_shape_fill_color'].'",
@@ -112,7 +113,7 @@ jQuery(document).ready(function()
         <form method="post" action="#" id="lsd_direction_form<?php echo esc_attr($id); ?>">
 			<div class="lsd-row">
 				<div class="lsd-col-9 lsd-direction-address-wrapper">
-					<input class="lsd-direction-address" type="text" placeholder="<?php esc_attr_e('Address from ...', 'listdom') ?>" id="lsd_direction_address<?php echo esc_attr($id); ?>">
+					<input class="lsd-direction-address" type="text" placeholder="<?php esc_attr_e('Address from ...', 'listdom') ?>" title="<?php esc_attr_e('Address from ...', 'listdom') ?>" id="lsd_direction_address<?php echo esc_attr($id); ?>">
 					<span class="lsd-direction-reset lsd-util-hide" id="lsd_direction_reset<?php echo esc_attr($id); ?>">X</span>
 					<div class="lsd-direction-position-wrapper">
 						<input type="hidden" id="lsd_direction_latitude<?php echo esc_attr($id); ?>">

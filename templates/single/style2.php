@@ -16,6 +16,7 @@ $categories = isset($elements['categories']['enabled']) && $elements['categories
 $image = isset($elements['image']['enabled']) && $elements['image']['enabled'] ? $this->image() : '';
 $gallery = isset($elements['gallery']['enabled']) && $elements['gallery']['enabled'] ? $this->gallery() : '';
 $embeds = isset($elements['embed']['enabled']) && $elements['embed']['enabled'] ? $this->embeds() : '';
+$video = isset($elements['$video']['enabled']) && $elements['$video']['enabled'] ? $this->featured_video() : '';
 $labels = isset($elements['labels']['enabled']) && $elements['labels']['enabled'] ? $this->labels() : '';
 $content = isset($elements['content']['enabled']) && $elements['content']['enabled'] ? $this->content($this->filtered_content) : '';
 $remark = isset($elements['remark']['enabled']) && $elements['remark']['enabled'] ? $this->remark() : '';
@@ -30,6 +31,8 @@ $availability = isset($elements['availability']['enabled']) && $elements['availa
 ?>
 <div class="lsd-row">
     <div class="lsd-col-8">
+
+        <?php if($video) echo LSD_Kses::rich($video); ?>
 
         <?php if($labels || $image): ?>
 		<div class="lsd-single-image-wrapper">

@@ -57,6 +57,9 @@ class LSD_PTypes_Listing extends LSD_PTypes
         // Auto Create Listing User
         add_action('lsd_listing_status_changed', [$this, 'assign_user'], 10, 3);
 
+        // Disable Comments
+        add_filter('comments_open', [$this, 'comments_open'], 10, 2);
+
         // Single Page
         $single = new LSD_PTypes_Listing_Single();
         $single->hooks();
@@ -64,6 +67,9 @@ class LSD_PTypes_Listing extends LSD_PTypes
         // Archive Pages
         $archive = new LSD_PTypes_Listing_Archive();
         $archive->hooks();
+
+        // Duplicate Listing
+        new LSD_Duplicate($this->PT);
 
         // Avada Builder Integration
         add_action('awb_remove_third_party_the_content_changes', [$single, 'unhook']);
@@ -394,6 +400,23 @@ class LSD_PTypes_Listing extends LSD_PTypes
             // Owner is different
             if($user && $user->ID !== $owner_id) LSD_Main::assign($listing_id, $user->ID);
         }
+    }
+
+    public function comments_open($comments_open, $post_id): bool
+    {
+        $post = get_post($post_id);
+
+        // Listing Post Type
+        if($post && $post->post_type === $this->PT)
+        {
+            // Details Page options
+            $options = LSD_Options::details_page();
+
+            // Comments are disabled globally for listings
+            if(isset($options['general']['comments']) && !$options['general']['comments']) return false;
+        }
+
+        return $comments_open;
     }
 }
 

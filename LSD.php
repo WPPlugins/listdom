@@ -8,72 +8,72 @@ if(!class_exists('Listdom')):
  * Main Listdom Class.
  *
  * @class Listdom
- * @version	1.0.0
+ * @version 1.0.0
  */
 final class Listdom
 {
     /**
-	 * Listdom version.
-	 *
-	 * @var string
-	 */
-	public $version = '3.3.2';
-    
+     * Listdom version.
+     *
+     * @var string
+     */
+    public $version = '3.4.0';
+
     /**
-	 * The single instance of the class.
-	 *
-	 * @var Listdom
-	 * @since 1.0.0
-	 */
-	protected static $instance = null;
-    
+     * The single instance of the class.
+     *
+     * @var Listdom
+     * @since 1.0.0
+     */
+    protected static $instance = null;
+
     /**
-	 * Main Listdom Instance.
-	 *
-	 * Ensures only one instance of Listdom is loaded or can be loaded.
-	 *
-	 * @since 1.0.0
-	 * @static
-	 * @see Listdom()
-	 * @return Listdom - Main instance.
-	 */
-	public static function instance()
+     * Main Listdom Instance.
+     *
+     * Ensures only one instance of Listdom is loaded or can be loaded.
+     *
+     * @since 1.0.0
+     * @static
+     * @see Listdom()
+     * @return Listdom - Main instance.
+     */
+    public static function instance()
     {
         // Get an instance of Class
-		if(is_null(self::$instance)) self::$instance = new self();
-        
+        if(is_null(self::$instance)) self::$instance = new self();
+
         // Return the instance
-		return self::$instance;
-	}
-    
+        return self::$instance;
+    }
+
     /**
-	 * Listdom Constructor.
-	 */
-	protected function __construct()
+     * Listdom Constructor.
+     */
+    protected function __construct()
     {
         // Define Constants
         $this->define_constants();
 
         // Auto Loading
-        require LSD_ABSPATH.'/vendor/autoload.php';
-        
+        require LSD_ABSPATH . '/vendor/autoload.php';
+
         // Auto Loader
         spl_autoload_register([$this, 'autoload']);
-        
+
         // Initialize the Listdom
         $this->init();
 
         // Include Helper Functions
         $this->helpers();
-        
+
         // Do listdom_loaded action
-		do_action('listdom_loaded');
-	}
-    
+        do_action('listdom_loaded');
+    }
+
     /**
-	 * Define Listdom Constants.
-	 */
-	private function define_constants()
+     * Define Listdom Constants.
+     */
+    private function define_constants()
     {
         // Listdom Absolute Path
         if(!defined('LSD_ABSPATH')) define('LSD_ABSPATH', dirname(__FILE__));
@@ -82,7 +82,7 @@ final class Listdom
         if(!defined('LSD_DIRNAME')) define('LSD_DIRNAME', basename(LSD_ABSPATH));
 
         // Listdom Plugin Base Name
-        if(!defined('LSD_BASENAME')) define('LSD_BASENAME', plugin_basename(LSD_ABSPATH.'/listdom.php')); // listdom/listdom.php or listdom-pro/listdom.php
+        if(!defined('LSD_BASENAME')) define('LSD_BASENAME', plugin_basename(LSD_ABSPATH . '/listdom.php')); // listdom/listdom.php or listdom-pro/listdom.php
 
         // Listdom Version
         if(!defined('LSD_VERSION')) define('LSD_VERSION', $this->version);
@@ -91,22 +91,19 @@ final class Listdom
         if(!defined('LSD_LICENSING_SERVER')) define('LSD_LICENSING_SERVER', 'https://api.webilia.com/licensing');
 
         // WordPress Upload Directory
-		$upload_dir = wp_upload_dir();
+        $upload_dir = wp_upload_dir();
 
-		// Listdom Logs Directory
+        // Listdom Logs Directory
         if(!defined('LSD_LOG_DIR')) define('LSD_LOG_DIR', $upload_dir['basedir'] . '/lsd-logs/');
 
         // Listdom Upload Directory
-        if(!defined('LSD_UP_DIR'))
-        {
-            define('LSD_UP_DIR', $upload_dir['basedir'] . '/listdom/');
-        }
+        if(!defined('LSD_UP_DIR')) define('LSD_UP_DIR', $upload_dir['basedir'] . '/listdom/');
 
         // Listdom Map Providers
         if(!defined('LSD_MP_GOOGLE')) define('LSD_MP_GOOGLE', 'googlemap');
         if(!defined('LSD_MP_LEAFLET')) define('LSD_MP_LEAFLET', 'leaflet');
-	}
-    
+    }
+
     /**
      * Initialize the Listdom
      */
@@ -125,11 +122,11 @@ final class Listdom
         // Listdom Kses
         $kses = new LSD_Kses();
         $kses->init();
-        
+
         // Listdom Menus
         $menus = new LSD_Menus();
         $menus->init();
-        
+
         // Listdom Post Types
         $post_types = new LSD_PTypes();
         $post_types->init();
@@ -236,7 +233,7 @@ final class Listdom
         // Util Functions
         require_once 'app/includes/helpers/util.php';
     }
-    
+
     /**
      * Automatically load Listdom classes whenever needed.
      * @param string $class_name
@@ -245,16 +242,16 @@ final class Listdom
     private function autoload(string $class_name)
     {
         $class_ex = explode('_', strtolower($class_name));
-        
+
         // It's not a Listdom Class
         if($class_ex[0] != 'lsd') return;
-        
+
         // Drop Class Prefix
         $class_path = array_slice($class_ex, 1);
-        
+
         // Create Class File Path
         $file_path = LSD_ABSPATH . '/app/includes/' . implode('/', $class_path) . '.php';
-        
+
         // We found the class!
         if(file_exists($file_path)) require_once $file_path;
     }
@@ -272,7 +269,7 @@ endif;
  */
 function listdom()
 {
-	return Listdom::instance();
+    return Listdom::instance();
 }
 
 // Init the Listdom :)

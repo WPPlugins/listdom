@@ -33,7 +33,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[location_slug]',
                         'value' => $settings['location_slug'] ?? ''
                     ]); ?>
-                    <p class="description"><?php echo esc_html__("It's for changing location archive prefix.", 'listdom'); ?></p>
+                    <p class="description"><?php echo esc_html__("It's for changing the location archive prefix.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -47,7 +47,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[category_slug]',
                         'value' => $settings['category_slug'] ?? ''
                     ]); ?>
-                    <p class="description"><?php echo esc_html__("It's for changing category archive prefix.", 'listdom'); ?></p>
+                    <p class="description"><?php echo esc_html__("It's for changing the category archive prefix.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -61,7 +61,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[tag_slug]',
                         'value' => $settings['tag_slug'] ?? ''
                     ]); ?>
-                    <p class="description"><?php echo esc_html__("It's for changing tag archive prefix.", 'listdom'); ?></p>
+                    <p class="description"><?php echo esc_html__("It's for changing the tag archive prefix.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -75,7 +75,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[feature_slug]',
                         'value' => $settings['feature_slug'] ?? ''
                     ]); ?>
-                    <p class="description"><?php echo esc_html__("It's for changing feature archive prefix.", 'listdom'); ?></p>
+                    <p class="description"><?php echo esc_html__("It's for changing the feature archive prefix.", 'listdom'); ?></p>
                 </div>
             </div>
             <div class="lsd-form-row">
@@ -89,7 +89,7 @@ $settings = LSD_Options::settings();
                         'name' => 'lsd[label_slug]',
                         'value' => $settings['label_slug'] ?? ''
                     ]); ?>
-                    <p class="description"><?php echo esc_html__("It's for changing label archive prefix.", 'listdom'); ?></p>
+                    <p class="description"><?php echo esc_html__("It's for changing the label archive prefix.", 'listdom'); ?></p>
                 </div>
             </div>
         </div>

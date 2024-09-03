@@ -617,7 +617,7 @@ class LSD_Skins extends LSD_Base
         global $post;
 
         $shortcode_id = isset($this->atts['id']) ? (int) $this->atts['id'] : $this->id;
-        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" page="'.(is_singular() && $post && isset($post->ID) ? $post->ID : '').'" shortcode="'.$shortcode_id.'" ajax="'.$this->sm_ajax.'"]');
+        return do_shortcode('[listdom-search id="'.$this->sm_shortcode.'" style="'.(in_array($this->sm_position, ['left', 'right']) ? 'sidebar' : '').'" page="'.(is_singular() && $post && isset($post->ID) ? $post->ID : '').'" shortcode="'.$shortcode_id.'" ajax="'.$this->sm_ajax.'"]');
     }
 
     public function get_sortbar()

@@ -51,6 +51,7 @@ class LSD_Upgrade extends LSD_Base
         if(version_compare($version, '3.2.0', '<')) $this->v320();
         if(version_compare($version, '3.3.0', '<')) $this->v330();
         if(version_compare($version, '3.3.1', '<')) $this->v331();
+        if(version_compare($version, '3.4.0', '<')) $this->v340();
     }
 
     private function socials()
@@ -69,6 +70,23 @@ class LSD_Upgrade extends LSD_Base
         $db = new LSD_db();
 
         $db->q("DELETE FROM `#__options` WHERE `option_name` LIKE '%lsd_product_validation_%'");
+    }
+
+    private function role()
+    {
+        remove_role('listdom_author');
+        add_role('listdom_author', __('Listdom Author', 'listdom'), [
+            'read' => true,
+            'edit_posts' => true,
+            'delete_posts' => true,
+            'publish_posts' => true,
+            'delete_published_posts' => true,
+            'edit_published_posts' => true,
+            'edit_listings' => true,
+            'delete_listings' => true,
+            'edit_listing' => true,
+            'upload_files' => true,
+        ]);
     }
 
     private function v121()
@@ -595,19 +613,18 @@ class LSD_Upgrade extends LSD_Base
 
     private function v330()
     {
-        remove_role('listdom_author');
-        add_role('listdom_author', __('Listdom Author', 'listdom'), [
-            'edit_listings' => true,
-            'delete_listings' => true,
-            'edit_listing' => true,
-            'upload_files' => true,
-        ]);
+        $this->role();
     }
 
     private function v331()
     {
         // Reset Validations
         $this->reset_validations();
+    }
+
+    private function v340()
+    {
+        $this->role();
     }
 }
 

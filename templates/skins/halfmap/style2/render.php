@@ -5,10 +5,11 @@ defined('ABSPATH') || die();
 /** @var LSD_Skins_Halfmap $this */
 
 $ids = $this->listings;
+$open = false;
 ?>
 <?php $i = 1; foreach($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
 
-    <?php if($this->columns && $i === 1): ?>
+    <?php if($this->columns && ($i % $this->columns) == 1): $open = true; ?>
         <div class="lsd-row">
     <?php endif; ?>
 
@@ -30,12 +31,16 @@ $ids = $this->listings;
                 <?php endif; ?>
 
 				<?php echo LSD_Kses::element($listing->get_rate_stars()); ?>
-				
-				<?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
-				
-                <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
-                    <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
-                </h3>
+
+                <div class="lsd-listing-title-wrapper">
+                    <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
+                        <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
+                    </h3>
+                    <div class="lsd-listing-icons-wrapper">
+                        <?php echo LSD_Kses::element($listing->get_favorite_button()); ?>
+                        <?php echo LSD_Kses::element($listing->get_compare_button()); ?>
+                    </div>
+                </div>
 
                 <?php do_action('lsd_skins_after_content', $this, $listing); ?>
 				
@@ -60,7 +65,7 @@ $ids = $this->listings;
 				<div class="lsd-listing-bottom-bar">
 					<?php if($this->display_share_buttons): ?>
 						<div class="lsd-listing-share">
-							<?php echo LSD_Kses::element($listing->get_share_buttons('archive')); ?>
+							<?php echo LSD_Kses::element($listing->get_share_buttons()); ?>
 						</div>
 					<?php endif; ?>
 					
@@ -73,9 +78,9 @@ $ids = $this->listings;
         </div>
     </div>
 
-    <?php if($this->columns && $i === $this->columns): ?>
+    <?php if($this->columns && ($i % $this->columns) == 0): $open = false; ?>
         </div>
-    <?php $i = 0; endif; ?>
+    <?php endif; ?>
 
 <?php $i++; endforeach; ?>
-<?php /** Close the unclosed Row **/ if($this->columns && ($i - 1) > 0 && ($i - 1) != $this->columns) echo '</div>';
+<?php /** Close the unclosed Row **/ if($this->columns && $open) echo '</div>';

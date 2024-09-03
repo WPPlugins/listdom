@@ -29,6 +29,9 @@ class LSD_Color extends LSD_Base
             $bg_color = $settings['dply_main_color'];
         }
 
+        // Default Black Color
+        if(!$bg_color) return '#000000';
+
         // Clean it
         $bg_color = trim($bg_color, '# ');
 

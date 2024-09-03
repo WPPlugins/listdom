@@ -6,6 +6,7 @@ defined('ABSPATH') || die();
 /** @var array $options */
 
 $carousel = $options['carousel'] ?? [];
+
 ?>
 <div class="lsd-form-row lsd-form-row-separator"></div>
 <div class="lsd-form-row">
@@ -82,7 +83,7 @@ $carousel = $options['carousel'] ?? [];
 </div>
 <?php endif; ?>
 
-<div class="lsd-form-row lsd-display-options-builder-option">
+<div class="lsd-form-row lsd-display-options-builder-option" id="lsd-display-label-buttons-option">
     <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Display Labels', 'listdom'),
         'for' => 'lsd_display_options_skin_carousel_display_labels',
@@ -96,7 +97,7 @@ $carousel = $options['carousel'] ?? [];
         <p class="description"><?php esc_html_e("Activate to display the listing labels on the image.", 'listdom'); ?></p>
     </div>
 </div>
-<div class="lsd-form-row lsd-display-options-builder-option">
+<div class="lsd-form-row lsd-display-options-builder-option" id="lsd-share-buttons-option">
     <div class="lsd-col-2"><?php echo LSD_Form::label([
         'title' => esc_html__('Display Share Buttons', 'listdom'),
         'for' => 'lsd_display_options_skin_carousel_display_share_buttons',

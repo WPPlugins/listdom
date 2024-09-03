@@ -12,6 +12,10 @@ $display_mobile = !isset($this->args['display_mobile']) || $this->args['display_
 $display_website = isset($this->args['display_website']) && $this->args['display_website'];
 $display_fax = !isset($this->args['display_fax']) || $this->args['display_fax'];
 $display_form = !isset($this->args['display_form']) || $this->args['display_form'];
+
+// Current User
+$current = wp_get_current_user();
+$current_id = get_current_user_id();
 ?>
 <?php if($this->layout == 'image-name'): $size = $this->args['size'] ?? 48; ?>
 <div class="lsd-owner-image-name">
@@ -111,25 +115,55 @@ $display_form = !isset($this->args['display_form']) || $this->args['display_form
 		
 		<div class="lsd-owner-contact-form-name-email-phone-wrapper">
 			<div class="lsd-owner-contact-form-row lsd-owner-contact-form-row-name">
-				<input class="lsd-form-control-input" type="text" name="lsd_name" placeholder="<?php esc_attr_e('Your Name', 'listdom') ?>" required>
+				<input
+					class="lsd-form-control-input"
+					type="text"
+					name="lsd_name"
+					placeholder="<?php esc_attr_e('Your Name', 'listdom') ?>"
+					title="<?php esc_attr_e('Your Name', 'listdom') ?>"
+					value="<?php echo $current_id ? esc_attr(trim($current->first_name.' '.$current->last_name)) : ''; ?>"
+					required
+				>
 				<i class="lsd-icon fa fa-user"></i>
 			</div>
 			<div class="lsd-owner-contact-form-row lsd-owner-contact-form-row-email">
-				<input class="lsd-form-control-input" type="email" name="lsd_email" placeholder="<?php esc_attr_e('Your Email', 'listdom') ?>" required>
+				<input
+					class="lsd-form-control-input"
+					type="email"
+					name="lsd_email"
+					placeholder="<?php esc_attr_e('Your Email', 'listdom') ?>"
+					title="<?php esc_attr_e('Your Email', 'listdom') ?>"
+					value="<?php echo $current_id ? esc_attr($current->user_email) : ''; ?>"
+					required
+				>
 				<i class="lsd-icon fa fa-envelope"></i>
 			</div>
 			<div class="lsd-owner-contact-form-row lsd-owner-contact-form-row-phone">
-				<input class="lsd-form-control-input" type="tel" name="lsd_phone" placeholder="<?php esc_attr_e('Your Phone', 'listdom') ?>" required>
+				<input
+					class="lsd-form-control-input"
+					type="tel"
+					name="lsd_phone"
+					placeholder="<?php esc_attr_e('Your Phone', 'listdom') ?>"
+					title="<?php esc_attr_e('Your Phone', 'listdom') ?>"
+					value="<?php echo $current_id ? esc_attr(get_user_meta($current_id, 'lsd_phone', true)) : ''; ?>"
+					required
+				>
 				<i class="lsd-icon fas fa-phone-alt"></i>
 			</div>
 		</div>
 		
 		<div class="lsd-owner-contact-form-row">
-			<textarea class="lsd-form-control-textarea" name="lsd_message" placeholder="<?php esc_attr_e("I'm interested in ....", 'listdom') ?>" required></textarea>
+			<textarea
+				class="lsd-form-control-textarea"
+				name="lsd_message"
+				placeholder="<?php esc_attr_e("I'm interested in ....", 'listdom') ?>"
+				title="<?php esc_attr_e('Your Message', 'listdom') ?>"
+				required
+			></textarea>
 		</div>
 		
 		<div class="lsd-owner-contact-form-row lsd-owner-contact-form-third-row">
-			<?php echo LSD_Main::grecaptcha_field(); ?>
+			<?php echo LSD_Main::grecaptcha_field('transform-95'); ?>
 			<button class="lsd-form-submit lsd-widefat lsd-color-m-bg <?php echo esc_attr($this->get_text_class()); ?>" type="submit"><?php esc_html_e('Send', 'listdom'); ?></button>
 
 			<?php wp_nonce_field('lsd_contact_'.$post_id); ?>
