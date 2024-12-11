@@ -2,12 +2,12 @@
 // no direct access
 defined('ABSPATH') || die();
 
-/** @var LSD_Plugin_Review $this */
+/** @var LSD_Plugin_Notice $this */
 /** @var bool $home */
+/** @var string $notice */
 ?>
-<?php if ($this->can_display_review()): ?>
-    <div class="lsd-ask-review-wrapper lsd-flex lsd-flex-row lsd-gap-5 lsd-flex-content-start lsd-flex-items-start
-        <?php echo !$home ? 'notice notice-info' : ''; ?>">
+<?php if ($this->can_display_notice($notice)): ?>
+    <div class="lsd-ask-review-wrapper <?php echo $home ? 'lsd-my-0' : 'notice notice-info'; ?> lsd-flex lsd-flex-row lsd-gap-5 lsd-flex-content-start lsd-flex-items-start">
         <img src="<?php echo esc_url_raw($this->lsd_asset_url('img/rating.svg')); ?>" alt="">
         <div class="lsd-flex lsd-flex-col lsd-gap-3 lsd-flex-items-start">
             <h3 class="lsd-m-0 lsd-bold"><?php echo esc_html__('Looks like you\'ve been using Listdom for a while.' ,'listdom'); ?></h3>
