@@ -84,13 +84,25 @@ $sections = [
         'elements' => $foot3_elements
     ],
 ];
+
+$pro_elements = [];
+
+$optional_addons = [];
+if (!class_exists(\LSDPACELM\Base::class) && !class_exists(\LSDPACDIV\Base::class))
+{
+    $optional_addons[] = sprintf(
+        esc_html__('Activate the Listdom %s or %s add-on to design custom single listing pages using Elementor or Divi Builders.', 'listdom'),
+        '<a href="' . LSD_Base::getAddonURL('Elementor') . '"><strong>' . esc_html__('Elementor', 'listdom') . '</strong></a>',
+        '<a href="' . LSD_Base::getAddonURL('Divi') . '"><strong>' . esc_html__('Divi', 'listdom') . '</strong></a>'
+    );
+}
 ?>
 <div class="lsd-settings-wrap" id="lsd_settings_details_page_wp">
     <form id="lsd_settings_form">
         <div class="lsd-form-row">
-            <div class="lsd-col-4 lsd-pr-4">
-                <h3><?php esc_html_e('General', 'listdom'); ?></h3>
-                <div class="lsd-form-row">
+            <div class="lsd-col-4 lsd-pr-4 lsd-flex lsd-flex-col lsd-flex-items-stretch lsd-flex-content-start lsd-gap-3 lsd-alert-no-my">
+                <h3 class="lsd-mb-0"><?php esc_html_e('General', 'listdom'); ?></h3>
+                <div class="lsd-row">
                     <div class="lsd-col-6"><?php echo LSD_Form::label([
                         'title' => esc_html__('Style Category', 'listdom'),
                         'for' => 'lsd_details_page_style',
@@ -102,7 +114,7 @@ $sections = [
                         'options' => $detail_types,
                     ]); ?></div>
                 </div>
-                <div class="lsd-form-row">
+                <div class="lsd-row">
                     <div class="lsd-col-6"><?php echo LSD_Form::label([
                         'title' => esc_html__('Style', 'listdom'),
                         'for' => 'lsd_details_page_style',
@@ -114,21 +126,21 @@ $sections = [
                         'options' => $styles,
                     ]); ?></div>
                 </div>
-                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style1 <?php echo $current_style === 'style1' ? '' : 'lsd-util-hide'; ?>">
+                <div class="lsd-row lsd-style-dependency lsd-style-dependency-style1 <?php echo $current_style === 'style1' ? '' : 'lsd-util-hide'; ?>">
                     <div class="lsd-col-12">
                         <p class="lsd-alert lsd-info">
                             <?php esc_html_e('You can rearrange and configure the page elements using the elements panel on the right side.', 'listdom'); ?>
                         </p>
                     </div>
                 </div>
-                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-style2 lsd-style-dependency-style3 lsd-style-dependency-style4 <?php echo in_array($current_style, ['style2', 'style3', 'style4']) ? '' : 'lsd-util-hide'; ?>">
+                <div class="lsd-row lsd-style-dependency lsd-style-dependency-style2 lsd-style-dependency-style3 lsd-style-dependency-style4 <?php echo in_array($current_style, ['style2', 'style3', 'style4']) ? '' : 'lsd-util-hide'; ?>">
                     <div class="lsd-col-12">
                         <p class="lsd-alert lsd-info">
                             <?php esc_html_e("You can enable or disable elements and adjust their configuration using the panel on the right. The order of elements won’t be affected; they will appear in their designated positions if enabled.", 'listdom'); ?>
                         </p>
                     </div>
                 </div>
-                <div class="lsd-form-row lsd-style-dependency lsd-style-dependency-dynamic <?php echo $current_style === 'dynamic' ? '' : 'lsd-util-hide'; ?>">
+                <div class="lsd-row lsd-style-dependency lsd-style-dependency-dynamic <?php echo $current_style === 'dynamic' ? '' : 'lsd-util-hide'; ?>">
                     <div class="lsd-col-12">
                         <p class="lsd-alert lsd-info">
                             <?php esc_html_e("You can adjust the configuration of elements using the panel on the right. Additionally, you can modify the position and order of elements using the design builder on the right side.", 'listdom'); ?>
@@ -136,30 +148,15 @@ $sections = [
                     </div>
                 </div>
 
-                <div class="lsd-flex lsd-flex-col lsd-gap-3 lsd-my-3">
-                    <?php if (!class_exists(\LSDPACELM\Base::class)): ?>
-                        <p class="lsd-alert lsd-warning lsd-my-0">
-                            <?php echo sprintf(
-                                esc_html__('Activate the Listdom %s add-on to design new styles with Elementor Page Builder', 'listdom'),
-                                '<a href="' . LSD_Base::getAddonURL('Elementor') . '"><strong>' . esc_html__('Elementor', 'listdom') . '</strong></a>'
-                            ); ?>
-                        </p>
-                    <?php endif; ?>
-                    <?php if (!class_exists(\LSDPACDIV\Base::class)): ?>
-                        <p class="lsd-alert lsd-warning lsd-my-0">
-                            <?php echo sprintf(
-                                esc_html__('Activate the Listdom %s add-on to design new styles with Divi Builder.', 'listdom'),
-                                '<a href="' . LSD_Base::getAddonURL('Divi') . '"><strong>' . esc_html__('Divi', 'listdom') . '</strong></a>'
-                            ); ?>
-                        </p>
-                    <?php elseif (class_exists('ET_Builder_Element')): ?>
-                        <p class="lsd-alert lsd-info lsd-my-0">
-                            <?php echo esc_html__('You can design and manage styles with Divi builder in Divi → Theme Builder.', 'listdom'); ?>
-                        </p>
-                    <?php endif; ?>
+                <?php if (class_exists('ET_Builder_Element')): ?>
+                <div class="lsd-flex lsd-flex-col lsd-gap-3 lsd-my-0">
+                    <p class="lsd-alert lsd-info lsd-my-0">
+                        <?php echo esc_html__('You can design and manage styles with Divi builder in Divi → Theme Builder.', 'listdom'); ?>
+                    </p>
                 </div>
+                <?php endif; ?>
 
-                <div class="lsd-form-row">
+                <div class="lsd-row">
                     <div class="lsd-col-6"><?php echo LSD_Form::label([
                         'title' => esc_html__('Theme Layout', 'listdom'),
                         'for' => 'lsd_theme_template',
@@ -171,21 +168,15 @@ $sections = [
                         'options' => $templates
                     ]); ?></div>
                 </div>
-                <div class="lsd-form-row">
+                <div class="lsd-row">
                     <div class="lsd-col-12">
-                        <p class="description lsd-mb-0">
+                        <p class="description lsd-my-0">
                             <?php echo sprintf(esc_html__("If the website theme supports multiple layouts for %s, you can select your desired layout for single listing page. If you're not sure about this option, just select the Default Layout. Also, don't select an archive layout if your theme has added this option.", 'listdom'), '<strong>'.esc_html__('single pages', 'listdom').'</strong>'); ?>
                         </p>
                     </div>
                 </div>
-                <?php if($this->isLite()): ?>
-                <div class="lsd-form-row">
-                    <div class="lsd-col-12">
-                        <?php echo LSD_Base::alert($this->missFeatureMessage(esc_html__('Display Options Per Category', 'listdom')), 'warning'); ?>
-                    </div>
-                </div>
-                <?php else: ?>
-                <div class="lsd-form-row lsd-mt-4">
+                <?php if ($this->isPro()): ?>
+                <div class="lsd-row">
                     <div class="lsd-col-6"><?php echo LSD_Form::label([
                         'title' => esc_html__('Display Options Per Category', 'listdom'),
                         'for' => 'lsd_dispc',
@@ -200,9 +191,9 @@ $sections = [
                         'value' => $details_page['general']['dispc'] ?? 0,
                     ]); ?></div>
                 </div>
-                <div class="lsd-form-row">
+                <div class="lsd-row">
                     <div class="lsd-col-12">
-                        <p class="description lsd-mb-0">
+                        <p class="description lsd-mt-0">
                             <?php echo esc_html__("When enabled, you can assign a unique single listing style to each category.", 'listdom'); ?>
                         </p>
                     </div>
@@ -210,13 +201,9 @@ $sections = [
                 <?php endif; ?>
 
                 <?php if (!class_exists(LSDADDSUB::class) && !class_exists(\LSDPACSUB\Base::class)): ?>
-                    <div class="lsd-form-row">
-                        <div class="lsd-col-12">
-                            <?php echo LSD_Base::alert($this->missAddonMessage(esc_html__('Subscription', 'listdom'), '<strong>'.esc_html__('Display Options Per Package', 'listdom').'</strong>'), 'warning'); ?>
-                        </div>
-                    </div>
+                    <?php $optional_addons[] = $this->missAddonMessage(esc_html__('Subscription', 'listdom'), '<strong>'.esc_html__('Display Options Per Membership', 'listdom').'</strong>'); ?>
                 <?php else: ?>
-                    <div class="lsd-form-row lsd-mt-4">
+                    <div class="lsd-row">
                         <div class="lsd-col-6"><?php echo LSD_Form::label([
                             'title' => esc_html__('Display Options Per Package', 'listdom'),
                             'for' => 'lsd_dispp',
@@ -231,22 +218,17 @@ $sections = [
                             'value' => $details_page['general']['dispp'] ?? 0,
                         ]); ?></div>
                     </div>
-                    <div class="lsd-form-row">
+                    <div class="lsd-row">
                         <div class="lsd-col-12">
-                            <p class="description lsd-mb-0">
+                            <p class="description lsd-mt-0">
                                 <?php echo esc_html__("When enabled, you can assign a unique single listing style to each package.", 'listdom'); ?>
                             </p>
                         </div>
                     </div>
                 <?php endif; ?>
-                <?php if($this->isLite()): ?>
-                <div class="lsd-form-row">
-                    <div class="lsd-col-12">
-                        <?php echo LSD_Base::alert($this->missFeatureMessage(esc_html__('Display Options Per Listing', 'listdom')), 'warning'); ?>
-                    </div>
-                </div>
+                <?php if ($this->isLite()): $optional_addons[] = $this->missFeatureMessage(esc_html__('Display Options Per Category & Per Listing', 'listdom'), true); ?>
                 <?php else: ?>
-                <div class="lsd-form-row lsd-mt-4">
+                <div class="lsd-row">
                     <div class="lsd-col-6"><?php echo LSD_Form::label([
                         'title' => esc_html__('Display Options Per Listing', 'listdom'),
                         'for' => 'lsd_displ',
@@ -262,15 +244,15 @@ $sections = [
                         'value' => $details_page['general']['displ'] ?? 0,
                     ]); ?></div>
                 </div>
-                <div class="lsd-form-row">
+                <div class="lsd-row">
                     <div class="lsd-col-12">
-                        <p class="description lsd-mb-0">
+                        <p class="description lsd-mt-0">
                             <?php echo esc_html__("Select who has access to disable or enable the Elements for each listing and can select a certain Style for that.", 'listdom'); ?>
                         </p>
                     </div>
                 </div>
                 <?php endif; ?>
-                <div class="lsd-form-row lsd-mt-4">
+                <div class="lsd-row">
                     <div class="lsd-col-6"><?php echo LSD_Form::label([
                         'title' => esc_html__('Comments', 'listdom'),
                         'for' => 'lsd_comments',
@@ -281,6 +263,15 @@ $sections = [
                         'value' => $details_page['general']['comments'] ?? 0,
                     ]); ?></div>
                 </div>
+                <?php if (count($optional_addons)): ?>
+                <div class="lsd-alert lsd-warning lsd-mt-3">
+                    <ul class="lsd-p-0 lsd-m-0 lsd-flex lsd-flex-col lsd-gap-3">
+                        <?php foreach ($optional_addons as $optional_addon): ?>
+                        <li><?php echo LSD_Kses::element($optional_addon); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <?php endif; ?>
             </div>
             <div class="lsd-col-8">
                 <ul class="lsd-tab-switcher <?php echo $current_style === 'dynamic' ? '' : 'lsd-util-hide'; ?> lsd-sub-tabs lsd-flex lsd-gap-3 lsd-mt-4" id="lsd_dynamic_switcher" data-for=".lsd-tab-switcher-content-details">
@@ -289,16 +280,29 @@ $sections = [
                 </ul>
                 <div class="lsd-tab-switcher-content lsd-tab-switcher-content-details <?php echo $current_style !== 'dynamic' ? 'lsd-tab-switcher-content-active' : ''; ?>" id="lsd-tab-switcher-config-content">
                     <h3><?php esc_html_e('Elements', 'listdom'); ?></h3>
-                    <div class="lsd-form-row">
-                        <div class="lsd-col-12">
-                            <ul class="lsd-elements lsd-sortable">
-                                <?php foreach($details_page['elements'] as $key => $element): $elm = LSD_Element::instance($key); if(!is_object($elm)) continue; ?>
-                                <li id="lsd_element_<?php echo esc_attr($key); ?>" class="<?php echo !$element['enabled'] ? 'lsd-element-disabled' : ''; ?> <?php echo in_array($key, ['attributes', 'embed', 'video']) && $this->isLite() ? 'lsd-element-need-pro' : ''; ?>">
+                    <div class="lsd-flex lsd-flex-col lsd-flex-items-stretch">
+                        <ul class="lsd-elements lsd-sortable lsd-m-0 lsd-flex-o-2">
+                            <?php foreach($details_page['elements'] as $key => $element): ?>
+                                <?php
+                                $elm = LSD_Element::instance($key);
+                                if (!is_object($elm)) continue;
+
+                                if ($elm->pro() && $this->isLite())
+                                {
+                                    $pro_elements[] = $elm->label;
+                                    continue;
+                                }
+                                ?>
+                                <li id="lsd_element_<?php echo esc_attr($key); ?>" class="<?php echo !$element['enabled'] ? 'lsd-element-disabled' : ''; ?>">
                                     <?php echo LSD_Kses::form($elm->form($element)); ?>
                                 </li>
-                                <?php endforeach; ?>
-                            </ul>
-                        </div>
+                            <?php endforeach; ?>
+                        </ul>
+                        <?php if (count($pro_elements)): ?>
+                            <div class="lsd-alert lsd-warning lsd-mt-0 lsd-flex-o-1">
+                                <?php echo $this->missFeatureMessage($this->human_comma_separate($pro_elements), true, false); ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <div class="lsd-tab-switcher-content lsd-tab-switcher-content-details <?php echo $current_style === 'dynamic' ? 'lsd-tab-switcher-content-active' : ''; ?>" id="lsd-tab-switcher-builder-content">
