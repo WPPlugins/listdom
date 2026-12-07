@@ -48,27 +48,7 @@ class LSD_API_Controllers_Search extends LSD_API_Controller
 
     public function search(WP_REST_Request $request): WP_REST_Response
     {
-        // All Params
-        $vars = $request->get_params();
-
-        // Set Params
-        foreach ($vars as $key => $value) $_GET[$key] = $value;
-
-        // Skin Object
-        $skin = new LSD_Skins_List();
-
-        // Start the skin
-        $skin->start([]);
-        $skin->after_start();
-
-        // Generate the Query
-        $skin->query();
-
-        // Apply Search Parameters
-        $skin->apply_search($vars);
-
-        // Fetch the listings
-        $skin->fetch();
+        $skin = (new LSD_Search_Service())->run($request->get_params());
 
         // Response
         return $this->response([

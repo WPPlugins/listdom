@@ -11,6 +11,13 @@ class LSD_Personalize_Single_Reviews extends LSD_Personalize_Single
         $reviews_settings = [];
 
         foreach ($reviews_types as $type) $reviews_settings[$type] = self::reviews($type);
+        $summary = LSD_Options::customizer('single.reviews.summary._');
+        foreach (['score_color' => '#ffda72', 'stars_color' => '#ffda72', 'empty_stars_color' => '#767676', 'count_color' => '#595959'] as $key => $default)
+        {
+            $color = sanitize_hex_color($summary[$key] ?? '') ?: $default;
+            $CSS = str_replace("((reviews_{$key}))", $color, $CSS);
+        }
+
         return self::replacement($CSS, $reviews_settings);
     }
 
@@ -33,14 +40,14 @@ class LSD_Personalize_Single_Reviews extends LSD_Personalize_Single
             'border' => $normal['border'] ?? [],
             'border_style' => $normal['border']['style'],
             'border_color' => $normal['border']['color'] ?: 'inherit',
-            'border_radius' => sanitize_text_field($normal['border']['radius']) . 'px',
+            'border_radius' => self::border_radius($normal['border'] ?? []),
 
             'hover_bg_color' => sanitize_text_field($hover['bg_color']),
             'hover_text_color' => sanitize_text_field($hover['text_color']),
             'border_hover' => $hover['border'] ?? [],
             'border_hover_style' => $hover['border']['style'],
             'border_hover_color' => $hover['border']['color'] ?: 'inherit',
-            'hover_border_radius' => sanitize_text_field($hover['border']['radius']) . 'px',
+            'hover_border_radius' => self::border_radius($hover['border'] ?? []),
         ];
     }
 

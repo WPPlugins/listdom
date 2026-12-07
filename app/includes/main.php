@@ -13,12 +13,27 @@ class LSD_Main extends LSD_Base
     public function is_db_update_required(): bool
     {
         $installed_db_ver = $this->get_installed_db_version();
-        return version_compare($installed_db_ver, LSD_Base::DB_VERSION, '<') || !(new LSD_db())->exists('lsd_data');
+        $db = new LSD_db();
+
+        return version_compare($installed_db_ver, LSD_Base::DB_VERSION, '<')
+            || !$db->exists('lsd_data')
+            || !$db->exists('lsd_identities')
+            || !$db->exists('lsd_passkeys')
+            || !$db->exists('lsd_jobs')
+            || !$db->exists('lsd_ai_embeddings')
+            || !$db->exists('lsd_notification_logs');
     }
 
     public function geopoint($address): array
     {
         $address = urlencode(apply_filters('lsd_geopoint_address', $address));
+
+        $user_agent = 'listdom';
+        if (isset($_SERVER['HTTP_USER_AGENT']) && is_string($_SERVER['HTTP_USER_AGENT']))
+        {
+            $user_agent = sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT']));
+            if ($user_agent === '') $user_agent = 'listdom';
+        }
 
         /**
          * OSM (OpenStreetMap)
@@ -29,12 +44,11 @@ class LSD_Main extends LSD_Base
         // Getting Geo Point
         $JSON = LSD_Main::download($url, [
             'timeout' => 10,
-            'user-agent' => $_SERVER['HTTP_USER_AGENT'],
-            'sslverify' => false,
+            'user-agent' => $user_agent,
         ]);
 
         $data = json_decode($JSON, true);
-        $place = $data[0] ?? null;
+        $place = is_array($data) ? ($data[0] ?? null) : null;
 
         if (isset($place['lat']) && $place['lat'] && isset($place['lon']) && $place['lon']) return [$place['lat'], $place['lon']];
 
@@ -53,12 +67,11 @@ class LSD_Main extends LSD_Base
         // Getting Geo Point
         $JSON = LSD_Main::download($url, [
             'timeout' => 10,
-            'user-agent' => $_SERVER['HTTP_USER_AGENT'],
-            'sslverify' => false,
+            'user-agent' => $user_agent,
         ]);
 
         $data = json_decode($JSON, true);
-        $geopoint = isset($data['results'][0]) ? $data['results'][0]['geometry']['location'] : null;
+        $geopoint = is_array($data) && isset($data['results'][0]) ? $data['results'][0]['geometry']['location'] : null;
 
         if (isset($geopoint['lat']) && $geopoint['lat'] && isset($geopoint['lng']) && $geopoint['lng']) return [$geopoint['lat'], $geopoint['lng']];
 
@@ -92,10 +105,49 @@ class LSD_Main extends LSD_Base
         foreach ($rest as $label) $labels[] = $label;
         return apply_filters('lsd_weekdays', $labels);
     }
-    
+
+    public static function get_post_ids(string $key, $value): array
+    {
+        $key = trim($key);
+        if ($key === '') return [];
+
+        $db = new LSD_db();
+
+        $meta_key = esc_sql($key);
+        $meta_value = maybe_serialize($value);
+        $meta_value = is_null($meta_value) ? '' : (string) $meta_value;
+        $meta_value = esc_sql($meta_value);
+
+        $query = "SELECT post_id FROM #__postmeta WHERE meta_key = '" . $meta_key . "'";
+
+        if ($meta_value === '') $query .= " AND (meta_value = '' OR meta_value IS NULL)";
+        else $query .= " AND meta_value = '" . $meta_value . "'";
+
+        $ids = $db->select($query, 'loadColumn');
+        if (!is_array($ids)) return [];
+
+        $ids = array_map('intval', $ids);
+        $ids = array_filter($ids);
+
+        return array_values(array_unique($ids));
+    }
+
     public static function get_first_day_of_week()
     {
         return get_option('start_of_week', 1);
+    }
+
+    public static function is_grecaptcha_enabled(array $settings): bool
+    {
+        // Recaptcha is enabled
+        if (
+            isset($settings['grecaptcha_status'], $settings['grecaptcha_sitekey'], $settings['grecaptcha_secretkey'])
+            && $settings['grecaptcha_status']
+            && trim($settings['grecaptcha_sitekey'])
+            && trim($settings['grecaptcha_secretkey'])
+        ) return true;
+
+        return false;
     }
 
     public static function grecaptcha_field($class = ''): string
@@ -104,13 +156,10 @@ class LSD_Main extends LSD_Base
         $settings = LSD_Options::settings();
 
         // Recaptcha is not enabled!
-        if (!isset($settings['grecaptcha_status']) || !$settings['grecaptcha_status']) return '';
+        if (!LSD_Main::is_grecaptcha_enabled($settings)) return '';
 
         // Site Key
-        $sitekey = isset($settings['grecaptcha_sitekey']) && trim($settings['grecaptcha_sitekey']) ? $settings['grecaptcha_sitekey'] : null;
-
-        // Site key is empty!
-        if (!$sitekey) return '';
+        $sitekey = $settings['grecaptcha_sitekey'];
 
         // Include JS Library
         $assets = new LSD_Assets();
@@ -125,16 +174,17 @@ class LSD_Main extends LSD_Base
         $settings = LSD_Options::settings();
 
         // Recaptcha is not enabled!
-        if (!isset($settings['grecaptcha_status']) || !$settings['grecaptcha_status']) return true;
+        if (!LSD_Main::is_grecaptcha_enabled($settings)) return true;
 
         // Secret Key
-        $secretkey = isset($settings['grecaptcha_secretkey']) && trim($settings['grecaptcha_secretkey']) ? $settings['grecaptcha_secretkey'] : null;
-
-        // Secret key is empty!
-        if (!$secretkey) return false;
+        $secretkey = $settings['grecaptcha_secretkey'];
 
         // Get the IP
-        if (is_null($remote_ip)) $remote_ip = $_SERVER["REMOTE_ADDR"] ?? '';
+        if (is_null($remote_ip))
+        {
+            if (isset($_SERVER['REMOTE_ADDR']) && is_string($_SERVER['REMOTE_ADDR'])) $remote_ip = sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR']));
+            else $remote_ip = '';
+        }
 
         // Data
         $data = ['secret' => $secretkey, 'remoteip' => $remote_ip, 'response' => $g_recaptcha_response];
@@ -153,7 +203,18 @@ class LSD_Main extends LSD_Base
 
     public static function download($url, $args = []): string
     {
-        return wp_remote_retrieve_body(wp_remote_get($url, $args));
+        $args = wp_parse_args($args, [
+            'sslverify' => apply_filters('lsd_http_sslverify', true, $url, $args),
+        ]);
+
+        $response = wp_remote_get($url, $args);
+        if (is_wp_error($response))
+        {
+            do_action('lsd_http_request_failed', $response, $url, $args);
+            return '';
+        }
+
+        return wp_remote_retrieve_body($response);
     }
 
     public static function assign($post_id, $user_id)
@@ -165,7 +226,7 @@ class LSD_Main extends LSD_Base
         return $db->q("UPDATE `#__posts` SET `post_author`=" . ((int) $user_id) . " WHERE `ID`=" . ((int) $post_id));
     }
 
-    public function standardize_format($date, $from, $to = 'Y-m-d')
+    public function standardize_format($date, $from, $to = 'Y-m-d'): string
     {
         if (!trim($date)) return '';
 
@@ -176,7 +237,7 @@ class LSD_Main extends LSD_Base
             $date = $d[2] . '-' . $d[1] . '-' . $d[0];
         }
 
-        return date($to, LSD_Base::strtotime($date));
+        return lsd_date($to, LSD_Base::strtotime($date));
     }
 
     public function jstophp_format($js_format = 'yyyy-mm-dd'): string
@@ -245,6 +306,7 @@ class LSD_Main extends LSD_Base
             $icon = get_term_meta($term->term_id, 'lsd_icon', true);
             $required = get_term_meta($term->term_id, 'lsd_required', true);
             $editor = get_term_meta($term->term_id, 'lsd_editor', true);
+            $link_label = get_term_meta($term->term_id, 'lsd_link_label', true);
 
             $values_array = is_string($values_raw)
                 ? explode(',', $values_raw)
@@ -261,6 +323,7 @@ class LSD_Main extends LSD_Base
                 'icon' => $icon,
                 'required' => $required,
                 'editor' => $editor,
+                'link_label' => $link_label,
             ];
         }
 
@@ -289,6 +352,27 @@ class LSD_Main extends LSD_Base
         return $slug;
     }
 
+    public static function get_uncategorized_category_id(): int
+    {
+        $term = get_term_by('slug', 'uncategorized', LSD_Base::TAX_CATEGORY);
+        return $term instanceof WP_Term ? $term->term_id : 0;
+    }
+
+    public static function allowed_statuses(): array
+    {
+        $default = [
+            'publish',
+            'trash',
+            'pending',
+            'draft',
+            'future',
+        ];
+
+        $custom = array_keys((new LSD_Statuses())->statuses());
+
+        return array_merge($default, $custom);
+    }
+
     public function is_request(string $type): bool
     {
         switch ($type)
@@ -303,6 +387,25 @@ class LSD_Main extends LSD_Base
                 return (!is_admin() || defined('DOING_AJAX')) && !defined('DOING_CRON');
             default:
                 return false;
+        }
+    }
+
+    public static function update_geopoints(int $limit = 100)
+    {
+        $listings = get_posts([
+            'post_type' => LSD_Base::PTYPE_LISTING,
+            'numberposts' => $limit,
+        ]);
+
+        // Listing Entity
+        $entity = new LSD_Entity_Listing();
+
+        foreach ($listings as $listing)
+        {
+            $lat = get_post_meta($listing->ID, 'lsd_latitude', true);
+            $lng = get_post_meta($listing->ID, 'lsd_longitude', true);
+
+            $entity->update_geopoint($listing->ID, $lat, $lng);
         }
     }
 }

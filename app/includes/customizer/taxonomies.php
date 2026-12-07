@@ -118,8 +118,7 @@ class LSD_Customizer_Taxonomies extends LSD_Customizer
                     'left' => $defaults['border']['left'] ?? 0,
                     'style' => $defaults['border']['style'] ?? 'none',
                     'color' => $defaults['border']['color'] ?? '#ececec',
-                    'radius' => $defaults['border']['radius'] ?? 5,
-                ],
+                ] + self::corners($defaults['border'] ?? [], 5),
             ],
             'padding' => [
                 'type' => 'padding',
@@ -141,6 +140,8 @@ class LSD_Customizer_Taxonomies extends LSD_Customizer
                     'size' => $defaults['typography']['size'] ?? 'inherit',
                     'line_height' => $defaults['typography']['line_height'] ?? 'inherit',
                 ],
+                'size_units' => ['px', 'em', 'rem', '%'],
+                'line_height_units' => ['px', 'em', 'rem', '%'],
             ],
         ];
 

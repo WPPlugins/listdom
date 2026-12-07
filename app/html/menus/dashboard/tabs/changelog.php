@@ -3,6 +3,465 @@
 defined('ABSPATH') || die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v6.6.0 <span>December 6th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added contact inquiries to Listdom Free, with received and sent inquiries available in the Frontend Dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added a Submissions hub for reviewing content reports and managing inquiries, claims, bookings, auction offers, and job applications when their features are active.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added email send history under Notifications, with recipients and the result of each send attempt.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added native WordPress abilities to find businesses, preview search costs, and import selected results as drafts with duplicate checks.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added an option to use the first gallery image as the featured image when users submit or edit a listing from the Frontend Dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added mobile API support for account deletion requests, privacy policy access, content reports, and user blocking.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added private Webilia announcements to the Listdom inbox for eligible sites.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved content and responsive style controls for listing elements and dashboard widgets across Template Builder, the WordPress Block Editor, Elementor, Bricks, and Divi.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Grouped directory tools under Directory Builder and reorganized single-listing element settings to make related options easier to find.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved passkey management, social sign-in guidance, and the display of connected accounts.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved iPhone and iPad search filters with a translatable selection count and a searchable multi-select panel.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved compatibility with the upcoming WordPress 7.2 release and included social links for listing owners in REST API responses.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added bundled translations for 37 more locales and refreshed German, Spanish (Spain), French, Dutch, and Brazilian Portuguese.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed public search, sorting, and pagination to show only published listings.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed search radius filtering for missing locations, overlapping dropdowns, and Average Rate filters when Reviews is bundled with a toolkit.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed Half Map scrolling, booking summary overflow in map popups, and spacing between taxonomy terms on listing images.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed the Frontend Dashboard sign-in form and made dashboard tabs respect account permissions and visibility settings.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed repeated CSV import rows when imports run in batches.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed related-listing templates so content after the Related element still shows the original listing.', 'listdom'); ?></li>
+    </ul>
+    <h2>v6.5.0 <span>November 21st, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added configurable account security with authenticator-based two-factor authentication, recovery codes, session management, email changes, and privacy requests.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added native Google, Yahoo, Apple, and Microsoft sign-in and registration.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added optional email sign-in links and passkeys for Listdom Pro.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added account page setup, an Account Overview dashboard, and a reversible Account Portal preset.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added shared registration and profile field layouts, profile privacy and directory role controls, and custom user fields for Listdom Pro.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added role and membership access controls for custom Listdom Pro dashboard tabs and protected portal content.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added WordPress Block Editor templates for single listings, listing cards, and map info windows, with sample listing previews.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved settings backups to include AI profiles, user field layouts, and supported addon settings while protecting credentials.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved authentication layouts, social sign-in button styling, settings navigation, confirmation dialogs, and getting-started guidance.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed password-reset links, empty-result pagination, listing submission permission notices, and Template Builder icons.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed access checks for user email suggestions and protected listing, checklist, and legacy template output against unsafe content.', 'listdom'); ?></li>
+    </ul>
+    <h2>v6.4.0 <span>November 1st, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added native WordPress abilities for listing search, contact, taxonomy management, and complete draft-to-publish listing workflows.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added administrator abilities to inspect and update supported settings, diagnose directory issues, adjust saved display settings, and generate selected missing thumbnails.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added an optional compact admin menu and separate padding controls for checkbox, radio, and range search fields.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved admin icons, notifications, dashboard spacing, and frontend form styling.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed Mapbox tiles, listing editor map resizing, and map infowindow styling and dimensions.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed map, search dropdown, and dialog stacking, rating star order, and authentication notice spacing.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed Table skin spacing and rounded corners, Timeline empty results, and Accordion listing buttons.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed primary category synchronization when listing categories are changed through the REST API.', 'listdom'); ?></li>
+    </ul>
+    <h2>v6.3.0 <span>October 17th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added native WordPress blocks for directory layouts, search, the frontend dashboard, authentication, checkout, and listing content, with editor previews.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added an Analytics dashboard for listing activity, search performance, popular categories and locations, and conversion reports with the Stats addon.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added Business Data enrichment and refresh tools with business matches and field-by-field review before applying changes.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added native WordPress abilities for inspecting and updating supported settings and checking directory setup and dashboard readiness.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved Business Data history, selections across pages, progress and completion messages, searches up to 50 km, and fractional credit balance display.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved frontend form spacing, keyboard accessibility, mobile profile layouts, Timeline colors, and map cluster contrast.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved PHP 8.4 compatibility.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed repeated searches to preserve saved filters and archive scope and show accurate empty result totals.', 'listdom'); ?></li>
+    </ul>
+    <h2>v6.2.0 <span>October 3rd, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added Webilia Business Data to discover businesses worldwide and import selected results as Listdom draft listings, with taxonomy assignment, duplicate protection, and optional enrichment of missing business details.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added native Divi 5 integration for all Listdom Divi modules, while preserving support for existing Divi 4 layouts.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added Listdom records to the WordPress admin Command Palette, making it faster to find and edit listings, shortcodes, taxonomy terms, and supported add-on content.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added reversible switches for Remark, Embed & Featured Video, and FAQ components, allowing them to be disabled without deleting saved data and re-enabled at any time.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved paid checkout with configurable required billing fields, Business Data map preference saving, listing editor forms, comparison table styling, and Frontend Dashboard widget settings.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed file validation for JSON, CSV, and Excel imports and resolved several listing workflow, dashboard, and interface issues.', 'listdom'); ?></li>
+    </ul>
+    <h2>v6.1.2 <span>September 24th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Improved Webilia Connect system.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved user interface of taxonomy editing screens.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed listing creation permissions in the frontend dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed unsafe listing remarks in the frontend dashboard and Template Builder.', 'listdom'); ?></li>
+    </ul>
+    <h2>v6.1.1 <span>September 23rd, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Improved compatibility with installed add-ons when their versions differ.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed guest dashboard listing changes to honor guest-submission permissions.', 'listdom'); ?></li>
+    </ul>
+    <h2>v6.1.0 <span>September 20th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added an interactive setup wizard to help launch a directory site.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added Comparison and Frontend Dashboard widgets for Elementor.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added configurable alt text for listing images.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced claim ownership, payment, and dashboard workflows.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed scheduled jobs with missing intervals.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed an issue in Google Places address copying.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed some user interface issues.', 'listdom'); ?></li>
+    </ul>
+    <h2>v6.0.0 <span>September 7th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added Webilia Connect activation and account-based add-on updates.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added a streamlined action menu to the My Listings dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed default notification setup on new installations.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed an issue in payment-order handling when a gateway is unavailable.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed modal scrolling conflicts with Select2 fields.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.9.0 <span>August 22nd, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added resume-able CSV and Excel imports with activity history and Resume or Discard controls.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added dedicated SEO and Geo settings menus for easier directory configuration.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved import mapping reliability by preserving mappings and handling interrupted batches more clearly.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved embedded search forms, Divi integration, API token notices, and frontend listing interactions.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved multilingual archive shortcode compatibility, including Polylang-based sites.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed unsafe stored values in listing and price rendering.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.8.1 <span>August 12th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Improved Health Checklist performance on large sites.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed Health Checklist status badges and shortcode detection on multisite sites.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.8.0 <span>August 9th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added a Template Builder for creating reusable listing layouts.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added a guided Health Checklist to help configure a new directory site.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added repeatable field mappings for CSV and Excel imports, including FAQ data and supported add-on content.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added sorting controls for shortcode results and a Table layout for custom fields.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added AI Visibility tools for structured listing discovery and indexing.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved WordPress block editor compatibility with Block API version 3.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed password-reset redirection, profile image uploads, responsive frontend layouts, and admin bar conflicts.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.7.0 <span>July 4th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added a new Frontend Dashboard payments area with order, subscription, billing, invoice, and Stripe payment flows.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added action-driven setup and demo blueprints to make directory setup, dummy data, categories, custom fields, and search forms easier to prepare.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added taxonomy count display options in search forms.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added search button controls for search fields and API search requests.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved booking and membership experiences with richer dashboard views, availability handling, matched bookable cards, and subscription comparisons.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved Table skin portability by using attribute slugs for custom field columns across imports and demos.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved admin and frontend interface consistency with cleaner Listdom and Listdomer class naming.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed frontend AJAX sorting and search sanitization to prevent unsafe meta type queries.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.6.0 <span>June 7th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added AI-powered search with structured and semantic options, model settings, and connector approval notices.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added a Back Button element for single listing pages.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added new single listing controls for attribute visibility, listing links, and timeline skin output in connected shortcodes.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added week-start options for date pickers and improved date fields in search forms.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added an image-centered taxonomy shortcode style.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved map and direction button behavior, including refreshed cluster icons and cleaner Google map interactions.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Refined frontend and backend UI details for search fields, modals, tooltips, badges, icons, and listing inputs.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved AI search reliability with better caching, duplicate job prevention, and semantic search interface polish.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed import, API, and listing save reliability issues, including attribute slugs, metadata overwrite protection, and file size enforcement.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed duplicate notifications, frontend auth role handling, and safer listing data handling.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.5.0 <span>May 12th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Updated Italian translations for Listdom and its addons.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added more flexible date and time options for custom fields and search, along with more reliable imported values.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced the security of frontend and backend elements and fixed several related issues.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved listing imports with better defaults for work hours and cleaner handling of listing statuses.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced the Licenses menus in the Listdom backend.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved sticky sidebar behavior, popup interactions, and admin settings screens for a smoother experience.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Refined listing cards and review displays for a cleaner frontend appearance.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved dashboard reliability with better role recovery and profile image handling.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed privacy handling in RSS feeds, Stripe checkout notices, geo-search filtering, and several sharing and interface issues.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.4.0 <span>April 3rd, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released the %s addon to help you build your Listdom directory using Bricks Builder.', 'listdom'),
+                '<strong>'.esc_html__('Bricks', 'listdom').'</strong>'
+            ); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: App name. */
+                esc_html__('[APP] Released the %s app, allowing agencies and site owners to replace Listdom branding.', 'listdom'),
+                '<strong>'.esc_html__('White Label', 'listdom').'</strong>'
+            ); ?></span>
+        </li>
+        <li><?php esc_html_e('Added FAQ schema support.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added thousands and decimal separator options for better currency localization.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added "File" type to Listdom custom fields.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved shortcode, search, and builder filters with cleaner attribute slug handling across listing integrations.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced listing management with more reliable primary category handling, improved category-based filtering, and more stable export sorting.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved the admin experience with clearer notifications, more responsive shortcode builder feedback, and consistent branded menu behavior.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced account recovery and contact-related flows for more reliable frontend login and profile interactions.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed issues with rich custom field formatting and category-restricted attributes on single listing pages.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed several interface issues, including iOS search field styling and admin notifications.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.3.0 <span>February 25th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added Mobile App style integration to the search builder with filterable search styles and improved desktop tab behavior.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added hierarchical category and location import support for CSV and Excel mapping.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added taxonomy label overrides with locale-aware settings and improved label handling across shortcode filters and import mapping.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added API improvements including the price classes REST endpoint and listing URL in API listing payloads.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added WP All Import map synchronization support for listing location data.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved Frontend Dashboard UX with image aspect ratio controls and clearer maximum image size guidance.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved authentication, custom field, and Select2 UI consistency across backend and frontend forms.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed payment flow issues including checkout privacy consent persistence and payments context handling in menus and exports.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed multiple UI and search issues across skins and widgets, including empty-state alerts and taxonomy slug sync behavior.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.2.1 <span>February 1st, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added new options to customize Frontend Dashboard menus.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added infowindow trigger and mouse wheel zoom settings to map options in shortcodes.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added options to enforce listing status for new submissions via the Frontend Dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Optimized CSV export performance for large-scale websites.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced JSON and CSV import/export functionality with support for new data fields.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Resolved various issues in the search widget.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved the user interface for search inputs, map markers, and call-to-action buttons.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.2.0 <span>January 1st, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added global and region-based tax options to the Listdom payment system.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added an FAQ element for listings.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added the ability to import and export working hours in JSON, CSV, and Excel formats.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added an option to control the login visibility of custom menus in the Frontend Dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added an option to customize the URL slug of the listings RSS feed.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced recurring payment functionality in Listdom.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved the Table skin.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed an issue with importing custom field values.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed several issues related to maps and directions features.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Resolved multiple interface issues in both the Listdom backend and frontend.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.1.0 <span>November 28th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added the ability to export/import custom fields and listing taxonomies using the CSV exporter/importer.', 'listdom'); ?></li>
+        <li><?php esc_html_e('[PRO] Added the ability to export/import custom fields and listing taxonomies using the JSON exporter/importer.', 'listdom'); ?></li>
+        <li><?php esc_html_e('[PRO] Improved the Timeline skin.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced user email verification by adding the option to resend the verification link.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed an issue with displaying custom fields in the Listdom API.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed field and title visibility issues in the search module.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Resolved an issue affecting the shortcode builder under certain conditions.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed an issue with listing editing in the "Frontend Dashboard".', 'listdom'); ?></li>
+        <li><?php esc_html_e('Resolved an issue with allowing HTML content in "Frontend Dashboard" custom menus.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed several issues in the Listdom payment engine.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Resolved multiple interface issues in both the Listdom backend and frontend.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.0.1 <span>November 9th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Fixed an issue in "Locate Me" feature.', 'listdom'); ?></li>
+    </ul>
+    <h2>v5.0.0 <span>November 8th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added new, modern styles for the listing editor in both the backend and frontend.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Introduced a fully configurable RSS feature for displaying listings.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added a "Locate Me" option for address and radius searches.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added responsive column controls to the Table skin.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added new UI options, including menu type and column settings, for the frontend dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced the radius search feature.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Resolved various search and AJAX issues in the Masonry skin.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed an unintended visibility issue affecting the Call to Action feature.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed an issue related to saving advanced slugs.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed several issues affecting custom CSS code handling.', 'listdom'); ?></li>
+    </ul>
+    <h2>v4.9.0 <span>October 22nd, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added the built-in Listdom payment engine.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Introduced a comprehensive Call to Action component to display a CTA button on single listing and search results pages.', 'listdom'); ?></li>
+        <li><?php esc_html_e('[PRO] Added support for the Stripe payment gateway.', 'listdom'); ?></li>
+        <li><?php esc_html_e('[PRO] Enabled recurring payments for memberships and subscriptions.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced the UI and responsiveness of pagination and sort bar components.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Resolved multiple interface issues in both the Listdom backend and frontend.', 'listdom'); ?></li>
+    </ul>
+    <h2>v4.8.1 <span>October 1st, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Addressed some background issues.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v4.8.0 <span>September 29th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added a Timeline skin.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added comprehensive GDPR compliance.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved various parts of the plugin based on WordPress team feedback.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue with the standalone add listing form.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed several interface issues in the Listdom backend and frontend.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v4.7.1 <span>September 8th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some interface issues in the Listdom backend and frontend.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v4.7.0 <span>September 5th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added a Gallery skin.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Gemini 2.5 Flash and Gemini 2.5 Flash Lite to the Listdom AI models.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Anthropic Claude Sonnet 4 and Anthropic Claude Haiku 3.5 to the Listdom AI models.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Introduced AI module configuration options.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added new icons to the Listdom icon picker field.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Rebuilt the Import/Export, Add-ons, and Licenses menus in the Listdom backend.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved the Listdom settings, shortcode builder, and other backend interfaces.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Enhanced the Listdom customizer by adding new controls and a unit selector.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed a login issue in the Listdom login shortcode.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed several minor UI display issues throughout the plugin.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v4.6.0 <span>August 16th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added image field type for custom fields.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added telephone field type for custom fields.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added GPT-5 AI models.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added role-based redirection pages for the authentication feature.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added a frontend dashboard search widget.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added link labels for URL, telephone, and email custom fields.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved the Listdom frontend bar and backend header.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Enhanced the look and feel of Listdom skins.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Disabled scroll wheel zoom on Leaflet maps.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed various issues in the frontend dashboard.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v4.5.1 <span>July 21st, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some issues related to the search module.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v4.5.0 <span>July 19th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added OpenStreetMap integration to Listdom Core.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Introduced listing visibility control to Listdom Core.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Enabled creating new categories, locations, etc., directly from the frontend dashboard.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Introduced the Related Listings feature.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added Google and OpenStreetMap address autocomplete support.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added an advanced components system to disable unused Listdom Core features.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Integrated Mailchimp subscription support.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Improved AI tools with automatic content and business hours generation.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added an option to create categories without icons.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Completely rebuilt the settings menu and shortcode builder in the Listdom backend.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Added padding controls and made various UI refinements.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed several issues with search fields.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v4.4.0 <span>June 13th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added AI integration and support for creating multiple AI profiles tailored to different tasks.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Introduced AI-powered field mapping for CSV and Excel imports.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Redesigned the Listdom admin page for improved usability.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Introduced radio and checkbox input types to Listdom custom fields.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added a "Clear All" button and enhanced the logic behind search forms.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e('Added support for slug and parent fields in CSV/Excel import and export.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved the custom fields editor and various UI elements.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed several issues related to pagination controls in skins.', 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e('Resolved various UI issues.', 'listdom'); ?></span>
+        </li>
+    </ul>
+    <h2>v4.3.0 <span>May 27th, 2025</span></h2>
+    <ul class="lsd-changelog">
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e("[PRO] Added Mosaic and Accordion skins.", 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e("Added CSV Import/Export functionality to Listdom Lite.", 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e("Introduced a numeric pagination option.", 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e("Added a breadcrumb element to single listing templates.", 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e("Enabled pagination support for the Masonry skin.", 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-added"><?php esc_html_e("Added a column width control for the Table skin.", 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-improved"><?php esc_html_e("Improved custom fields UI, naming conventions, and overall user experience.", 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e("Fixed issues related to listing and map-based searches.", 'listdom'); ?></span>
+        </li>
+        <li>
+            <span class="lsd-changelog-fixed"><?php esc_html_e("Resolved various UI inconsistencies in both the frontend and backend interfaces.", 'listdom'); ?></span>
+        </li>
+    </ul>
     <h2>v4.2.0 <span>May 11th, 2025</span></h2>
     <ul class="lsd-changelog">
         <li>
@@ -313,7 +772,7 @@ defined('ABSPATH') || die();
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Implemented the "Price Components" feature to enable or disable specific price elements.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added the "Attributes Filter" to allow filtering of listings based on attributes (custom fields) at the shortcode level.', 'listdom'); ?></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added the "Custom Fields Filter" to allow filtering of listings based on attributes (custom fields) at the shortcode level.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Enabled bulk layout changes for specific listings using WordPress quick edit.', 'listdom'); ?></span>
@@ -451,7 +910,11 @@ defined('ABSPATH') || die();
     <h2>v3.4.0 <span>September 3rd, 2024</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Connect', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Connect', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added a design builder for creating flexible and visually appealing single listing pages.', 'listdom'); ?></span>
@@ -523,13 +986,13 @@ defined('ABSPATH') || die();
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added maximum number of tags to the frontend listing submission.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-improved"><?php esc_html_e('Improved listdom interfaces in backend and frontend.', 'listdom'); ?></span>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved Listdom interfaces in backend and frontend.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-improved"><?php esc_html_e('Improved loading of Google Maps API.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-improved"><?php esc_html_e('Improved listdom settings menu.', 'listdom'); ?></span>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved Listdom settings menu.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some issues in trial and license activation.', 'listdom'); ?></span>
@@ -550,7 +1013,7 @@ defined('ABSPATH') || die();
             <span class="lsd-changelog-added"><?php esc_html_e('Added an option to disable contact form of owner element.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-improved"><?php esc_html_e('Improved listdom interfaces in WordPress backend.', 'listdom'); ?></span>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved Listdom interfaces in WordPress backend.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-improved"><?php esc_html_e('Improved the license activation section.', 'listdom'); ?></span>
@@ -568,10 +1031,10 @@ defined('ABSPATH') || die();
             <span class="lsd-changelog-added"><?php esc_html_e('Added sort by price option.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-improved"><?php esc_html_e('Added new icons for listdom and listings menus.', 'listdom'); ?></span>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Added new icons for Listdom and listings menus.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-improved"><?php esc_html_e('Improved listdom dashboard.', 'listdom'); ?></span>
+            <span class="lsd-changelog-improved"><?php esc_html_e('Improved Listdom dashboard.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-improved"><?php esc_html_e('Improved the block editor integration.', 'listdom'); ?></span>
@@ -640,10 +1103,18 @@ defined('ABSPATH') || die();
     <h2>v2.5.0 <span>October 30th, 2022</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Network', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Network', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Ads', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Ads', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added ability to display image slider in archive shortcodes instead of featured image.', 'listdom'); ?></span>
@@ -715,10 +1186,18 @@ defined('ABSPATH') || die();
     <h2>v2.2.0 <span>October 10th, 2021</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Elementor Compatibility', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Elementor Compatibility', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Divi Builder Compatibility', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Divi Builder Compatibility', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added webp image support.', 'listdom'); ?></span>
@@ -778,16 +1257,32 @@ defined('ABSPATH') || die();
     <h2>v2.0.0 <span>February 27th, 2021</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Franchise', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Franchise', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Compare', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Compare', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('APS', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('APS', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Stats', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Stats', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added an ability to disable image display per short-code.', 'listdom'); ?></span>
@@ -812,16 +1307,32 @@ defined('ABSPATH') || die();
     <h2>v1.9.0 <span>November 8th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('ACF Integration', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('ACF Integration', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Auction', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Auction', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('BuddyPress Integration', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('BuddyPress Integration', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('KML', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('KML', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added price class feature.', 'listdom'); ?></span>
@@ -858,16 +1369,32 @@ defined('ABSPATH') || die();
     <h2>v1.8.0 <span>September 4th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Booking', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Booking', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Multiple Categories', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Multiple Categories', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Advanced Icon', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Advanced Icon', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Listing Visibility', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Listing Visibility', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added an option to load locations and features in multiple dropdown instead of checkboxes in frontend dashboard.', 'listdom'); ?></span>
@@ -907,13 +1434,17 @@ defined('ABSPATH') || die();
     <h2>v1.7.0 <span>July 11th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Team', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Team', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added an option to load single listing page into light-box on click of marker.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-updated"><?php echo esc_html__('Improved the listdom icons.', 'listdom'); ?></span>
+            <span class="lsd-changelog-updated"><?php echo esc_html__('Improved the Listdom icons.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed some issues.', 'listdom'); ?></span>
@@ -930,7 +1461,11 @@ defined('ABSPATH') || die();
     <h2>v1.6.2 <span>June 5th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Rate & Review', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Rate & Review', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added radius search in search module.', 'listdom'); ?></span>
@@ -947,7 +1482,7 @@ defined('ABSPATH') || die();
                 <li><?php esc_html_e('Improved security of Embed feature.', 'listdom'); ?></li>
                 <li><?php esc_html_e('Fixed some issues in loading CSS and JS assets.', 'listdom'); ?></li>
                 <li><?php esc_html_e('Removed inline CSS and JS codes.', 'listdom'); ?></li>
-                <li><?php esc_html_e('Improved the structure of listdom API.', 'listdom'); ?></li>
+                <li><?php esc_html_e('Improved the structure of Listdom API.', 'listdom'); ?></li>
             </ul>
         </li>
         <li>
@@ -961,13 +1496,25 @@ defined('ABSPATH') || die();
     <h2>v1.6.1 <span>May 10th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Labelize', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Labelize', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Subscriptions', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Memberships', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Paid Member Subscriptions Integration', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Paid Member Subscriptions Integration', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added hierarchical dropdown method for taxonomies in search builder.', 'listdom'); ?></span>
@@ -976,7 +1523,7 @@ defined('ABSPATH') || die();
             <span class="lsd-changelog-added"><?php esc_html_e('Added some new endpoints to the API.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-updated"><?php esc_html_e('Improved security of listdom and addons.', 'listdom'); ?></span>
+            <span class="lsd-changelog-updated"><?php esc_html_e('Improved security of Listdom and addons.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue in search builder regarding default values.', 'listdom'); ?></span>
@@ -989,16 +1536,24 @@ defined('ABSPATH') || die();
     <h2>v1.6.0 <span>March 23rd, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Claim', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Claim', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Topup', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Topup', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added an ability to show all values of a certain attribute in the search builder.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-updated"><?php esc_html_e('Improved security of listdom.', 'listdom'); ?></span>
+            <span class="lsd-changelog-updated"><?php esc_html_e('Improved security of Listdom.', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed an issue regarding showing all attributes in API.', 'listdom'); ?></span>
@@ -1008,10 +1563,18 @@ defined('ABSPATH') || die();
     <h2>v1.5.0 <span>February 8th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Favorites', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Favorites', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Rank', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Rank', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added schema (Structured Data) feature to boost SEO.', 'listdom'); ?></span>
@@ -1033,13 +1596,17 @@ defined('ABSPATH') || die();
     <h2>v1.4.0 <span>January 11th, 2020</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Mobile Application', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Mobile Application', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('Added Listdom Restful API.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added embed code feature to submit videos, virtual tours etc. for certain listings!.', 'listdom'); ?></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added embed code feature to submit videos, virtual tours etc. for certain listings!', 'listdom'); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-fixed"><?php esc_html_e('Fixed category hierarchy issue on attributes menu.', 'listdom'); ?></span>
@@ -1055,7 +1622,11 @@ defined('ABSPATH') || die();
     <h2>v1.3.1 <span>December 17th, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('CSV', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('CSV', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added dashboard module controls so the modules can be disabled / enabled.', 'listdom'); ?></span>
@@ -1074,7 +1645,11 @@ defined('ABSPATH') || die();
     <h2>v1.3.0 <span>December 2nd, 2019</span></h2>
     <ul class="lsd-changelog">
         <li>
-            <span class="lsd-changelog-addon"><?php echo sprintf(esc_html__('[ADDON] Released %s addon!', 'listdom'), '<strong>'.esc_html__('Advanced Map', 'listdom').'</strong>'); ?></span>
+            <span class="lsd-changelog-addon"><?php echo sprintf(
+                /* translators: %s: Add-on name. */
+                esc_html__('[ADDON] Released %s addon!', 'listdom'),
+                '<strong>'.esc_html__('Advanced Map', 'listdom').'</strong>'
+            ); ?></span>
         </li>
         <li>
             <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added advanced import and export system.', 'listdom'); ?></span>
@@ -1227,7 +1802,7 @@ defined('ABSPATH') || die();
             <span class="lsd-changelog-added"><?php esc_html_e('Added Listing Labels.', 'listdom'); ?></span>
         </li>
         <li>
-            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added Attributes.', 'listdom'); ?></span>
+            <span class="lsd-changelog-added"><?php esc_html_e('[PRO] Added Custom Fields.', 'listdom'); ?></span>
             <ul class="lsd-sub-changelog">
                 <li><?php esc_html_e('Ability to create personalized fields for listing using attributes feature.', 'listdom'); ?></li>
                 <li><?php esc_html_e('Added ability to create attributes per category!', 'listdom'); ?></li>

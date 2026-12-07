@@ -22,8 +22,8 @@ class LSD_Hooks extends LSD_Base
         if (strpos($file, LSD_BASENAME) !== false)
         {
             $links = array_merge($links, [
-                'documentation' => '<a href="https://webilia.com/docs/listdom/" target="_blank"><strong>' . esc_html__('Documentation', 'listdom') . '</strong></a>',
-                'support' => '<a href="https://listdom.net/support/" target="_blank">' . esc_html__('Support', 'listdom') . '</a>',
+                'documentation' => '<a href="' . esc_url(LSD_Branding::docsUrl()) . '" target="_blank"><strong>' . esc_html__('Documentation', 'listdom') . '</strong></a>',
+                'support' => '<a href="' . esc_url(LSD_Branding::supportUrl()) . '" target="_blank">' . esc_html__('Support', 'listdom') . '</a>',
             ]);
         }
 
@@ -119,6 +119,15 @@ class LSD_Hooks extends LSD_Base
 
             if (isset($sf['adults']) && trim($sf['adults'])) $atts['lsd_filter']['inquiry']['adults'] = $sf['adults'];
             if (isset($sf['children']) && trim($sf['children'])) $atts['lsd_filter']['inquiry']['children'] = $sf['children'];
+        }
+
+        // Booking Search
+        if (isset($sf['booking']) && is_array($sf['booking']) && count($sf['booking']))
+        {
+            $existing_booking_filters = isset($atts['lsd_filter']['booking']) && is_array($atts['lsd_filter']['booking']) ? $atts['lsd_filter']['booking'] : [];
+            // Keep the shortcode restriction intact for Booking's separate matching pass.
+            $atts['lsd_booking_shortcode_filters'] = $existing_booking_filters;
+            $atts['lsd_filter']['booking'] = array_replace_recursive($existing_booking_filters, $sf['booking']);
         }
 
         // ACF Fields

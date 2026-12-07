@@ -26,7 +26,8 @@ $display_label = isset($args['display_label']) && $args['display_label'];
 
 // Social Networks
 $socials = '';
-if (!isset($args['show_socials']) || $args['show_socials']) $socials = (new LSD_Socials())->list($post_id, 'listing');
+if (LSD_Components::socials() && (!isset($args['show_socials']) || $args['show_socials']))
+    $socials = (new LSD_Socials())->list($post_id, 'listing');
 
 // No data
 if (!$email && !$phone && !$website && !$contact_address && !$socials) return '';
@@ -37,13 +38,13 @@ if (!$email && !$phone && !$website && !$contact_address && !$socials) return ''
         <?php if ($phone): ?>
             <li>
                 <?php if ($display_icon): ?>
-                    <strong><i class="lsd-icon fas fa-phone-alt"></i></strong>
+                    <strong><i class="lsd-fe-icon fas fa-phone-alt"></i></strong>
                 <?php endif; ?>
                 <?php if ($display_label): ?>
                     <span class="lsd-contact-info-label"><?php esc_html_e('Phone', 'listdom'); ?><span class="lsd-colon-mark">: </span></span>
                 <?php endif; ?>
-                <span <?php echo lsd_schema()->telephone(); ?>>
-                    <a href="tel:<?php echo esc_attr($phone); ?>"><?php echo esc_html($phone); ?></a>
+                <span>
+                    <a class="lsd-stats-action-link" data-lsd-stats-action="phone_click" data-lsd-stats-listing="<?php echo esc_attr($post_id); ?>" <?php echo lsd_schema()->telephone(); ?> href="tel:<?php echo esc_attr($phone); ?>"><?php echo esc_html($phone); ?></a>
                 </span>
             </li>
         <?php endif; ?>
@@ -51,13 +52,13 @@ if (!$email && !$phone && !$website && !$contact_address && !$socials) return ''
         <?php if ($email): ?>
             <li>
                 <?php if ($display_icon): ?>
-                    <strong><i class="lsd-icon fa fa-envelope"></i></strong>
+                    <strong><i class="lsd-fe-icon fa fa-envelope"></i></strong>
                 <?php endif; ?>
                 <?php if ($display_label): ?>
                     <span class="lsd-contact-info-label"><?php esc_html_e('Email', 'listdom'); ?><span class="lsd-colon-mark">: </span></span>
                 <?php endif; ?>
                 <span <?php echo lsd_schema()->email(); ?>>
-                    <a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a>
+                    <a class="lsd-stats-action-link" data-lsd-stats-action="email_click" data-lsd-stats-listing="<?php echo esc_attr($post_id); ?>" href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a>
                 </span>
             </li>
         <?php endif; ?>
@@ -65,27 +66,30 @@ if (!$email && !$phone && !$website && !$contact_address && !$socials) return ''
         <?php if ($website): ?>
             <li>
                 <?php if ($display_icon): ?>
-                    <strong><i class="lsd-icon fas fa-link"></i></strong>
+                    <strong><i class="lsd-fe-icon fas fa-link"></i></strong>
                 <?php endif; ?>
                 <?php if ($display_label): ?>
                     <span class="lsd-contact-info-label"><?php esc_html_e('Website', 'listdom'); ?><span class="lsd-colon-mark">: </span></span>
                 <?php endif; ?>
                 <span <?php echo lsd_schema()->url(); ?>>
-                    <a href="<?php echo esc_url_raw($website); ?>"
+                    <a class="lsd-stats-action-link" data-lsd-stats-action="website_click" data-lsd-stats-listing="<?php echo esc_attr($post_id); ?>" href="<?php echo esc_url($website); ?>"
                        target="_blank"><?php echo esc_html(LSD_Base::remove_protocols($website)); ?></a>
                 </span>
             </li>
         <?php endif; ?>
 
         <?php if ($contact_address): ?>
+            <?php $street_address_schema = trim((string) lsd_schema()->prop('streetAddress')); ?>
             <li>
                 <?php if ($display_icon): ?>
-                    <strong><i class="lsd-icon fas fa-search-location"></i></strong>
+                    <strong><i class="lsd-fe-icon fas fa-search-location"></i></strong>
                 <?php endif; ?>
                 <?php if ($display_label): ?>
                     <span class="lsd-contact-info-label"><?php esc_html_e('Address', 'listdom'); ?><span class="lsd-colon-mark">: </span></span>
                 <?php endif; ?>
-                <span <?php echo lsd_schema()->address(); ?>><?php echo esc_html($contact_address); ?></span>
+                <span <?php echo lsd_schema()->address(); ?>>
+                    <span<?php echo $street_address_schema !== '' ? ' ' . $street_address_schema : ''; ?>><?php echo esc_html($contact_address); ?></span>
+                </span>
             </li>
         <?php endif; ?>
 

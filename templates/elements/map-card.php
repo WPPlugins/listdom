@@ -15,9 +15,9 @@ $website = $this->listing->get_meta('lsd_website');
 		<h4 class="lsd-listing-title">
 			<a data-listing-id="<?php echo esc_attr($post_id); ?>" href="<?php echo esc_url(get_permalink($post_id)); ?>" aria-label="<?php echo esc_attr($this->listing->get_title()); ?>"><?php echo LSD_Kses::element($this->listing->get_title()); ?></a>
 		</h4>
-		<div class="lsd-listing-address">
-			<?php echo LSD_Kses::element($this->listing->get_address(false)); ?>
-		</div>
+        <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
+            <?php echo LSD_Kses::element($this->listing->get_address(false)); ?>
+        </div>
 
 		<?php if (trim($availability)): ?>
 		<div class="lsd-listing-availability">
@@ -28,9 +28,9 @@ $website = $this->listing->get_meta('lsd_website');
 		<?php if (trim($phone) || trim($website)): ?>
 			<div class="lsd-listing-phone-website">
 				<?php if ($phone): ?>
-					<a href="tel:<?php echo esc_attr($phone); ?>"><?php echo esc_html($phone); ?></a>
+                    <a href="tel:<?php echo esc_attr($phone); ?>" data-lsd-stats-action="phone_click" data-lsd-stats-listing="<?php echo esc_attr($post_id); ?>"><?php echo esc_html($phone); ?></a>
 				<?php elseif ($website): ?>
-					<a href="<?php echo esc_attr($website); ?>" target="_blank"><?php echo esc_html(LSD_Base::remove_protocols($website)); ?></a>
+                    <a href="<?php echo esc_url($website); ?>" target="_blank" rel="noopener" data-lsd-stats-action="website_click" data-lsd-stats-listing="<?php echo esc_attr($post_id); ?>"><?php echo esc_html(LSD_Base::remove_protocols($website)); ?></a>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>

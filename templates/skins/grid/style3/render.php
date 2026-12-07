@@ -8,7 +8,7 @@ $ids = $this->listings;
 ?>
 <?php foreach ($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
 <div>
-    <div class="lsd-listing<?php if (!$this->display_image) echo ' lsd-listing-no-image'; ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
+    <div class="lsd-listing<?php if (!$this->display_image) echo ' lsd-listing-no-image'; ?>" data-lsd-stats-listing="<?php echo esc_attr($id); ?>" data-lsd-stats-url="<?php echo esc_url(get_permalink($id)); ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
 
         <div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
             <?php if ($this->display_image): ?>
@@ -22,9 +22,8 @@ $ids = $this->listings;
                     <?php echo LSD_Kses::element($listing->get_labels()); ?>
                 </div>
             <?php endif; ?>
-        </div>
 
-        <div class="lsd-listing-body">
+            <?php if ($this->display_favorite_icon || $this->display_compare_icon): ?>
             <div class="lsd-listing-image-icons-wrapper">
                 <?php if ($this->display_favorite_icon): ?>
                     <div class="lsd-listing-favorite">
@@ -37,7 +36,11 @@ $ids = $this->listings;
                     </div>
                 <?php endif; ?>
             </div>
+            <?php endif; ?>
+        </div>
 
+        <?php if ($this->has_body($listing) || $this->has_after_content_hook()): ?>
+        <div class="lsd-listing-body">
             <?php if ($this->display_availability): ?>
                 <div class="lsd-listing-availability">
                     <?php echo LSD_Kses::element($listing->get_availability(true)); ?>
@@ -64,24 +67,24 @@ $ids = $this->listings;
             <?php if ($this->display_title): ?>
                 <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
                     <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
-                    <?php if ($this->display_is_claimed): ?>
-                        <?php echo($listing->is_claimed() ? '<i class="lsd-icon fas fa-check-square" title="' . esc_attr__('Verified', 'listdom') . '"></i>' : ''); ?>
-                    <?php endif; ?>
                 </h3>
             <?php endif; ?>
 
             <?php if ($this->display_description): ?>
-                <p class="lsd-listing-content" <?php echo lsd_schema()->description(); ?>>
-                    <?php echo LSD_Kses::element($listing->get_excerpt($this->description_length)); ?>
-                </p>
+                <div class="lsd-listing-content" <?php echo lsd_schema()->description(); ?>>
+                    <?php echo LSD_Kses::element($listing->get_excerpt($this->description_length, false, $this->content_type === 'description')); ?>
+                </div>
             <?php endif; ?>
 
             <?php do_action('lsd_skins_after_content', $this, $listing); ?>
 
+            <?php if ($this->has_bottom_bar($listing)): ?>
             <div class="lsd-listing-bottom-bar">
+                <div class="lsd-listing-rate-wrapper">
                 <?php if ($this->display_review_stars): ?>
                     <?php echo LSD_Kses::element($listing->get_rate_stars('summary')); ?>
                 <?php endif; ?>
+                </div>
                 <?php if ($this->display_address): ?>
                     <?php if ($address = $listing->get_address()): ?>
                         <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
@@ -90,8 +93,15 @@ $ids = $this->listings;
                     <?php endif; ?>
                 <?php endif; ?>
             </div>
+            <?php endif; ?>
 
+            <?php if ($this->display_cta): ?>
+                <div class="lsd-listing-call-to-action">
+                    <?php echo $this->listing_cta($listing); ?>
+                </div>
+            <?php endif; ?>
         </div>
+        <?php endif; ?>
     </div>
 </div>
 <?php endforeach;

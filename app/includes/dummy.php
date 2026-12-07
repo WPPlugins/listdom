@@ -4,33 +4,31 @@ class LSD_Dummy extends LSD_Base
 {
     public function init()
     {
-        add_action('lsd_admin_dashboard_tabs', [$this, 'tab']);
-        add_action('lsd_admin_dashboard_contents', [$this, 'content']);
-
-        // Activate
+        // Import the Content
         add_action('wp_ajax_lsd_dummy', [$this, 'dummy']);
-    }
-
-    public function tab($tab)
-    {
-        echo '<a class="nav-tab ' . ($tab == 'dummy-data' ? 'nav-tab-active' : '') . '" href="' . esc_url(admin_url('admin.php?page=listdom&tab=dummy-data')) . '">' . esc_html__('Dummy Data', 'listdom') . '</a>';
-    }
-
-    public function content($tab)
-    {
-        // It's not Activation Tab
-        if ($tab !== 'dummy-data') return;
-
-        $this->include_html_file('menus/dashboard/tabs/dummy-data.php');
     }
 
     public function dummy()
     {
+        $nonce = isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : '';
+
+        if (!$nonce || !wp_verify_nonce($nonce, 'lsd_dummy_data_form'))
+        {
+            $this->response(['success' => 0, 'message' => esc_html__('Security check failed.', 'listdom')]);
+        }
+
+        if (!current_user_can('manage_options'))
+        {
+            $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to perform this action.', 'listdom')]);
+        }
+
         // Include Needed Library
         if (!function_exists('post_exists')) require_once ABSPATH . 'wp-admin/includes/post.php';
 
         // Request
-        $dummy = $_POST['lsd']['dummy'] ?? [];
+        $dummy = isset($_POST['lsd']['dummy']) && is_array($_POST['lsd']['dummy'])
+            ? wp_unslash($_POST['lsd']['dummy'])
+            : [];
 
         $import_listings = isset($dummy['listings']) && $dummy['listings'];
         $import_categories = isset($dummy['categories']) && $dummy['categories'];
@@ -43,17 +41,23 @@ class LSD_Dummy extends LSD_Base
         $import_frontend_dashboard = isset($dummy['frontend_dashboard']) && $dummy['frontend_dashboard'];
         $import_profile = isset($dummy['profile']) && $dummy['profile'];
 
+        // Whether the Pro version is active
+        $listdom_pro = LSD_Base::isPro();
+
+        // Default single listing style to apply
+        $default_single_style = 'style2';
+
         if ($import_categories)
         {
             // Categories
             foreach ([
-                 ['label' => esc_html__('Beauty Salon', 'listdom'), 'color' => '#dd3333', 'icon' => 'fa fa-user'],
-                 ['label' => esc_html__('Cafe', 'listdom'), 'color' => '#81d742', 'icon' => 'fa fa-coffee'],
-                 ['label' => esc_html__('Hospital', 'listdom'), 'color' => '#000000', 'icon' => 'fa fa-heartbeat'],
-                 ['label' => esc_html__('Hotel', 'listdom'), 'color' => '#1d7ed3', 'icon' => 'fa fa-bed'],
-                 ['label' => esc_html__('Restaurant', 'listdom'), 'color' => '#8224e3', 'icon' => 'fas fa-utensil-spoon'],
-                 ['label' => esc_html__('Super Market', 'listdom'), 'color' => '#dd9933', 'icon' => 'fa fa-shopping-basket'],
-             ] as $category)
+                         ['label' => esc_html__('Beauty Salon', 'listdom'), 'color' => '#dd3333', 'icon' => 'fa fa-user'],
+                         ['label' => esc_html__('Cafe', 'listdom'), 'color' => '#81d742', 'icon' => 'fa fa-coffee'],
+                         ['label' => esc_html__('Hospital', 'listdom'), 'color' => '#000000', 'icon' => 'fa fa-heartbeat'],
+                         ['label' => esc_html__('Hotel', 'listdom'), 'color' => '#1d7ed3', 'icon' => 'fa fa-bed'],
+                         ['label' => esc_html__('Restaurant', 'listdom'), 'color' => '#8224e3', 'icon' => 'fas fa-utensil-spoon'],
+                         ['label' => esc_html__('Super Market', 'listdom'), 'color' => '#dd9933', 'icon' => 'fa fa-shopping-basket'],
+                     ] as $category)
             {
                 // Don't add it again if exists
                 if (term_exists($category['label'], LSD_Base::TAX_CATEGORY)) continue;
@@ -76,14 +80,14 @@ class LSD_Dummy extends LSD_Base
         {
             // Locations
             foreach ([
-                 ['label' => esc_html__('Florida', 'listdom')],
-                 ['label' => esc_html__('London', 'listdom')],
-                 ['label' => esc_html__('Los Angeles', 'listdom')],
-                 ['label' => esc_html__('New York', 'listdom')],
-                 ['label' => esc_html__('Paris', 'listdom')],
-                 ['label' => esc_html__('Rome', 'listdom')],
-                 ['label' => esc_html__('Madrid', 'listdom')],
-             ] as $location)
+                         ['label' => esc_html__('Florida', 'listdom')],
+                         ['label' => esc_html__('London', 'listdom')],
+                         ['label' => esc_html__('Los Angeles', 'listdom')],
+                         ['label' => esc_html__('New York', 'listdom')],
+                         ['label' => esc_html__('Paris', 'listdom')],
+                         ['label' => esc_html__('Rome', 'listdom')],
+                         ['label' => esc_html__('Madrid', 'listdom')],
+                     ] as $location)
             {
                 // Don't add it again if exists
                 if (term_exists($location['label'], LSD_Base::TAX_LOCATION)) continue;
@@ -100,11 +104,11 @@ class LSD_Dummy extends LSD_Base
         {
             // Tags
             foreach ([
-                 ['label' => esc_html__('Discount', 'listdom')],
-                 ['label' => esc_html__('Easy Access', 'listdom')],
-                 ['label' => esc_html__('Parking Friendly', 'listdom')],
-                 ['label' => esc_html__('Recommended', 'listdom')],
-             ] as $tag)
+                         ['label' => esc_html__('Discount', 'listdom')],
+                         ['label' => esc_html__('Easy Access', 'listdom')],
+                         ['label' => esc_html__('Parking Friendly', 'listdom')],
+                         ['label' => esc_html__('Recommended', 'listdom')],
+                     ] as $tag)
             {
                 // Don't add it again if exists
                 if (term_exists($tag['label'], LSD_Base::TAX_TAG)) continue;
@@ -121,10 +125,10 @@ class LSD_Dummy extends LSD_Base
         {
             // Features
             foreach ([
-                 ['label' => esc_html__('Free Wifi', 'listdom'), 'icon' => 'fas fa-wifi'],
-                 ['label' => esc_html__('Live Music', 'listdom'), 'icon' => 'fa fa-music'],
-                 ['label' => esc_html__('Valet', 'listdom'), 'icon' => 'fa fa-car'],
-             ] as $feature)
+                         ['label' => esc_html__('Free Wifi', 'listdom'), 'icon' => 'fas fa-wifi'],
+                         ['label' => esc_html__('Live Music', 'listdom'), 'icon' => 'fa fa-music'],
+                         ['label' => esc_html__('Valet', 'listdom'), 'icon' => 'fa fa-car'],
+                     ] as $feature)
             {
                 // Don't add it again if exists
                 if (term_exists($feature['label'], LSD_Base::TAX_FEATURE)) continue;
@@ -144,11 +148,11 @@ class LSD_Dummy extends LSD_Base
         {
             // Labels
             foreach ([
-                 ['label' => esc_html__('Exclusive', 'listdom'), 'color' => '#1d7ed3'],
-                 ['label' => esc_html__('Hot Offer', 'listdom'), 'color' => '#dd3333'],
-                 ['label' => esc_html__('Must See', 'listdom'), 'color' => '#dd9933'],
-                 ['label' => esc_html__('Recommended', 'listdom'), 'color' => '#000000'],
-             ] as $label)
+                         ['label' => esc_html__('Exclusive', 'listdom'), 'color' => '#1d7ed3'],
+                         ['label' => esc_html__('Hot Offer', 'listdom'), 'color' => '#dd3333'],
+                         ['label' => esc_html__('Must See', 'listdom'), 'color' => '#dd9933'],
+                         ['label' => esc_html__('Recommended', 'listdom'), 'color' => '#000000'],
+                     ] as $label)
             {
                 // Don't add it again if exists
                 if (term_exists($label['label'], LSD_Base::TAX_LABEL)) continue;
@@ -168,10 +172,10 @@ class LSD_Dummy extends LSD_Base
         {
             // Attributes
             foreach ([
-                 ['label' => esc_html__('Discount', 'listdom'), 'type' => 'text', 'icon' => 'far fa-money-bill-alt', 'index' => '1.00', 'values' => ''],
-                 ['label' => esc_html__('Pets Allowed', 'listdom'), 'type' => 'dropdown', 'icon' => 'far fa-heart', 'index' => '2.00', 'values' => 'Yes,No,Only Cats,Only Dogs'],
-                 ['label' => esc_html__('Parking Capacity', 'listdom'), 'type' => 'number', 'icon' => 'fa fa-car', 'index' => '3.00', 'values' => ''],
-             ] as $attribute)
+                         ['label' => esc_html__('Discount', 'listdom'), 'type' => 'text', 'icon' => 'far fa-money-bill-alt', 'index' => '1.00', 'values' => ''],
+                         ['label' => esc_html__('Pets Allowed', 'listdom'), 'type' => 'dropdown', 'icon' => 'far fa-heart', 'index' => '2.00', 'values' => 'Yes,No,Only Cats,Only Dogs'],
+                         ['label' => esc_html__('Parking Capacity', 'listdom'), 'type' => 'number', 'icon' => 'fa fa-car', 'index' => '3.00', 'values' => ''],
+                     ] as $attribute)
             {
                 // Don't add it again if exists
                 if (term_exists($attribute['label'], LSD_Base::TAX_ATTRIBUTE)) continue;
@@ -215,6 +219,7 @@ class LSD_Dummy extends LSD_Base
                                         'placeholder' => '',
                                         'max_placeholder' => '',
                                         'default_value' => '',
+                                        'default_values' => '',
                                         'max_default_value' => '',
                                         'min' => '0',
                                         'max' => '100',
@@ -238,6 +243,7 @@ class LSD_Dummy extends LSD_Base
                                         'placeholder' => '',
                                         'max_placeholder' => '',
                                         'default_value' => '',
+                                        'default_values' => '',
                                         'max_default_value' => '',
                                         'min' => '0',
                                         'max' => '100',
@@ -252,6 +258,7 @@ class LSD_Dummy extends LSD_Base
                                         'placeholder' => '',
                                         'max_placeholder' => '',
                                         'default_value' => '',
+                                        'default_values' => '',
                                         'max_default_value' => '',
                                         'min' => '0',
                                         'max' => '100',
@@ -266,6 +273,7 @@ class LSD_Dummy extends LSD_Base
                                         'placeholder' => '',
                                         'max_placeholder' => '',
                                         'default_value' => '',
+                                        'default_values' => '',
                                         'max_default_value' => '',
                                         'min' => '0',
                                         'max' => '100',
@@ -283,33 +291,19 @@ class LSD_Dummy extends LSD_Base
             $first_search_id = 0;
             foreach ($searches as $search)
             {
-                // Search Exists
-                if (post_exists($search['title'], 'listdom'))
-                {
-                    $search_post = LSD_Base::get_post_by_title($search['title'], LSD_Base::PTYPE_SEARCH);
-
-                    $is_trashed = LSD_Base::is_post($search_post->ID, 'trash');
-                    if ($is_trashed)
-                    {
-                        LSD_Base::untrash_post($search_post->ID);
-                        LSD_Base::update_post_status($search_post->ID);
-                    }
-
-                    if (!$first_search_id) $first_search_id = $search_post->ID;
-                    continue;
-                }
-
-                $post_id = wp_insert_post([
-                    'post_title' => $search['title'],
-                    'post_content' => 'listdom',
-                    'post_type' => LSD_Base::PTYPE_SEARCH,
-                    'post_status' => 'publish',
+                $result = LSD_Actions::instance()->execute('create_search_form', [
+                    'title' => $search['title'],
+                    'fields' => $search['meta']['lsd_fields'] ?? [],
+                    'tablet' => $search['meta']['lsd_tablet'] ?? [],
+                    'mobile' => $search['meta']['lsd_mobile'] ?? [],
+                    'devices' => $search['meta']['lsd_devices'] ?? [],
+                    'form' => $search['meta']['lsd_form'] ?? [],
+                    'overwrite_existing' => true,
                 ]);
 
-                if (!is_wp_error($post_id))
+                if (!empty($result['success']) && !empty($result['data']['post_id']))
                 {
-                    if (!$first_search_id) $first_search_id = $post_id;
-                    foreach ($search['meta'] as $key => $value) update_post_meta($post_id, $key, $value);
+                    if (!$first_search_id) $first_search_id = (int) $result['data']['post_id'];
                 }
             }
 
@@ -606,6 +600,66 @@ class LSD_Dummy extends LSD_Base
                         'lsd_sorts' => LSD_Options::defaults('sorts'),
                     ],
                 ],
+                [
+                    'title' => 'Accordion',
+                    'meta' => [
+                        'lsd_skin' => 'accordion',
+                        'lsd_display' => [
+                            'skin' => 'accordion',
+                            'accordion' => [
+                                'style' => 'style1',
+                                'map_position' => 'top',
+                                'clustering' => 1,
+                                'clustering_images' => 'img/cluster2/m',
+                                'mapobject_onclick' => 'infowindow',
+                                'mapsearch' => 1,
+                                'maplimit' => 300,
+                                'columns' => 1,
+                                'limit' => 12,
+                                'load_more' => 1,
+                                'display_labels' => 1,
+                                'display_share_buttons' => 1,
+                            ],
+                        ],
+                        'lsd_search' => [
+                            'shortcode' => (string) $first_search_id,
+                            'position' => 'top',
+                        ],
+                        'lsd_filter' => [],
+                        'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                        'lsd_sorts' => LSD_Options::defaults('sorts'),
+                    ],
+                ],
+                [
+                    'title' => 'Mosaic',
+                    'meta' => [
+                        'lsd_skin' => 'mosaic',
+                        'lsd_display' => [
+                            'skin' => 'mosaic',
+                            'mosaic' => [
+                                'style' => 'style1',
+                                'map_position' => 'top',
+                                'clustering' => 1,
+                                'clustering_images' => 'img/cluster2/m',
+                                'mapobject_onclick' => 'infowindow',
+                                'mapsearch' => 1,
+                                'maplimit' => 300,
+                                'columns' => 2,
+                                'limit' => 12,
+                                'load_more' => 1,
+                                'display_labels' => 1,
+                                'display_share_buttons' => 1,
+                            ],
+                        ],
+                        'lsd_search' => [
+                            'shortcode' => (string) $first_search_id,
+                            'position' => 'top',
+                        ],
+                        'lsd_filter' => [],
+                        'lsd_mapcontrols' => LSD_Options::defaults('mapcontrols'),
+                        'lsd_sorts' => LSD_Options::defaults('sorts'),
+                    ],
+                ],
             ];
 
             foreach ($shortcodes as $shortcode)
@@ -614,13 +668,16 @@ class LSD_Dummy extends LSD_Base
                 $post_id = $this->shortcode($shortcode['title'], $shortcode['meta']);
 
                 // Prepare associated page data
-                $page_title = sprintf(esc_html__('All Listings in %s Skin', 'listdom'), $shortcode['title']);
+                $page_title = sprintf(
+                    /* translators: %s: Shortcode skin title. */
+                    esc_html__('All Listings in %s Skin', 'listdom'),
+                    $shortcode['title']
+                );
                 $page_shortcode = '[listdom id="' . $post_id . '"]';
 
                 // Get or create page
                 $this->page($page_title, $page_shortcode);
             }
-
         }
 
         // Frontend Dashboard
@@ -653,11 +710,11 @@ class LSD_Dummy extends LSD_Base
                     'post_author' => 1,
                     'post_date' => '2023-01-01',
                     'taxonomies' => [
-                        'listing_category' => [
+                        LSD_Base::TAX_CATEGORY => [
                             ['name' => 'Bank'],
                         ],
                     ],
-                    'image' => 'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2020/09/bank.jpg',
+                    'image' => $this->lsd_asset_url('img/listings/bank.jpg'),
                     'meta' => [
                         'lsd_object_type' => 'marker',
                         'lsd_zoomlevel' => 6,
@@ -671,7 +728,7 @@ class LSD_Dummy extends LSD_Base
                         'lsd_website' => 'https://samplebank.com',
                         'lsd_remark' => 'A sample bank listing.',
                         'lsd_displ' => [
-                            'style' => 'style2',
+                            'style' => $default_single_style,
                             'elements_global' => 1,
                             'elements' => [
                                 'labels' => ['enabled' => 1],
@@ -708,8 +765,8 @@ class LSD_Dummy extends LSD_Base
                         ],
                     ],
                     'gallery' => [
-                        'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2020/09/bank-interior.jpg',
-                        'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2020/09/bank-entrance.jpg',
+                        $this->lsd_asset_url('img/listings/bank-interior.webp'),
+                        $this->lsd_asset_url('img/listings/bank-entrance.webp'),
                     ],
                 ],
                 [
@@ -717,13 +774,13 @@ class LSD_Dummy extends LSD_Base
                     'post_content' => 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
                     'post_author' => 1,
                     'taxonomies' => [
-                        'listing_category' => [
+                        LSD_Base::TAX_CATEGORY => [
                             ['name' => 'Business'],
                             ['name' => 'Casino'],
                             ['name' => 'Clinic'],
                         ],
                     ],
-                    'image' => 'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2020/10/business-2.jpg',
+                    'image' => $this->lsd_asset_url('img/listings/business-2.jpg'),
                     'meta' => [
                         'lsd_object_type' => 'marker',
                         'lsd_zoomlevel' => 5,
@@ -774,7 +831,7 @@ class LSD_Dummy extends LSD_Base
                         ],
                     ],
                     'gallery' => [
-                        'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2020/10/business-interior.jpg',
+                        $this->lsd_asset_url('img/listings/business-interior.webp'),
                     ],
                     'attributes' => [
                         [
@@ -792,11 +849,11 @@ class LSD_Dummy extends LSD_Base
                     'post_content' => 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
                     'post_author' => 1,
                     'taxonomies' => [
-                        'listing_category' => [
+                        LSD_Base::TAX_CATEGORY => [
                             ['name' => 'Restaurant'],
                         ],
                     ],
-                    'image' => 'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2023/11/pablo-merchan-montes-Orz90t6o0e4-unsplash.jpg',
+                    'image' => $this->lsd_asset_url('img/listings/pablo-merchan-montes-Orz90t6o0e4-unsplash.jpg'),
                     'meta' => [
                         'lsd_object_type' => 'marker',
                         'lsd_zoomlevel' => 4,
@@ -810,7 +867,7 @@ class LSD_Dummy extends LSD_Base
                         'lsd_website' => 'https://samplerestaurant.com',
                         'lsd_remark' => 'A sample restaurant listing.',
                         'lsd_displ' => [
-                            'style' => 'style3',
+                            'style' => $listdom_pro ? 'style3' : $default_single_style,
                             'elements_global' => 1,
                             'elements' => [
                                 'labels' => ['enabled' => 1],
@@ -847,8 +904,8 @@ class LSD_Dummy extends LSD_Base
                         ],
                     ],
                     'gallery' => [
-                        'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2023/11/priscilla-du-preez-W3SEyZODn8U-unsplash.jpg',
-                        'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2023/11/pablo-merchan-montes-Orz90t6o0e4-unsplash.jpg',
+                        $this->lsd_asset_url('img/listings/priscilla-du-preez-W3SEyZODn8U-unsplash.jpg'),
+                        $this->lsd_asset_url('img/listings/pablo-merchan-montes-Orz90t6o0e4-unsplash.jpg'),
                     ],
                 ],
                 [
@@ -857,11 +914,11 @@ class LSD_Dummy extends LSD_Base
                     'post_author' => 1,
                     'post_date' => '2023-06-01',
                     'taxonomies' => [
-                        'listing_category' => [
+                        LSD_Base::TAX_CATEGORY => [
                             ['name' => 'Motivational Speaker'],
                         ],
                     ],
-                    'image' => 'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2024/09/pexels-chlsoekalaartist-1043474-copy.jpg',
+                    'image' => $this->lsd_asset_url('img/listings/pexels-chlsoekalaartist-1043474-copy.jpg'),
                     'meta' => [
                         'lsd_object_type' => 'marker',
                         'lsd_zoomlevel' => 1,
@@ -875,7 +932,7 @@ class LSD_Dummy extends LSD_Base
                         'lsd_website' => 'https://jimrohn.com',
                         'lsd_remark' => 'A renowned speaker with a passion for motivating others.',
                         'lsd_displ' => [
-                            'style' => 'style4',
+                            'style' => $listdom_pro ? 'style4' : $default_single_style,
                             'elements_global' => 1,
                             'elements' => [
                                 'labels' => ['enabled' => 1],
@@ -912,13 +969,21 @@ class LSD_Dummy extends LSD_Base
                         ],
                     ],
                     'gallery' => [
-                        'https://demo.webilia.com/listdom/wp-content/uploads/sites/2/2024/09/pexels-chlsoekalaartist-1043474-copy.jpg',
+                        $this->lsd_asset_url('img/listings/pexels-chlsoekalaartist-1043474-copy.jpg')
                     ],
                 ],
             ];
 
             $ix = new LSD_IX();
             $ix->collection($listings);
+
+            // Single Listing Options
+            $details_page = LSD_Options::details_page();
+
+            $details_page['general']['style'] = $default_single_style;
+            if ($listdom_pro) $details_page['general']['displ'] = 'admin';
+
+            update_option('lsd_details_page', $details_page);
         }
 
         $this->response(['success' => 1]);
@@ -976,30 +1041,10 @@ class LSD_Dummy extends LSD_Base
      */
     public static function page(string $title, string $content)
     {
-        // Check if page exists
-        $page = LSD_Base::get_post_by_title($title, 'page');
-        if ($page)
-        {
-            $is_trashed = self::is_post($page->ID, 'trash');
-            if ($is_trashed)
-            {
-                self::untrash_post($page->ID);
-                self::update_post_status($page->ID);
-            }
-            else
-            {
-                wp_update_post(['ID' => $page->ID, 'post_content' => $content]);
-            }
-        }
-        else
-        {
-            // Create page if it doesn't exist
-            wp_insert_post([
-                'post_title' => $title,
-                'post_content' => $content,
-                'post_type' => 'page',
-                'post_status' => 'publish',
-            ]);
-        }
+        LSD_Actions::instance()->execute('create_directory_page', [
+            'title' => $title,
+            'content' => $content,
+            'overwrite_existing' => true,
+        ]);
     }
 }

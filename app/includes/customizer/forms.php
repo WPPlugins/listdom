@@ -53,7 +53,18 @@ class LSD_Customizer_Forms extends LSD_Customizer
                 'sub_title' => esc_html__("Define the form's appearance.", 'listdom'),
                 'divisions' => [
                     '_' => [
-                        'fields' => $this->fields([], ['form_bg_color']),
+                        'fields' => array_merge($this->fields([], ['form_bg_color']), [
+                            'field_padding' => [
+                                'type' => 'padding',
+                                'title' => esc_html__('Field Padding', 'listdom'),
+                                'default' => ['top' => 2, 'right' => 2, 'bottom' => 2, 'left' => 2],
+                            ],
+                            'choice_range_padding' => [
+                                'type' => 'padding',
+                                'title' => esc_html__('Checkbox, Radio & Range Padding', 'listdom'),
+                                'default' => ['top' => 2, 'right' => 10, 'bottom' => 2, 'left' => 10],
+                            ],
+                        ]),
                     ],
                 ]
             ],
@@ -72,7 +83,7 @@ class LSD_Customizer_Forms extends LSD_Customizer
                 'divisions' => [
                     'normal' => [
                         'title' => esc_html__('Normal', 'listdom'),
-                        'fields' => $this->fields(['typography' => ['size' => 12, 'line_height' => 26]], ['input_bg_color', 'text', 'placeholder', 'border', 'typography']),
+                        'fields' => $this->fields(['typography' => ['size' => 12, 'line_height' => 26, 'align' => 'left']], ['input_bg_color', 'text', 'placeholder', 'border', 'typography']),
                     ],
                     'hover' => [
                         'title' => esc_html__('Hover / Focus', 'listdom'),
@@ -95,16 +106,16 @@ class LSD_Customizer_Forms extends LSD_Customizer
                             'bg' => [
                                 'type' => 'color',
                                 'title' => esc_html__('Background Color', 'listdom'),
-                                'default' => '',
+                                'default' => '#fff',
                             ],
                             'padding' => [
                                 'type' => 'padding',
                                 'title' => esc_html__('Padding', 'listdom'),
                                 'default' => [
-                                    'top' => 0,
-                                    'right' => 0,
-                                    'bottom' => 0,
-                                    'left' => 0,
+                                    'top' => 10,
+                                    'right' => 10,
+                                    'bottom' => 10,
+                                    'left' => 10,
                                 ],
                             ],
                             'border' => [
@@ -117,8 +128,7 @@ class LSD_Customizer_Forms extends LSD_Customizer
                                     'left' => 0,
                                     'style' => 'none',
                                     'color' => '',
-                                    'radius' => 0,
-                                ],
+                                ] + self::corners([], 0),
                             ],
                         ],
                     ],
@@ -204,9 +214,8 @@ class LSD_Customizer_Forms extends LSD_Customizer
                     'bottom' => 1,
                     'left' => 1,
                     'style' => 'solid',
-                    'color' => '#f4f5f7',
-                    'radius' => 10,
-                ], $defaults['border'] ?? []),
+                    'color' => '#D8D8D8',
+                ], array_diff_key($defaults['border'] ?? [], ['radius' => true]), self::corners($defaults['border'] ?? [], 10)),
             ],
             'typography' => [
                 'type' => 'typography',
@@ -218,6 +227,8 @@ class LSD_Customizer_Forms extends LSD_Customizer
                     'size' => 'inherit',
                     'line_height' => 'inherit',
                 ], $defaults['typography'] ?? []),
+                'size_units' => ['px', 'em', 'rem', '%'],
+                'line_height_units' => ['px', 'em', 'rem', '%'],
             ],
             'form_bg_color' => $this->fields->color(
                 esc_html__('Background Color', 'listdom'),
@@ -260,8 +271,7 @@ class LSD_Customizer_Forms extends LSD_Customizer
                     'left' => $defaults['border']['left'] ?? 1,
                     'style' => $defaults['border']['style'] ?? 'solid',
                     'color' => $defaults['border']['color'] ?? '#306be6',
-                    'radius' => $defaults['border']['radius'] ?? 4,
-                ],
+                ] + self::corners($defaults['border'] ?? [], 4),
             ],
             'padding' => [
                 'type' => 'padding',
@@ -283,6 +293,8 @@ class LSD_Customizer_Forms extends LSD_Customizer
                     'size' => $defaults['typography']['size'] ?? 14,
                     'line_height' => $defaults['typography']['line_height'] ?? 38,
                 ],
+                'size_units' => ['px', 'em', 'rem', '%'],
+                'line_height_units' => ['px', 'em', 'rem', '%'],
             ],
         ];
     }

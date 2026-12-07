@@ -4,9 +4,6 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
 {
     public static function grab()
     {
-        // Resource
-        $resource = new LSD_API_Resource();
-
         // Taxonomy API Controller
         $taxonomies = new LSD_API_Controllers_Taxonomies();
 
@@ -70,14 +67,14 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['tags'] = [
                 'section' => [
-                    'title' => esc_html__('Tags', 'listdom'),
+                    'title' => esc_html(lsd_t_label(LSD_Base::TAX_TAG, 'plural')),
                 ],
                 'fields' => [
                     'tags' => [
                         'key' => 'taxonomies[' . LSD_Base::TAX_TAG . ']',
                         'method' => 'textarea',
-                        'label' => esc_html__('Tags', 'listdom'),
-                        'placeholder' => esc_html__('Tag1,Tag2,Tag3', 'listdom'),
+                        'label' => esc_html(lsd_t_label(LSD_Base::TAX_TAG, 'plural')),
+                        'placeholder' => esc_attr__('Tag1,Tag2,Tag3', 'listdom'),
                         'values' => LSD_API_Resources_Taxonomy::collection(
                             $taxonomies->hierarchy(LSD_Base::TAX_TAG)
                         ),
@@ -92,13 +89,13 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['features'] = [
                 'section' => [
-                    'title' => esc_html__('Features', 'listdom'),
+                    'title' => esc_html(lsd_t_label(LSD_Base::TAX_FEATURE, 'plural')),
                 ],
                 'fields' => [
                     'features' => [
                         'key' => 'taxonomies[' . LSD_Base::TAX_FEATURE . ']',
                         'method' => 'checkboxes',
-                        'label' => esc_html__('Features', 'listdom'),
+                        'label' => esc_html(lsd_t_label(LSD_Base::TAX_FEATURE, 'plural')),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_FEATURE)),
                         'required' => false,
                     ],
@@ -111,13 +108,13 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             $form['labels'] = [
                 'section' => [
-                    'title' => esc_html__('Labels', 'listdom'),
+                    'title' => esc_html(lsd_t_label(LSD_Base::TAX_LABEL, 'plural')),
                 ],
                 'fields' => [
                     'labels' => [
                         'key' => 'taxonomies[' . LSD_Base::TAX_LABEL . ']',
                         'method' => 'checkboxes',
-                        'label' => esc_html__('Labels', 'listdom'),
+                        'label' => esc_html(lsd_t_label(LSD_Base::TAX_LABEL, 'plural')),
                         'values' => LSD_API_Resources_Taxonomy::collection($taxonomies->hierarchy(LSD_Base::TAX_LABEL)),
                         'required' => false,
                     ],
@@ -145,7 +142,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         }
 
         // Address & Map
-        if (self::is_enabled('address'))
+        if (self::is_enabled('address') && LSD_Components::map())
         {
             $form['address'] = [
                 'section' => [
@@ -173,7 +170,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         }
 
         // Price
-        if (self::is_enabled('price'))
+        if (self::is_enabled('price') && LSD_Components::pricing())
         {
             $currencies = [];
             foreach (LSD_Base::get_currencies() as $symbol => $currency) $currencies[$currency] = $symbol;
@@ -213,7 +210,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         }
 
         // Availability
-        if (self::is_enabled('availability'))
+        if (self::is_enabled('availability') && LSD_Components::work_hours())
         {
             $ava_fields = [];
             foreach (LSD_Main::get_weekdays() as $weekday)
@@ -222,8 +219,8 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                 $ava_fields['ava_' . $daycode . '_hour'] = [
                     'key' => 'ava[' . $daycode . '][hours]',
                     'method' => 'text-input',
-                    'label' => esc_html__($weekday['day'], 'listdom'),
-                    'placeholder' => esc_html__('9 - 18, 9 AM to 9 PM', 'listdom'),
+                    'label' => esc_html($weekday['day']),
+                    'placeholder' => esc_attr__('9 - 18, 9 AM to 9 PM', 'listdom'),
                     'required' => false,
                 ];
 
@@ -256,14 +253,14 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'key' => 'email',
                         'method' => 'email-input',
                         'label' => esc_html__('Email', 'listdom'),
-                        'placeholder' => esc_html__('Email', 'listdom'),
+                        'placeholder' => esc_attr__('Email', 'listdom'),
                         'required' => false,
                     ],
                     'phone' => [
                         'key' => 'phone',
                         'method' => 'tel-input',
                         'label' => esc_html__('Phone', 'listdom'),
-                        'placeholder' => esc_html__('Phone', 'listdom'),
+                        'placeholder' => esc_attr__('Phone', 'listdom'),
                         'required' => false,
                     ],
                     'link' => [
@@ -290,7 +287,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'key' => 'remark',
                         'method' => 'textarea',
                         'label' => esc_html__('Owner Message', 'listdom'),
-                        'placeholder' => esc_html__('Owner message to the visitors ...', 'listdom'),
+                        'placeholder' => esc_attr__('Owner message to the visitors ...', 'listdom'),
                         'required' => false,
                     ],
                 ],
@@ -328,14 +325,14 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                         'key' => 'embeds[][name]',
                         'method' => 'text-input',
                         'label' => esc_html__('Title', 'listdom'),
-                        'placeholder' => esc_html__('Title', 'listdom'),
+                        'placeholder' => esc_attr__('Title', 'listdom'),
                         'required' => false,
                     ],
                     'embeds_code' => [
                         'key' => 'embeds[][code]',
                         'method' => 'textarea',
                         'label' => esc_html__('Code', 'listdom'),
-                        'placeholder' => esc_html__('Code', 'listdom'),
+                        'placeholder' => esc_attr__('Code', 'listdom'),
                         'required' => false,
                     ],
                 ],
@@ -347,20 +344,23 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
         {
             // Attributes
             $terms = LSD_Main::get_attributes();
+            $attribute_context = LSD_Taxonomies_Attribute::context([
+                'resolve_post_category' => false,
+                'submission' => true,
+            ]);
 
             $attributes = [];
             foreach ($terms as $term)
             {
+                if (!LSD_Taxonomies_Attribute::package_context((int) $term->term_id, $attribute_context)) continue;
+
                 $type = get_term_meta($term->term_id, 'lsd_field_type', true);
-                if (in_array($type, ['text', 'number', 'email', 'url'])) $type = $type . '-input';
+                if (in_array($type, ['text', 'number', 'email', 'url', 'tel'])) $type = $type . '-input';
+                else if (in_array($type, ['image', 'file'], true)) $type = 'file';
 
-                // Get all category status
-                $all_categories = get_term_meta($term->term_id, 'lsd_all_categories', true);
-                if (trim($all_categories) == '') $all_categories = 1;
-
-                // Get specific categories
-                $categories = get_term_meta($term->term_id, 'lsd_categories', true);
-                if ($all_categories || !is_array($categories)) $categories = [];
+                $rules = LSD_Taxonomies_Attribute::category_rules((int) $term->term_id);
+                $all_categories = $rules['all_categories'];
+                $categories = $rules['categories'];
 
                 $values = [];
                 $values_str = get_term_meta($term->term_id, 'lsd_values', true);
@@ -379,7 +379,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
 
             $form['attributes'] = [
                 'section' => [
-                    'title' => esc_html__('Attributes', 'listdom'),
+                    'title' => esc_html__('Custom Fields', 'listdom'),
                 ],
                 'fields' => $attributes,
             ];
@@ -399,14 +399,14 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                     'key' => 'guest_email',
                     'method' => 'email-input',
                     'label' => esc_html__('Email', 'listdom'),
-                    'placeholder' => esc_html__('Your Email', 'listdom'),
+                    'placeholder' => esc_attr__('Your Email', 'listdom'),
                     'required' => true,
                 ],
                 'guest_message' => [
                     'key' => 'guest_message',
                     'method' => 'textarea',
                     'label' => esc_html__('Message', 'listdom'),
-                    'placeholder' => esc_html__('Message to Reviewer', 'listdom'),
+                    'placeholder' => esc_attr__('Message to Reviewer', 'listdom'),
                     'required' => false,
                 ],
             ];
@@ -417,7 +417,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                     'key' => 'guest_fullname',
                     'method' => 'text-input',
                     'label' => esc_html__('Full Name', 'listdom'),
-                    'placeholder' => esc_html__('Please insert your full name', 'listdom'),
+                    'placeholder' => esc_attr__('Please insert your full name', 'listdom'),
                     'required' => false,
                 ];
             }
@@ -428,7 +428,7 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
                     'key' => 'guest_password',
                     'method' => 'password-input',
                     'label' => esc_html__('Password', 'listdom'),
-                    'placeholder' => esc_html__('Should be at-least 8 characters', 'listdom'),
+                    'placeholder' => esc_attr__('Should be at-least 8 characters', 'listdom'),
                     'required' => true,
                 ];
             }
@@ -447,6 +447,10 @@ class LSD_API_Resources_Fields extends LSD_API_Resource
 
     public static function is_enabled($module): bool
     {
+        if ($module === 'remark' && !LSD_Components::remark()) return false;
+        if ($module === 'embed' && !LSD_Components::embed()) return false;
+        if ($module === 'faq' && !LSD_Components::faq()) return false;
+
         // Listdom Options
         $settings = LSD_Options::settings();
 

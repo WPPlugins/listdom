@@ -2,10 +2,7 @@
 
 class LSD_Search_Builder extends LSD_Base
 {
-    /**
-     * @var LSD_Search_Helper
-     */
-    public $helper;
+    public LSD_Search_Helper $helper;
 
     public function __construct()
     {
@@ -39,7 +36,7 @@ class LSD_Search_Builder extends LSD_Base
         if (!in_array(LSD_Base::TAX_CATEGORY, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_CATEGORY,
-            'title' => esc_html__('Categories', 'listdom'),
+            'title' => esc_html(lsd_t_label(LSD_Base::TAX_CATEGORY, 'plural')),
             'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_CATEGORY),
         ];
 
@@ -47,7 +44,7 @@ class LSD_Search_Builder extends LSD_Base
         if (!in_array(LSD_Base::TAX_LOCATION, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_LOCATION,
-            'title' => esc_html__('Locations', 'listdom'),
+            'title' => esc_html(lsd_t_label(LSD_Base::TAX_LOCATION, 'plural')),
             'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_LOCATION),
         ];
 
@@ -55,7 +52,7 @@ class LSD_Search_Builder extends LSD_Base
         if (!in_array(LSD_Base::TAX_TAG, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_TAG,
-            'title' => esc_html__('Tags', 'listdom'),
+            'title' => esc_html(lsd_t_label(LSD_Base::TAX_TAG, 'plural')),
             'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_TAG),
         ];
 
@@ -63,7 +60,7 @@ class LSD_Search_Builder extends LSD_Base
         if (!in_array(LSD_Base::TAX_FEATURE, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_FEATURE,
-            'title' => esc_html__('Features', 'listdom'),
+            'title' => esc_html(lsd_t_label(LSD_Base::TAX_FEATURE, 'plural')),
             'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_FEATURE),
         ];
 
@@ -71,12 +68,12 @@ class LSD_Search_Builder extends LSD_Base
         if (!in_array(LSD_Base::TAX_LABEL, $existings)) $fields[] = [
             'type' => 'taxonomy',
             'key' => LSD_Base::TAX_LABEL,
-            'title' => esc_html__('Labels', 'listdom'),
+            'title' => esc_html(lsd_t_label(LSD_Base::TAX_LABEL, 'plural')),
             'methods' => $this->getFieldMethods('taxonomy', LSD_Base::TAX_LABEL),
         ];
 
         // Price
-        if (!in_array('price', $existings)) $fields[] = [
+        if (!in_array('price', $existings) && LSD_Components::pricing()) $fields[] = [
             'type' => 'price',
             'key' => 'price',
             'title' => esc_html__('Price', 'listdom'),
@@ -84,22 +81,34 @@ class LSD_Search_Builder extends LSD_Base
         ];
 
         // Price Class
-        if (!in_array('class', $existings)) $fields[] = [
+        if (!in_array('class', $existings) && LSD_Components::pricing()) $fields[] = [
             'type' => 'class',
             'key' => 'class',
             'title' => esc_html__('Price Class', 'listdom'),
             'methods' => $this->getFieldMethods('class'),
         ];
 
+        // Average Rate
+        if (!in_array('rate', $existings) && (class_exists(LSDADDREV::class) || class_exists(\LSDPACREV\Base::class))) $fields[] = [
+            'type' => 'review_rate',
+            'key' => 'rate',
+            'title' => esc_html__('Average Rate', 'listdom'),
+            'method' => 'dropdown-plus',
+            'methods' => $this->getFieldMethods('review_rate'),
+            'min' => 0,
+            'max' => 4,
+            'increment' => 1,
+            'th_separator' => 0,
+        ];
+
         // Address
-        if (!in_array('address', $existings)) $fields[] = [
+        if (!in_array('address', $existings) && LSD_Components::map()) $fields[] = [
             'type' => 'address',
             'key' => 'address',
             'title' => esc_html__('Address', 'listdom'),
             'methods' => $this->getFieldMethods('address'),
         ];
 
-        // Attributes
         // Attributes
         $attributes = LSD_Main::get_attributes();
 
@@ -108,15 +117,15 @@ class LSD_Search_Builder extends LSD_Base
             $type = get_term_meta($attribute->term_id, 'lsd_field_type', true);
             $key = 'att-' . $attribute->slug;
 
-            // Skip URL, Email and Separator Fields
-            if (in_array($type, ['url', 'email', 'separator'])) continue;
+            // Skip URL, Email, Image, File and Separator Fields
+            if (in_array($type, ['url', 'email', 'separator', 'image', 'file'])) continue;
             if (in_array($key, $existings)) continue;
 
             $fields[] = [
                 'type' => 'attribute',
                 'key' => $key,
                 'title' => $attribute->name,
-                'description' => esc_html__('Attributes', 'listdom'),
+                'description' => esc_html__('Custom Fields', 'listdom'),
                 'methods' => $this->getFieldMethods($type),
             ];
         }
@@ -159,6 +168,7 @@ class LSD_Search_Builder extends LSD_Base
                 'dropdown-multiple' => esc_html__('Dropdown (Multiple Selection)', 'listdom'),
                 'checkboxes' => esc_html__('Checkboxes', 'listdom'),
                 'radio' => esc_html__('Radio Buttons', 'listdom'),
+                'buttons' => esc_html__('Buttons', 'listdom'),
                 'text-input' => esc_html__('Text Input', 'listdom'),
             ],
             'textsearch' => [
@@ -167,8 +177,23 @@ class LSD_Search_Builder extends LSD_Base
             'text' => [
                 'text-input' => esc_html__('Text Input', 'listdom'),
             ],
+            'tel' => [
+                'text-input' => esc_html__('Text Input', 'listdom'),
+            ],
             'textarea' => [
                 'text-input' => esc_html__('Text Input', 'listdom'),
+            ],
+            'date' => [
+                'text-input' => esc_html__('Text Input', 'listdom'),
+                'date-input' => esc_html__('Date Input', 'listdom'),
+            ],
+            'time' => [
+                'text-input' => esc_html__('Text Input', 'listdom'),
+                'time-input' => esc_html__('Time Input', 'listdom'),
+            ],
+            'datetime' => [
+                'text-input' => esc_html__('Text Input', 'listdom'),
+                'datetime-input' => esc_html__('Date & Time Input', 'listdom'),
             ],
             'number' => [
                 'number-input' => esc_html__('Number Input', 'listdom'),
@@ -183,6 +208,23 @@ class LSD_Search_Builder extends LSD_Base
                 'dropdown-multiple' => esc_html__('Dropdown (Multiple Selection)', 'listdom'),
                 'text-input' => esc_html__('Text Input', 'listdom'),
                 'checkboxes' => esc_html__('Checkboxes', 'listdom'),
+                'buttons' => esc_html__('Buttons', 'listdom'),
+                'radio' => esc_html__('Radio Buttons', 'listdom'),
+            ],
+            'checkbox' => [
+                'dropdown' => esc_html__('Dropdown', 'listdom'),
+                'dropdown-multiple' => esc_html__('Dropdown (Multiple Selection)', 'listdom'),
+                'text-input' => esc_html__('Text Input', 'listdom'),
+                'checkboxes' => esc_html__('Checkboxes', 'listdom'),
+                'buttons' => esc_html__('Buttons', 'listdom'),
+                'radio' => esc_html__('Radio Buttons', 'listdom'),
+            ],
+            'radio' => [
+                'dropdown' => esc_html__('Dropdown', 'listdom'),
+                'dropdown-multiple' => esc_html__('Dropdown (Multiple Selection)', 'listdom'),
+                'text-input' => esc_html__('Text Input', 'listdom'),
+                'checkboxes' => esc_html__('Checkboxes', 'listdom'),
+                'buttons' => esc_html__('Buttons', 'listdom'),
                 'radio' => esc_html__('Radio Buttons', 'listdom'),
             ],
             'address' => [
@@ -191,6 +233,10 @@ class LSD_Search_Builder extends LSD_Base
             'price' => [
                 'dropdown-plus' => esc_html__('Dropdown+', 'listdom'),
                 'mm-input' => esc_html__('Min/Max Input', 'listdom'),
+            ],
+            'review_rate' => [
+                'dropdown-plus' => esc_html__('Dropdown+', 'listdom'),
+                'stars' => esc_html__('Stars', 'listdom'),
             ],
             'class' => [
                 'dropdown' => esc_html__('Dropdown', 'listdom'),
@@ -210,6 +256,9 @@ class LSD_Search_Builder extends LSD_Base
             ],
             'acf_true_false' => [
                 'checkbox' => esc_html__('Checkbox', 'listdom'),
+            ],
+            'switcher' => [
+                'switcher' => esc_html__('Switcher', 'listdom'),
             ],
         ];
 

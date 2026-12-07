@@ -2,13 +2,9 @@
 
 class LSD_API extends LSD_Base
 {
-    public $namespace = 'listdom/v1';
-    public $version = '1';
-
-    /**
-     * @var LSD_db
-     */
-    protected $db;
+    public string $namespace = 'listdom/v1';
+    public string $version = '1';
+    protected LSD_db $db;
 
     public function __construct()
     {
@@ -27,7 +23,11 @@ class LSD_API extends LSD_Base
     public function language()
     {
         // Requested Language
-        $locale = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? null;
+        $locale = null;
+        if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && is_string($_SERVER['HTTP_ACCEPT_LANGUAGE']))
+        {
+            $locale = sanitize_text_field(wp_unslash($_SERVER['HTTP_ACCEPT_LANGUAGE']));
+        }
 
         // No Locale
         if (!$locale) return;

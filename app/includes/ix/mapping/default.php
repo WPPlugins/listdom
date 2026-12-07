@@ -7,6 +7,8 @@ class LSD_IX_Mapping_Default
         echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_' . $args['key'] . '_default',
+            'class' => $args['class'] ?? '',
+            'value' => $args['value'] ?? '',
         ], 'date');
     }
 
@@ -15,6 +17,8 @@ class LSD_IX_Mapping_Default
         echo LSD_Form::text([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_' . $args['key'] . '_default',
+            'class' => $args['class'] ?? '',
+            'value' => $args['value'] ?? '',
         ]);
     }
 
@@ -23,6 +27,8 @@ class LSD_IX_Mapping_Default
         echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_' . $args['key'] . '_default',
+            'class' => $args['class'] ?? '',
+            'value' => $args['value'] ?? '',
         ], 'number');
     }
 
@@ -31,6 +37,8 @@ class LSD_IX_Mapping_Default
         echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_' . $args['key'] . '_default',
+            'class' => $args['class'] ?? '',
+            'value' => $args['value'] ?? '',
         ], 'email');
     }
 
@@ -39,6 +47,8 @@ class LSD_IX_Mapping_Default
         echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_' . $args['key'] . '_default',
+            'class' => $args['class'] ?? '',
+            'value' => $args['value'] ?? '',
         ], 'url');
     }
 
@@ -47,6 +57,8 @@ class LSD_IX_Mapping_Default
         echo LSD_Form::input([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_' . $args['key'] . '_default',
+            'class' => $args['class'] ?? '',
+            'value' => $args['value'] ?? '',
         ], 'tel');
     }
 
@@ -55,7 +67,29 @@ class LSD_IX_Mapping_Default
         echo LSD_Form::currency([
             'name' => $args['name'],
             'id' => 'lsd_ix_mapping_field_' . $args['key'] . '_default',
+            'class' => $args['class'] ?? '',
+            'value' => $args['value'] ?? '',
             'show_empty' => true,
+        ]);
+    }
+
+    public function status($args)
+    {
+        $options = [];
+        foreach (['publish', 'pending', 'draft'] as $status)
+        {
+            $st = get_post_status_object($status);
+            $options[$status] = $st && isset($st->label)
+                ? $st->label
+                : ucwords(str_replace('_', ' ', $status));
+        }
+
+        echo LSD_Form::select([
+            'name' => $args['name'],
+            'id' => 'lsd_ix_mapping_field_' . $args['key'] . '_default',
+            'class' => $args['class'] ?? '',
+            'options' => $options,
+            'value' => $args['value'] ?? 'publish',
         ]);
     }
 }

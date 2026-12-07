@@ -2,16 +2,10 @@
 
 class LSD_Plugin_Hooks
 {
-    /**
-     * The single instance of the class.
-     *
-     * @var LSD_Plugin_Hooks
-     * @since 1.0.0
-     */
-    protected static $instance = null;
+    protected static ?LSD_Plugin_Hooks $instance = null;
 
-    protected $main;
-    protected $db;
+    protected LSD_Main $main;
+    protected LSD_db $db;
 
     /**
      * Listdom Plugin Hooks Instance.
@@ -71,10 +65,10 @@ class LSD_Plugin_Hooks
         foreach ($blogs as $blog_id)
         {
             switch_to_blog($blog_id);
-            $this->install($blog_id);
-        }
 
-        switch_to_blog($current_blog_id);
+            try { $this->install($blog_id); }
+            finally { restore_current_blog(); }
+        }
 
         // Add WordPress flush rewrite rules in to do list
         LSD_RewriteRules::todo();
@@ -86,9 +80,16 @@ class LSD_Plugin_Hooks
      */
     public function install(int $blog_id = 1)
     {
+        // Mark new installations before settings are seeded; upgrades keep legacy registration.
+        if (!get_option('lsd_settings')) LSD_Security::upgrade();
+
         // Default Settings
         $settings = LSD_Options::defaults();
+        if (!get_option('lsd_installed_at') && !get_option('lsd_version')) $settings['compact_menu'] = 1;
         add_option('lsd_settings', $settings);
+
+        // Installed Version
+        add_option('lsd_version', LSD_VERSION);
 
         // Default Social Networks
         $socials = LSD_Options::defaults('socials');
@@ -118,6 +119,9 @@ class LSD_Plugin_Hooks
         // Generate personalized CSS File
         LSD_Personalize::generate();
 
+        // Ensure Listdom user roles exist on every activation path.
+        LSD_Roles::add();
+
         // Save Installation Time
         add_option('lsd_installed_at', current_time('timestamp'));
     }
@@ -141,6 +145,48 @@ class LSD_Plugin_Hooks
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         dbDelta($sql);
 
+        $table_name = $wpdb->prefix . 'lsd_jobs';
+        $sql = "CREATE TABLE `$table_name` (
+            `id` int(11) NOT NULL AUTO_INCREMENT,
+            `type` varchar(20) NOT NULL,
+            `sub_type` varchar(20) NULL,
+            `data` text NULL,
+            `priority` tinyint(1) NOT NULL DEFAULT '1',
+            `runs` tinyint(3) NOT NULL DEFAULT '0',
+            `run_at` datetime DEFAULT NULL,
+            `created_at` datetime DEFAULT NULL,
+            `updated_at` datetime DEFAULT NULL,
+            PRIMARY KEY (id),
+            KEY `run_at` (`run_at`)
+        ) $charset_collate;";
+
+        dbDelta($sql);
+
+        $table_name = $wpdb->prefix . 'lsd_ai_embeddings';
+        $sql = "CREATE TABLE `$table_name` (
+            `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            `object_type` varchar(20) NOT NULL DEFAULT 'listing',
+            `object_id` bigint(20) unsigned NOT NULL,
+            `usage` varchar(50) NOT NULL DEFAULT 'semantic-search',
+            `profile_id` varchar(100) NOT NULL DEFAULT '',
+            `model` varchar(100) NOT NULL DEFAULT '',
+            `config_hash` char(32) NOT NULL DEFAULT '',
+            `content_hash` char(32) NOT NULL DEFAULT '',
+            `document` longtext NULL,
+            `embedding` longtext NULL,
+            `dimensions` smallint(5) unsigned NOT NULL DEFAULT '0',
+            `indexed_at` datetime NULL,
+            `updated_at` datetime NULL,
+            PRIMARY KEY (`id`),
+            UNIQUE KEY `object_usage_profile` (`object_type`, `object_id`, `usage`, `profile_id`),
+            KEY `usage_config` (`usage`, `config_hash`),
+            KEY `object_type_object_id` (`object_type`, `object_id`)
+        ) $charset_collate;";
+
+        dbDelta($sql);
+
+        LSD_Auth_Store::install();
+        LSD_Notifications_Logs::install();
         update_option('lsd_db_version', LSD_Base::DB_VERSION);
     }
 
@@ -150,11 +196,33 @@ class LSD_Plugin_Hooks
      */
     public function deactivate(bool $network = false)
     {
+        // Clear Scheduled Hook
+        if ($network && is_multisite())
+        {
+            $db = new LSD_db();
+            $blogs = $db->select("SELECT `blog_id` FROM `#__blogs`", 'loadColumn');
+
+            foreach ($blogs as $blog_id)
+            {
+                switch_to_blog($blog_id);
+
+                try { self::clear_scheduled_hooks(); }
+                finally { restore_current_blog(); }
+            }
+        }
+        else self::clear_scheduled_hooks();
+
         /**
          * Refresh WordPress rewrite rules
          * We cannot use LSD_RewriteRules here because plugin is deactivated and it won't run
          */
         flush_rewrite_rules();
+    }
+
+    protected static function clear_scheduled_hooks(): void
+    {
+        wp_clear_scheduled_hook('lsd_jobs_run');
+        wp_clear_scheduled_hook(LSD_Announcements::CRON_HOOK);
     }
 
     /**
@@ -188,11 +256,10 @@ class LSD_Plugin_Hooks
         foreach ($blogs as $blog_id)
         {
             switch_to_blog($blog_id);
-            self::purge($blog_id);
-        }
 
-        // Switch back to current blog
-        switch_to_blog($current_blog_id);
+            try { self::purge($blog_id); }
+            finally { restore_current_blog(); }
+        }
 
         /**
          * Refresh WordPress rewrite rules
@@ -223,6 +290,9 @@ class LSD_Plugin_Hooks
             delete_option('lsd_purchase_code');
             delete_option('lsd_activation_id');
             delete_option('lsd_version');
+            delete_option('lsd_default_notifications_seeded');
+            delete_option(LSD_Announcements::OPTION_KEY);
+            LSD_Announcements::instance()->purge_private();
         }
     }
 }

@@ -4,19 +4,34 @@ class LSD_Base
 {
     const PTYPE_LISTING = 'listdom-listing';
     const PTYPE_SHORTCODE = 'listdom-shortcode';
+    const PTYPE_TEMPLATE = 'listdom-template';
     const PTYPE_SEARCH = 'listdom-search';
     const PTYPE_NOTIFICATION = 'listdom-notification';
+    const PTYPE_ORDER = 'listdom-order';
+    const PTYPE_RECURRING = 'listdom-recurring';
+    const PTYPE_PLAN = 'listdom-plan';
+    const PTYPE_COUPON = 'listdom-coupon';
+    const PTYPE_REPORT = 'lsd-content-report';
     const TAX_LOCATION = 'listdom-location';
     const TAX_CATEGORY = 'listdom-category';
     const TAX_TAG = 'listdom-tag';
     const TAX_FEATURE = 'listdom-feature';
     const TAX_ATTRIBUTE = 'listdom-attribute';
     const TAX_LABEL = 'listdom-label';
-    const STATUS_EXPIRED = 'expired';
-    const STATUS_HOLD = 'hold';
+    const TAX_TAX = 'listdom-tax';
+    const STATUS_TRASH = 'trash';
+    const STATUS_PRIVATE = 'private';
+    const STATUS_INACTIVE = 'inactive';
+    const STATUS_DENIED = 'denied';
     const STATUS_OFFLINE = 'offline';
+    const STATUS_HOLD = 'hold';
+    const STATUS_EXPIRED = 'expired';
+    const STATUS_SCHEDULED = 'future';
+    const STATUS_DRAFT = 'draft';
+    const STATUS_PENDING = 'pending';
+    const STATUS_PUBLISHED = 'publish';
     const EP_LISTING = 701;
-    const DB_VERSION = 1;
+    const DB_VERSION = 5;
     const REQ_HTML = '<span class="lsd-required">*</span>';
     const WELCOME_SLUG = 'listdom-welcome';
 
@@ -31,8 +46,8 @@ class LSD_Base
         // Apply Filter
         $path = apply_filters('lsd_include_html_file', $path, $file, $args);
 
-        // File is not exists
-        if (!file_exists($path)) return esc_html__('HTML file is not exists! Check the file path please.', 'listdom');
+        // File does not exist
+        if (!file_exists($path)) return esc_html__('HTML file does not exist! Check the file path.', 'listdom');
 
         // Return the File Path
         if (isset($args['return_path']) && $args['return_path']) return $path;
@@ -50,12 +65,51 @@ class LSD_Base
         // Get Buffer
         $output = ob_get_clean();
 
-        // Return the File OutPut
+        // Return the file output
         if (isset($args['return_output']) && $args['return_output']) return $output;
 
         // Print the output
         echo trim($output);
         return '';
+    }
+
+    public static function get_submission_dashboard_url(string $fallback = ''): string
+    {
+        $dashboard_page_id = LSD_Options::post_id('submission_page');
+        $dashboard_url = $dashboard_page_id ? get_permalink($dashboard_page_id) : '';
+
+        if (is_string($dashboard_url) && trim($dashboard_url) !== '') return $dashboard_url;
+
+        return $fallback;
+    }
+
+    protected static function get_entity_post(int $id, string $post_type): ?WP_Post
+    {
+        if ($id < 1 || $post_type === '') return null;
+
+        $post = get_post($id);
+        if (!$post || $post->post_type !== $post_type || $post->post_status === self::STATUS_TRASH) return null;
+
+        return $post;
+    }
+
+    protected static function get_user_post_ids_by_meta(string $meta_key, int $user_id, int $limit = -1): array
+    {
+        if ($meta_key === '' || $user_id < 1) return [];
+
+        $post_ids = LSD_Main::get_post_ids($meta_key, $user_id);
+        if (!$post_ids) return [];
+
+        usort($post_ids, static function (int $a, int $b): int
+        {
+            $time_a = (int) get_post_time('U', true, $a);
+            $time_b = (int) get_post_time('U', true, $b);
+
+            if ($time_a === $time_b) return $b <=> $a;
+            return $time_b <=> $time_a;
+        });
+
+        return $limit > 0 ? array_slice($post_ids, 0, $limit) : $post_ids;
     }
 
     public function get_listdom_path(): string
@@ -78,6 +132,89 @@ class LSD_Base
         return $upload_dir['baseurl'] . '/listdom/';
     }
 
+    /**
+     * Determine if the site is served over SSL.
+     */
+    public static function is_ssl_active(): bool
+    {
+        $ssl = is_ssl();
+        if (!$ssl)
+        {
+            $home_url = home_url();
+            if (is_string($home_url) && stripos($home_url, 'https://') === 0) $ssl = true;
+        }
+
+        return $ssl;
+    }
+
+    public function upload_to_listdom_dir(array $file, string $filename, array $overrides = []): array
+    {
+        if (!function_exists('wp_handle_upload')) require_once ABSPATH . 'wp-admin/includes/file.php';
+
+        $path = untrailingslashit($this->get_upload_path());
+        $url = untrailingslashit($this->get_upload_url());
+
+        $upload_dir_filter = static function ($dirs) use ($path, $url)
+        {
+            $dirs['path'] = $path;
+            $dirs['url'] = $url;
+            $dirs['subdir'] = '';
+            $dirs['basedir'] = $path;
+            $dirs['baseurl'] = $url;
+
+            return $dirs;
+        };
+
+        add_filter('upload_dir', $upload_dir_filter);
+
+        $mime_types = $overrides['mimes'] ?? [];
+        $mime_filter = null;
+        $check_filter = null;
+
+        if (is_array($mime_types) && count($mime_types))
+        {
+            $mime_filter = static function ($mimes) use ($mime_types) {
+                return array_merge($mimes, $mime_types);
+            };
+
+            add_filter('upload_mimes', $mime_filter);
+
+            $check_filter = static function ($checked, $file_path, $filename, $mimes = null, $real_mime = null) use ($mime_types)
+            {
+                $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+                if ($extension && isset($mime_types[$extension]))
+                {
+                    $checked['ext'] = $extension;
+                    $checked['type'] = $mime_types[$extension];
+                }
+
+                return $checked;
+            };
+
+            add_filter('wp_check_filetype_and_ext', $check_filter, 10, 5);
+        }
+
+        $overrides = array_merge([
+            'test_form' => false,
+        ], $overrides);
+
+        if ($filename !== '' && !isset($overrides['unique_filename_callback']))
+        {
+            $overrides['unique_filename_callback'] = static function () use ($filename) {
+                return $filename;
+            };
+        }
+
+        $uploaded = wp_handle_upload($file, $overrides);
+
+        if ($check_filter) remove_filter('wp_check_filetype_and_ext', $check_filter);
+        if ($mime_filter) remove_filter('upload_mimes', $mime_filter);
+
+        remove_filter('upload_dir', $upload_dir_filter);
+
+        return $uploaded;
+    }
+
     public function lsd_url(): string
     {
         return plugins_url() . '/' . LSD_DIRNAME;
@@ -95,11 +232,28 @@ class LSD_Base
 
     public function current_ip()
     {
-        if (isset($_SERVER['HTTP_TRUE_CLIENT_IP']) and trim($_SERVER['HTTP_TRUE_CLIENT_IP'])) $ip = $_SERVER['HTTP_TRUE_CLIENT_IP'];
-        else if (isset($_SERVER['HTTP_CLIENT_IP']) and trim($_SERVER['HTTP_CLIENT_IP'])) $ip = $_SERVER['HTTP_CLIENT_IP'];
-        else $ip = $_SERVER['REMOTE_ADDR'];
+        foreach (['HTTP_TRUE_CLIENT_IP', 'HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'] as $key)
+        {
+            if (!isset($_SERVER[$key])) continue;
 
-        return $ip;
+            $value = wp_unslash($_SERVER[$key]);
+            if (!is_string($value)) continue;
+
+            $value = trim($value);
+            if ($value === '') continue;
+
+            $value = explode(',', $value)[0];
+            $value = trim($value);
+            if ($value === '') continue;
+
+            $ip = filter_var($value, FILTER_VALIDATE_IP);
+            if ($ip !== false) return $ip;
+
+            $sanitized = sanitize_text_field($value);
+            if ($sanitized !== '') return $sanitized;
+        }
+
+        return '';
     }
 
     public function get_post_meta($post_id): array
@@ -115,6 +269,8 @@ class LSD_Base
     public function get_term_meta($term_id): array
     {
         $raw_data = get_term_meta($term_id, '', true);
+
+        if (!is_array($raw_data)) return [];
 
         $data = [];
         foreach ($raw_data as $key => $val) $data[$key] = isset($val[0]) ? (!is_serialized($val[0]) ? $val[0] : unserialize($val[0])) : null;
@@ -194,13 +350,70 @@ class LSD_Base
                 'status' => 0,
                 'name' => esc_html__('Price', 'listdom'),
                 'order' => 'ASC',
+                'orderby' => 'meta_value_num',
             ],
             'lsd_visits' => [
                 'status' => 0,
                 'name' => esc_html__('Most Viewed', 'listdom'),
                 'order' => 'DESC',
+                'orderby' => 'meta_value_num',
+            ],
+            'lsd_categories' => [
+                'status' => 0,
+                'name' => esc_html__('Categories', 'listdom'),
+                'order' => 'ASC',
+            ],
+            'lsd_locations' => [
+                'status' => 0,
+                'name' => esc_html__('Locations', 'listdom'),
+                'order' => 'ASC',
+            ],
+            'lsd_distance' => [
+                'status' => 0,
+                'name' => esc_html__('Distance', 'listdom'),
+                'order' => 'ASC',
             ],
         ];
+
+        if (!LSD_Components::pricing()) unset($options['lsd_price']);
+
+        $attributes = LSD_Main::get_attributes_details();
+        foreach ($attributes as $attribute)
+        {
+            $field_type = $attribute['field_type'] ?? '';
+            if (in_array($field_type, ['separator', 'image', 'file'], true)) continue;
+
+            $key = 'lsd_attribute_' . $attribute['slug'];
+            $is_numeric = $field_type === 'number';
+            $is_datetime = in_array($field_type, ['date', 'time', 'datetime'], true);
+
+            $options[$key] = [
+                'status' => 0,
+                'name' => $attribute['name'],
+                'order' => $is_numeric ? 'DESC' : 'ASC',
+                'orderby' => $is_numeric ? 'meta_value_num' : 'meta_value',
+            ];
+
+            if ($is_datetime)
+            {
+                $options[$key]['order'] = 'ASC';
+
+                switch ($field_type)
+                {
+                    case 'datetime':
+                        $options[$key]['meta_type'] = 'DATETIME';
+                        break;
+
+                    case 'date':
+                        $options[$key]['meta_type'] = 'DATE';
+                        break;
+
+                    case 'time':
+                        $options[$key]['meta_type'] = 'TIME';
+                        break;
+                }
+            }
+        }
 
         return apply_filters('lsd_sort_options', $options);
     }
@@ -209,6 +422,43 @@ class LSD_Base
     {
         if (!trim($message)) return '';
         return '<div class="lsd-alert lsd-' . esc_attr($type) . '">' . $message . '</div>';
+    }
+
+    public function membership_chip(string $label, array $args = []): string
+    {
+        $args = wp_parse_args($args, [
+            'seed' => 1,
+            'tag' => 'span',
+            'class' => '',
+            'label_class' => '',
+            'attributes' => [],
+            'icon_html' => '',
+        ]);
+
+        $tag = in_array($args['tag'], ['button', 'span', 'div'], true) ? $args['tag'] : 'span';
+        $chip = ['label' => trim($label), 'class' => 'lsd-membership-chip',];
+        $classes = trim($chip['class'] . ' ' . $args['class']);
+        $attributes = is_array($args['attributes']) ? $args['attributes'] : [];
+        $attributes['class'] = $classes;
+
+        $attribute_html = '';
+        foreach ($attributes as $attribute => $value)
+        {
+            if ($value === null) continue;
+
+            $attribute = esc_attr((string) $attribute);
+            $value = is_scalar($value) ? (string) $value : '';
+
+            $attribute_html .= $value === ''
+                ? sprintf(' %s', $attribute)
+                : sprintf(' %s="%s"', $attribute, esc_attr($value));
+        }
+
+        $content = '';
+        if (is_string($args['icon_html']) && trim($args['icon_html']) !== '') $content .= $args['icon_html'];
+        $content .= '<span class="' . esc_attr(trim('lsd-membership-chip-label ' . $args['label_class'])) . '">' . esc_html($chip['label']) . '</span>';
+
+        return sprintf('<%1$s%2$s>%3$s</%1$s>', $tag, $attribute_html, $content);
     }
 
     public static function parse_args($a, $b): array
@@ -236,9 +486,14 @@ class LSD_Base
         return LSD_Color::text_class($color);
     }
 
+    public static function get_lsd_class($base): string
+    {
+        return is_admin() ? 'lsd-admin-'.$base : 'lsd-fe-'.$base;
+    }
+
     public function get_sf($default = [])
     {
-        $vars = array_merge($_GET, $_POST);
+        $vars = wp_unslash(array_merge($_GET, $_POST));
 
         // Sanitization
         array_walk_recursive($vars, 'sanitize_text_field');
@@ -289,7 +544,7 @@ class LSD_Base
                 $parameter = substr($parameter, 7);
                 $sf['circle'][$parameter] = sanitize_text_field($value);
             }
-            else if (in_array($parameter, ['s', 'shortcode']))
+            else if (in_array($parameter, ['s', 'shortcode', 'ai']))
             {
                 $sf[$parameter] = sanitize_text_field(urldecode($value));
             }
@@ -314,6 +569,87 @@ class LSD_Base
                     isset($ex[1]) ? $main->standardize_format($ex[1], $format) : '',
                 ];
             }
+            else if ($parameter === 'booking_date' && trim((string) $value) !== '')
+            {
+                $ex = explode(' - ', sanitize_text_field($value));
+
+                $main = new LSD_Main();
+                $settings = LSD_Options::settings();
+                $format = isset($settings['datepicker_format']) && trim($settings['datepicker_format']) ? $settings['datepicker_format'] : 'yyyy-mm-dd';
+
+                if (!isset($sf['booking'])) $sf['booking'] = [];
+
+                $sf['booking']['date_mode'] = 'range';
+                $sf['booking']['date_start'] = isset($ex[0]) ? $main->standardize_format($ex[0], $format) : '';
+                $sf['booking']['date_end'] = isset($ex[1]) ? $main->standardize_format($ex[1], $format) : '';
+            }
+            else if (strpos($parameter, 'booking_') === 0)
+            {
+                if (!isset($sf['booking'])) $sf['booking'] = [];
+
+                if ($parameter === 'booking_setup-eq') $sf['booking']['setup'] = sanitize_text_field($value);
+                else if ($parameter === 'booking_setup-in') $sf['booking']['setup'] = is_array($value) ? $value : [sanitize_text_field($value)];
+                else if ($parameter === 'booking_availability-eq') $sf['booking']['availability'] = sanitize_text_field($value);
+                else if ($parameter === 'booking_availability-in') $sf['booking']['availability'] = is_array($value) ? $value : [sanitize_text_field($value)];
+                else if (strpos($parameter, 'booking_price-bt-') === 0)
+                {
+                    $suffix = substr($parameter, strlen('booking_price-bt-'));
+                    $sf['booking']['price_mode'] = 'min';
+                    $sf['booking']['price_' . $suffix] = sanitize_text_field($value);
+                }
+                else if (preg_match('/^(booking_(?:guests|capacity|available_slots|price))-(bt|grb|min|max|grq|eq)(?:-(min|max))?$/', $parameter, $matches))
+                {
+                    $field = $matches[1];
+                    $operator = $matches[2];
+                    $suffix = $matches[3] ?? '';
+
+                    if ($field === 'booking_price')
+                    {
+                        if (!isset($sf['booking']['price_mode']) || !$sf['booking']['price_mode']) $sf['booking']['price_mode'] = 'min';
+
+                        if ($operator === 'grq' || $operator === 'eq')
+                        {
+                            $sf['booking']['price_min'] = sanitize_text_field($value);
+                            if ($operator === 'eq') $sf['booking']['price_max'] = sanitize_text_field($value);
+                        }
+                        else if (in_array($operator, ['bt', 'grb'], true))
+                        {
+                            if ($suffix === 'min') $sf['booking']['price_min'] = sanitize_text_field($value);
+                            else if ($suffix === 'max') $sf['booking']['price_max'] = sanitize_text_field($value);
+                        }
+                    }
+                    else
+                    {
+                        $mode = str_replace('booking_', '', $field);
+                        if (!isset($sf['booking']['capacity_mode']) || !$sf['booking']['capacity_mode'])
+                        {
+                            $sf['booking']['capacity_mode'] = $mode;
+                        }
+
+                        $bounds = [];
+                        if ($operator === 'grq' || $operator === 'eq')
+                        {
+                            $bounds['min'] = sanitize_text_field($value);
+                            if ($operator === 'eq') $bounds['max'] = sanitize_text_field($value);
+                        }
+                        else if (in_array($operator, ['bt', 'grb'], true))
+                        {
+                            if ($suffix === 'min') $bounds['min'] = sanitize_text_field($value);
+                            else if ($suffix === 'max') $bounds['max'] = sanitize_text_field($value);
+                        }
+
+                        foreach ($bounds as $bound => $number)
+                        {
+                            $sf['booking']['capacity_' . $mode . '_' . $bound] = $number;
+                            if ($sf['booking']['capacity_mode'] === $mode) $sf['booking']['capacity_' . $bound] = $number;
+                        }
+                    }
+                }
+                else
+                {
+                    $sf['booking'][$parameter] = is_array($value) ? $value : sanitize_text_field($value);
+                }
+            }
             else
             {
                 if (in_array($parameter, ['label', 'location', 'tag', 'category', 'feature'])) $parameter = 'listdom-' . $parameter;
@@ -337,20 +673,53 @@ class LSD_Base
             }
         }
 
+        if (isset($sf['circle']['center-lat']) || isset($sf['circle']['center-lng']))
+        {
+            $latitude = isset($sf['circle']['center-lat']) ? trim((string) $sf['circle']['center-lat']) : '';
+            $longitude = isset($sf['circle']['center-lng']) ? trim((string) $sf['circle']['center-lng']) : '';
+
+            unset($sf['circle']['center-lat'], $sf['circle']['center-lng']);
+
+            if ($latitude !== '' && $longitude !== '' && is_numeric($latitude) && is_numeric($longitude))
+            {
+                $sf['circle']['center'] = [
+                    (float) $latitude,
+                    (float) $longitude,
+                ];
+            }
+        }
+
+        if (isset($sf['circle']['center']) && is_string($sf['circle']['center']))
+        {
+            $coordinates = array_map('trim', explode(',', $sf['circle']['center']));
+            if (count($coordinates) === 2 && is_numeric($coordinates[0]) && is_numeric($coordinates[1]))
+            {
+                $sf['circle']['center'] = [
+                    (float) $coordinates[0],
+                    (float) $coordinates[1],
+                ];
+            }
+        }
+
         if (isset($sf['attributes']['price-bt'])) $sf['attributes']['price-bt'] = trim($sf['attributes']['price-bt'], ': ');
 
         return count($sf) ? $sf : $default;
     }
 
-    public static function taxonomies(): array
+    public static function taxonomies($attributes = false): array
     {
-        return [
+        $taxonomies = [
             LSD_Base::TAX_CATEGORY,
             LSD_Base::TAX_LOCATION,
-            LSD_Base::TAX_TAG,
             LSD_Base::TAX_FEATURE,
             LSD_Base::TAX_LABEL,
+            LSD_Base::TAX_TAG,
         ];
+
+        // Add Custom Fields
+        if ($attributes) $taxonomies[] = LSD_Base::TAX_ATTRIBUTE;
+
+        return $taxonomies;
     }
 
     public static function postTypes(): array
@@ -358,6 +727,7 @@ class LSD_Base
         return [
             LSD_Base::PTYPE_LISTING,
             LSD_Base::PTYPE_SHORTCODE,
+            LSD_Base::PTYPE_TEMPLATE,
             LSD_Base::PTYPE_SEARCH,
             LSD_Base::PTYPE_NOTIFICATION,
         ];
@@ -382,15 +752,41 @@ class LSD_Base
         $installed = is_plugin_active('listdom-pro/listdom.php');
         if ($installed)
         {
-            if ($type === 'short') return sprintf(esc_html__("Activate to the %s first!", 'listdom'), '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('Listdom Pro', 'listdom') . '</strong></a>');
-            else if ($type === 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('License activation', 'listdom') . '</strong></a>');
-            else return sprintf(esc_html__("You're using %s of listdom. You should activate the %s to enjoy all the features!", 'listdom'), '<strong>' . esc_html__('Basic Version', 'listdom') . '</strong>', '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('Listdom Pro', 'listdom') . '</strong></a>');
+            if ($type === 'short') return sprintf(
+                /* translators: %s: Link to the Listdom Pro activation page. */
+                esc_html__("Activate to the %s first!", 'listdom'),
+                '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('Listdom Pro', 'listdom') . '</strong></a>'
+            );
+            else if ($type === 'tiny') return sprintf(
+                /* translators: %s: Link to the license activation page. */
+                esc_html__("%s needed!", 'listdom'),
+                '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('License activation', 'listdom') . '</strong></a>'
+            );
+            else return sprintf(
+                /* translators: 1: Current product version label, 2: Link to activate Listdom Pro. */
+                esc_html__("You're using %1\$s of listdom. You should activate the %2\$s to enjoy all the features!", 'listdom'),
+                '<strong>' . esc_html__('Basic Version', 'listdom') . '</strong>',
+                '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('Listdom Pro', 'listdom') . '</strong></a>'
+            );
         }
         else
         {
-            if ($type === 'short') return sprintf(esc_html__("Upgrade to the %s first!", 'listdom'), '<a href="' . LSD_Base::getUpgradeURL() . '" target="_blank"><strong>' . esc_html__('Pro Add-on', 'listdom') . '</strong></a>');
-            else if ($type === 'tiny') return sprintf(esc_html__("%s needed!", 'listdom'), '<a href="' . LSD_Base::getUpgradeURL() . '" target="_blank"><strong>' . esc_html__('Upgrade', 'listdom') . '</strong></a>');
-            else return sprintf(esc_html__("You're using %s of listdom. You should upgrade to the %s to enjoy all features of listdom!", 'listdom'), '<strong>' . esc_html__('Basic Version', 'listdom') . '</strong>', '<a href="' . LSD_Base::getUpgradeURL() . '" target="_blank"><strong>' . esc_html__('Pro Add-on', 'listdom') . '</strong></a>');
+            if ($type === 'short') return sprintf(
+                /* translators: %s: Link to purchase the Listdom Pro add-on. */
+                esc_html__("Upgrade to the %s first!", 'listdom'),
+                '<a href="' . LSD_Base::getWebiliaShopURL() . '" target="_blank"><strong>' . esc_html__('Pro Add-on', 'listdom') . '</strong></a>'
+            );
+            else if ($type === 'tiny') return sprintf(
+                /* translators: %s: Link to the upgrade page. */
+                esc_html__("%s needed!", 'listdom'),
+                '<a href="' . LSD_Base::getWebiliaShopURL() . '" target="_blank"><strong>' . esc_html__('Upgrade', 'listdom') . '</strong></a>'
+            );
+            else return sprintf(
+                /* translators: 1: Current product version label, 2: Link to upgrade to the pro add-on. */
+                esc_html__("You're using %1\$s of listdom. You should upgrade to the %2\$s to enjoy all features of listdom!", 'listdom'),
+                '<strong>' . esc_html__('Basic Version', 'listdom') . '</strong>',
+                '<a href="' . LSD_Base::getWebiliaShopURL() . '" target="_blank"><strong>' . esc_html__('Pro Add-on', 'listdom') . '</strong></a>'
+            );
         }
     }
 
@@ -407,19 +803,44 @@ class LSD_Base
         $installed = is_plugin_active('listdom-pro/listdom.php');
         if ($installed)
         {
-            if ($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You should activate the %s now to enjoy all its features!', 'listdom'), $feature_html, '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('Listdom Pro', 'listdom') . '</strong></a>');
-            else return sprintf(esc_html__('%s is included in the pro add-on. You should activate the %s now to enjoy all its features!', 'listdom'), $feature_html, '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('Listdom Pro', 'listdom') . '</strong></a>');
+            if ($multiple) return sprintf(
+                /* translators: 1: Feature names, 2: Link to activate Listdom Pro. */
+                esc_html__("%1\$s are included in the pro add-on. You should activate the %2\$s now to enjoy all its features!", 'listdom'),
+                $feature_html,
+                '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('Listdom Pro', 'listdom') . '</strong></a>'
+            );
+            else return sprintf(
+                /* translators: 1: Feature name, 2: Link to activate Listdom Pro. */
+                esc_html__("%1\$s is included in the pro add-on. You should activate the %2\$s now to enjoy all its features!", 'listdom'),
+                $feature_html,
+                '<a href="' . LSD_Base::getActivationURL() . '"><strong>' . esc_html__('Listdom Pro', 'listdom') . '</strong></a>'
+            );
         }
         else
         {
-            if ($multiple) return sprintf(esc_html__('%s are included in the pro add-on. You can upgrade to the %s now to enjoy all of the features of the Listdom!', 'listdom'), $feature_html, '<a href="' . LSD_Base::getUpgradeURL() . '" target="_blank"><strong>' . esc_html__('Pro Add-on', 'listdom') . '</strong></a>');
-            else return sprintf(esc_html__('%s is included in the pro add-on. You can upgrade to the %s now to enjoy all of the features of the Listdom!', 'listdom'), $feature_html, '<a href="' . LSD_Base::getUpgradeURL() . '" target="_blank"><strong>' . esc_html__('Pro Add-on', 'listdom') . '</strong></a>');
+            if ($multiple) return sprintf(
+                /* translators: 1: Feature names, 2: Link to purchase the pro add-on. */
+                esc_html__("%1\$s are included in the pro add-on. You can upgrade to the %2\$s now to enjoy all of the features of the Listdom!", 'listdom'),
+                $feature_html,
+                '<a href="' . LSD_Base::getWebiliaShopURL() . '" target="_blank"><strong>' . esc_html__('Pro Add-on', 'listdom') . '</strong></a>'
+            );
+            else return sprintf(
+                /* translators: 1: Feature name, 2: Link to purchase the pro add-on. */
+                esc_html__("%1\$s is included in the pro add-on. You can upgrade to the %2\$s now to enjoy all of the features of the Listdom!", 'listdom'),
+                $feature_html,
+                '<a href="' . LSD_Base::getWebiliaShopURL() . '" target="_blank"><strong>' . esc_html__('Pro Add-on', 'listdom') . '</strong></a>'
+            );
         }
     }
 
     public static function missAddonMessage($addon = '', $feature = ''): string
     {
-        return sprintf(esc_html__('Activate the %s add-on to use the %s feature.', 'listdom'), ('<a href="' . LSD_Base::getAddonURL($addon) . '"><strong>' . esc_html__($addon, 'listdom') . '</strong></a>'), $feature);
+        return sprintf(
+            /* translators: 1: Add-on name link, 2: Feature name. */
+            esc_html__("Activate the %1\$s add-on to use the %2\$s feature.", 'listdom'),
+            ('<a href="' . LSD_Base::getAddonURL($addon) . '" target="_blank"><strong>' . esc_html($addon) . '</strong></a>'),
+            '<strong>' . $feature . '</strong>'
+        );
     }
 
     public static function optionalAddonsMessage(array $addon_features = []): string
@@ -438,7 +859,8 @@ class LSD_Base
 
         return sprintf(
             esc_html(
-                _n('To use the %s feature, you need to install %s add-on.', 'To use the %s features, you need to install %s add-ons.', $count, 'listdom')
+                /* translators: 1: Feature names, 2: Add-on names. */
+                _n("To use the %1\$s feature, you need to install %2\$s add-on.", "To use the %1\$s features, you need to install %2\$s add-ons.", $count, 'listdom')
             ),
             trim($features, ', '),
             trim($addons, ', ')
@@ -467,32 +889,48 @@ class LSD_Base
 
     public static function getAddonURL($addon): string
     {
-        return 'https://listdom.net/products/listdom-' . strtolower($addon) . '-addon';
+        return 'https://listdom.net/products/listdom-' . str_replace(' ', '-', strtolower($addon)) . '-addon';
+    }
+
+    public static function getAccountURL(): string
+    {
+        return self::addUtmParameters(
+            LSD_Branding::accountUrl()
+        );
     }
 
     public static function getUpgradeURL(): string
     {
-        return 'https://api.webilia.com/go/buy-listdom-pro';
+        return LSD_Base::getWebiliaShopURL();
     }
 
     public static function getWebiliaShopURL(): string
     {
-        return 'https://api.webilia.com/go/shop';
+        return LSD_Branding::shopUrl();
     }
 
     public static function getManageLicensesURL(): string
     {
-        return 'https://api.webilia.com/go/my-account';
+        return LSD_Branding::manageLicensesUrl();
     }
 
     public static function getSupportURL(): string
     {
-        return self::addUtmParameters('https://listdom.net/support/');
+        return self::addUtmParameters(
+            LSD_Branding::supportUrl()
+        );
+    }
+
+    public static function getMobileApp(): string
+    {
+        return self::addUtmParameters('https://listdom.net/products/listdom-mobile-app/');
     }
 
     public static function getListdomDocsURL(): string
     {
-        return self::addUtmParameters('https://webilia.com/docs/listdom/');
+        return self::addUtmParameters(
+            LSD_Branding::docsUrl()
+        );
     }
 
     public static function getListdomWelcomeWizardUrl(): string
@@ -562,21 +1000,57 @@ class LSD_Base
 
     public function current_url(): string
     {
-        // get $_SERVER
-        $server = $_SERVER;
+        $server = wp_unslash($_SERVER);
+        if (!is_array($server)) $server = [];
 
-        // Check protocol
-        $page_url = 'http';
-        if (isset($server['HTTPS']) && $server['HTTPS'] == 'on') $page_url .= 's';
+        $https = isset($server['HTTPS']) && is_string($server['HTTPS']) ? sanitize_text_field($server['HTTPS']) : '';
+        $is_https = in_array(strtolower($https), ['on', '1'], true);
+        $scheme = $is_https ? 'https' : 'http';
 
-        // Get domain
-        $site_domain = isset($server['HTTP_HOST']) && trim($server['HTTP_HOST']) !== '' ? $server['HTTP_HOST'] : $server['SERVER_NAME'];
+        if (isset($server['HTTP_HOST']) && is_string($server['HTTP_HOST'])) $site_domain = sanitize_text_field($server['HTTP_HOST']);
+        else if (isset($server['SERVER_NAME']) && is_string($server['SERVER_NAME'])) $site_domain = sanitize_text_field($server['SERVER_NAME']);
+        else $site_domain = '';
 
-        $page_url .= '://';
-        $page_url .= $site_domain . $server['REQUEST_URI'];
+        $request_uri = isset($server['REQUEST_URI']) && is_string($server['REQUEST_URI']) ? sanitize_text_field($server['REQUEST_URI']) : '';
+        $request_uri = $request_uri !== '' ? '/' . ltrim($request_uri, '/') : '/';
 
-        // Return full URL
-        return $page_url;
+        if ($site_domain === '') return home_url($request_uri, $scheme);
+
+        return $scheme . '://' . $site_domain . $request_uri;
+    }
+
+    public function canonical_current_url(): string
+    {
+        $server = wp_unslash($_SERVER);
+        if (!is_array($server)) $server = [];
+
+        $request_uri = isset($server['REQUEST_URI']) && is_string($server['REQUEST_URI']) ? $server['REQUEST_URI'] : '';
+        $parts = wp_parse_url($request_uri);
+
+        $request_path = isset($parts['path']) && is_string($parts['path']) ? $parts['path'] : '/';
+        $request_path = '/' . ltrim($request_path, '/');
+
+        $home = home_url('/');
+        $home_parts = wp_parse_url($home);
+        $home_path = isset($home_parts['path']) && is_string($home_parts['path']) ? rtrim($home_parts['path'], '/') : '';
+
+        if ($home_path !== '' && strpos($request_path, $home_path . '/') === 0)
+        {
+            $request_path = substr($request_path, strlen($home_path));
+        }
+        else if ($home_path !== '' && $request_path === $home_path)
+        {
+            $request_path = '/';
+        }
+
+        $url = home_url($request_path);
+
+        if (isset($parts['query']) && is_string($parts['query']) && $parts['query'] !== '')
+        {
+            $url .= '?' . $parts['query'];
+        }
+
+        return esc_url_raw($url);
     }
 
     public function remove_qs_var($key, $url = '')
@@ -613,7 +1087,7 @@ class LSD_Base
         $count = strlen($characters);
 
         $string = '';
-        for ($i = 0; $i < $length; $i++) $string .= $characters[rand(0, $count - 1)];
+        for ($i = 0; $i < $length; $i++) $string .= $characters[wp_rand(0, $count - 1)];
 
         return $string;
     }
@@ -666,12 +1140,16 @@ class LSD_Base
         return apply_filters('lsd_admin_id', 1);
     }
 
-    public static function minimize($number)
+    public static function minimize($number, string $decimal_separator = '.')
     {
-        if ($number < 1000) return round($number);
-        else if ($number < 100000) return round($number / 1000, 1) . 'K';
-        else if ($number < 1000000) return round($number / 1000) . 'K';
-        else return round($number / 1000000, 2) . 'M';
+        if ($number < 1000) $rendered = (string) round($number);
+        else if ($number < 100000) $rendered = round($number / 1000, 1) . 'K';
+        else if ($number < 1000000) $rendered = round($number / 1000) . 'K';
+        else $rendered = round($number / 1000000, 2) . 'M';
+
+        if ($decimal_separator !== '.') $rendered = str_replace('.', $decimal_separator, $rendered);
+
+        return $rendered;
     }
 
     public static function indexify($array): array
@@ -697,11 +1175,19 @@ class LSD_Base
 
     public static function stars($stars): string
     {
+        // Ensure numeric
+        $stars = is_numeric($stars) ? (float) $stars : 0;
+
         // Rounded Stars
         $rounded = round($stars);
 
-        $output = '<span class="lsd-stars" title="' . ($stars ? sprintf(esc_html__('%s from 5', 'listdom'), $stars) : '') . '">';
-        for ($i = 1; $i <= 5; $i++) $output .= '<span><i class="lsd-icon ' . ($rounded >= $i ? 'fas fa-star' : 'far fa-star') . '"></i></span>';
+        $output = '<span class="lsd-stars" title="' . ($stars ? sprintf(
+            /* translators: %s: Rating value. */
+            esc_html__('%s from 5', 'listdom'),
+            $stars
+        ) : '') . '">';
+
+        for ($i = 1; $i <= 5; $i++) $output .= '<span><i class="lsd-fe-icon ' . ($rounded >= $i ? 'fas fa-star' : 'far fa-star') . '"></i></span>';
         $output .= '</span>';
 
         return $output;
@@ -728,7 +1214,23 @@ class LSD_Base
         if (is_null($format)) $format = LSD_Base::date_format();
 
         if (function_exists('wp_date')) return wp_date($format, $time);
-        else return date($format, $time);
+        else return gmdate($format, $time);
+    }
+
+    /**
+     * Return the site timezone on WordPress 5.0 and newer.
+     */
+    public static function timezone(): DateTimeZone
+    {
+        if (function_exists('wp_timezone')) return wp_timezone();
+
+        $name = get_option('timezone_string');
+        if ($name) return new DateTimeZone($name);
+
+        $offset = (float) get_option('gmt_offset', 0);
+        $hours = (int) floor(abs($offset));
+        $minutes = (int) round((abs($offset) - $hours) * 60);
+        return new DateTimeZone(sprintf('%s%02d:%02d', $offset < 0 ? '-' : '+', $hours, $minutes));
     }
 
     public static function time($time, $format = null)
@@ -737,7 +1239,7 @@ class LSD_Base
         if (is_null($format)) $format = LSD_Base::time_format();
 
         if (function_exists('wp_date')) return wp_date($format, $time);
-        else return date($format, $time);
+        else return gmdate($format, $time);
     }
 
     public static function datetime($time, $format = null)
@@ -746,14 +1248,14 @@ class LSD_Base
         if (is_null($format)) $format = LSD_Base::datetime_format();
 
         if (function_exists('wp_date')) return wp_date($format, $time);
-        return date($format, $time);
+        return gmdate($format, $time);
     }
 
     public static function strtotime($time)
     {
         try
         {
-            $date = new DateTime($time, wp_timezone());
+            $date = new DateTime($time, self::timezone());
             return $date->format('U');
         }
         catch (Exception $ex)
@@ -819,32 +1321,34 @@ class LSD_Base
         return $id;
     }
 
-    public function render_price($price, $currency, $minimized = false): string
+    public function render_price($price, $currency, $minimized = false, $free = true): string
     {
         // Return Free if price is 0
-        if ($price == '0') return esc_html__('Free', 'listdom');
+        if ($price == '0' && $free) return esc_html__('Free', 'listdom');
 
-        // General Settings
-        $settings = LSD_Options::settings();
+        $thousand_separator = LSD_Options::currency_separator();
+        if ($thousand_separator === 's') $thousand_separator = ' ';
 
-        $thousand_separator = ',';
-        $decimal_separator = '.';
-        $currency_sign_position = isset($settings['currency_position']) && trim($settings['currency_position']) ? $settings['currency_position'] : 'before';
+        $decimal_separator = LSD_Options::currency_separator('decimal');
+        $minimized_decimal_separator = $decimal_separator === '' ? '.' : $decimal_separator;
 
-        // Force to double
-        if (is_string($price)) $price = (double) $price;
+        $currency_sign_position = LSD_Options::currency_position();
+
+        // Normalize first, then detect if there is a non-zero fractional part.
+        $price = is_numeric($price) ? (double) $price : 0.0;
+        $price_has_decimals = abs($price - round($price)) > 0.0000001;
 
         // Disable decimals if not needed
-        if (strpos($price, '.') === false) $decimal_separator = false;
+        if (!$price_has_decimals) $decimal_separator = false;
 
         // Minimize
-        if ($minimized) $rendered = $this->minimize($price);
+        if ($minimized) $rendered = $this->minimize($price, $minimized_decimal_separator);
         else
         {
             $rendered = number_format($price, ($decimal_separator === false ? 0 : 2), ($decimal_separator === false ? '' : $decimal_separator), $thousand_separator);
         }
 
-        $sign = $this->get_currency_sign($currency);
+        $sign = esc_html($this->get_currency_sign($currency));
 
         if ($currency_sign_position == 'after') $rendered = $rendered . $sign;
         else if ($currency_sign_position == 'after_ws') $rendered = $rendered . ' ' . $sign;
@@ -1037,818 +1541,9 @@ class LSD_Base
 
     public static function get_font_icons(): array
     {
-        return [
-            'fas fa-glass-martini' => 'f000',
-            'fa fa-music' => 'f001',
-            'fa fa-search' => 'f002',
-            'far fa-envelope' => 'f003',
-            'fa fa-heart' => 'f004',
-            'fa fa-star' => 'f005',
-            'far fa-star' => 'f006',
-            'fa fa-user' => 'f007',
-            'fa fa-film' => 'f008',
-            'fa fa-th-large' => 'f009',
-            'fa fa-th' => 'f00a',
-            'fa fa-th-list' => 'f00b',
-            'fa fa-check' => 'f00c',
-            'fa fa-times' => 'f00d',
-            'fa fa-search-plus' => 'f00e',
-            'fa fa-search-minus' => 'f010',
-            'fa fa-power-off' => 'f011',
-            'fa fa-signal' => 'f012',
-            'fa fa-cog' => 'f013',
-            'far fa-trash-alt' => 'f014',
-            'fa fa-home' => 'f015',
-            'far fa-file' => 'f016',
-            'far fa-clock' => 'f017',
-            'fa fa-road' => 'f018',
-            'fa fa-download' => 'f019',
-            'far fa-arrow-alt-circle-down' => 'f01a',
-            'far fa-arrow-alt-circle-up' => 'f01b',
-            'fa fa-inbox' => 'f01c',
-            'far fa-play-circle' => 'f01d',
-            'fas fa-redo-alt' => 'f01e',
-            'fas fa-sync-alt' => 'f021',
-            'fa fa-list-alt' => 'f022',
-            'fa fa-lock' => 'f023',
-            'fa fa-flag' => 'f024',
-            'fa fa-headphones' => 'f025',
-            'fa fa-volume-off' => 'f026',
-            'fa fa-volume-down' => 'f027',
-            'fa fa-volume-up' => 'f028',
-            'fa fa-qrcode' => 'f029',
-            'fa fa-barcode' => 'f02a',
-            'fa fa-tag' => 'f02b',
-            'fa fa-tags' => 'f02c',
-            'fa fa-book' => 'f02d',
-            'fa fa-bookmark' => 'f02e',
-            'fa fa-print' => 'f02f',
-            'fa fa-camera' => 'f030',
-            'fa fa-font' => 'f031',
-            'fa fa-bold' => 'f032',
-            'fa fa-italic' => 'f033',
-            'fa fa-text-height' => 'f034',
-            'fa fa-text-width' => 'f035',
-            'fa fa-align-left' => 'f036',
-            'fa fa-align-center' => 'f037',
-            'fa fa-align-right' => 'f038',
-            'fa fa-align-justify' => 'f039',
-            'fa fa-list' => 'f03a',
-            'fa fa-outdent' => 'f03b',
-            'fa fa-indent' => 'f03c',
-            'fas fa-video' => 'f03d',
-            'far fa-image' => 'f03e',
-            'fas fa-pencil-alt' => 'f040',
-            'fa fa-map-marker' => 'f041',
-            'fa fa-adjust' => 'f042',
-            'fa fa-tint' => 'f043',
-            'fas fa-edit' => 'f044',
-            'fas fa-share-square' => 'f045',
-            'far fa-check-square' => 'f046',
-            'fas fa-arrows-alt' => 'f047',
-            'fa fa-step-backward' => 'f048',
-            'fa fa-fast-backward' => 'f049',
-            'fa fa-backward' => 'f04a',
-            'fa fa-play' => 'f04b',
-            'fa fa-pause' => 'f04c',
-            'fa fa-stop' => 'f04d',
-            'fa fa-forward' => 'f04e',
-            'fa fa-fast-forward' => 'f050',
-            'fa fa-step-forward' => 'f051',
-            'fa fa-eject' => 'f052',
-            'fa fa-chevron-left' => 'f053',
-            'fa fa-chevron-right' => 'f054',
-            'fa fa-plus-circle' => 'f055',
-            'fa fa-minus-circle' => 'f056',
-            'fa fa-times-circle' => 'f057',
-            'fa fa-check-circle' => 'f058',
-            'fa fa-question-circle' => 'f059',
-            'fa fa-info-circle' => 'f05a',
-            'fa fa-crosshairs' => 'f05b',
-            'far fa-times-circle' => 'f05c',
-            'far fa-check-circle' => 'f05d',
-            'fa fa-ban' => 'f05e',
-            'fa fa-arrow-left' => 'f060',
-            'fa fa-arrow-right' => 'f061',
-            'fa fa-arrow-up' => 'f062',
-            'fa fa-arrow-down' => 'f063',
-            'fa fa-share' => 'f064',
-            'fa fa-expand' => 'f065',
-            'fa fa-compress' => 'f066',
-            'fa fa-plus' => 'f067',
-            'fa fa-minus' => 'f068',
-            'fa fa-asterisk' => 'f069',
-            'fa fa-exclamation-circle' => 'f06a',
-            'fa fa-gift' => 'f06b',
-            'fa fa-leaf' => 'f06c',
-            'fa fa-fire' => 'f06d',
-            'fa fa-eye' => 'f06e',
-            'fa fa-eye-slash' => 'f070',
-            'fa fa-exclamation-triangle' => 'f071',
-            'fa fa-plane' => 'f072',
-            'fa fa-calendar' => 'f073',
-            'fa fa-random' => 'f074',
-            'fa fa-comment' => 'f075',
-            'fa fa-magnet' => 'f076',
-            'fa fa-chevron-up' => 'f077',
-            'fa fa-chevron-down' => 'f078',
-            'fa fa-retweet' => 'f079',
-            'fa fa-shopping-cart' => 'f07a',
-            'fa fa-folder' => 'f07b',
-            'fa fa-folder-open' => 'f07c',
-            'fas fa-arrows-alt-v' => 'f07d',
-            'fas fa-arrows-alt-h' => 'f07e',
-            'far fa-chart-bar' => 'f080',
-            'fab fa-twitter-square' => 'f081',
-            'fab fa-facebook-square' => 'f082',
-            'fa fa-camera-retro' => 'f083',
-            'fa fa-key' => 'f084',
-            'fa fa-cogs' => 'f085',
-            'fa fa-comments' => 'f086',
-            'far fa-thumbs-up' => 'f087',
-            'far fa-thumbs-down' => 'f088',
-            'fa fa-star-half' => 'f089',
-            'far fa-heart' => 'f08a',
-            'fas fa-sign-out-alt' => 'f08b',
-            'fab fa-linkedin' => 'f08c',
-            'fas fa-thumbtack' => 'f08d',
-            'fas fa-external-link-alt' => 'f08e',
-            'fas fa-sign-in-alt' => 'f090',
-            'fa fa-trophy' => 'f091',
-            'fab fa-github-square' => 'f092',
-            'fa fa-upload' => 'f093',
-            'far fa-lemon' => 'f094',
-            'fas fa-phone-alt' => 'f095',
-            'far fa-square' => 'f096',
-            'far fa-bookmark' => 'f097',
-            'fas fa-phone-square-alt' => 'f098',
-            'fab fa-twitter' => 'f099',
-            'fab fa-facebook' => 'f09a',
-            'fab fa-github' => 'f09b',
-            'fa fa-unlock' => 'f09c',
-            'fa fa-credit-card' => 'f09d',
-            'fa fa-rss' => 'f09e',
-            'far fa-hdd' => 'f0a0',
-            'fa fa-bullhorn' => 'f0a1',
-            'fa fa-bell' => 'f0f3',
-            'fa fa-certificate' => 'f0a3',
-            'far fa-hand-point-right' => 'f0a4',
-            'far fa-hand-point-left' => 'f0a5',
-            'far fa-hand-point-up' => 'f0a6',
-            'far fa-hand-point-down' => 'f0a7',
-            'fa fa-arrow-circle-left' => 'f0a8',
-            'fa fa-arrow-circle-right' => 'f0a9',
-            'fa fa-arrow-circle-up' => 'f0aa',
-            'fa fa-arrow-circle-down' => 'f0ab',
-            'fa fa-globe' => 'f0ac',
-            'fa fa-wrench' => 'f0ad',
-            'fa fa-tasks' => 'f0ae',
-            'fa fa-filter' => 'f0b0',
-            'fa fa-briefcase' => 'f0b1',
-            'fa fa-arrows-alt' => 'f0b2',
-            'fa fa-users' => 'f0c0',
-            'fa fa-link' => 'f0c1',
-            'fa fa-cloud' => 'f0c2',
-            'fa fa-flask' => 'f0c3',
-            'fas fa-cut' => 'f0c4',
-            'far fa-copy' => 'f0c5',
-            'fa fa-paperclip' => 'f0c6',
-            'far fa-save' => 'f0c7',
-            'fa fa-square' => 'f0c8',
-            'fa fa-bars' => 'f0c9',
-            'fa fa-list-ul' => 'f0ca',
-            'fa fa-list-ol' => 'f0cb',
-            'fa fa-strikethrough' => 'f0cc',
-            'fa fa-underline' => 'f0cd',
-            'fa fa-table' => 'f0ce',
-            'fa fa-magic' => 'f0d0',
-            'fa fa-truck' => 'f0d1',
-            'fab fa-pinterest' => 'f0d2',
-            'fab fa-pinterest-square' => 'f0d3',
-            'fab fa-google-plus-square' => 'f0d4',
-            'fab fa-google-plus-g' => 'f0d5',
-            'far fa-money-bill-alt' => 'f0d6',
-            'fa fa-caret-down' => 'f0d7',
-            'fa fa-caret-up' => 'f0d8',
-            'fa fa-caret-left' => 'f0d9',
-            'fa fa-caret-right' => 'f0da',
-            'fa fa-columns' => 'f0db',
-            'fa fa-sort' => 'f0dc',
-            'fas fa-sort-down' => 'f0dd',
-            'fas fa-sort-up' => 'f0de',
-            'fa fa-envelope' => 'f0e0',
-            'fab fa-linkedin-in' => 'f0e1',
-            'fa fa-undo' => 'f0e2',
-            'fa fa-gavel' => 'f0e3',
-            'fas fa-tachometer-alt' => 'f0e4',
-            'far fa-comment' => 'f0e5',
-            'far fa-comments' => 'f0e6',
-            'fa fa-bolt' => 'f0e7',
-            'fa fa-sitemap' => 'f0e8',
-            'fa fa-umbrella' => 'f0e9',
-            'fa fa-clipboard' => 'f0ea',
-            'far fa-lightbulb' => 'f0eb',
-            'fas fa-exchange-alt' => 'f0ec',
-            'fas fa-cloud-download-alt' => 'f0ed',
-            'fas fa-cloud-upload-alt' => 'f0ee',
-            'fa fa-user-md' => 'f0f0',
-            'fa fa-stethoscope' => 'f0f1',
-            'fa fa-suitcase' => 'f0f2',
-            'far fa-bell' => 'f0a2',
-            'fa fa-coffee' => 'f0f4',
-            'fas fa-utensils' => 'f0f5',
-            'far fa-file-alt' => 'f0f6',
-            'far fa-building' => 'f0f7',
-            'far fa-hospital' => 'f0f8',
-            'fa fa-ambulance' => 'f0f9',
-            'fa fa-medkit' => 'f0fa',
-            'fa fa-fighter-jet' => 'f0fb',
-            'fa fa-beer' => 'f0fc',
-            'fa fa-h-square' => 'f0fd',
-            'fa fa-plus-square' => 'f0fe',
-            'fa fa-angle-double-left' => 'f100',
-            'fa fa-angle-double-right' => 'f101',
-            'fa fa-angle-double-up' => 'f102',
-            'fa fa-angle-double-down' => 'f103',
-            'fa fa-angle-left' => 'f104',
-            'fa fa-angle-right' => 'f105',
-            'fa fa-angle-up' => 'f106',
-            'fa fa-angle-down' => 'f107',
-            'fa fa-desktop' => 'f108',
-            'fa fa-laptop' => 'f109',
-            'fa fa-tablet' => 'f10a',
-            'fa fa-mobile' => 'f10b',
-            'far fa-circle' => 'f10c',
-            'fa fa-quote-left' => 'f10d',
-            'fa fa-quote-right' => 'f10e',
-            'fa fa-spinner' => 'f110',
-            'fa fa-circle' => 'f111',
-            'fa fa-reply' => 'f112',
-            'fab fa-github-alt' => 'f113',
-            'far fa-folder' => 'f114',
-            'far fa-folder-open' => 'f115',
-            'far fa-smile' => 'f118',
-            'far fa-frown' => 'f119',
-            'far fa-meh' => 'f11a',
-            'fa fa-gamepad' => 'f11b',
-            'far fa-keyboard' => 'f11c',
-            'far fa-flag' => 'f11d',
-            'fa fa-flag-checkered' => 'f11e',
-            'fa fa-terminal' => 'f120',
-            'fa fa-code' => 'f121',
-            'fa fa-reply-all' => 'f122',
-            'fas fa-star-half-alt' => 'f123',
-            'fa fa-location-arrow' => 'f124',
-            'fa fa-crop' => 'f125',
-            'fas fa-unlink' => 'f127',
-            'fa fa-question' => 'f128',
-            'fa fa-info' => 'f129',
-            'fa fa-exclamation' => 'f12a',
-            'fa fa-superscript' => 'f12b',
-            'fa fa-subscript' => 'f12c',
-            'fa fa-eraser' => 'f12d',
-            'fa fa-puzzle-piece' => 'f12e',
-            'fa fa-microphone' => 'f130',
-            'fa fa-microphone-slash' => 'f131',
-            'fas fa-shield-alt' => 'f132',
-            'far fa-calendar' => 'f133',
-            'fa fa-fire-extinguisher' => 'f134',
-            'fa fa-rocket' => 'f135',
-            'fab fa-maxcdn' => 'f136',
-            'fa fa-chevron-circle-left' => 'f137',
-            'fa fa-chevron-circle-right' => 'f138',
-            'fa fa-chevron-circle-up' => 'f139',
-            'fa fa-chevron-circle-down' => 'f13a',
-            'fab fa-html5' => 'f13b',
-            'fab fa-css3' => 'f13c',
-            'fa fa-anchor' => 'f13d',
-            'fa fa-unlock-alt' => 'f13e',
-            'fa fa-bullseye' => 'f140',
-            'fa fa-ellipsis-h' => 'f141',
-            'fa fa-ellipsis-v' => 'f142',
-            'fa fa-rss-square' => 'f143',
-            'fa fa-play-circle' => 'f144',
-            'fas fa-ticket-alt' => 'f145',
-            'fa fa-minus-square' => 'f146',
-            'far fa-minus-square' => 'f147',
-            'fas fa-level-up-alt' => 'f148',
-            'fas fa-level-down-alt' => 'f149',
-            'fa fa-check-square' => 'f14a',
-            'fas fa-pen-square' => 'f14b',
-            'fas fa-external-link-square-alt' => 'f14c',
-            'fa fa-share-square' => 'f14d',
-            'fa fa-compass' => 'f14e',
-            'fas fa-caret-square-down' => 'f150',
-            'fas fa-caret-square-up' => 'f151',
-            'fas fa-caret-square-right' => 'f152',
-            'fas fa-euro-sign' => 'f153',
-            'fas fa-pound-sign' => 'f154',
-            'fas fa-dollar-sign' => 'f155',
-            'fas fa-rupee-sign' => 'f156',
-            'fas fa-yen-sign' => 'f157',
-            'fas fa-ruble-sign' => 'f158',
-            'fas fa-won-sign' => 'f159',
-            'fab fa-btc' => 'f15a',
-            'fa fa-file' => 'f15b',
-            'fas fa-file-alt' => 'f15c',
-            'fas fa-sort-alpha-down' => 'f15d',
-            'fas fa-sort-alpha-down-alt' => 'f15e',
-            'fas fa-sort-amount-down-alt' => 'f160',
-            'fas fa-sort-amount-down' => 'f161',
-            'fas fa-sort-numeric-down' => 'f162',
-            'fas fa-sort-numeric-down-alt' => 'f163',
-            'fa fa-thumbs-up' => 'f164',
-            'fa fa-thumbs-down' => 'f165',
-            'fab fa-youtube-square' => 'f166',
-            'fab fa-youtube' => 'f167',
-            'fab fa-xing' => 'f168',
-            'fab fa-xing-square' => 'f169',
-            'fab fa-apple-pay' => 'f16a',
-            'fab fa-dropbox' => 'f16b',
-            'fab fa-stack-overflow' => 'f16c',
-            'fab fa-instagram' => 'f16d',
-            'fab fa-flickr' => 'f16e',
-            'fab fa-adn' => 'f170',
-            'fab fa-bitbucket' => 'f171',
-            'fas fa-place-of-worship' => 'f172',
-            'fab fa-tumblr' => 'f173',
-            'fab fa-tumblr-square' => 'f174',
-            'fas fa-long-arrow-alt-down' => 'f175',
-            'fas fa-long-arrow-alt-up' => 'f176',
-            'fas fa-long-arrow-alt-left' => 'f177',
-            'fas fa-long-arrow-alt-right' => 'f178',
-            'fab fa-windows' => 'f17a',
-            'fab fa-android' => 'f17b',
-            'fab fa-linux' => 'f17c',
-            'fab fa-dribbble' => 'f17d',
-            'fab fa-skype' => 'f17e',
-            'fab fa-foursquare' => 'f180',
-            'fab fa-trello' => 'f181',
-            'fa fa-female' => 'f182',
-            'fa fa-male' => 'f183',
-            'fab fa-gratipay' => 'f184',
-            'far fa-sun' => 'f185',
-            'far fa-moon' => 'f186',
-            'fa fa-archive' => 'f187',
-            'fa fa-bug' => 'f188',
-            'fab fa-vk' => 'f189',
-            'fab fa-weibo' => 'f18a',
-            'fab fa-renren' => 'f18b',
-            'fab fa-pagelines' => 'f18c',
-            'fab fa-stack-exchange' => 'f18d',
-            'far fa-arrow-alt-circle-right' => 'f18e',
-            'far fa-arrow-alt-circle-left' => 'f190',
-            'far fa-caret-square-left' => 'f191',
-            'far fa-dot-circle' => 'f192',
-            'fa fa-wheelchair' => 'f193',
-            'fab fa-vimeo-square' => 'f194',
-            'fas fa-lira-sign' => 'f195',
-            'far fa-plus-square' => 'f196',
-            'fa fa-space-shuttle' => 'f197',
-            'fab fa-slack' => 'f198',
-            'fa fa-envelope-square' => 'f199',
-            'fab fa-wordpress' => 'f19a',
-            'fab fa-openid' => 'f19b',
-            'fa fa-university' => 'f19c',
-            'fa fa-graduation-cap' => 'f19d',
-            'fab fa-yahoo' => 'f19e',
-            'fab fa-google' => 'f1a0',
-            'fab fa-reddit' => 'f1a1',
-            'fab fa-reddit-square' => 'f1a2',
-            'fab fa-stumbleupon-circle' => 'f1a3',
-            'fab fa-stumbleupon' => 'f1a4',
-            'fab fa-delicious' => 'f1a5',
-            'fab fa-digg' => 'f1a6',
-            'fab fa-pied-piper-pp' => 'f1a7',
-            'fab fa-pied-piper-alt' => 'f1a8',
-            'fab fa-drupal' => 'f1a9',
-            'fab fa-joomla' => 'f1aa',
-            'fa fa-language' => 'f1ab',
-            'fa fa-fax' => 'f1ac',
-            'fa fa-building' => 'f1ad',
-            'fa fa-child' => 'f1ae',
-            'fa fa-paw' => 'f1b0',
-            'fas fa-utensil-spoon' => 'f1b1',
-            'fa fa-cube' => 'f1b2',
-            'fa fa-cubes' => 'f1b3',
-            'fab fa-behance' => 'f1b4',
-            'fab fa-behance-square' => 'f1b5',
-            'fab fa-steam' => 'f1b6',
-            'fab fa-steam-square' => 'f1b7',
-            'fa fa-recycle' => 'f1b8',
-            'fa fa-car' => 'f1b9',
-            'fa fa-taxi' => 'f1ba',
-            'fa fa-tree' => 'f1bb',
-            'fab fa-spotify' => 'f1bc',
-            'fab fa-deviantart' => 'f1bd',
-            'fab fa-soundcloud' => 'f1be',
-            'fa fa-database' => 'f1c0',
-            'far fa-file-pdf' => 'f1c1',
-            'far fa-file-word' => 'f1c2',
-            'far fa-file-excel' => 'f1c3',
-            'far fa-file-powerpoint' => 'f1c4',
-            'far fa-file-image' => 'f1c5',
-            'far fa-file-archive' => 'f1c6',
-            'far fa-file-audio' => 'f1c7',
-            'far fa-file-video' => 'f1c8',
-            'far fa-file-code' => 'f1c9',
-            'fab fa-vine' => 'f1ca',
-            'fab fa-codepen' => 'f1cb',
-            'fab fa-jsfiddle' => 'f1cc',
-            'fa fa-life-ring' => 'f1cd',
-            'fas fa-circle-notch' => 'f1ce',
-            'fab fa-rebel' => 'f1d0',
-            'fab fa-empire' => 'f1d1',
-            'fab fa-git-square' => 'f1d2',
-            'fab fa-git' => 'f1d3',
-            'fab fa-hacker-news' => 'f1d4',
-            'fab fa-tencent-weibo' => 'f1d5',
-            'fab fa-qq' => 'f1d6',
-            'fab fa-weixin' => 'f1d7',
-            'fa fa-paper-plane' => 'f1d8',
-            'far fa-paper-plane' => 'f1d9',
-            'fa fa-history' => 'f1da',
-            'fas fa-icicles' => 'f1db',
-            'fas fa-heading' => 'f1dc',
-            'fa fa-paragraph' => 'f1dd',
-            'fas fa-sliders-h' => 'f1de',
-            'fa fa-share-alt' => 'f1e0',
-            'fa fa-share-alt-square' => 'f1e1',
-            'fa fa-bomb' => 'f1e2',
-            'fas fa-futbol' => 'f1e3',
-            'fa fa-tty' => 'f1e4',
-            'fa fa-binoculars' => 'f1e5',
-            'fa fa-plug' => 'f1e6',
-            'fab fa-slideshare' => 'f1e7',
-            'fab fa-twitch' => 'f1e8',
-            'fab fa-yelp' => 'f1e9',
-            'far fa-newspaper' => 'f1ea',
-            'fas fa-wifi' => 'f1eb',
-            'fas fa-calculator' => 'f1ec',
-            'fab fa-paypal' => 'f1ed',
-            'fab fa-google-wallet' => 'f1ee',
-            'fab fa-cc-visa' => 'f1f0',
-            'fab fa-cc-mastercard' => 'f1f1',
-            'fab fa-cc-discover' => 'f1f2',
-            'fab fa-cc-amex' => 'f1f3',
-            'fab fa-cc-paypal' => 'f1f4',
-            'fab fa-cc-stripe' => 'f1f5',
-            'fa fa-bell-slash' => 'f1f6',
-            'far fa-bell-slash' => 'f1f7',
-            'fa fa-trash' => 'f1f8',
-            'fa fa-copyright' => 'f1f9',
-            'fa fa-at' => 'f1fa',
-            'fas fa-eye-dropper' => 'f1fb',
-            'fa fa-paint-brush' => 'f1fc',
-            'fa fa-birthday-cake' => 'f1fd',
-            'fas fa-chart-area' => 'f1fe',
-            'fas fa-chart-pie' => 'f200',
-            'fas fa-chart-line' => 'f201',
-            'fab fa-lastfm' => 'f202',
-            'fab fa-lastfm-square' => 'f203',
-            'fa fa-toggle-off' => 'f204',
-            'fa fa-toggle-on' => 'f205',
-            'fa fa-bicycle' => 'f206',
-            'fa fa-bus' => 'f207',
-            'fab fa-ioxhost' => 'f208',
-            'fab fa-angellist' => 'f209',
-            'far fa-closed-captioning' => 'f20a',
-            'fas fa-shekel-sign' => 'f20b',
-            'fas fa-drumstick-bite' => 'f20c',
-            'fab fa-buysellads' => 'f20d',
-            'fab fa-connectdevelop' => 'f20e',
-            'fab fa-dashcube' => 'f210',
-            'fab fa-forumbee' => 'f211',
-            'fab fa-leanpub' => 'f212',
-            'fab fa-sellsy' => 'f213',
-            'fab fa-shirtsinbulk' => 'f214',
-            'fab fa-simplybuilt' => 'f215',
-            'fab fa-skyatlas' => 'f216',
-            'fa fa-cart-plus' => 'f217',
-            'fa fa-cart-arrow-down' => 'f218',
-            'far fa-gem' => 'f219',
-            'fa fa-ship' => 'f21a',
-            'fa fa-user-secret' => 'f21b',
-            'fa fa-motorcycle' => 'f21c',
-            'fa fa-street-view' => 'f21d',
-            'fa fa-heartbeat' => 'f21e',
-            'fa fa-venus' => 'f221',
-            'fa fa-mars' => 'f222',
-            'fa fa-mercury' => 'f223',
-            'fa fa-transgender' => 'f224',
-            'fa fa-transgender-alt' => 'f225',
-            'fa fa-venus-double' => 'f226',
-            'fa fa-mars-double' => 'f227',
-            'fa fa-venus-mars' => 'f228',
-            'fa fa-mars-stroke' => 'f229',
-            'fa fa-mars-stroke-v' => 'f22a',
-            'fa fa-mars-stroke-h' => 'f22b',
-            'fa fa-neuter' => 'f22c',
-            'fa fa-genderless' => 'f22d',
-            'fab fa-facebook-f' => 'f230',
-            'fab fa-pinterest-p' => 'f231',
-            'fab fa-whatsapp' => 'f232',
-            'fa fa-server' => 'f233',
-            'fa fa-user-plus' => 'f234',
-            'fa fa-user-times' => 'f235',
-            'fa fa-bed' => 'f236',
-            'fab fa-viacoin' => 'f237',
-            'fa fa-train' => 'f238',
-            'fa fa-subway' => 'f239',
-            'fab fa-medium' => 'f23a',
-            'fab fa-y-combinator' => 'f23b',
-            'fab fa-optin-monster' => 'f23c',
-            'fab fa-opencart' => 'f23d',
-            'fab fa-expeditedssl' => 'f23e',
-            'fa fa-battery-full' => 'f240',
-            'fa fa-battery-three-quarters' => 'f241',
-            'fa fa-battery-half' => 'f242',
-            'fa fa-battery-quarter' => 'f243',
-            'fa fa-battery-empty' => 'f244',
-            'fa fa-mouse-pointer' => 'f245',
-            'fa fa-i-cursor' => 'f246',
-            'fa fa-object-group' => 'f247',
-            'fa fa-object-ungroup' => 'f248',
-            'fa fa-sticky-note' => 'f249',
-            'far fa-sticky-note' => 'f24a',
-            'fab fa-cc-jcb' => 'f24b',
-            'fab fa-cc-diners-club' => 'f24c',
-            'fa fa-clone' => 'f24d',
-            'fa fa-balance-scale' => 'f24e',
-            'far fa-hourglass' => 'f250',
-            'fa fa-hourglass-start' => 'f251',
-            'fa fa-hourglass-half' => 'f252',
-            'fa fa-hourglass-end' => 'f253',
-            'fa fa-hourglass' => 'f254',
-            'far fa-hand-rock' => 'f255',
-            'far fa-hand-paper' => 'f256',
-            'far fa-hand-scissors' => 'f257',
-            'far fa-hand-lizard' => 'f258',
-            'far fa-hand-spock' => 'f259',
-            'far fa-hand-pointer' => 'f25a',
-            'far fa-hand-peace' => 'f25b',
-            'fas fa-trademark' => 'f25c',
-            'fas fa-registered' => 'f25d',
-            'fab fa-creative-commons' => 'f25e',
-            'fab fa-gg' => 'f260',
-            'fab fa-gg-circle' => 'f261',
-            'fab fa-tripadvisor' => 'f262',
-            'fab fa-odnoklassniki' => 'f263',
-            'fab fa-odnoklassniki-square' => 'f264',
-            'fab fa-get-pocket' => 'f265',
-            'fab fa-wikipedia-w' => 'f266',
-            'fab fa-safari' => 'f267',
-            'fab fa-chrome' => 'f268',
-            'fab fa-firefox' => 'f269',
-            'fab fa-opera' => 'f26a',
-            'fab fa-internet-explorer' => 'f26b',
-            'fas fa-tv' => 'f26c',
-            'fab fa-contao' => 'f26d',
-            'fab fa-500px' => 'f26e',
-            'fab fa-amazon' => 'f270',
-            'far fa-calendar-plus' => 'f271',
-            'far fa-calendar-minus' => 'f272',
-            'far fa-calendar-times' => 'f273',
-            'far fa-calendar-check' => 'f274',
-            'fa fa-industry' => 'f275',
-            'fa fa-map-pin' => 'f276',
-            'fa fa-map-signs' => 'f277',
-            'far fa-map' => 'f278',
-            'fa fa-map' => 'f279',
-            'fas fa-comment-dots' => 'f27a',
-            'far fa-comment-dots' => 'f27b',
-            'fab fa-houzz' => 'f27c',
-            'fab fa-vimeo' => 'f27d',
-            'fab fa-black-tie' => 'f27e',
-            'fab fa-fonticons' => 'f280',
-            'fab fa-reddit-alien' => 'f281',
-            'fab fa-edge' => 'f282',
-            'fas fa-credit-card' => 'f283',
-            'fab fa-codiepie' => 'f284',
-            'fab fa-modx' => 'f285',
-            'fab fa-fort-awesome' => 'f286',
-            'fab fa-usb' => 'f287',
-            'fab fa-product-hunt' => 'f288',
-            'fab fa-mixcloud' => 'f289',
-            'fab fa-scribd' => 'f28a',
-            'fa fa-pause-circle' => 'f28b',
-            'far fa-pause-circle' => 'f28c',
-            'fa fa-stop-circle' => 'f28d',
-            'far fa-stop-circle' => 'f28e',
-            'fa fa-shopping-bag' => 'f290',
-            'fa fa-shopping-basket' => 'f291',
-            'fa fa-hashtag' => 'f292',
-            'fab fa-bluetooth' => 'f293',
-            'fab fa-bluetooth-b' => 'f294',
-            'fa fa-percent' => 'f295',
-            'fab fa-gitlab' => 'f296',
-            'fab fa-wpbeginner' => 'f297',
-            'fab fa-wpforms' => 'f298',
-            'fab fa-envira' => 'f299',
-            'fa fa-universal-access' => 'f29a',
-            'fab fa-accessible-icon' => 'f29b',
-            'far fa-question-circle' => 'f29c',
-            'fa fa-blind' => 'f29d',
-            'fa fa-audio-description' => 'f29e',
-            'fas fa-phone-volume' => 'f2a0',
-            'fa fa-braille' => 'f2a1',
-            'fa fa-assistive-listening-systems' => 'f2a2',
-            'fa fa-american-sign-language-interpreting' => 'f2a3',
-            'fa fa-deaf' => 'f2a4',
-            'fab fa-glide' => 'f2a5',
-            'fab fa-glide-g' => 'f2a6',
-            'fas fa-sign-language' => 'f2a7',
-            'fas fa-low-vision' => 'f2a8',
-            'fab fa-viadeo' => 'f2a9',
-            'fab fa-viadeo-square' => 'f2aa',
-            'fab fa-snapchat' => 'f2ab',
-            'fab fa-snapchat-ghost' => 'f2ac',
-            'fab fa-snapchat-square' => 'f2ad',
-            'fab fa-pied-piper' => 'f2ae',
-            'fab fa-first-order' => 'f2b0',
-            'fab fa-yoast' => 'f2b1',
-            'fab fa-themeisle' => 'f2b2',
-            'fab fa-google-plus' => 'f2b3',
-            'fab fa-font-awesome' => 'f2b4',
-            'fas fa-khanda' => 'f66d',
-            'fab fa-accusoft' => 'f369',
-            'fab fa-acquisitions-incorporated' => 'f6af',
-            'fas fa-ad' => 'f641',
-            'fas fa-address-book' => 'f2b9',
-            'far fa-address-book' => 'f2b9',
-            'fas fa-address-card' => 'f2bb',
-            'far fa-address-card' => 'f2bb',
-            'fab fa-adversal' => 'f36a',
-            'fab fa-affiliatetheme' => 'f36b',
-            'fas fa-air-freshener' => 'f5d0',
-            'fab fa-airbnb' => 'f834',
-            'fab fa-algolia' => 'f36c',
-            'fab fa-alipay' => 'f642',
-            'fas fa-allergies' => 'f461',
-            'fab fa-amazon-pay' => 'f42c',
-            'fab fa-amilia' => 'f36d',
-            'fas fa-angry' => 'f556',
-            'far fa-angry' => 'f556',
-            'fab fa-angrycreative' => 'f36e',
-            'fab fa-angular' => 'f420',
-            'fas fa-ankh' => 'f644',
-            'fab fa-app-store' => 'f36f',
-            'fab fa-app-store-ios' => 'f370',
-            'fab fa-apper' => 'f371',
-            'fab fa-apple' => 'f179',
-            'fas fa-apple-alt' => 'f5d1',
-            'fas fa-archway' => 'f557',
-            'fab fa-artstation' => 'f77a',
-            'fab fa-asymmetrik' => 'f372',
-            'fas fa-atlas' => 'f558',
-            'fab fa-atlassian' => 'f77b',
-            'fas fa-atom' => 'f5d2',
-            'fab fa-audible' => 'f373',
-            'fab fa-autoprefixer' => 'f41c',
-            'fab fa-avianex' => 'f374',
-            'fab fa-aviato' => 'f421',
-            'fas fa-award' => 'f559',
-            'fab fa-aws' => 'f375',
-            'fas fa-baby' => 'f77c',
-            'fas fa-baby-carriage' => 'f77d',
-            'fas fa-backspace' => 'f55a',
-            'fas fa-bacon' => 'f7e5',
-            'fas fa-bahai' => 'f666',
-            'fas fa-balance-scale-left' => 'f515',
-            'fas fa-balance-scale-right' => 'f516',
-            'fas fa-band-aid' => 'f462',
-            'fab fa-bandcamp' => 'f2d5',
-            'fas fa-baseball-ball' => 'f433',
-            'fas fa-basketball-ball' => 'f434',
-            'fas fa-bath' => 'f2cd',
-            'fab fa-battle-net' => 'f835',
-            'fas fa-bezier-curve' => 'f55b',
-            'fas fa-bible' => 'f647',
-            'fas fa-biking' => 'f84a',
-            'fab fa-bimobject' => 'f378',
-            'fas fa-biohazard' => 'f780',
-            'fab fa-bitcoin' => 'f379',
-            'fab fa-bity' => 'f37a',
-            'fab fa-blackberry' => 'f37b',
-            'fas fa-blender' => 'f517',
-            'fas fa-blender-phone' => 'f6b6',
-            'fas fa-blog' => 'f781',
-            'fab fa-blogger' => 'f37c',
-            'fab fa-blogger-b' => 'f37d',
-            'fas fa-bone' => 'f5d7',
-            'fas fa-bong' => 'f55c',
-            'fas fa-book-dead' => 'f6b7',
-            'fas fa-book-medical' => 'f7e6',
-            'fas fa-book-open' => 'f518',
-            'fas fa-book-reader' => 'f5da',
-            'fab fa-bootstrap' => 'f836',
-            'fas fa-border-all' => 'f84c',
-            'fas fa-border-none' => 'f850',
-            'fas fa-border-style' => 'f853',
-            'fas fa-bowling-ball' => 'f436',
-            'fas fa-box' => 'f466',
-            'fas fa-box-open' => 'f49e',
-            'fas fa-box-tissue' => 'e05b',
-            'fas fa-boxes' => 'f468',
-            'fas fa-braille' => 'f2a1',
-            'fas fa-brain' => 'f5dc',
-            'fas fa-bread-slice' => 'f7ec',
-            'fas fa-briefcase-medical' => 'f469',
-            'fas fa-broadcast-tower' => 'f519',
-            'fas fa-broom' => 'f51a',
-            'fas fa-brush' => 'f55d',
-            'fab fa-buffer' => 'f837',
-            'fas fa-burn' => 'f46a',
-            'fab fa-buromobelexperte' => 'f37f',
-            'fas fa-bus-alt' => 'f55e',
-            'fas fa-business-time' => 'f64a',
-            'fab fa-buy-n-large' => 'f8a6',
-            'fas fa-calendar-alt' => 'f073',
-            'far fa-calendar-alt' => 'f073',
-            'fas fa-calendar-check' => 'f274',
-            'fas fa-calendar-day' => 'f783',
-            'fas fa-calendar-minus' => 'f272',
-            'fas fa-calendar-plus' => 'f271',
-            'fas fa-calendar-times' => 'f273',
-            'fas fa-calendar-week' => 'f784',
-            'fas fa-campground' => 'f6bb',
-            'fab fa-canadian-maple-leaf' => 'f785',
-            'fas fa-candy-cane' => 'f786',
-            'fas fa-cannabis' => 'f55f',
-            'fas fa-capsules ' => 'f46b',
-            'fas fa-car-alt' => 'f5de',
-            'fas fa-car-battery ' => 'f5df',
-            'fas fa-car-crash' => 'f5e1',
-            'fas fa-car-side' => 'f5e4',
-            'fas fa-caravan' => 'f8ff',
-            'far fa-caret-square-down' => 'f150',
-            'fas fa-caret-square-left' => 'f191',
-            'far fa-caret-square-right' => 'f152',
-            'far fa-caret-square-up' => 'f151',
-            'fas fa-carrot' => 'f787',
-            'fas fa-cash-register' => 'f788',
-            'fas fa-cat' => 'f6be',
-            'fab fa-cc-amazon-pay' => 'f42d',
-            'fab fa-cc-apple-pay' => 'f416',
-            'fab fa-centercode' => 'f380',
-            'fab fa-centos' => 'f789',
-            'fas fa-chair' => 'f6c0',
-            'fas fa-chalkboard' => 'f51b',
-            'fas fa-chalkboard-teacher' => 'f51c',
-            'fas fa-charging-station' => 'f5e7',
-            'fas fa-chart-bar' => 'f080',
-            'fas fa-check-double' => 'f560',
-            'fas fa-cheese' => 'f7ef',
-            'fas fa-chess' => 'f439',
-            'fas fa-chess-bishop' => 'f43a',
-            'fas fa-chess-board' => 'f43c',
-            'fas fa-chess-king' => 'f43f',
-            'fas fa-chess-knight' => 'f441',
-            'fas fa-chess-pawn' => 'f443',
-            'fas fa-chess-queen' => 'f445',
-            'fas fa-chess-rook' => 'f447',
-            'fab fa-chromecast' => 'f838',
-            'fas fa-church' => 'f51d',
-            'fas fa-city' => 'f64f',
-            'fas fa-clinic-medical' => 'f7f2',
-            'far fa-clipboard' => 'f328',
-            'fas fa-clipboard-check' => 'f46c',
-            'fas fa-clipboard-list' => 'f46d',
-            'fas fa-clock' => 'f017',
-            'far fa-clone' => 'f24d',
-            'fas fa-closed-captioning' => 'f20a',
-            'fas fa-cloud-meatball' => 'f73b',
-            'fas fa-cloud-moon' => 'f6c3',
-            'fas fa-cloud-moon-rain' => 'f73c',
-            'fas fa-cloud-rain' => 'f73d',
-            'fas fa-cloud-showers-heavy' => 'f740',
-            'fas fa-cloud-sun' => 'f6c4',
-            'fas fa-cloud-sun-rain' => 'f743',
-            'fab fa-cloudflare' => 'e07d',
-            'fab fa-cloudscale' => 'f383',
-            'fab fa-cloudsmith' => 'f384',
-            'fab fa-cloudversify' => 'f385',
-            'fas fa-cocktail' => 'f561',
-            'fas fa-code-branch' => 'f126',
-            'fas fa-coins' => 'f51e',
-            'fas fa-comment-alt' => 'f27a',
-            'far fa-comment-alt' => 'f27a',
-            'fas fa-comment-dollar' => 'f651',
-            'fas fa-comment-medical' => 'f7f5',
-            'fas fa-comment-slash' => 'f4b3',
-            'fas fa-comments-dollar' => 'f653',
-            'fas fa-compact-disc' => 'f51f',
-            'far fa-compass' => 'f14e',
-            'fas fa-compress' => 'f066',
-            'fas fa-compress-alt' => 'f422',
-            'fas fa-compress-arrows-alt' => 'f78c',
-            'fas fa-concierge-bell' => 'f562',
-            'fab fa-confluence' => 'f78d',
-            'fas fa-cookie' => 'f563',
-            'fas fa-cookie-bite' => 'f564',
-            'fas fa-copy' => 'f0c5',
-        ];
+        return LSD_Icons::get();
     }
+
 
     public static function get_map_styles()
     {
@@ -1872,15 +1567,28 @@ class LSD_Base
         return apply_filters('lsd_mapstyles', $mapstyles);
     }
 
-    public static function get_clustering_icons()
+    public static function get_clustering_icons(bool $include_custom_color = true)
     {
         $icons = [
             'img/cluster1/m' => esc_html__('Classic Bubbles', 'listdom'),
             'img/cluster2/m' => esc_html__('Modern Bubbles', 'listdom'),
+            'img/cluster3/m' => esc_html__('Clean Bubbles', 'listdom'),
         ];
+
+        if ($include_custom_color) $icons['cluster-color'] = esc_html__('Custom Color', 'listdom');
 
         // Apply Filters
         return apply_filters('lsd_clustering_icons', $icons);
+    }
+
+    public static function get_pagination_methods(): array
+    {
+        return [
+            'loadmore' => esc_html__('Load More Button', 'listdom'),
+            'scroll' => esc_html__('Infinite Scroll', 'listdom'),
+            'numeric' => esc_html__('Numeric', 'listdom'),
+            'disabled' => esc_html__('Disabled', 'listdom'),
+        ];
     }
 
     public static function get_listing_link_methods(): array
@@ -1888,6 +1596,7 @@ class LSD_Base
         return [
             'normal' => esc_html__('Same Window', 'listdom'),
             'blank' => esc_html__('New Window', 'listdom'),
+            'map' => esc_html__('Show on the map', 'listdom'),
             'lightbox' => esc_html__('Open in Lightbox', 'listdom'),
             'right-panel' => esc_html__('Right Panel', 'listdom'),
             'left-panel' => esc_html__('Left Panel', 'listdom'),
@@ -1945,10 +1654,8 @@ class LSD_Base
         ];
     }
 
-    public function iframe($body)
+    public function iframe($body, string $class = 'lsd-iframe-page')
     {
-        $class = 'lsd-iframe-page';
-
         // Generate output
         ob_start();
         include lsd_template('iframe.php');
@@ -1957,7 +1664,7 @@ class LSD_Base
 
     public function response(array $response)
     {
-        echo json_encode($response, JSON_NUMERIC_CHECK);
+        echo wp_json_encode($response, JSON_NUMERIC_CHECK);
         exit;
     }
 
@@ -2017,15 +1724,15 @@ class LSD_Base
 
     /**
      * @param string $title
-     * @param string $post_type
+     * @param string|array $post_types
      * @return WP_Post|null
      */
-    public static function get_post_by_title(string $title, string $post_type = 'post'): ?WP_Post
+    public static function get_post_by_title(string $title, $post_types = 'post'): ?WP_Post
     {
         // Query
         $query = new WP_Query([
             'title' => $title,
-            'post_type' => $post_type,
+            'post_type' => $post_types,
             'posts_per_page' => 1,
             'post_status' => ['publish', 'pending', 'draft', 'auto-draft', 'future', 'inherit', 'trash'],
         ]);
@@ -2148,6 +1855,20 @@ class LSD_Base
 
         // Check if the current taxonomy matches any Listdom-related taxonomies
         if ($taxonomy && in_array($taxonomy, LSD_Base::taxonomies())) $status = true;
+
+        // Check for Listdom shortcodes on regular WordPress pages
+        if (!$status)
+        {
+            $post = get_post();
+            if ($post instanceof WP_Post)
+            {
+                $content = $post->post_content ?? '';
+                if (is_string($content) && preg_match('/\[(listdom(?:[-_][\w-]+)?)(\s|]|\/)/i', $content)) $status = true;
+            }
+        }
+
+        // Check if Listdom assets should load for direct invoice views
+        if (!$status && isset($_REQUEST['lsd-invoice']) && trim((string) $_REQUEST['lsd-invoice']) !== '') $status = true;
 
         return apply_filters('lsd_is_listdom_page', $status);
     }

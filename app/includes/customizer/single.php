@@ -9,7 +9,7 @@ class LSD_Customizer_Single extends LSD_Customizer
                 'title' => esc_html__('Single Listing', 'listdom'),
                 'sections' => [
                     'features' => [
-                        'title' => esc_html__('Features', 'listdom'),
+                        'title' => esc_html(lsd_t_label(LSD_Base::TAX_FEATURE, 'plural')),
                         'groups' => [
                             'icons' => [
                                 'title' => esc_html__('Icons', 'listdom'),
@@ -35,6 +35,35 @@ class LSD_Customizer_Single extends LSD_Customizer
                     'reviews' => [
                         'title' => esc_html__('Reviews', 'listdom'),
                         'groups' => [
+                            'summary' => [
+                                'title' => esc_html__('Summary', 'listdom'),
+                                'divisions' => [
+                                    '_' => [
+                                        'fields' => [
+                                            'score_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Score Color', 'listdom'),
+                                                'default' => '#ffda72',
+                                            ],
+                                            'stars_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Stars Color', 'listdom'),
+                                                'default' => '#ffda72',
+                                            ],
+                                            'empty_stars_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Empty Stars Color', 'listdom'),
+                                                'default' => '#767676',
+                                            ],
+                                            'count_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Count Color', 'listdom'),
+                                                'default' => '#595959',
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                            ],
                             'review_tabs' => [
                                 'title' => esc_html__('Tabs', 'listdom'),
                                 'divisions' => [
@@ -84,6 +113,8 @@ class LSD_Customizer_Single extends LSD_Customizer
                                                     'size' => $defaults['typography']['size'] ?? '16',
                                                     'line_height' => $defaults['typography']['line_height'] ?? '25',
                                                 ],
+                                                'size_units' => ['px', 'em', 'rem', '%'],
+                                                'line_height_units' => ['px', 'em', 'rem', '%'],
                                             ],
                                             'border' => [
                                                 'type' => 'border',
@@ -95,8 +126,7 @@ class LSD_Customizer_Single extends LSD_Customizer
                                                     'left' => $defaults['border']['left'] ?? 0,
                                                     'style' => $defaults['border']['style'] ?? 'none',
                                                     'color' => $defaults['border']['color'] ?? '#fff',
-                                                    'radius' => $defaults['border']['radius'] ?? 27,
-                                                ],
+                                                ] + self::corners($defaults['border'] ?? [], 27),
                                             ],
                                             'padding' => [
                                                 'type' => 'padding',
@@ -133,8 +163,7 @@ class LSD_Customizer_Single extends LSD_Customizer
                                                     'left' => $defaults['border']['left'] ?? 0,
                                                     'style' => $defaults['border']['style'] ?? 'none',
                                                     'color' => $defaults['border']['color'] ?? '#fff',
-                                                    'radius' => $defaults['border']['radius'] ?? 27,
-                                                ],
+                                                ] + self::corners($defaults['border'] ?? [], 27),
                                             ],
                                             'padding' => [
                                                 'type' => 'padding',
@@ -145,6 +174,117 @@ class LSD_Customizer_Single extends LSD_Customizer
                                                     'bottom' => $defaults['padding']['bottom'] ?? 6,
                                                     'left' => $defaults['padding']['left'] ?? 20,
                                                 ],
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                    'breadcrumb' => [
+                        'title' => esc_html__('Breadcrumb', 'listdom'),
+                        'groups' => [
+                            'breadcrumb' => [
+                                'title' => esc_html__('Breadcrumb', 'listdom'),
+                                'divisions' => [
+                                    'home' => [
+                                        'title' => esc_html__('Home', 'listdom'),
+                                        'fields' => [
+                                            'gap' => [
+                                                'type' => 'select',
+                                                'title' => esc_html__('Icon Gap (Pixels)', 'listdom'),
+                                                'default' => 6,
+                                                'options' => [
+                                                    4 => 4,
+                                                    6 => 6,
+                                                    8 => 8,
+                                                    10 => 10,
+                                                    12 => 12,
+                                                    14 => 14,
+                                                    16 => 16,
+                                                    18 => 18,
+                                                    20 => 20,
+                                                ],
+                                            ],
+                                            'text_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Text Color', 'listdom'),
+                                                'default' => '#0ab0fe',
+                                            ],
+                                            'icon_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Icon Color', 'listdom'),
+                                                'default' => '#0ab0fe',
+                                            ],
+                                            'typography' => [
+                                                'type' => 'typography',
+                                                'title' => esc_html__('Typography', 'listdom'),
+                                                'default' => [
+                                                    'family' => $defaults['typography']['family'] ?? 'poppins',
+                                                    'weight' => $defaults['typography']['weight'] ?? 'inherit',
+                                                    'align' => $defaults['typography']['align'] ?? 'inherit',
+                                                    'size' => $defaults['typography']['size'] ?? '16',
+                                                    'line_height' => $defaults['typography']['line_height'] ?? '25',
+                                                ],
+                                                'size_units' => ['px', 'em', 'rem', '%'],
+                                                'line_height_units' => ['px', 'em', 'rem', '%'],
+                                            ],
+                                        ],
+                                    ],
+                                    'taxonomy' => [
+                                        'title' => esc_html__('Taxonomy', 'listdom'),
+                                        'fields' => [
+                                            'text_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Text Color', 'listdom'),
+                                                'default' => '#0ab0fe',
+                                            ],
+                                            'typography' => [
+                                                'type' => 'typography',
+                                                'title' => esc_html__('Typography', 'listdom'),
+                                                'default' => [
+                                                    'family' => $defaults['typography']['family'] ?? 'poppins',
+                                                    'weight' => $defaults['typography']['weight'] ?? 'inherit',
+                                                    'align' => $defaults['typography']['align'] ?? 'inherit',
+                                                    'size' => $defaults['typography']['size'] ?? '16',
+                                                    'line_height' => $defaults['typography']['line_height'] ?? '25',
+                                                ],
+                                                'size_units' => ['px', 'em', 'rem', '%'],
+                                                'line_height_units' => ['px', 'em', 'rem', '%'],
+                                            ],
+                                        ],
+                                    ],
+                                    'current' => [
+                                        'title' => esc_html__('Current', 'listdom'),
+                                        'fields' => [
+                                            'text_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Text Color', 'listdom'),
+                                                'default' => '#444',
+                                            ],
+                                            'typography' => [
+                                                'type' => 'typography',
+                                                'title' => esc_html__('Typography', 'listdom'),
+                                                'default' => [
+                                                    'family' => $defaults['typography']['family'] ?? 'poppins',
+                                                    'weight' => $defaults['typography']['weight'] ?? 600,
+                                                    'align' => $defaults['typography']['align'] ?? 'inherit',
+                                                    'size' => $defaults['typography']['size'] ?? '16',
+                                                    'line_height' => $defaults['typography']['line_height'] ?? '25',
+                                                ],
+                                                'size_units' => ['px', 'em', 'rem', '%'],
+                                                'line_height_units' => ['px', 'em', 'rem', '%'],
+                                            ],
+                                        ],
+                                    ],
+
+                                    'separator' => [
+                                        'title' => esc_html__('Separator', 'listdom'),
+                                        'fields' => [
+                                            'text_color' => [
+                                                'type' => 'color',
+                                                'title' => esc_html__('Text Color', 'listdom'),
+                                                'default' => '#999',
                                             ],
                                         ],
                                     ],

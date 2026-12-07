@@ -7,13 +7,13 @@ defined('ABSPATH') || die();
 $ids = $this->listings;
 ?>
 <?php foreach ($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
-<div class="lsd-listing" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
+<div class="lsd-listing" data-lsd-stats-listing="<?php echo esc_attr($id); ?>" data-lsd-stats-url="<?php echo esc_url(get_permalink($id)); ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
 	<div>
 		<div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
 
 			<?php if ($this->display_image): ?>
                 <div class="lsd-image">
-                    <?php echo LSD_Kses::element($listing->get_cover_image([390, 260], $this->get_listing_link_method())); ?>
+                    <?php echo LSD_Kses::element($listing->get_image_module($this)); ?>
                 </div>
 			<?php endif; ?>
 
@@ -27,8 +27,8 @@ $ids = $this->listings;
 				<?php echo LSD_Kses::element($listing->get_rate_stars()); ?>
 			<?php endif; ?>
 		</div>
+        <?php if ($this->has_body($listing)): ?>
 		<div class="lsd-listing-body">
-
 			<?php if ($this->display_title): ?>
 				<h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
 					<?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
@@ -36,10 +36,8 @@ $ids = $this->listings;
 			<?php endif; ?>
 
 			<div class="lsd-listing-price-categories">
-
 				<?php if ($listing->get_price() && $this->display_price): ?>
-					<div
-						class="lsd-listing-price lsd-color-m-bg <?php echo esc_attr($listing->get_text_class()); ?>" <?php echo lsd_schema()->priceRange(); ?>>
+					<div class="lsd-listing-price lsd-color-m-bg <?php echo esc_attr($listing->get_text_class()); ?>" <?php echo lsd_schema()->priceRange(); ?>>
 						<?php echo LSD_Kses::element($listing->get_price()); ?>
 					</div>
 				<?php endif; ?>
@@ -56,22 +54,29 @@ $ids = $this->listings;
 					<?php echo LSD_Kses::element($listing->get_availability(true)); ?>
 				</div>
 			<?php endif; ?>
+            <?php if ($this->has_bottom_bar($listing)): ?>
+            <div class="lsd-listing-bottom-bar">
+                <?php if ($this->display_share_buttons): ?>
+                    <div class="lsd-listing-share">
+                        <?php echo LSD_Kses::element($listing->get_share_buttons()); ?>
+                    </div>
+                <?php endif; ?>
 
-			<div class="lsd-listing-bottom-bar">
-				<?php if ($this->display_share_buttons): ?>
-					<div class="lsd-listing-share">
-						<?php echo LSD_Kses::element($listing->get_share_buttons()); ?>
-					</div>
-				<?php endif; ?>
+                <?php if ($this->display_location): ?>
+                    <div class="lsd-listing-locations">
+                        <?php echo LSD_Kses::element($listing->get_locations()); ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+            <?php endif; ?>
 
-				<?php if ($this->display_location): ?>
-					<div class="lsd-listing-locations">
-						<?php echo LSD_Kses::element($listing->get_locations()); ?>
-					</div>
-				<?php endif; ?>
-			</div>
-
-		</div>
+            <?php if ($this->display_cta): ?>
+                <div class="lsd-listing-call-to-action">
+                    <?php echo $this->listing_cta($listing); ?>
+                </div>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
 	</div>
 </div>
 <?php endforeach;

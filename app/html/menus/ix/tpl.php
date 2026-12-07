@@ -4,22 +4,20 @@ defined('ABSPATH') || die();
 
 /** @var LSD_Menus_IX $this */
 ?>
-<div class="wrap about-wrap lsd-wrap">
-    <h1><?php esc_html_e('Import / Export', 'listdom'); ?></h1>
-    <div class="about-text">
-		<?php echo esc_html__('Easily import and export listings in your preferred format!', 'listdom'); ?>
+<div class="wrap lsd-wrap wui lsd-settings-wrap">
+    <?php LSD_Menus::header(esc_html__('Import / Export', 'listdom')); ?>
+
+    <div class="lsd-admin-main-wrapper">
+        <?php echo lsd_ads('ix-top'); ?>
+        <div class="lsd-settings-panel">
+            <?php
+                // IX Tabs
+                $this->include_html_file('menus/ix/tabs.php');
+
+                // IX Content
+                $this->include_html_file('menus/ix/content.php');
+            ?>
+        </div>
+        <?php echo lsd_ads('ix-bottom'); ?>
     </div>
-
-    <?php LSD_Ads::display('ix-top'); ?>
-
-    <?php
-        // IX Tabs
-        $this->include_html_file('menus/ix/tabs.php');
-
-        // IX Content
-        $this->include_html_file('menus/ix/content.php');
-    ?>
-
-    <?php LSD_Ads::display('ix-bottom'); ?>
-    
 </div>

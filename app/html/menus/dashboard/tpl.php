@@ -3,26 +3,25 @@
 defined('ABSPATH') || die();
 
 /** @var LSD_Menus_Dashboard $this */
+$connect_notice = LSD_Webilia_Connect::notice();
+$connect_notice_type = in_array($connect_notice['type'] ?? '', ['error', 'info', 'success', 'warning'], true) ? $connect_notice['type'] : 'info';
 ?>
-<div class="wrap about-wrap lsd-wrap">
-    <h1><?php echo sprintf(($this->isLite() ? esc_html__('Listdom %s', 'listdom') : esc_html__('Listdom Pro %s', 'listdom')), '<span>v' . LSD_VERSION . '</span>'); ?></h1>
+<div class="wrap about-wrap lsd-wrap wui">
+    <?php LSD_Menus::header(); ?>
 
-    <?php if ($this->isLite() && $this->isPastFromInstallationTime(604800)): // 7 days ?>
-        <p><?php echo LSD_Base::alert($this->upgradeMessage(), 'warning'); ?></p>
-    <?php endif; ?>
-
-    <div class="about-text">
-        <?php echo sprintf(esc_html__("Thank you for using %s! Listdom is a powerful plugin for creating directory and listing websites. It allows you to display listings in various skins and views, including List, Grid, Half Map, and more.", 'listdom'), '<strong>Listdom</strong>'); ?>
+    <div class="lsd-admin-main-wrapper">
+        <?php echo lsd_ads('dashboard-top'); ?>
+        <?php if (!empty($connect_notice['message'])): ?>
+            <div class="lsd-alert lsd-<?php echo esc_attr($connect_notice_type); ?> lsd-my-0"><?php echo esc_html($connect_notice['message']); ?></div>
+        <?php endif; ?>
+        <?php if ($this->isLite() && $this->isPastFromInstallationTime(604800)): // 7 days ?>
+            <div class="lsd-alert-no-my"><?php echo LSD_Base::alert($this->upgradeMessage(), 'warning'); ?></div>
+        <?php endif; ?>
+        <div class="lsd-dashboard-wrap">
+            <!-- Dashboard Content -->
+            <?php $this->include_html_file('menus/dashboard/content.php'); ?>
+        </div>
+        <?php echo lsd_ads('dashboard-bottom'); ?>
     </div>
-
-    <?php LSD_Ads::display('dashboard-top'); ?>
-
-    <!-- Dashboard Tabs -->
-    <?php $this->include_html_file('menus/dashboard/tabs.php'); ?>
-
-    <!-- Dashboard Content -->
-    <?php $this->include_html_file('menus/dashboard/content.php'); ?>
-
-    <?php LSD_Ads::display('dashboard-bottom'); ?>
 
 </div>

@@ -16,8 +16,10 @@ $loop = isset($params['loop']) && $params['loop'];
 $thumbnail_status = $params['thumbnail_status'] ?? 'image';
 $navigation_method = $params['navigation_method'] ?? 'dots';
 $include_thumbnail = $params['include_thumbnail'] ?? false;
+$image_itemprop = LSD_Schema::suppressing_markup() ? '' : ' itemprop="https://schema.org/image"';
 
 $gallery = $this->get_gallery($post_id , $include_thumbnail);
+$featured_image_id = get_post_thumbnail_id($post_id);
 
 // There is no Gallery!
 if (!count($gallery)) return '';
@@ -51,17 +53,20 @@ jQuery(document).on("listdom:onload", () => {
 <div class="<?php echo $thumbnail_status === 'list' ? 'lsd-gallery-slider-wrapper-list' : 'lsd-gallery-slider-wrapper'; ?>">
     <div class="lsd-gallery-slider lsd-owl-carousel <?php echo $lightbox ? 'lsd-image-lightbox' : ''; ?>" <?php echo lsd_schema()->scope()->type('https://schema.org/ImageGallery'); ?>>
         <?php
-            foreach ($gallery as $id)
+            foreach ($gallery as $index => $id)
             {
                 $thumb = wp_get_attachment_image_src($id, [$width, $height]);
                 $full = wp_get_attachment_image_src($id, 'full');
 
                 if (!$thumb || !$full) continue;
+
+                $alt = LSD_Entity_Listing::image_alt($post_id, $id, $include_thumbnail && $index === 0 && (int) $id === (int) $featured_image_id);
         ?>
             <div class="lsd-gallery-item">
-                <?php if (!$lightbox && in_array($link_method, ['normal', 'blank', 'lightbox', 'left-panel', 'right-panel', 'bottom-panel'])): ?>
+                <?php if (!$lightbox && in_array($link_method, ['normal', 'blank', 'map', 'lightbox', 'left-panel', 'right-panel', 'bottom-panel'])): ?>
                     <a
                         data-listing-id="<?php echo esc_attr($post_id); ?>"
+                        <?php echo $link_method === 'map' ? 'data-listdom-map' : ''; ?>
                         <?php echo $link_method === 'lightbox' ? 'data-listdom-lightbox' : ''; ?>
                         <?php echo $link_method === 'left-panel' ? 'data-listdom-panel="left"' : ''; ?>
                         <?php echo $link_method === 'right-panel' ? 'data-listdom-panel="right"' : ''; ?>
@@ -70,10 +75,10 @@ jQuery(document).on("listdom:onload", () => {
                         <?php echo $link_method === 'blank' ? 'target="_blank"' : ''; ?>
                         <?php echo lsd_schema()->associatedMedia(); ?>
                     >
-                        <?php echo '<img alt="" src="' . esc_url($thumb[0]) . '" width="' . esc_attr($width) . '" height="' . esc_attr($height) . '" itemprop="https://schema.org/image">'; ?>
+                        <?php echo '<img alt="' . esc_attr($alt) . '" src="' . esc_url($thumb[0]) . '" width="' . esc_attr($width) . '" height="' . esc_attr($height) . '"' . $image_itemprop . '>'; ?>
                     </a>
-                <?php elseif($lightbox): echo '<a href="'.esc_url($full[0]).'"><img alt="" src="' . esc_url($thumb[0]) . '" width="' . esc_attr($width) . '" height="' . esc_attr($height) . '" itemprop="https://schema.org/image"></a>'; ?>
-                <?php else: echo '<img alt="" src="' . esc_url($thumb[0]) . '" width="' . esc_attr($width) . '" height="' . esc_attr($height) . '" itemprop="https://schema.org/image">'; ?>
+                <?php elseif($lightbox): echo '<a href="'.esc_url($full[0]).'"><img alt="' . esc_attr($alt) . '" src="' . esc_url($thumb[0]) . '" width="' . esc_attr($width) . '" height="' . esc_attr($height) . '"' . $image_itemprop . '></a>'; ?>
+                <?php else: echo '<img alt="' . esc_attr($alt) . '" src="' . esc_url($thumb[0]) . '" width="' . esc_attr($width) . '" height="' . esc_attr($height) . '"' . $image_itemprop . '>'; ?>
                 <?php endif; ?>
             </div>
         <?php
@@ -85,13 +90,15 @@ jQuery(document).on("listdom:onload", () => {
         <!-- Thumbnails -->
         <div class="lsd-gallery-slider-thumbs lsd-owl-carousel">
             <?php
-            foreach ($gallery as $id)
+            foreach ($gallery as $index => $id)
             {
                 $thumb = wp_get_attachment_image_src($id, 'full');
                 if (!$thumb) continue;
 
+                $alt = LSD_Entity_Listing::image_alt($post_id, $id, $include_thumbnail && $index === 0 && (int) $id === (int) $featured_image_id);
+
                 echo '<div class="lsd-gallery-thumb-item">
-                    <img alt="" src="' . esc_url($thumb[0]) . '" width="300" height="200">
+                    <img alt="' . esc_attr($alt) . '" src="' . esc_url($thumb[0]) . '" width="300" height="200">
                 </div>';
             }
             ?>

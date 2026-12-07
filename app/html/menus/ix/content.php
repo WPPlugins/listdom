@@ -9,6 +9,26 @@ switch($this->tab)
         $this->include_html_file('menus/ix/tabs/json.php');
         break;
 
+    case 'csv':
+
+        $this->include_html_file('menus/ix/tabs/csv.php');
+        break;
+
+    case 'dummy-data':
+
+        $this->include_html_file('menus/ix/tabs/dummy-data.php');
+        break;
+
+    case 'business-data':
+
+        $this->include_html_file('menus/ix/tabs/business-data.php');
+        break;
+
+    case $this->tab === 'excel' && !class_exists(\LSDPACEXL\Base::class):
+
+        $this->include_html_file('menus/ix/tabs/excel.php');
+        break;
+
     default:
 
         /**

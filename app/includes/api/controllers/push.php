@@ -49,10 +49,18 @@ class LSD_API_Controllers_Push extends LSD_API_Controller
             'post_status' => $status,
         ];
 
+        $post_date_gmt = isset($vars['post_date_gmt']) ? sanitize_text_field($vars['post_date_gmt']) : '';
+        if ($post_date_gmt && $post_date_gmt !== '0000-00-00 00:00:00')
+        {
+            $post['post_date_gmt'] = $post_date_gmt;
+            $post['post_date'] = get_date_from_gmt($post_date_gmt);
+        }
+        else if (!isset($vars['post_date_gmt']) && isset($vars['post_date'])) $post['post_date'] = sanitize_text_field($vars['post_date']);
+
         // Create User
         if (isset($vars['user']) && is_email($vars['user']))
         {
-            $post['post_author'] = LSD_User::create($vars['user']);
+            $post['post_author'] = LSD_Security::api_push(static function () use ($vars) { return LSD_User::create($vars['user'], 'api_push'); });
         }
 
         if ($post_id)
@@ -128,10 +136,9 @@ class LSD_API_Controllers_Push extends LSD_API_Controller
         {
             $term = get_term_by('name', $primary_category, LSD_Base::TAX_CATEGORY);
 
-            // Primary Category Meta
-            if (!is_wp_error($term))
+            // Primary Category
+            if ($term && !is_wp_error($term))
             {
-                update_post_meta($id, 'lsd_primary_category', $term->term_id);
                 $vars['listing_category'] = $term->term_id;
             }
         }
@@ -147,14 +154,24 @@ class LSD_API_Controllers_Push extends LSD_API_Controller
 
                 $term = wp_create_term($name, LSD_Base::TAX_ATTRIBUTE);
 
-                $term_id = is_array($term) && isset($term['term_id']) ? $term['term_id'] : null;
+                $term_id = null;
+                $created_term = false;
+                if (is_array($term) && isset($term['term_id']))
+                {
+                    $term_id = (int) $term['term_id'];
+                    $created_term = true;
+                }
+                else if (is_wp_error($term) && $term->get_error_code() === 'term_exists') $term_id = (int) $term->get_error_data();
                 if (!$term_id) continue;
 
+                $attribute_term = get_term($term_id, LSD_Base::TAX_ATTRIBUTE);
+                if (!$attribute_term || is_wp_error($attribute_term) || !isset($attribute_term->slug) || !$attribute_term->slug) continue;
+
                 $value = $attr['value'] ?? '';
-                $attributes[$term_id] = $value;
+                $attributes[$attribute_term->slug] = $value;
 
                 $meta = $attr['meta'] ?? [];
-                if (is_array($meta) && count($meta))
+                if ($created_term && is_array($meta) && count($meta))
                 {
                     foreach ($meta as $k => $v)
                     {
@@ -178,19 +195,34 @@ class LSD_API_Controllers_Push extends LSD_API_Controller
 
         // Gallery
         $gallery = isset($vars['gallery']) && is_array($vars['gallery']) ? $vars['gallery'] : [];
+        $gallery_alt = isset($vars['gallery_alt']) && is_array($vars['gallery_alt']) ? array_values($vars['gallery_alt']) : [];
         if (count($gallery))
         {
             $images = [];
-            foreach ($gallery as $image)
+            $gallery_alts = [];
+            foreach ($gallery as $index => $image)
             {
-                $image_id = $ix->attach($image);
-                if ($image_id) $images[] = $image_id;
+                $image_url = is_array($image) ? ($image['url'] ?? '') : $image;
+                $image_url = is_scalar($image_url) ? trim((string) $image_url) : '';
+                if ($image_url === '') continue;
+
+                $alt = is_array($image) ? ($image['alt'] ?? '') : ($gallery_alt[$index] ?? '');
+                $image_id = $ix->attach($image_url);
+                if (!$image_id) continue;
+
+                $images[] = $image_id;
+                if (is_scalar($alt) && trim((string) $alt) !== '') $gallery_alts[$image_id] = $alt;
             }
 
             update_post_meta($id, 'lsd_gallery', $images);
             $vars['gallery'] = $images;
+            $vars['gallery_alt'] = $gallery_alts;
         }
-        else update_post_meta($id, 'lsd_gallery', []);
+        else
+        {
+            update_post_meta($id, 'lsd_gallery', []);
+            $vars['gallery_alt'] = [];
+        }
 
         // Publish Listing
         if ($status === 'publish' && get_post_status($id) !== 'published') wp_publish_post($id);
@@ -205,7 +237,11 @@ class LSD_API_Controllers_Push extends LSD_API_Controller
         // Metadata
         if (isset($vars['meta']) && is_array($vars['meta']))
         {
-            foreach ($vars['meta'] as $k => $v) update_post_meta($id, $k, $v);
+            foreach ($vars['meta'] as $k => $v)
+            {
+                if ($k === 'lsd_gallery_alt') continue;
+                update_post_meta($id, $k, $v);
+            }
         }
 
         if ($status === 'publish') $message = esc_html__('The listing published.', 'listdom');
@@ -222,6 +258,7 @@ class LSD_API_Controllers_Push extends LSD_API_Controller
                 'message' => $message,
                 'listing' => [
                     'id' => $id,
+                    'url' => get_permalink($id),
                 ],
             ],
             'status' => 200,

@@ -16,13 +16,16 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
 
         // Listing Status Changed
         add_action('lsd_listing_report_abuse', [$this, 'abuse'], 10, 2);
+
+        // User Email Verification
+        add_action('lsd_user_email_verification', [$this, 'user_email_verification'], 10, 4);
     }
 
     public function contact($args): array
     {
         return $this->form($args, 'lsd_contact_owner');
     }
-  
+
     public function profile($args): array
     {
         return $this->form($args, 'lsd_profile_contact');
@@ -30,6 +33,8 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
 
     public function new_listing($listing_id): array
     {
+        if (LSD_Listings_Lifecycle::unannounced((int) $listing_id)) return [];
+
         $owner_id = get_post_field('post_author', $listing_id);
         $owner_name = get_the_author_meta('display_name', $owner_id);
         $owner_email = get_the_author_meta('user_email', $owner_id);
@@ -84,7 +89,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
     public function listing_status_changed($listing_id, $previous)
     {
         // Do not send anything for new listings
-        if ($previous === 'new') return false;
+        if ($previous === 'new' || LSD_Listings_Lifecycle::unannounced((int) $listing_id)) return false;
 
         $owner_id = get_post_field('post_author', $listing_id);
         $owner_name = get_the_author_meta('display_name', $owner_id);
@@ -147,6 +152,71 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
         return $this->form($args, 'lsd_listing_report_abuse');
     }
 
+    public function user_email_verification($user_id, $token, $verification_url, ?stdClass $delivery = null): array
+    {
+        $user = get_user_by('id', $user_id);
+        if (!$user) return [];
+
+        $notifications = $this->get('lsd_user_email_verification');
+        $mails = [];
+
+        if (!count($notifications))
+        {
+            $subject = sprintf(esc_html__('[%s] Confirm your email address', 'listdom'), get_bloginfo('name'));
+            $message = sprintf(
+                esc_html__("Hi %s,\n\nPlease confirm your email address by visiting the link below:\n%s\n\nThank you!", 'listdom'),
+                $user->display_name ?: $user->user_login,
+                $verification_url
+            );
+
+            $mails[] = wp_mail($user->user_email, $subject, $message);
+            LSD_Notifications_Logs::add(0, 'lsd_user_email_verification', $subject, ['to' => [$user->user_email]], end($mails));
+            if ($delivery) $delivery->sent = in_array(true, $mails, true);
+            return $mails;
+        }
+
+        foreach ($notifications as $notification)
+        {
+            $content = get_post_meta($notification->ID, 'lsd_content', true);
+            $subject = get_the_title($notification);
+
+            $original_to = get_post_meta($notification->ID, 'lsd_original_to', true);
+            if ($original_to) $to = $user->user_email;
+            else $to = trim(get_post_meta($notification->ID, 'lsd_to', true), ', ');
+
+            $cc = trim(get_post_meta($notification->ID, 'lsd_cc', true), ', ');
+            $bcc = trim(get_post_meta($notification->ID, 'lsd_bcc', true), ', ');
+
+            $link_html = '<a href="' . esc_url($verification_url) . '">' . esc_html($verification_url) . '</a>';
+
+            foreach (['content', 'subject'] as $item)
+            {
+                $$item = str_replace('#user_login#', $user->user_login, $$item);
+                $$item = str_replace('#user_email#', $user->user_email, $$item);
+                $$item = str_replace('#verification_link#', $link_html, $$item);
+            }
+
+            $sender = new LSD_Notifications_Email_Sender();
+            $mails[] = $sender->boot($notification->ID)
+                ->to($to)
+                ->cc($cc)
+                ->bcc($bcc)
+                ->subject($subject)
+                ->content($content)
+                ->render()
+                ->send();
+
+            do_action('lsd_send_notification', $user_id, [
+                'user_login' => $user->user_login,
+                'user_email' => $user->user_email,
+                'verification_link' => $verification_url,
+            ], $notification->ID);
+        }
+
+        if ($delivery) $delivery->sent = in_array(true, $mails, true);
+        return $mails;
+    }
+
     public function form($args, $hook): array
     {
         $listing_id = $args['post_id'] ?? null;
@@ -159,6 +229,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
         $email = $args['email'] ?? '';
         $phone = isset($args['phone']) && trim($args['phone']) ? $args['phone'] : 'N/A';
         $message = $args['message'] ?? '';
+        $subscribe = $args['subscribe'] ?? '';
         $profile_link = LSD_User::profile_link($owner_id);
 
         // Results
@@ -211,6 +282,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
                 'email' => $email,
                 'phone' => $phone,
                 'message' => $message,
+                'subscribe' => $subscribe,
             ], $notification->ID, $listing_id);
         }
 

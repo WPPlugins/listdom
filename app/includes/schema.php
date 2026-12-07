@@ -2,20 +2,32 @@
 
 class LSD_Schema extends LSD_Base
 {
-    /**
-     * @var bool
-     */
-    public $pro;
+    protected static int $markup_suppression_level = 0;
+    protected static int $default_listing_scope_suppression_level = 0;
+    protected static int $default_listing_property_suppression_level = 0;
+    protected static array $default_listing_properties = [
+        'address',
+        'amenityFeature',
+        'areaServed',
+        'breadcrumb',
+        'category',
+        'description',
+        'email',
+        'image',
+        'knowsAbout',
+        'name',
+        'openingHours',
+        'priceRange',
+        'sameAs',
+        'serviceType',
+        'streetAddress',
+        'telephone',
+        'url',
+    ];
 
-    /**
-     * @var string
-     */
-    public $type;
+    public bool $pro;
 
-    /**
-     * @var array
-     */
-    private $schema;
+    private array $schema;
 
     public function __construct()
     {
@@ -24,6 +36,86 @@ class LSD_Schema extends LSD_Base
 
         // Schema
         $this->schema = [];
+    }
+
+    /**
+     * Suppress default listing schema scope markup.
+     * @return void
+     */
+    public static function suppress_default_listing_scope(): void
+    {
+        // Suppression Level
+        self::$default_listing_scope_suppression_level++;
+    }
+
+    /**
+     * Suppress schema markup output.
+     * @return void
+     */
+    public static function suppress_markup(): void
+    {
+        // Suppression Level
+        self::$markup_suppression_level++;
+    }
+
+    /**
+     * Restore schema markup output.
+     * @return void
+     */
+    public static function restore_markup(): void
+    {
+        // Suppression Level
+        if (self::$markup_suppression_level > 0) self::$markup_suppression_level--;
+    }
+
+    /**
+     * Check whether schema markup is suppressed.
+     * @return bool
+     */
+    public static function suppressing_markup(): bool
+    {
+        // Suppression Status
+        return self::$markup_suppression_level > 0;
+    }
+
+    /**
+     * Restore default listing schema scope markup.
+     * @return void
+     */
+    public static function restore_default_listing_scope(): void
+    {
+        // Suppression Level
+        if (self::$default_listing_scope_suppression_level > 0) self::$default_listing_scope_suppression_level--;
+    }
+
+    /**
+     * Suppress default listing schema properties.
+     * @return void
+     */
+    public static function suppress_default_listing_properties(): void
+    {
+        // Suppression Level
+        self::$default_listing_property_suppression_level++;
+    }
+
+    /**
+     * Restore default listing schema properties.
+     * @return void
+     */
+    public static function restore_default_listing_properties(): void
+    {
+        // Suppression Level
+        if (self::$default_listing_property_suppression_level > 0) self::$default_listing_property_suppression_level--;
+    }
+
+    /**
+     * Check whether default listing properties are suppressed.
+     * @return bool
+     */
+    public static function suppressing_default_listing_properties(): bool
+    {
+        // Suppression Status
+        return self::$default_listing_property_suppression_level > 0;
     }
 
     public function __toString()
@@ -36,23 +128,29 @@ class LSD_Schema extends LSD_Base
 
     public function scope(): LSD_Schema
     {
+        if (self::suppressing_markup()) return $this;
         if ($this->pro) $this->schema[] = 'itemscope';
         return $this;
     }
 
-    /**
-     * @param string $type
-     * @param WP_Term $category
-     * @return $this
-     */
     public function type($type = null, $category = null): LSD_Schema
     {
+        if (self::suppressing_markup()) return $this;
         if ($this->pro)
         {
             if (!$type)
             {
+                if (self::$default_listing_scope_suppression_level > 0)
+                {
+                    if (count($this->schema) && end($this->schema) === 'itemscope') array_pop($this->schema);
+
+                    return $this;
+                }
+
                 // Category Type
-                $t = isset($category->term_id) ? get_term_meta($category->term_id, 'lsd_schema', true) : '';
+                $t = $category && is_object($category) && isset($category->term_id)
+                    ? get_term_meta($category->term_id, 'lsd_schema', true)
+                    : '';
                 if (!trim($t)) $t = 'https://schema.org/LocalBusiness';
 
                 $type = $t;
@@ -66,20 +164,50 @@ class LSD_Schema extends LSD_Base
 
     public function attr($name, $value): LSD_Schema
     {
+        if (self::suppressing_markup()) return $this;
         if ($this->pro) $this->schema[] = $name . '="' . esc_attr($value) . '"';
+        return $this;
+    }
+
+    public function reset(): LSD_Schema
+    {
+        $this->schema = [];
         return $this;
     }
 
     public function meta($name, $value): LSD_Schema
     {
-        if ($this->pro) $this->schema[] = '<meta itemprop="' . esc_attr($name) . '" content="' . esc_attr($value) . '">';
+        if (self::suppressing_markup()) return $this;
+        if ($this->pro)
+        {
+            $name = $this->normalize($name);
+            if ($this->should_suppress_default_listing_property($name)) return $this;
+            if (trim($name)) $this->schema[] = '<meta itemprop="' . esc_attr($name) . '" content="' . esc_attr($value) . '">';
+        }
+
         return $this;
     }
 
     public function prop($name): LSD_Schema
     {
-        if ($this->pro) $this->schema[] = 'itemprop="' . esc_attr($name) . '"';
+        if (self::suppressing_markup()) return $this;
+        if ($this->pro)
+        {
+            $name = $this->normalize($name);
+            if ($this->should_suppress_default_listing_property($name)) return $this;
+            if (trim($name)) $this->schema[] = 'itemprop="' . esc_attr($name) . '"';
+        }
+
         return $this;
+    }
+
+    public function normalize($name): string
+    {
+        $name = trim((string) $name);
+        if (!trim($name)) return '';
+
+        $name = preg_replace('/^https?:\/\/schema\.org\//i', '', $name);
+        return trim($name, " \t\n\r\0\x0B/#");
     }
 
     public function name(): LSD_Schema
@@ -92,9 +220,17 @@ class LSD_Schema extends LSD_Base
         return $this->prop('url');
     }
 
+    public function breadcrumb(): LSD_Schema
+    {
+        return $this->prop('breadcrumb');
+    }
+
     public function address(): LSD_Schema
     {
-        return $this->prop('address');
+        if (self::suppressing_markup()) return $this;
+        if ($this->should_suppress_default_listing_property('address')) return $this;
+        if ($this->pro) $this->schema[] = 'itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"';
+        return $this;
     }
 
     public function priceRange(): LSD_Schema
@@ -150,5 +286,19 @@ class LSD_Schema extends LSD_Base
     public function associatedMedia(): LSD_Schema
     {
         return $this->prop('associatedMedia');
+    }
+
+    /**
+     * Check whether a default listing property should be hidden.
+     * @param string $name
+     * @return bool
+     */
+    protected function should_suppress_default_listing_property(string $name): bool
+    {
+        // Suppression Status
+        if (!self::suppressing_default_listing_properties()) return false;
+
+        // Property Name
+        return in_array($this->normalize($name), self::$default_listing_properties, true);
     }
 }

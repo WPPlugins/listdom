@@ -29,18 +29,7 @@ class LSD_Shortcodes_AddListing extends LSD_Shortcodes_Dashboard
         $pre = apply_filters('lsd_pre_shortcode', '', $atts, 'listdom-add-listing');
         if (trim($pre)) return $pre;
 
-        // Include WordPress Media
-        LSD_Assets::media();
-
-        // Shortcode attributes
-        $this->atts = is_array($atts) ? $atts : [];
-
-        // Add Listing URL
-        global $post;
-        $this->page = $post;
-
-        // Add Listing URL
-        $this->url = get_permalink($this->page);
+        $this->setup($atts, true);
 
         // Mode
         $this->mode = isset($_GET['mode']) ? sanitize_text_field($_GET['mode']) : 'form';
@@ -48,12 +37,9 @@ class LSD_Shortcodes_AddListing extends LSD_Shortcodes_Dashboard
         // Form Type
         $this->form_type = true;
 
-        // Payload
-        LSD_Payload::set('add_listing', $this);
-
         // Form
         if ($this->mode === 'form') return $this->add_listing();
-        // Subscription Modes
+        // Membership Modes
         else return apply_filters('lsd_dashboard_modes', $this->alert(esc_html__('Not found!', 'listdom'), 'error'), $this);
     }
 
@@ -61,7 +47,11 @@ class LSD_Shortcodes_AddListing extends LSD_Shortcodes_Dashboard
     {
         if (!get_current_user_id() && !$this->guest_status)
         {
-            return $this->alert(sprintf(esc_html__("Unfortunately you don't have permission to view this page. Please %s first.", 'listdom'), '<a href="' . wp_login_url($this->current_url()) . '">' . esc_html__('login', 'listdom') . '</a>'), 'error');
+            return $this->alert(sprintf(
+                /* translators: %s: Link to the login page. */
+                esc_html__("Unfortunately you don't have permission to view this page. Please %s first.", 'listdom'),
+                '<a href="' . wp_login_url($this->current_url()) . '">' . esc_html__('login', 'listdom') . '</a>'
+            ), 'error');
         }
         else if (!$this->add_listing)
         {

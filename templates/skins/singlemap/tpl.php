@@ -14,13 +14,13 @@ jQuery(document).ready(function()
         id: "'.$this->id.'",
         sidebar: "'.($this->sidebar ? '1' : '0').'",
         ajax_url: "'.admin_url('admin-ajax.php', null).'",
-        atts: "'.http_build_query(['atts'=>$this->atts], '', '&').'",
+        atts: "'.http_build_query(['atts'=>$this->get_atts()], '', '&').'",
     });
 });
 </script>');
 ?>
 <div class="lsd-skin-wrapper lsd-singlemap-view-wrapper <?php echo sanitize_html_class($this->get_bar_class()); ?> <?php echo esc_attr($this->html_class); ?>" id="lsd_skin<?php echo esc_attr($this->id); ?>">
-    <?php echo LSD_Kses::form($this->get_left_bar()); ?>
+    <?php echo LSD_Kses::full($this->get_left_bar()); ?>
 
     <div class="lsd-skin-main-bar-wrapper">
         <?php if ($this->sm_shortcode && in_array($this->sm_position, ['top', 'before_listings'])) echo LSD_Kses::form($this->get_search_module()); ?>
@@ -49,13 +49,17 @@ jQuery(document).ready(function()
                     'provider' => $this->map_provider,
                     'clustering' => $this->skin_options['clustering'] ?? true,
                     'clustering_images' => $this->skin_options['clustering_images'] ?? '',
+                    'clustering_color' => $this->skin_options['clustering_color'] ?? '#3f51b5',
+                    'clustering_text_color' => sanitize_hex_color($this->skin_options['clustering_text_color'] ?? '') ?: '',
                     'mapstyle' => $this->skin_options['mapstyle'] ?? '',
                     'id' => $this->id,
                     'sidebar' => $this->sidebar,
                     'onclick' => $this->skin_options['mapobject_onclick'] ?? 'infowindow',
+                    'infowindow_trigger' => $this->skin_options['mapobject_infowindow_trigger'] ?? 'click',
                     'mapcontrols' => $this->mapcontrols,
                     'map_height' => $this->map_height,
-                    'atts' => $this->atts,
+                    'mousewheel_zoom' => $this->mousewheel_zoom,
+                    'atts' => $this->get_atts(),
                     'mapsearch' => $this->mapsearch,
                     'autoGPS' => $this->autoGPS,
                     'max_bounds' => $this->maxBounds,
@@ -69,5 +73,5 @@ jQuery(document).ready(function()
         <?php if ($this->sm_shortcode && $this->sm_position === 'bottom') echo LSD_Kses::form($this->get_search_module()); ?>
     </div>
 
-    <?php echo LSD_Kses::form($this->get_right_bar()); ?>
+    <?php echo LSD_Kses::full($this->get_right_bar()); ?>
 </div>

@@ -33,6 +33,37 @@ class LSD_Styles extends LSD_Base
         ], 'cover');
     }
 
+    public static function accordion()
+    {
+        return LSD_Styles::filter([
+            'style1' => esc_html__('Style 1', 'listdom'),
+        ], 'accordion');
+    }
+
+    public static function gallery()
+    {
+        return LSD_Styles::filter([
+            'style1' => esc_html__('Style 1', 'listdom'),
+            'style2' => esc_html__('Style 2', 'listdom'),
+            'style3' => esc_html__('Style 3', 'listdom'),
+        ], 'gallery');
+    }
+
+    public static function mosaic()
+    {
+        return LSD_Styles::filter([
+            'style1' => esc_html__('Style 1', 'listdom'),
+        ], 'mosaic');
+    }
+
+    public static function timeline()
+    {
+        return LSD_Styles::filter([
+            'style1' => esc_html__('Style 1', 'listdom'),
+            'style2' => esc_html__('Style 2', 'listdom'),
+        ], 'timeline');
+    }
+
     public static function grid()
     {
         return LSD_Styles::filter([
@@ -104,8 +135,6 @@ class LSD_Styles extends LSD_Base
     {
         return LSD_Styles::filter([
             'style1' => esc_html__('Style 1', 'listdom'),
-            'style2' => esc_html__('Style 2', 'listdom'),
-            'style3' => esc_html__('Style 3', 'listdom'),
         ], 'table');
     }
 

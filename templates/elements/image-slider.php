@@ -9,34 +9,28 @@ defined('ABSPATH') || die();
 /** @var array $size */
 /** @var LSD_Element_Image $this */
 
-// Get Listing Gallery
-$gallery = get_post_meta($post_id, 'lsd_gallery', true);
-if (!is_array($gallery)) $gallery = [];
-
-// Include Featured Image
-$include_featured_image = isset($this->settings['gallery_featured_image']) && trim($this->settings['gallery_featured_image'])
-    ? $this->settings['gallery_featured_image']
-    : 'always';
-
-// Add Featured Image to Gallery
-if (($include_featured_image === 'always' || ($include_featured_image === 'fallback' && !count($gallery))) && has_post_thumbnail($post_id)) array_unshift($gallery, get_post_thumbnail_id($post_id));
-
-// Unique Gallery
-$gallery = array_unique($gallery);
+// Resolve the same sources used by native media diagnostics.
+$sources = LSD_Media_Sources::gallery((int) $post_id, $this->settings);
+$gallery = $sources['ids'];
+$featured_image_id = $sources['featured_id'];
+$featured_image_added = $sources['featured_added'];
+$image_attributes = LSD_Schema::suppressing_markup() ? [] : ['itemprop' => 'image'];
 ?>
 <div class="lsd-image-slider-wrapper <?php echo (count($gallery) ? 'lsd-has-image' : ''); ?>">
     <?php if (count($gallery)): ?>
     <ul class="lsd-image-slider-slider">
         <?php foreach($gallery as $image_id): ?>
         <?php
-            $image = wp_get_attachment_image($image_id, $size, false, (string) lsd_schema()->prop('contentUrl'));
+            $image_attributes['alt'] = LSD_Entity_Listing::image_alt($post_id, $image_id, $featured_image_added && (int) $image_id === (int) $featured_image_id);
+            $image = wp_get_attachment_image($image_id, $size, false, $image_attributes);
             if (!$image) continue;
         ?>
         <li>
-            <?php if (in_array($link_method, ['normal', 'blank', 'lightbox', 'left-panel', 'right-panel', 'bottom-panel'])): ?>
+            <?php if (in_array($link_method, ['normal', 'blank', 'map', 'lightbox', 'left-panel', 'right-panel', 'bottom-panel'])): ?>
             <a
                 data-listing-id="<?php echo esc_attr($post_id); ?>"
                 data-listdom-style="<?php echo esc_attr($style); ?>"
+                <?php echo $link_method === 'map' ? 'data-listdom-map' : ''; ?>
                 <?php echo $link_method === 'lightbox' ? 'data-listdom-lightbox' : ''; ?>
                 <?php echo $link_method === 'left-panel' ? 'data-listdom-panel="left"' : ''; ?>
                 <?php echo $link_method === 'right-panel' ? 'data-listdom-panel="right"' : ''; ?>
@@ -53,6 +47,6 @@ $gallery = array_unique($gallery);
         <?php endforeach; ?>
     </ul>
     <?php else: ?>
-    <div class="lsd-no-image"><i class="lsd-icon fa fa-camera fa-5x"></i></div>
+    <div class="lsd-no-image"><i class="lsd-fe-icon fa fa-camera fa-5x"></i></div>
     <?php endif; ?>
 </div>

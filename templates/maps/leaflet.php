@@ -9,6 +9,9 @@ defined('ABSPATH') || die();
 $assets = new LSD_Assets();
 $assets->leaflet();
 
+// Listdom
+$main = new LSD_Main();
+
 // Listdom Settings
 $settings = LSD_Options::settings();
 
@@ -21,16 +24,21 @@ $gps_zl_current = $settings['map_gps_zl_current'] ?? 7;
 $map_height = $args['map_height'] ?? null;
 $atts = isset($args['atts']) && is_array($args['atts']) ? $args['atts'] : [];
 $mapsearch = isset($args['mapsearch']) && $args['mapsearch'];
-$gplaces = isset($args['gplaces']) && $args['gplaces'];
+$autoGPS = isset($args['autoGPS']) && $args['autoGPS'];
 $infowindow = !isset($args['infowindow']) || $args['infowindow'];
+$infowindow_trigger = $args['infowindow_trigger'] ?? 'click';
 $max_bounds = isset($args['max_bounds']) && is_array($args['max_bounds']) ? $args['max_bounds'] : [];
 $access_token = LSD_Options::mapbox_token();
 $force_to_show = isset($args['force_to_show']) && $args['force_to_show'];
+$mousewheel_zoom = isset($args['mousewheel_zoom']) && $args['mousewheel_zoom'];
+$connected_shortcodes = isset($args['connected_shortcodes']) && is_array($args['connected_shortcodes'])
+    ? $args['connected_shortcodes']
+    : [];
 
 // The Unique ID
-$id = $args['id'] ?? mt_rand(100, 999);
+$id = $args['id'] ?? wp_rand(100, 999);
 
-if(isset($args['objects']) && is_array($args['objects']))
+if (isset($args['objects']) && is_array($args['objects']))
 {
     $objects = $args['objects'];
 }
@@ -41,10 +49,10 @@ else
 }
 
 // No Objects to show or only one object with default location
-if(!$force_to_show && (!count($objects) || (count($objects) === 1 && $objects[0]['latitude'] === $latitude && $objects[0]['longitude'] === $longitude))) return;
+if (!$force_to_show && (!count($objects) || (count($objects) === 1 && $objects[0]['latitude'] === $latitude && $objects[0]['longitude'] === $longitude))) return;
     
 // Add Leaflet JS codes to footer
-$assets->footer('<script>
+$assets->footerOrPreview('<script>
 jQuery(document).ready(function()
 {
     const lsdMap = jQuery("#lsd_map'.$id.'").listdomLeaflet(
@@ -54,12 +62,14 @@ jQuery(document).ready(function()
         id: '.$id.',
         ajax_url: "'.admin_url('admin-ajax.php', null).'",
         zoom: '.$zoomlevel.',
-        objects: '.json_encode($objects, JSON_NUMERIC_CHECK).',
+        objects: '.wp_json_encode($objects, JSON_NUMERIC_CHECK).',
         args: "'.http_build_query(['args'=>$args], '', '&').'",
         richmarker: "",
         infobox: "",
         clustering: '.(isset($args['clustering']) && $args['clustering'] ? 'true' : 'false').',
-        clustering_images: "'.$assets->lsd_asset_url(isset($args['clustering_images']) && trim($args['clustering_images']) ? $args['clustering_images'] : 'img/cluster1/m').'",
+        clustering_images: "'.(isset($args['clustering_images']) && strpos($args['clustering_images'], 'cluster-color') === 0 ? esc_js($args['clustering_images']) : $assets->lsd_asset_url(isset($args['clustering_images']) && trim($args['clustering_images']) ? $args['clustering_images'] : 'img/cluster1/m')).'",
+        clustering_color: "'.esc_js($args['clustering_color'] ?? '#3f51b5').'",
+        clustering_text_color: "'.esc_js(sanitize_hex_color($args['clustering_text_color'] ?? '') ?: '').'",
         styles: "",
         mapcontrols: "",
         fill_color: "'.$settings['map_shape_fill_color'].'",
@@ -69,16 +79,20 @@ jQuery(document).ready(function()
         stroke_weight: '.$settings['map_shape_stroke_weight'].',
         atts: "'.http_build_query(['atts'=>$atts], '', '&').'",
         mapsearch: '.($mapsearch ? 'true' : 'false').',
-        gplaces: false,
+        autoGPS: '.($autoGPS ? 'true' : 'false').',
+        geo_request: '.($main->is_geo_request() ? 'true' : 'false').',
+        mousewheel_zoom: '.($mousewheel_zoom ? 'true' : 'false').',
         display_infowindow: '.($infowindow ? 'true' : 'false').',
-        max_bounds: '.json_encode($max_bounds, JSON_NUMERIC_CHECK).',
+        infowindow_trigger: "'.esc_js($infowindow_trigger).'",
+        connected_shortcodes: '.wp_json_encode($connected_shortcodes, JSON_NUMERIC_CHECK).',
+        max_bounds: '.wp_json_encode($max_bounds, JSON_NUMERIC_CHECK).',
         gps_zoom: {
             zl: '.$gps_zl.',
             current: '.$gps_zl_current.'
         },
         access_token: "'.$access_token.'",
         tileserver: '.apply_filters('lsd_leaflet_tileserver', '""').',
-        layers: '.json_encode(apply_filters('lsd_map_layers', [], LSD_MP_LEAFLET), JSON_NUMERIC_CHECK).',
+        layers: '.wp_json_encode(apply_filters('lsd_map_layers', [], LSD_MP_LEAFLET), JSON_NUMERIC_CHECK).',
     });
     
     // Listdom Maps

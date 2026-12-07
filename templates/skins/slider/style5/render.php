@@ -8,9 +8,9 @@ $ids = $this->listings;
 if (!$this->display_slider_arrows) LSD_Assets::footer('<style>.owl-nav{display:none !important;}</style>');
 ?>
 <?php foreach ($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
-<div class="lsd-listing" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
+<div class="lsd-listing" data-lsd-stats-listing="<?php echo esc_attr($id); ?>" data-lsd-stats-url="<?php echo esc_url(get_permalink($id)); ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
     <div class="lsd-listing-image">
-        <?php echo LSD_Kses::element($listing->get_cover_image([1100, 550], $this->get_listing_link_method())); ?>
+        <?php echo LSD_Kses::element($listing->get_cover_image($this->presentation_image_size(), $this->get_listing_link_method())); ?>
 
         <div class="lsd-listing-detail">
             <div class="lsd-listing-detail-top">
@@ -29,9 +29,6 @@ if (!$this->display_slider_arrows) LSD_Assets::footer('<style>.owl-nav{display:n
                 <?php if ($this->display_title): ?>
                     <h3 class="lsd-listing-title" <?php echo lsd_schema()->name(); ?>>
                         <?php echo LSD_Kses::element($this->get_title_tag($listing)); ?>
-                        <?php if ($this->display_is_claimed): ?>
-                            <?php echo($listing->is_claimed() ? '<i class="lsd-icon fas fa-check-square" title="' . esc_attr__('Verified', 'listdom') . '"></i>' : ''); ?>
-                        <?php endif; ?>
                     </h3>
                 <?php endif; ?>
             </div>
@@ -39,8 +36,8 @@ if (!$this->display_slider_arrows) LSD_Assets::footer('<style>.owl-nav{display:n
             <div class="lsd-listing-detail-bottom">
                 <div class="lsd-row">
                     <div class="lsd-col-9">
-                        <?php if ($this->display_location): ?>
-                            <div class="lsd-listing-locations">
+                        <?php if ($this->display_address): ?>
+                            <div class="lsd-listing-address" <?php echo lsd_schema()->address(); ?>>
                                 <?php echo LSD_Kses::element($listing->get_address()); ?>
                             </div>
                         <?php endif; ?>
@@ -52,6 +49,12 @@ if (!$this->display_slider_arrows) LSD_Assets::footer('<style>.owl-nav{display:n
                     </div>
                 </div>
             </div>
+
+            <?php if ($this->display_cta): ?>
+                <div class="lsd-listing-call-to-action">
+                    <?php echo $this->listing_cta($listing); ?>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 </div>

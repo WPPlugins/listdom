@@ -22,25 +22,39 @@ $placeholder = $data['placeholder'] ?? '';
 $max_placeholder = $data['max_placeholder'] ?? '';
 
 $default_value = $data['default_value'] ?? '';
+$default_values = $data['default_values'] ?? '';
 $max_default_value = $data['max_default_value'] ?? '';
+
+$method = $data['method'] ?? ($field['method'] ?? '');
+$icon = $data['icon'] ?? 'fa fa-search';
 
 $radius = $data['radius'] ?? 5000;
 $radius_values = $data['radius_values'] ?? '';
 $prepend = $data['prepend'] ?? '';
 $radius_display_unit = $data['radius_display_unit'] ?? 'm';
 $radius_display = $data['radius_display'] ?? 0;
+$radius_locate = $data['radius_locate'] ?? 0;
+$autocomplete_dropdown = $data['autocomplete_dropdown'] ?? 1;
 $hide_empty = $data['hide_empty'] ?? 1;
+$show_count = $data['show_count'] ?? 0;
 $dropdown_style = $data['dropdown_style'] ?? 'enhanced';
 $display_all_terms = $data['all_terms'] ?? 1;
+$ai_fancy_style = !isset($data['ai_fancy_style']) || (int) $data['ai_fancy_style'] === 1 ? 1 : 0;
 $terms = isset($data['terms']) && is_array($data['terms']) ? $data['terms'] : [];
 $width = $data['width'] ?? '3';
 $items_per_row = $data['items_per_row'] ?? '12';
+$buttons_multiple = $data['buttons_multiple'] ?? 0;
 
-$min = $data['min'] ?? 0;
-$max = $data['max'] ?? 100;
-$increment = $data['increment'] ?? 10;
-$th_separator = $data['th_separator'] ?? 1;
+$min = $data['min'] ?? ($field['min'] ?? 0);
+$max = $data['max'] ?? ($field['max'] ?? 100);
+$increment = $data['increment'] ?? ($field['increment'] ?? 10);
+$th_separator = $data['th_separator'] ?? ($field['th_separator'] ?? 1);
 $level_status = $data['level_status'] ?? 'dependant';
+
+$ai_options = LSD_Options::ai();
+$has_ai_profiles = isset($ai_options['profiles']) && is_array($ai_options['profiles']) && count($ai_options['profiles']);
+$method = isset($methods[$method]) ? $method : ((string) array_key_first($methods) ?: 'text-input');
+$ai_method_available = isset($methods['ai-search']) && class_exists(\LSDPACAPS\AI::class) && method_exists(\LSDPACAPS\AI::class, 'search_enabled') && (new \LSDPACAPS\AI())->search_enabled();
 
 $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($data['title'] ?? 'N/A');
 ?>
@@ -103,14 +117,56 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
 
             <div class="lsd-search-field-param">
                 <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_method"><?php esc_html_e('Method', 'listdom'); ?></label>
-                <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_method" class="widefat lsd-search-method" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][method]" title="<?php esc_attr_e('Display Method', 'listdom'); ?>">
-                    <?php foreach ($methods as $method => $method_title): ?>
-                    <option value="<?php echo esc_attr($method); ?>" <?php echo isset($data['method']) && $data['method'] === $method ? 'selected="selected"' : ''; ?>><?php echo esc_html($method_title); ?></option>
+                <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_method" class="widefat lsd-search-method" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][method]" title="<?php esc_attr_e('Display Method', 'listdom'); ?>" data-ai-method="ai-search" data-ai-fallback="text-input" data-has-ai-profiles="<?php echo esc_attr($has_ai_profiles ? '1' : '0'); ?>" data-ai-warning="<?php echo esc_attr__('AI search needs at least one AI profile. Please configure it in Listdom Settings -> AI first.', 'listdom'); ?>">
+                    <?php foreach ($methods as $method_key => $method_title): ?>
+                    <option value="<?php echo esc_attr($method_key); ?>" <?php echo $method === $method_key ? 'selected="selected"' : ''; ?>><?php echo esc_html($method_title); ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
 
-            <?php if (($type === 'taxonomy' || strpos($key, 'att-') !== false) && $type !== 'number'): ?>
+            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-buttons">
+                <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_buttons_multiple">
+                    <?php esc_html_e('Multiple Selection', 'listdom'); ?>
+                </label>
+                <select
+                    id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_buttons_multiple"
+                    class="widefat"
+                    name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][buttons_multiple]"
+                >
+                    <option value="0" <?php echo !$buttons_multiple ? 'selected' : ''; ?>>
+                        <?php esc_html_e('No, allow only one option', 'listdom'); ?>
+                    </option>
+                    <option value="1" <?php echo $buttons_multiple ? 'selected' : ''; ?>>
+                        <?php esc_html_e('Yes, allow multiple options', 'listdom'); ?>
+                    </option>
+                </select>
+            </div>
+
+            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-ai-search<?php echo !$ai_method_available ? ' lsd-util-hide' : ''; ?>">
+                <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_ai_fancy_style">
+                    <?php esc_html_e('Fancy Style', 'listdom'); ?>
+                    <span class="lsd-tooltip" data-lsd-tooltip="<?php esc_attr_e('Adds an animated AI-inspired border to the frontend search box.', 'listdom'); ?>">
+                        <i class="lsd-icon fa fa-question-circle"></i>
+                    </span>
+                </label>
+                <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_ai_fancy_style" class="widefat" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][ai_fancy_style]">
+                    <option value="1" <?php echo $ai_fancy_style === 1 ? 'selected' : ''; ?>><?php esc_html_e('Enabled', 'listdom'); ?></option>
+                    <option value="0" <?php echo $ai_fancy_style === 0 ? 'selected' : ''; ?>><?php esc_html_e('Disabled', 'listdom'); ?></option>
+                </select>
+            </div>
+            <?php if (class_exists(\LSDPACMA\Base::class)): ?>
+            <div class="lsd-search-field-param lsd-search-mobile-app-only">
+                <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_icon"><?php esc_html_e('Icon', 'listdom'); ?></label>
+                <?php echo LSD_Form::iconpicker([
+                    'id' => 'lsd_'.$device_key.'_'.$i.'_filters_'.$key.'_icon',
+                    'name' => 'lsd['.$device_key.']['.$i.'][filters]['.$key.'][icon]',
+                    'value' => $icon,
+                    'class' => 'lsd-iconpicker',
+                ]); ?>
+            </div>
+            <?php endif; ?>
+
+            <?php if (($type === 'taxonomy' || strpos($key, 'att-') !== false) && !in_array($type, ['number', 'date', 'time', 'datetime'], true)): ?>
             <div class="lsd-search-field-param">
                 <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_hide_empty"><?php esc_html_e('Hide Empty Terms', 'listdom'); ?></label>
                 <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_hide_empty" class="widefat" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][hide_empty]" title="<?php esc_attr_e('Only display those terms that have listings', 'listdom'); ?>">
@@ -120,7 +176,17 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
             </div>
             <?php endif; ?>
 
-            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-hierarchical lsd-search-method-dropdown-plus">
+            <?php if ($type === 'taxonomy'): ?>
+            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-hierarchical lsd-search-method-checkboxes lsd-search-method-radio">
+                <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_show_count"><?php esc_html_e('Show Listing Count', 'listdom'); ?></label>
+                <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_show_count" class="widefat" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][show_count]" title="<?php esc_attr_e('Append the published listing count to each term label.', 'listdom'); ?>">
+                    <option value="1" <?php echo $show_count == 1 ? 'selected' : ''; ?>><?php echo esc_html__('Yes', 'listdom'); ?></option>
+                    <option value="0" <?php echo $show_count == 0 ? 'selected' : ''; ?>><?php echo esc_html__('No', 'listdom'); ?></option>
+                </select>
+            </div>
+            <?php endif; ?>
+
+            <div class="lsd-search-field-param lsd-search-dropdown-style-param lsd-search-method-dependant lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-hierarchical lsd-search-method-dropdown-plus">
                 <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_dropdown_style"><?php esc_html_e('Dropdown Style', 'listdom'); ?></label>
                 <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_dropdown_style" class="widefat" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][dropdown_style]">
                     <option value="enhanced" <?php echo $dropdown_style === 'enhanced' ? 'selected' : ''; ?>><?php echo esc_html__('Enhanced', 'listdom'); ?></option>
@@ -128,7 +194,7 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
                 </select>
             </div>
 
-            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-text-input lsd-search-method-number-input lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-dropdown-plus lsd-search-method-mm-input lsd-search-method-hierarchical lsd-search-method-radius lsd-search-method-date-range-picker">
+            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-text-input lsd-search-method-ai-search <?php echo !in_array($type, ['date', 'time', 'datetime'], true) ? 'lsd-search-method-date-input lsd-search-method-time-input lsd-search-method-datetime-input ' : ''; ?>lsd-search-method-number-input lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-dropdown-plus lsd-search-method-mm-input lsd-search-method-hierarchical lsd-search-method-radius lsd-search-method-date-range-picker">
                 <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_placeholder"><?php esc_html_e('Placeholder', 'listdom'); ?></label>
                 <input class="lsd-search-field-param-placeholder widefat" id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_placeholder" type="text" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][placeholder]" value="<?php echo esc_attr($placeholder); ?>" placeholder="<?php esc_attr_e('Optional Placeholder', 'listdom'); ?>">
             </div>
@@ -138,9 +204,29 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
             </div>
 
             <?php if ($type !== 'acf_true_false'): ?>
-                <div class="lsd-search-field-param">
-                    <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_default_value"><?php esc_html_e('Default Value', 'listdom'); ?></label>
+                <?php
+                    $default_value_label = esc_html__('Default Value', 'listdom');
+                    if ($type === 'address' && in_array($method, ['radius', 'radius-dropdown'], true))
+                    {
+                        $default_value_label = esc_html__('Default Address', 'listdom');
+                    }
+
+                    $single_default_classes = 'lsd-search-field-param lsd-search-method-dependant lsd-search-method-text-input lsd-search-method-ai-search lsd-search-method-date-input lsd-search-method-time-input lsd-search-method-datetime-input lsd-search-method-number-input lsd-search-method-dropdown lsd-search-method-dropdown-plus lsd-search-method-mm-input lsd-search-method-hierarchical lsd-search-method-range lsd-search-method-acf_range lsd-search-method-radius lsd-search-method-radius-dropdown lsd-search-method-date-range-picker lsd-search-method-radio lsd-search-method-buttons lsd-search-buttons-single-default';
+
+                    if (in_array($method, ['dropdown-multiple', 'checkboxes'], true)|| ($method === 'buttons' && $buttons_multiple)) $single_default_classes .= ' lsd-util-hide';
+
+                    $multiple_default_classes = 'lsd-search-field-param lsd-search-method-dependant lsd-search-method-dropdown-multiple lsd-search-method-checkboxes lsd-search-method-buttons lsd-search-buttons-multiple-default';
+
+                    if (!in_array($method, ['dropdown-multiple', 'checkboxes'], true) && !($method === 'buttons' && $buttons_multiple)) $multiple_default_classes .= ' lsd-util-hide';
+                ?>
+                <div class="<?php echo esc_attr($single_default_classes); ?>">
+                    <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_default_value"><?php echo $default_value_label; ?></label>
                     <input class="widefat" id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_default_value" type="text" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][default_value]" value="<?php echo esc_attr($default_value); ?>" placeholder="<?php esc_attr_e('Optional', 'listdom'); ?>">
+                </div>
+
+                <div class="<?php echo esc_attr($multiple_default_classes); ?>">
+                    <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_default_values"><?php esc_html_e('Default Values', 'listdom'); ?></label>
+                    <input class="widefat" id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_default_values" type="text" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][default_values]" value="<?php echo esc_attr($default_values); ?>" placeholder="<?php esc_attr_e('Separate with commas', 'listdom'); ?>">
                 </div>
             <?php endif; ?>
             <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-mm-input lsd-search-method-range lsd-search-method-acf_range">
@@ -153,7 +239,7 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
                 <input class="widefat" id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius" type="text" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][radius]" value="<?php echo esc_attr($radius); ?>" placeholder="<?php esc_attr_e('5000 means 5 KM', 'listdom'); ?>">
             </div>
             <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-radius-dropdown">
-                <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius_values"><?php esc_html_e('Radius Values (Meters)', 'listdom'); ?></label>
+                <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius_values"><?php esc_html_e('Radius Values', 'listdom'); ?></label>
                 <input class="widefat" id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius_values" type="text" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][radius_values]" value="<?php echo esc_attr($radius_values); ?>" placeholder="<?php esc_attr_e('100,200,500,1000,2000', 'listdom'); ?>">
             </div>
             <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-range lsd-search-method-acf_range">
@@ -173,6 +259,21 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
                 <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius_display" class="widefat" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][radius_display]">
                     <option value="1" <?php echo $radius_display == 1 ? 'selected' : ''; ?>><?php echo esc_html__('Yes', 'listdom'); ?></option>
                     <option value="0" <?php echo $radius_display == 0 ? 'selected' : ''; ?>><?php echo esc_html__('No', 'listdom'); ?></option>
+                </select>
+            </div>
+            <div class="lsd-search-field-param lsd-search-method-dependant <?php echo $type === 'address' ? 'lsd-search-method-text-input': ''; ?> lsd-search-method-radius lsd-search-method-radius-dropdown">
+                <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius_locate"><?php esc_html_e('Display Locate Control', 'listdom'); ?></label>
+                <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_radius_locate" class="widefat" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][radius_locate]">
+                    <option value="1" <?php echo $radius_locate == 1 ? 'selected' : ''; ?>><?php echo esc_html__('Yes', 'listdom'); ?></option>
+                    <option value="0" <?php echo $radius_locate == 0 ? 'selected' : ''; ?>><?php echo esc_html__('No', 'listdom'); ?></option>
+                </select>
+            </div>
+
+            <div class="lsd-search-field-param lsd-search-method-dependant <?php echo $type === 'address' ? 'lsd-search-method-text-input': ''; ?> lsd-search-method-radius lsd-search-method-radius-dropdown">
+                <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_autocomplete_dropdown"><?php esc_html_e('Enable Autocomplete', 'listdom'); ?></label>
+                <select id="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_autocomplete_dropdown" class="widefat" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][autocomplete_dropdown]">
+                    <option value="1" <?php echo $autocomplete_dropdown == 1 ? 'selected' : ''; ?>><?php echo esc_html__('Yes', 'listdom'); ?></option>
+                    <option value="0" <?php echo $autocomplete_dropdown == 0 ? 'selected' : ''; ?>><?php echo esc_html__('No', 'listdom'); ?></option>
                 </select>
             </div>
 
@@ -200,8 +301,8 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
                 </select>
             </div>
 
-            <?php if ($type === 'taxonomy'): ?>
-            <div class="lsd-search-method-dependant lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-hierarchical lsd-search-method-checkboxes lsd-search-method-radio">
+            <?php if ($type === 'taxonomy' || $type === 'checkbox' || $type === 'radio' || $type === 'buttons'): ?>
+            <div class="lsd-search-method-dependant lsd-search-method-dropdown lsd-search-method-dropdown-multiple lsd-search-method-hierarchical lsd-search-method-checkboxes lsd-search-method-radio lsd-search-method-buttons">
                 <div class="lsd-search-field-param lsd-search-field-all-terms">
                     <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_all_terms"><?php esc_html_e('Terms Method', 'listdom'); ?></label>
                     <select class="widefat" name="lsd[<?php echo esc_attr($device_key); ?>][<?php echo esc_attr($i); ?>][filters][<?php echo esc_attr($key); ?>][all_terms]" title="<?php esc_attr_e('You can display certain rms if you like.', 'listdom'); ?>">
@@ -211,6 +312,8 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
                 </div>
                 <div class="lsd-search-field-param lsd-search-field-terms <?php echo ($display_all_terms == 1 ? 'lsd-util-hide' : ''); ?>">
                     <label><?php esc_html_e('Terms', 'listdom'); ?></label>
+
+                    <?php if ($type === 'taxonomy'): ?>
                     <ul>
                         <?php echo $helper->tax_checkboxes([
                             'taxonomy' => $key,
@@ -220,11 +323,27 @@ $label = isset($field['title']) && trim($field['title']) ? $field['title'] : ($d
                             'name' => 'lsd['.esc_attr($device_key).']['.esc_attr($i).'][filters]['.esc_attr($key).'][terms]',
                         ]); ?>
                     </ul>
+                    <?php else: ?>
+                        <?php
+                        $term = get_term_by('name', $label, LSD_Base::TAX_ATTRIBUTE);
+                        $values = get_term_meta($term->term_id, 'lsd_values', true);
+                        $values_array = explode(',', $values);
+
+                        echo '<ul>';
+                        echo $helper->attribute_checkboxes($values_array, [
+                            'current' => $terms,  // your current selected terms array
+                            'name' => 'lsd[' . esc_attr($device_key) . '][' . esc_attr($i) . '][filters][' . esc_attr($key) . '][terms]',
+                            'id_prefix' => $key . '_',
+                        ]);
+                        echo '</ul>';
+                        ?>
+                    <?php endif; ?>
+
                 </div>
             </div>
             <?php endif; ?>
 
-            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-checkboxes lsd-search-method-radio">
+            <div class="lsd-search-field-param lsd-search-method-dependant lsd-search-method-checkboxes lsd-search-method-radio lsd-search-method-buttons">
                 <div class="lsd-search-field-param">
                     <label for="lsd_<?php echo esc_attr($device_key); ?>_<?php echo esc_attr($i); ?>_filters_<?php echo esc_attr($key); ?>_items_per_row"><?php esc_html_e('Columns', 'listdom'); ?></label>
                     <?php echo LSD_Form::select([

@@ -38,9 +38,14 @@ class LSD_Search_Helper extends LSD_Base
         // Meta Fields
         else if ($key == 'price') return 'price';
         else if ($key == 'class') return 'class';
+        else if ($key == 'rate') return 'review_rate';
         else if ($key == 'address') return 'address';
         else if ($key == 'period') return 'period';
         else if (in_array($key, ['adults', 'children'])) return 'numeric';
+        else if ($key === 'booking_availability') return 'switcher';
+        else if ($key === 'booking_date') return 'period';
+        else if (in_array($key, ['booking_guests', 'booking_capacity', 'booking_available_slots'], true)) return 'number';
+        else if ($key === 'booking_price') return 'price';
         // ACF
         else if (strpos($key, 'acf_number_') === 0) return 'number';
         else if (strpos($key, 'acf_text_') === 0 || strpos($key, 'acf_email_') === 0) return 'text';
@@ -115,13 +120,19 @@ class LSD_Search_Helper extends LSD_Base
             ]);
 
             $terms = [];
-            foreach ($results as $result) $terms[$result->term_id] = $hierarchy ? ['name' => $result->name, 'parent' => $result->parent] : $result->name;
+            foreach ($results as $result)
+            {
+                $label = $this->taxonomy_term_label($result, $filter);
+                $terms[$result->term_id] = $hierarchy
+                    ? ['name' => $result->name, 'label' => $label, 'parent' => $result->parent]
+                    : $label;
+            }
 
             return $hierarchy ? $this->get_terms_hierarchy($terms) : $terms;
         }
         else if (strpos($key, 'att-') !== false)
         {
-            $id = LSD_Main::get_attr_id(substr($key, 4));
+            $slug = substr($key, 4);
             $hide_empty = $filter['hide_empty'] ?? 1;
 
             if ($hide_empty)
@@ -130,10 +141,27 @@ class LSD_Search_Helper extends LSD_Base
                 if ($numeric) $order = "CAST(`meta_value` as unsigned)";
 
                 $db = new LSD_db();
-                $results = $db->select("SELECT `meta_value` FROM `#__postmeta` WHERE `meta_key`='lsd_attribute_" . esc_sql($id) . "' AND `meta_value`!='' GROUP BY `meta_value` ORDER BY " . $order . " ASC", 'loadColumn');
+                $raw_results = $db->select("SELECT `meta_value` FROM `#__postmeta` WHERE `meta_key`='lsd_attribute_" . esc_sql($slug) . "' AND `meta_value`!='' GROUP BY `meta_value` ORDER BY " . $order . " ASC", 'loadColumn');
+
+                $results = [];
+                foreach ($raw_results as $value)
+                {
+                    if (strpos($value, ',') !== false)
+                    {
+                        $parts = array_map('trim', explode(',', $value));
+                        foreach ($parts as $part) if ($part !== '') $results[] = $part;
+                    }
+                    else
+                    {
+                        $value = trim($value);
+                        if ($value !== '') $results[] = $value;
+                    }
+                }
             }
             else
             {
+                $id = LSD_Main::get_attr_id($slug);
+
                 $values_str = get_term_meta($id, 'lsd_values', true);
                 $results = explode(',', trim($values_str, ', '));
             }
@@ -143,8 +171,138 @@ class LSD_Search_Helper extends LSD_Base
 
             return $terms;
         }
+        else if ($key === 'booking_availability')
+        {
+            return [
+                'available' => esc_html__('Available', 'listdom-booking'),
+            ];
+        }
+        else if (in_array($key, ['booking_guests', 'booking_capacity', 'booking_available_slots'], true))
+        {
+            if (!class_exists(\LSDPACBOK\Index::class) || !is_callable([\LSDPACBOK\Index::class, 'install']) || !is_callable([\LSDPACBOK\Index::class, 'table_name'])) return [];
+            \LSDPACBOK\Index::install();
+            if ($key === 'booking_available_slots' && is_callable([\LSDPACBOK\Index::class, 'refresh_stale_slots'])) \LSDPACBOK\Index::refresh_stale_slots();
+
+            global $wpdb;
+
+            $table = \LSDPACBOK\Index::table_name();
+            $column = $key === 'booking_guests' ? 'guests' : ($key === 'booking_available_slots' ? 'available_slots' : 'capacity');
+            $setup_filter = $key === 'booking_guests' ? " AND `booking_setup`='date_range' AND `capacity_model`='per_bookable'" : '';
+            $value = "`$column`";
+            if ($key === 'booking_available_slots')
+            {
+                // Undated quantity listings use their capacity for remaining-slot searches.
+                $value = "CASE WHEN `booking_setup`='quantity' AND `available_slots` IS NULL THEN `capacity` ELSE `available_slots` END";
+            }
+            else if ($key === 'booking_guests')
+            {
+                // A partially unbounded guest limit has no finite dropdown value.
+                $value = 'CASE WHEN `adults` IS NOT NULL AND `children` IS NOT NULL THEN `adults` + `children` END';
+            }
+            $results = $wpdb->get_col("SELECT DISTINCT $value FROM `$table` WHERE $value IS NOT NULL$setup_filter ORDER BY $value ASC");
+
+            $terms = [];
+            if (is_array($results))
+            {
+                foreach ($results as $result)
+                {
+                    if ($result === null || $result === '') continue;
+                    $terms[$result] = $result;
+                }
+            }
+
+            return $terms;
+        }
 
         return [];
+    }
+
+    public function taxonomy_term_label(WP_Term $term, array $filter = []): string
+    {
+        $label = $term->name;
+
+        if (!empty($filter['show_count'])) $label .= ' (' . number_format_i18n($this->taxonomy_term_count($term)) . ')';
+
+        return $label;
+    }
+
+    public function taxonomy_term_count(WP_Term $term): int
+    {
+        $count = (int) $term->count;
+        $taxonomy = get_taxonomy($term->taxonomy);
+
+        if (!$taxonomy || !$taxonomy->hierarchical) return $count;
+
+        static $cache = [];
+
+        if (!isset($cache[$term->taxonomy]))
+        {
+            $terms = get_terms([
+                'taxonomy' => $term->taxonomy,
+                'hide_empty' => false,
+                'orderby' => 'none',
+            ]);
+
+            if (is_wp_error($terms) || !is_array($terms)) return $count;
+
+            global $wpdb;
+
+            $children_map = [];
+            foreach ($terms as $taxonomy_term)
+            {
+                $term_id = (int) $taxonomy_term->term_id;
+                $children_map[(int) $taxonomy_term->parent][] = $term_id;
+            }
+
+            $relationships = $wpdb->get_results($wpdb->prepare(
+                "SELECT tt.term_id, tr.object_id
+                 FROM {$wpdb->term_relationships} AS tr
+                 INNER JOIN {$wpdb->term_taxonomy} AS tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
+                 INNER JOIN {$wpdb->posts} AS p ON p.ID = tr.object_id
+                 WHERE tt.taxonomy = %s
+                   AND p.post_type = %s
+                   AND p.post_status = 'publish'",
+                $term->taxonomy,
+                LSD_Base::PTYPE_LISTING
+            ));
+
+            $direct_object_ids = [];
+            if (is_array($relationships))
+            {
+                foreach ($relationships as $relationship)
+                {
+                    $term_id = (int) $relationship->term_id;
+                    $object_id = (int) $relationship->object_id;
+
+                    if (!isset($direct_object_ids[$term_id])) $direct_object_ids[$term_id] = [];
+                    $direct_object_ids[$term_id][$object_id] = true;
+                }
+            }
+
+            $resolved_counts = [];
+            $resolved_object_ids = [];
+            $sum_counts = static function (int $term_id) use (&$sum_counts, &$resolved_counts, &$resolved_object_ids, $direct_object_ids, $children_map): int
+            {
+                if (isset($resolved_counts[$term_id])) return $resolved_counts[$term_id];
+
+                $object_ids = $direct_object_ids[$term_id] ?? [];
+                foreach (($children_map[$term_id] ?? []) as $child_id)
+                {
+                    $sum_counts((int) $child_id);
+                    $object_ids += $resolved_object_ids[(int) $child_id] ?? [];
+                }
+
+                $resolved_object_ids[$term_id] = $object_ids;
+                $resolved_counts[$term_id] = count($object_ids);
+                return $resolved_counts[$term_id];
+            };
+
+            foreach ($terms as $taxonomy_term) $sum_counts((int) $taxonomy_term->term_id);
+
+            $cache[$term->taxonomy] = $resolved_counts;
+        }
+
+        return $cache[$term->taxonomy][$term->term_id] ?? $count;
     }
 
     public function get_term_id($taxonomy, $name)
@@ -201,9 +359,28 @@ class LSD_Search_Helper extends LSD_Base
         $id = $args['id'] ?? 'lsd_search_text_' . $key;
         $name = $args['name'] ?? 'sf-' . $key . '-lk';
         $current = $args['current'] ?? '';
+        $input_type = $args['input_type'] ?? 'text';
+        $method = $args['method'] ?? '';
+        $is_clearable = in_array($method, ['date-input', 'time-input', 'datetime-input'], true);
 
-        $output = '<label for="' . esc_attr($id) . '">' . esc_html__($title, 'listdom') . '</label>';
-        $output .= '<input type="text" name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr__($placeholder, 'listdom') . '" value="' . esc_attr($current) . '">';
+        // Date-like custom fields should only use a custom placeholder in text-input mode.
+        if ($input_type !== 'text' && in_array($this->get_type_by_key($key), ['date', 'time', 'datetime'], true))
+        {
+            $placeholder = $title;
+        }
+
+        $show_label = !array_key_exists('show_label', $args) || (bool) $args['show_label'];
+        $output = $show_label ? '<label for="' . esc_attr($id) . '">' . esc_html($title) . '</label>' : '';
+        $class = $input_type !== 'text' ? 'lsd-advanced-picker' : '';
+
+        if ($is_clearable) $output .= '<div class="lsd-search-input-clear-wrap">';
+        $output .= '<input type="' . esc_attr($input_type) . '" name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" class="' . esc_attr($class) . '" placeholder="' . esc_attr($placeholder) . '" value="' . esc_attr($current) . '">';
+
+        if ($is_clearable)
+        {
+            $output .= '<button type="button" class="lsd-search-input-clear lsd-util-hide" data-for="' . esc_attr($id) . '" aria-label="' . esc_attr__('Clear value', 'listdom') . '" title="' . esc_attr__('Clear', 'listdom') . '"><i class="lsd-icon fas fa-times"></i></button>';
+            $output .= '</div>';
+        }
 
         return $output;
     }
@@ -222,17 +399,19 @@ class LSD_Search_Helper extends LSD_Base
 
         $current = $args['current'] ?? '';
 
+        $show_label = !array_key_exists('show_label', $args) || (bool) $args['show_label'];
+
         $output = '<div class="' . esc_attr($class) . '">';
-        $output .= '<label for="' . esc_attr($id) . '">' . esc_html__($title, 'listdom') . '</label>';
+        if ($show_label) $output .= '<label for="' . esc_attr($id) . '">' . esc_html($title) . '</label>';
         $output .= $method === 'range' ? '<div class="lsd-search-range-inner">' : '';
 
         if ($method === 'number-input')
         {
-            $output .= '<input type="number" name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr__($placeholder, 'listdom') . '" value="' . esc_attr($current) . '">';
+            $output .= '<input type="number" name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" value="' . esc_attr($current) . '">';
         }
         else if ($method === 'dropdown')
         {
-            $output .= '<select name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr__($placeholder, 'listdom') . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
+            $output .= '<select name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
             $output .= '<option value="">' . esc_html($placeholder) . '</option>';
 
             if (strpos($name, 'sf-acf-') !== false)
@@ -258,7 +437,7 @@ class LSD_Search_Helper extends LSD_Base
             $name = $args['dropdown_name'] ?? '';
             $current = $args['dropdown_current'] ?? '';
 
-            $output .= '<select name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr__($placeholder, 'listdom') . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
+            $output .= '<select name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
             $output .= '<option value="">' . esc_html($placeholder) . '</option>';
 
             $i = $min;
@@ -332,8 +511,8 @@ class LSD_Search_Helper extends LSD_Base
         $name = $args['name'] ?? 'sf-' . $key;
         $current = $args['current'] ?? null;
 
-        $output = '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr__($placeholder, 'listdom') . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
-        $output .= '<option value="">' . esc_html__($placeholder, 'listdom') . '</option>';
+        $output = '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
+        $output .= '<option value="">' . esc_html($placeholder) . '</option>';
         $output .= $this->dropdown_options($filter, 0, $current);
         $output .= '</select>';
 
@@ -363,7 +542,8 @@ class LSD_Search_Helper extends LSD_Base
             // Term is not in the predefined terms
             if (!$all_terms && count($predefined_terms) && !isset($predefined_terms[$term->term_id])) continue;
 
-            $output .= '<option class="level-' . esc_attr($level) . '" value="' . esc_attr($term->term_id) . '" ' . ($current == $term->term_id ? 'selected="selected"' : '') . '>' . esc_html(($prefix . (trim($prefix) ? ' ' : '') . $term->name)) . '</option>';
+            $label = $this->taxonomy_term_label($term, $filter);
+            $output .= '<option class="level-' . esc_attr($level) . '" value="' . esc_attr($term->term_id) . '" ' . ($current == $term->term_id ? 'selected="selected"' : '') . '>' . esc_html($prefix . (trim($prefix) ? ' ' : '') . $label) . '</option>';
 
             $children = get_term_children($term->term_id, $key);
             if (is_array($children) && count($children))
@@ -397,23 +577,28 @@ class LSD_Search_Helper extends LSD_Base
         $available_parents_for_childs = $current ? array_merge($current_parents, [$current]) : [];
 
         $terms = get_terms([
-            'taxonomy' => $key,
-            'hide_empty' => $hide_empty,
-            'orderby' => 'name',
-            'order' => 'ASC',
+            'taxonomy'   => $key,
+            'hide_empty' => 0,
+            'orderby'    => 'name',
+            'order'      => 'ASC',
         ]);
 
         $hierarchy = [];
         foreach ($terms as $term)
         {
-            // Term is not in the predefined terms
-            if (!$all_terms && count($predefined_terms) && !isset($predefined_terms[$term->term_id])) continue;
-
+            // Calculate level and max_levels from ALL terms (including empty)
             $level = count(LSD_Taxonomies::parents($term)) + 1;
             $max_levels = max($max_levels, $level);
 
+            // If hide_empty is enabled, skip empty terms from being shown,
+            // but we ALREADY used them to update $max_levels above.
+            if ($hide_empty && (int) $term->count === 0) continue;
+
+            // Term is not in the predefined terms
+            if (!$all_terms && count($predefined_terms) && !isset($predefined_terms[$term->term_id])) continue;
+
             // Term is not child of current parents
-            if ($current && count($available_parents_for_childs) && $term->parent != 0 && $term->term_id != $current && !in_array($term->parent, $available_parents_for_childs))
+            if ($current && count($available_parents_for_childs) && $term->parent != 0 && $term->term_id != $current && !in_array($term->parent, $available_parents_for_childs, true))
             {
                 continue;
             }
@@ -422,17 +607,22 @@ class LSD_Search_Helper extends LSD_Base
             $hierarchy[$level][] = $term;
         }
 
-        $output = '<div class="lsd-hierarchical-dropdowns" id="' . esc_attr($id) . '_wrapper" data-for="' . esc_attr($key) . '" data-id="' . esc_attr($id) . '" data-max-levels="' . esc_attr($max_levels) . '" data-name="' . esc_attr($name) . '" data-hide-empty="' . esc_attr($hide_empty) . '" data-level-status="' . esc_attr($level_status) . '">';
+        $output = '<div class="lsd-hierarchical-dropdowns" id="' . esc_attr($id) . '_wrapper" data-for="' . esc_attr($key) . '" data-id="' . esc_attr($id) . '" data-max-levels="' . esc_attr($max_levels) . '" data-name="' . esc_attr($name) . '" data-hide-empty="' . esc_attr($hide_empty) . '" data-show-count="' . esc_attr(!empty($filter['show_count']) ? 1 : 0) . '" data-level-status="' . esc_attr($level_status) . '">';
         for ($l = 1; $l <= $max_levels; $l++)
         {
             $level_terms = isset($hierarchy[$l]) && is_array($hierarchy[$l]) ? $hierarchy[$l] : [];
             $placeholder = $placeholders[($l - 1)] ?? $placeholders[0];
 
-            $output .= '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '" id="' . esc_attr($id . '_' . $l) . '" placeholder="' . esc_attr__($placeholder, 'listdom') . '" data-level="' . esc_attr($l) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
-            $output .= '<option value="">' . esc_html__($placeholder, 'listdom') . '</option>';
+            $output .= '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '" id="' . esc_attr($id . '_' . $l) . '" placeholder="' . esc_attr($placeholder) . '" data-level="' . esc_attr($l) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
+            $output .= '<option value="">' . esc_html($placeholder) . '</option>';
 
-            foreach ($level_terms as $level_term) $output .= '<option class="lsd-option lsd-parent-' . esc_attr($level_term->parent) . '" value="' . esc_attr($level_term->term_id) . '" ' . (($current == $level_term->term_id || in_array($level_term->term_id, $current_parents)) ? 'selected="selected"' : '') . '>' . esc_html($level_term->name) . '</option>';
+            foreach ($level_terms as $level_term)
+            {
+                $output .= '<option class="lsd-option lsd-parent-' . esc_attr($level_term->parent) . '" value="' . esc_attr($level_term->term_id) . '" ' . (($current == $level_term->term_id || in_array($level_term->term_id, $current_parents, true)) ? 'selected="selected"' : '') . '>' . esc_html($this->taxonomy_term_label($level_term, $filter)) . '</option>';
+            }
             $output .= '</select>';
+
+            if ($l < $max_levels && $level_status === 'all') $output .= '<div class="lsd-divider"></div>';
         }
 
         $output .= '</div>';
@@ -474,8 +664,8 @@ class LSD_Search_Helper extends LSD_Base
         $current = $args['current'] ?? null;
         $options = $args['options'] ?? [];
 
-        $output = '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr__($placeholder, 'listdom-acf') . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
-        $output .= '<option value="">' . esc_html__($placeholder, 'listdom-acf') . '</option>';
+        $output = '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
+        $output .= '<option value="">' . esc_html($placeholder) . '</option>';
         $output .= $this->acf_dropdown_options($options, $current);
         $output .= '</select>';
 
@@ -524,5 +714,29 @@ class LSD_Search_Helper extends LSD_Base
         }
 
         return $key;
+    }
+
+    public function attribute_checkboxes(array $values, array $args = []): string
+    {
+        $current = $args['current'] ?? [];
+        $name = $args['name'] ?? 'lsd_attribute';
+        $id_prefix = $args['id_prefix'] ?? 'attr_';
+
+        $output = '';
+        foreach ($values as $val)
+        {
+            $val = trim($val);
+            if ($val === '') continue;
+
+            $id = $id_prefix . sanitize_title($val);
+            $checked = isset($current[$val]) && $current[$val] ? 'checked="checked"' : '';
+
+            $output .= '<li>';
+            $output .= '<input type="checkbox" name="' . esc_attr($name) . '[' . esc_attr($val) . ']" id="' . esc_attr($id) . '" value="1" ' . $checked . '>';
+            $output .= '<label for="' . esc_attr($id) . '">' . esc_html($val) . '</label>';
+            $output .= '</li>';
+        }
+
+        return $output;
     }
 }

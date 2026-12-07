@@ -40,12 +40,20 @@ class LSD_Dashboard_Menus extends LSD_Shortcodes
             $slug = $menu['slug'] ?? '';
             $label = $menu['label'] ?? '';
             $icon = $menu['icon'] ?? 'fas fa-tachometer-alt';
+            $enabled = !isset($menu['enabled']) || (int) $menu['enabled'] === 1;
+
+            if (!$slug) continue;
+            if (!$enabled) continue;
+
+            if (!LSD_Dashboard_Access::allows($menu)) continue;
+            $login_status = $menu['login_status'] ?? 'required';
 
             $menus[$slug] = [
                 'label' => $label,
                 'id' => $slug,
                 'url' => $dashboard->add_qs_var('mode', $slug, $dashboard->url ?? ''),
                 'icon' => $icon,
+                'login_status' => $login_status,
             ];
         }
 
@@ -66,8 +74,14 @@ class LSD_Dashboard_Menus extends LSD_Shortcodes
     {
         foreach ($this->menus as $menu)
         {
+            $enabled = !isset($menu['enabled']) || (int) $menu['enabled'] === 1;
+            if (!$enabled) continue;
+
             if ($dashboard->mode !== ($menu['slug'] ?? '')) continue;
-            $this->content = $menu['content'] ?? '';
+
+            if (!LSD_Dashboard_Access::allows($menu)) return $output;
+
+            $this->content = LSD_Dashboard_Access::locked($menu) ?? do_shortcode((string) ($menu['content'] ?? ''));
             return $this->output($dashboard);
         }
 

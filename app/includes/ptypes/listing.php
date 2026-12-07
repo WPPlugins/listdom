@@ -17,6 +17,13 @@ class LSD_PTypes_Listing extends LSD_PTypes
         $this->details_page_options = LSD_Options::details_page();
     }
 
+    public function form_id(string $id): string
+    {
+        $dashboard = LSD_Payload::get('dashboard');
+
+        return $dashboard instanceof LSD_Shortcodes_Dashboard ? $dashboard->form_id($id) : $id;
+    }
+
     public function init()
     {
         add_action('init', [$this, 'register_post_type']);
@@ -31,7 +38,13 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
         add_action('save_post', [$this, 'save'], 10, 2);
+        add_filter('admin_post_thumbnail_html', [$this, 'featured_image_alt'], 10, 3);
+        foreach (['added_post_meta', 'updated_post_meta', 'deleted_post_meta'] as $hook)
+            add_action($hook, [$this, 'clear_gallery_featured_image_source'], 10, 3);
         add_filter('post_type_link', [$this, 'filter_link'], 10, 2);
+
+        // AI Editor Button
+        add_action('media_buttons', [$this, 'editor_ai_button']);
 
         // Delete
         add_action('delete_post', [$this, 'delete']);
@@ -72,7 +85,8 @@ class LSD_PTypes_Listing extends LSD_PTypes
     public function register_post_type()
     {
         $supports = apply_filters('lsd_ptype_listing_supports', ['title', 'editor', 'thumbnail', 'author', 'excerpt']);
-        $icon = $this->lsd_asset_url('img/listings-icon.svg');
+        // Let WordPress apply the admin menu color scheme to the SVG.
+        $icon = 'data:image/svg+xml;base64,' . base64_encode(file_get_contents($this->lsd_asset_path('img/listings-icon.svg')));
 
         $args = [
             'labels' => [
@@ -92,7 +106,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
             ],
             'public' => true,
             'show_ui' => true,
-            'show_in_menu' => true,
+            'show_in_menu' => !LSD_Menus::compact_menu(),
             'show_in_rest' => false,
             'supports' => $supports,
             'rewrite' => [
@@ -116,9 +130,9 @@ class LSD_PTypes_Listing extends LSD_PTypes
         unset($columns['author']);
 
         $columns['address'] = esc_html__('Address', 'listdom');
-        $columns['category'] = esc_html__('Category', 'listdom');
-        $columns['location'] = esc_html__('Locations', 'listdom');
-        $columns['label'] = esc_html__('Labels', 'listdom');
+        $columns['category'] = esc_html(lsd_t_label(LSD_Base::TAX_CATEGORY));
+        $columns['location'] = esc_html(lsd_t_label(LSD_Base::TAX_LOCATION, 'plural'));
+        $columns['label'] = esc_html(lsd_t_label(LSD_Base::TAX_LABEL, 'plural'));
         $columns['author'] = $author;
         $columns['date'] = $date;
 
@@ -153,11 +167,21 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
     public function register_metaboxes()
     {
-        add_meta_box('lsd_metabox_address', esc_html__('Location', 'listdom'), [$this, 'metabox_address'], $this->PT, 'normal', 'high');
+        add_meta_box('lsd_metabox_attributes', esc_html__('Listing Information', 'listdom'), [$this, 'metabox_attributes'], $this->PT, 'normal', 'high');
+
+        // Map Component
+        if (LSD_Components::map()) add_meta_box('lsd_metabox_address', esc_html__('Location', 'listdom'), [$this, 'metabox_address'], $this->PT, 'normal', 'high');
+
         add_meta_box('lsd_metabox_details', esc_html__('Details', 'listdom'), [$this, 'metabox_details'], $this->PT, 'normal', 'high');
 
         // Register Metaboxes
         do_action('lsd_register_metaboxes');
+    }
+
+    public function metabox_attributes($post)
+    {
+        // Generate output
+        include $this->include_html_file('metaboxes/listing/attributes.php', ['return_path' => true]);
     }
 
     public function metabox_address($post)
@@ -172,10 +196,35 @@ class LSD_PTypes_Listing extends LSD_PTypes
         include $this->include_html_file('metaboxes/listing/details.php', ['return_path' => true]);
     }
 
+    public function featured_image_alt($content, $post_id, $thumbnail_id)
+    {
+        $post = get_post($post_id);
+        if (!$post || $post->post_type !== $this->PT || !LSD_Entity_Listing::custom_alt(true)) return $content;
+
+        $alt = get_post_meta($post_id, 'lsd_featured_image_alt', true);
+        $media_alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', true);
+        $placeholder = $media_alt ?: __('Optional image alt text', 'listdom');
+        $content .= '<label class="lsd-fields-label" for="lsd_featured_image_alt">' . esc_html__('Alt Text', 'listdom') . '</label><input class="widefat lsd-admin-input" type="text" name="lsd[featured_image_alt]" id="lsd_featured_image_alt" value="' . esc_attr($alt) . '" placeholder="' . esc_attr($placeholder) . '"><p class="lsd-admin-description-tiny">' . esc_html__('This listing-specific text overrides the Media Library alt text.', 'listdom') . '</p>';
+
+        return $content;
+    }
+
+    public function clear_gallery_featured_image_source($meta_id, $post_id, $meta_key): void
+    {
+        // A gallery-driven save records its source after assigning the thumbnail.
+        if ($meta_key === '_thumbnail_id' && get_post_meta($post_id, LSD_Entity_Listing::GALLERY_FEATURED_IMAGE_META, true))
+            delete_post_meta($post_id, LSD_Entity_Listing::GALLERY_FEATURED_IMAGE_META);
+    }
+
     public function save($post_id, $post)
     {
         // It's not a listing
         if ($post->post_type !== $this->PT) return;
+
+        // The dashboard saves the validated gallery after wp_update_post().
+        if (!empty($this->settings['submission_featured_image_from_gallery']) &&
+            (doing_action('wp_ajax_lsd_dashboard_listing_save') || doing_action('wp_ajax_nopriv_lsd_dashboard_listing_save'))
+        ) return;
 
         // Nonce is not set!
         if (!isset($_POST['_lsdnonce'])) return;
@@ -188,12 +237,19 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         // Get Listdom Data
         $lsd = $_POST['lsd'] ?? [];
+        $raw_lsd = $lsd;
 
         // Gallery
         if (isset($lsd['_gallery']) and is_array($lsd['_gallery']))
         {
             $lsd['gallery'] = $lsd['_gallery'];
             unset($lsd['_gallery']);
+        }
+
+        if (isset($lsd['_gallery_alt']) and is_array($lsd['_gallery_alt']))
+        {
+            $lsd['gallery_alt'] = $lsd['_gallery_alt'];
+            unset($lsd['_gallery_alt']);
         }
 
         // Embeds
@@ -203,8 +259,59 @@ class LSD_PTypes_Listing extends LSD_PTypes
             unset($lsd['_embeds']);
         }
 
+        // FAQs
+        if (isset($lsd['_faqs']) and is_array($lsd['_faqs']))
+        {
+            $lsd['faqs'] = $lsd['_faqs'];
+            unset($lsd['_faqs']);
+        }
+
         // Sanitization
         array_walk_recursive($lsd, 'sanitize_text_field');
+        $lsd = LSD_Entity_Listing::restore_rich_attribute_values($lsd, $raw_lsd);
+
+        // Validate file attributes before saving.
+        if (isset($lsd['attributes']) && is_array($lsd['attributes']))
+        {
+            $file_attributes = [];
+            foreach (LSD_Main::get_attributes_details() as $attribute_detail)
+            {
+                if (($attribute_detail['field_type'] ?? '') !== 'file') continue;
+
+                $slug = $attribute_detail['slug'] ?? '';
+                if (!$slug) continue;
+
+                $file_attributes[$slug] = $attribute_detail;
+            }
+
+            if (!empty($file_attributes))
+            {
+                foreach ($lsd['attributes'] as $attribute_slug => $attribute_value)
+                {
+                    if (!isset($file_attributes[$attribute_slug])) continue;
+
+                    $attribute_name = $file_attributes[$attribute_slug]['name'] ?? '';
+                    $attribute_label = trim((string) $attribute_name) !== ''
+                        ? sanitize_text_field($attribute_name)
+                        : $attribute_slug;
+
+                    $term_id = isset($file_attributes[$attribute_slug]['id']) ? (int) $file_attributes[$attribute_slug]['id'] : 0;
+                    $validation = LSD_Entity_Listing::validate_file_attribute_value($attribute_value, $term_id, $attribute_label, true);
+
+                    if ($validation['valid'])
+                    {
+                        $lsd['attributes'][$attribute_slug] = $validation['value'] ?? '';
+                        continue;
+                    }
+
+                    $message = $validation['message'] ?? '';
+                    if ($message) LSD_Flash::add($message, 'error');
+
+                    // Keep the previous value on validation failure.
+                    $lsd['attributes'][$attribute_slug] = get_post_meta($post_id, 'lsd_attribute_' . $attribute_slug, true);
+                }
+            }
+        }
 
         // Save the Data
         $entity = new LSD_Entity_Listing($post_id);
@@ -330,10 +437,13 @@ class LSD_PTypes_Listing extends LSD_PTypes
         if ($master->post_type !== $this->PT) return;
         if ($target->post_type !== $this->PT) return;
 
-        $primary_category_id = get_post_meta($master_post_id, 'lsd_primary_category', true);
-        $target_category_id = apply_filters('wpml_object_id', $primary_category_id, LSD_Base::TAX_CATEGORY, true, $lang);
+        $primary_category = LSD_Entity_Listing::get_primary_category($master_post_id);
+        if (!$primary_category || !isset($primary_category->term_id, $primary_category->slug)) return;
 
-        update_post_meta($id, 'lsd_primary_category', $target_category_id);
+        $target_category_id = apply_filters('wpml_object_id', $primary_category->term_id, LSD_Base::TAX_CATEGORY, true, $lang);
+        $target_category = $target_category_id ? get_term($target_category_id, LSD_Base::TAX_CATEGORY) : null;
+
+        update_post_meta($id, 'lsd_primary_category', $target_category && isset($target_category->slug) ? $target_category->slug : $primary_category->slug);
     }
 
     public function wpml_pro_translation_saved($new_post_id, $fields, $job)
@@ -388,7 +498,8 @@ class LSD_PTypes_Listing extends LSD_PTypes
                 $listing_id,
                 $guest_email,
                 '',
-                $fullname
+                $fullname,
+                'approval'
             );
         }
 
@@ -396,7 +507,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
         // the guest registration method is set to submission
         if (is_email($guest_email))
         {
-            $user = get_user_by_email($guest_email);
+            $user = get_user_by('email', $guest_email);
             $owner_id = (int) get_post_field('post_author', $listing_id);
 
             // Owner is different
@@ -420,5 +531,26 @@ class LSD_PTypes_Listing extends LSD_PTypes
 
         return $comments_open;
     }
-}
 
+    public function editor_ai_button($editor_id)
+    {
+        if (is_admin())
+        {
+            $screen = get_current_screen();
+            if (!$screen || $screen->post_type !== $this->PT) return;
+        }
+        else if (!LSD_Payload::get('dashboard') && !LSD_Payload::get('add_listing')) return;
+
+        // No AI Profile or Access
+        if (!(new LSD_AI())->has_access(LSD_AI::TASK_CONTENT)) return;
+
+        // Editor ID
+        $uid = esc_attr($editor_id);
+
+        $this->include_html_file('metaboxes/listing/editor-ai.php', [
+            'parameters' => [
+                'uid' => $uid,
+            ],
+        ]);
+    }
+}

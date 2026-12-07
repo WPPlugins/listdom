@@ -14,6 +14,8 @@ class LSD_Socials extends LSD_Base
 
     public function init()
     {
+        if (!LSD_Components::socials()) return;
+
         // Profile
         add_action('lsd_social_networks_profile_form', [$this, 'profile_form']);
         add_action('lsd_social_networks_profile_save', [$this, 'profile_save']);
@@ -28,7 +30,7 @@ class LSD_Socials extends LSD_Base
      * @param array|null $options
      * @return bool|object
      */
-    public function get(string $network, array $options = null)
+    public function get(string $network, ?array $options = null)
     {
         $class = 'LSD_Socials_' . ucfirst($network);
 
@@ -84,6 +86,8 @@ class LSD_Socials extends LSD_Base
 
     public function profile_form($user)
     {
+        if (!LSD_Components::socials()) return;
+
         $networks = LSD_Options::socials();
         foreach ($networks as $network => $values)
         {
@@ -91,6 +95,7 @@ class LSD_Socials extends LSD_Base
 
             // Social Network is not Enabled
             if (!$obj || !$obj->option('profile')) continue;
+            if (!LSD_User::is_profile_social_field_enabled($obj->key())) continue;
 
             echo '<tr>';
             echo '<th><label for="lsd_' . $obj->key() . '">' . $obj->label() . '</label></th>';
@@ -101,6 +106,8 @@ class LSD_Socials extends LSD_Base
 
     public function profile_save($user_id)
     {
+        if (!LSD_Components::socials()) return;
+
         $networks = LSD_Options::socials();
         foreach ($networks as $network => $values)
         {
@@ -108,6 +115,10 @@ class LSD_Socials extends LSD_Base
 
             // Social Network is not Enabled
             if (!$obj || !$obj->option('profile')) continue;
+            if (!LSD_User::is_profile_social_field_enabled($obj->key())) continue;
+
+            // Not Set
+            if (!isset($_POST['lsd_' . $obj->key()])) continue;
 
             // Save
             update_user_meta($user_id, 'lsd_' . $obj->key(), sanitize_text_field($_POST['lsd_' . $obj->key()]));
@@ -118,8 +129,10 @@ class LSD_Socials extends LSD_Base
      * @param WP_Post|stdClass $listing
      * @param LSD_Shortcodes_Dashboard|null $dashboard
      */
-    public function listing_form($listing, LSD_Shortcodes_Dashboard $dashboard = null)
+    public function listing_form($listing, ?LSD_Shortcodes_Dashboard $dashboard = null)
     {
+        if (!LSD_Components::socials()) return;
+
         $networks = LSD_Options::socials();
         foreach ($networks as $network => $values)
         {
@@ -132,11 +145,11 @@ class LSD_Socials extends LSD_Base
             $value = get_post_meta($listing->ID, 'lsd_' . $obj->key(), true);
 
             echo '<div class="lsd-form-row">
-                <div class="lsd-col-3 lsd-text-right">
-                    <label for="lsd_' . $obj->key() . '">' . $obj->label() . ($dashboard && $dashboard->is_required($obj->key()) ? ' ' . LSD_Base::REQ_HTML : '') . '</label>
+                <div class="lsd-col-2">
+                    <label class="lsd-fields-label" for="lsd_' . $obj->key() . '">' . $obj->label() . ($dashboard && $dashboard->is_required($obj->key()) ? ' ' . LSD_Base::REQ_HTML : '') . '</label>
                 </div>
-                <div class="lsd-col-9">
-                    <input type="' . esc_attr($type) . '" name="lsd[sc][' . $obj->key() . ']" id="lsd_' . $obj->key() . '" placeholder="" value="' . ($type === 'url' ? esc_url($value) : esc_attr($value)) . '">
+                <div class="lsd-col-8">
+                    <input class="lsd-admin-input" type="' . esc_attr($type) . '" name="lsd[sc][' . $obj->key() . ']" id="lsd_' . $obj->key() . '" placeholder="" value="' . ($type === 'url' ? esc_url($value) : esc_attr($value)) . '">
                 </div>
             </div>';
         }
@@ -148,6 +161,8 @@ class LSD_Socials extends LSD_Base
      */
     public function listing_save(WP_Post $listing, array $data)
     {
+        if (!LSD_Components::socials()) return;
+
         // Social Data
         $data = isset($data['sc']) && is_array($data['sc']) ? $data['sc'] : [];
 
@@ -169,6 +184,8 @@ class LSD_Socials extends LSD_Base
 
     public function list(int $id, string $method = 'profile'): string
     {
+        if (!LSD_Components::socials()) return '';
+
         // Social Options
         $networks = LSD_Options::socials();
 
@@ -187,7 +204,7 @@ class LSD_Socials extends LSD_Base
             if (trim($link) === '') continue;
 
             if ($method === 'profile') $socials .= '<li>' . $obj->owner($link) . '</li>';
-            else $socials .= '<li>' . $obj->listing($link) . '</li>';
+            else $socials .= '<li data-lsd-stats-action="social_click" data-lsd-stats-listing="' . esc_attr($id) . '" data-lsd-stats-network="' . esc_attr($obj->key()) . '">' . $obj->listing($link) . '</li>';
         }
 
         return $socials;
@@ -195,6 +212,8 @@ class LSD_Socials extends LSD_Base
 
     public function values(int $id, string $method = 'profile'): array
     {
+        if (!LSD_Components::socials()) return [];
+
         // Social Options
         $networks = LSD_Options::socials();
 
@@ -220,5 +239,10 @@ class LSD_Socials extends LSD_Base
         }
 
         return $values;
+    }
+
+    public function supports(string $section = ''): bool
+    {
+        return true;
     }
 }

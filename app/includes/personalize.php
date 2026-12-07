@@ -5,7 +5,7 @@ class LSD_Personalize extends LSD_Base
     public static function generate()
     {
         $main = new LSD_Main();
-        $raw = LSD_File::read($main->get_listdom_path() . '/assets/css/personalized.raw');
+        $raw = LSD_File::read($main->get_listdom_path() . '/assets/css/personalized.txt');
 
         $CSS = LSD_Personalize_General::make($raw);
         $CSS = LSD_Personalize_Buttons::make($CSS);
@@ -24,10 +24,11 @@ class LSD_Personalize extends LSD_Base
         $blog_id = get_current_blog_id();
 
         // Write the generated CSS file
-        LSD_File::write($main->get_listdom_path() . '/assets/css/personalized' . ($blog_id > 1 ? '-' . $blog_id : '') . '.css', $CSS);
+        $written = LSD_File::write($main->get_listdom_path() . '/assets/css/personalized' . ($blog_id > 1 ? '-' . $blog_id : '') . '.css', $CSS);
 
         // Delete Fonts
         delete_transient('lsd-customizer-fonts');
+        return $written !== false;
     }
 
     public function assets()
@@ -68,6 +69,30 @@ class LSD_Personalize extends LSD_Base
     }
 
     /**
+     * Read four saved corners or an older uniform radius as CSS shorthand.
+     *
+     * @param array $border Saved border settings.
+     * @param string $corner Optional corner to return by itself.
+     * @return string Four corner radii in CSS order.
+     */
+    protected static function border_radius(array $border, string $corner = ''): string
+    {
+        $legacy = $border['radius'] ?? 0;
+        $values = [];
+        foreach (['radius_top_left', 'radius_top_right', 'radius_bottom_right', 'radius_bottom_left'] as $name)
+        {
+            $value = $border[$name] ?? $legacy;
+            if ($value === '') $value = $legacy;
+            $value = trim((string) $value);
+            if (is_numeric($value)) $value .= 'px';
+            elseif (!preg_match('/^(?:\d+|\d*\.\d+)(?:px|em|rem|%|vw|vh)$/i', $value)) $value = '0px';
+            $values[$name] = $value;
+        }
+        if (isset($values[$corner])) return $values[$corner];
+        return implode(' ', $values);
+    }
+
+    /**
      * Returns the formatted border CSS for the given border settings.
      *
      * @param array $padding The border settings.
@@ -81,6 +106,29 @@ class LSD_Personalize extends LSD_Base
             isset($padding['bottom']) ? sanitize_text_field($padding['bottom']) . 'px' : 'inherit',
             isset($padding['left']) ? sanitize_text_field($padding['left']) . 'px' : 'inherit'
         );
+    }
+
+    protected static function unit_number($data, string $fallback = 'px', string $empty = ''): string
+    {
+        if (is_array($data))
+        {
+            $value = $data['value'] ?? '';
+            $unit = $data['unit'] ?? $fallback;
+        }
+        else
+        {
+            $value = $data;
+            $unit = $fallback;
+        }
+
+        $value = trim(sanitize_text_field($value));
+        if ($value === '') return $empty;
+
+        $unit = sanitize_text_field($unit);
+        $allowed = ['px', 'em', 'rem', '%'];
+        if (!in_array($unit, $allowed)) $unit = $fallback;
+
+        return $value . $unit;
     }
 
     protected static function font_family(string $family = ''): string

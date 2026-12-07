@@ -4,20 +4,8 @@ defined('ABSPATH') || die();
 
 final class Listdom
 {
-    /**
-     * Listdom version.
-     *
-     * @var string
-     */
-    public $version = '4.2.0';
-
-    /**
-     * The single instance of the class.
-     *
-     * @var Listdom
-     * @since 1.0.0
-     */
-    protected static $instance = null;
+    public string $version = '6.6.0';
+    protected static ?Listdom $instance = null;
 
     /**
      * Main Listdom Instance.
@@ -107,6 +95,14 @@ final class Listdom
         // Plugin Activation / Deactivation / Uninstall
         LSD_Plugin_Hooks::instance();
 
+        // Repair Listdom roles when a site lost them after activation.
+        LSD_Roles::ensure();
+
+        // Shared Free account-security services.
+        (new LSD_Security())->init();
+        (new LSD_Auth())->init();
+        (new LSD_Notifications_Auth())->init();
+
         // Life Cycle
         $life_cycle = new LSD_LifeCycle();
         $life_cycle->init();
@@ -118,6 +114,9 @@ final class Listdom
         // Listdom Menus
         $menus = new LSD_Menus();
         $menus->init();
+
+        // Listdom Announcements
+        LSD_Announcements::instance()->init();
 
         // Listdom Post Types
         $post_types = new LSD_PTypes();
@@ -142,6 +141,9 @@ final class Listdom
         $assets = new LSD_Assets();
         $assets->init();
 
+        // Admin Command Palette REST search
+        (new LSD_API_Controllers_CommandPalette())->init();
+
         // Listdom Social Networks
         $socials = new LSD_Socials();
         $socials->init();
@@ -153,6 +155,10 @@ final class Listdom
         // Listdom Shortcodes
         $shortcodes = new LSD_Shortcodes();
         $shortcodes->init();
+
+        // Listdom RSS Feeds
+        $feeds = new LSD_Feed();
+        $feeds->init();
 
         // Listdom Widgets
         $widgets = new LSD_Widgets();
@@ -178,6 +184,10 @@ final class Listdom
         $notifications = new LSD_Notifications();
         $notifications->init();
 
+        // Listdom Privacy
+        $privacy = new LSD_Privacy();
+        $privacy->init();
+
         // Listdom AJAX
         $ajax = new LSD_Ajax();
         $ajax->init();
@@ -197,6 +207,30 @@ final class Listdom
         // Dashboard
         $dashboard = new LSD_Dashboard();
         $dashboard->init();
+        add_action('admin_post_lsd_account_portal', [LSD_Portal::class, 'save']);
+        add_action('template_redirect', static function ()
+        {
+            if (LSD_Portal::current_page_key() !== '' || ((LSD_Base::isPro() || class_exists(\LSDPACELM\Base::class)) && LSD_Dashboard::is_dashboard()))
+            {
+                LSD_Portal::private_response();
+            }
+        });
+
+        // Launch Checklist
+        $checklist = LSD_Checklist::instance();
+        $checklist->init();
+
+        // Internal Actions
+        LSD_Actions::instance()->init();
+
+        // Listings Lifecycle
+        LSD_Listings_Lifecycle::init();
+
+        // Native abilities are optional on older supported WordPress versions.
+        (new LSD_Abilities())->init();
+
+        // Directory Blueprints
+        LSD_Blueprints::instance()->init();
 
         // Upgrade
         $upgrade = new LSD_Upgrade();
@@ -215,16 +249,43 @@ final class Listdom
         $review->init();
 
         // Deactivation Feedback
-        $df = new LSD_Plugin_Feedback();
-        $df->init();
+        new LSD_Plugin_Feedback([
+            'plugin' => 'listdom',
+            'basename' => LSD_BASENAME,
+            'icon_class' => 'listdom-icon wui-icon',
+        ]);
 
         // Settings Import / Export
         $ixs = new LSD_IX_Settings();
         $ixs->init();
 
+        // Jobs Manager
+        $jobs = new LSD_Jobs();
+        $jobs->init();
+
+        // Semantic AI
+        $semantic = new LSD_AI_Semantic();
+        $semantic->init();
+
+        // AI Visibility
+        $ai_visibility = new LSD_AI_Visibility();
+        $ai_visibility->init();
+
         // Listdom Bar
         $bar = LSD_Bar::instance();
         $bar->init();
+
+        // Listing Visibility
+        (new LSD_Visibility())->init();
+
+        // Contact Inquiries (included in Listdom Free)
+        (new LSD_Connect())->init();
+
+        // Payments
+        if (LSD_Payments_Engine::instance()->listdom())
+        {
+            (new LSD_Payments())->init();
+        }
 
         // Initialize Lite Features
         if ($main->isLite())

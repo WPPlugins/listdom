@@ -2,13 +2,7 @@
 
 class LSD_id
 {
-    /**
-     * The single instance of the class.
-     *
-     * @var LSD_id
-     * @since 1.0.0
-     */
-    protected static $instance = null;
+    protected static ?LSD_id $instance = null;
 
     /**
      * All IDs that are loaded
@@ -61,9 +55,9 @@ class LSD_id
         self::$IDs[] = $id;
     }
 
-    public function unique()
+    public function unique(): int
     {
-        $id = mt_rand(1000, 9999);
+        $id = wp_rand(1000, 9999);
         if ($this->duplicated($id)) $id = $this->unique();
 
         return $id;

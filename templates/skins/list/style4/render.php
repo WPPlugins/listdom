@@ -4,24 +4,17 @@ defined('ABSPATH') || die();
 
 /** @var LSD_Skins_List $this */
 
-// Featured Image Sizes
-$sizes = [
-    2 => [560, 430],
-    3 => [325, 250],
-    4 => [280, 215],
-];
-
 $ids = $this->listings;
 ?>
 <?php foreach ($ids as $id): $listing = new LSD_Entity_Listing($id); ?>
     <div>
-        <div class="lsd-listing<?php if (!$this->display_image) echo ' lsd-listing-no-image'; ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
+        <div class="lsd-listing<?php if (!$this->display_image) echo ' lsd-listing-no-image'; ?>" data-lsd-stats-listing="<?php echo esc_attr($id); ?>" data-lsd-stats-url="<?php echo esc_url(get_permalink($id)); ?>" <?php echo lsd_schema()->scope()->type(null, $listing->get_data_category()); ?>>
 
         <?php if($this->display_image || $this->display_review_stars || $this->display_labels) : ?>
             <div class="lsd-listing-image <?php echo esc_attr($listing->image_class_wrapper()); ?>">
                 <?php if ($this->display_image): ?>
                     <div class="lsd-image">
-                        <?php echo LSD_Kses::element($listing->get_image_module($this, $sizes[$this->columns])); ?>
+                        <?php echo LSD_Kses::element($listing->get_image_module($this, $this->presentation_image_size())); ?>
                     </div>
                 <?php endif; ?>
 
@@ -37,6 +30,7 @@ $ids = $this->listings;
             </div>
         <?php endif; ?>
 
+            <?php if ($this->has_body($listing) || $this->has_after_content_hook()): ?>
             <div class="lsd-listing-body">
 
                 <div class="lsd-listing-title-wrapper">
@@ -71,6 +65,7 @@ $ids = $this->listings;
                     </div>
                 <?php endif; ?>
 
+                <?php if ($this->has_bottom_bar($listing)): ?>
                 <div class="lsd-listing-bottom-bar">
                     <?php if ($this->display_share_buttons): ?>
                         <div class="lsd-listing-share">
@@ -83,8 +78,15 @@ $ids = $this->listings;
                         </div>
                     <?php endif; ?>
                 </div>
+                <?php endif; ?>
 
+                <?php if ($this->display_cta): ?>
+                    <div class="lsd-listing-call-to-action">
+                        <?php echo $this->listing_cta($listing); ?>
+                    </div>
+                <?php endif; ?>
             </div>
+            <?php endif; ?>
         </div>
     </div>
 <?php endforeach;

@@ -18,27 +18,32 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
 
     public function register()
     {
+        $singular = lsd_t_label(LSD_Base::TAX_FEATURE);
+        $plural = lsd_t_label(LSD_Base::TAX_FEATURE, 'plural');
+        $singular_lc = lsd_t_label_lc(LSD_Base::TAX_FEATURE);
+        $plural_lc = lsd_t_label_lc(LSD_Base::TAX_FEATURE, 'plural');
+
         $args = [
-            'label' => esc_html__('Features', 'listdom'),
+            'label' => $plural,
             'labels' => [
-                'name' => esc_html__('Features', 'listdom'),
-                'singular_name' => esc_html__('Feature', 'listdom'),
-                'all_items' => esc_html__('All Features', 'listdom'),
-                'edit_item' => esc_html__('Edit Feature', 'listdom'),
-                'view_item' => esc_html__('View Feature', 'listdom'),
-                'update_item' => esc_html__('Update Feature', 'listdom'),
-                'add_new_item' => esc_html__('Add New Feature', 'listdom'),
-                'new_item_name' => esc_html__('New Feature Name', 'listdom'),
-                'popular_items' => esc_html__('Popular Features', 'listdom'),
-                'search_items' => esc_html__('Search Features', 'listdom'),
-                'separate_items_with_commas' => esc_html__('Separate features with commas', 'listdom'),
-                'add_or_remove_items' => esc_html__('Add or remove features', 'listdom'),
-                'choose_from_most_used' => esc_html__('Choose from the most used features', 'listdom'),
-                'not_found' => esc_html__('No features found.', 'listdom'),
-                'back_to_items' => esc_html__('← Back to Features', 'listdom'),
-                'parent_item' => esc_html__('Parent Feature', 'listdom'),
-                'parent_item_colon' => esc_html__('Parent Feature:', 'listdom'),
-                'no_terms' => esc_html__('No Features', 'listdom'),
+                'name' => $plural,
+                'singular_name' => $singular,
+                'all_items' => sprintf(esc_html__('All %s', 'listdom'), $plural),
+                'edit_item' => sprintf(esc_html__('Edit %s', 'listdom'), $singular),
+                'view_item' => sprintf(esc_html__('View %s', 'listdom'), $singular),
+                'update_item' => sprintf(esc_html__('Update %s', 'listdom'), $singular),
+                'add_new_item' => sprintf(esc_html__('Add New %s', 'listdom'), $singular),
+                'new_item_name' => sprintf(esc_html__('New %s Name', 'listdom'), $singular),
+                'popular_items' => sprintf(esc_html__('Popular %s', 'listdom'), $plural),
+                'search_items' => sprintf(esc_html__('Search %s', 'listdom'), $plural),
+                'separate_items_with_commas' => sprintf(esc_html__('Separate %s with commas', 'listdom'), $plural_lc),
+                'add_or_remove_items' => sprintf(esc_html__('Add or remove %s', 'listdom'), $plural_lc),
+                'choose_from_most_used' => sprintf(esc_html__('Choose from the most used %s', 'listdom'), $plural_lc),
+                'not_found' => sprintf(esc_html__('No %s found.', 'listdom'), $plural_lc),
+                'back_to_items' => sprintf(esc_html__('← Back to %s', 'listdom'), $plural),
+                'parent_item' => sprintf(esc_html__('Parent %s', 'listdom'), $singular),
+                'parent_item_colon' => sprintf(esc_html__('Parent %s:', 'listdom'), $singular),
+                'no_terms' => sprintf(esc_html__('No %s', 'listdom'), $plural),
             ],
             'public' => true,
             'hierarchical' => false,
@@ -69,24 +74,38 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
             ]); ?>
             <p class="description"><?php esc_html_e("The icon will show on the website frontend next to the feature.", 'listdom'); ?></p>
         </div>
-        <?php if (!$this->isPro()): echo LSD_Base::alert($this->missFeatureMessage(esc_html__('SEO Schema', 'listdom')), 'warning'); ?>
-    <?php else: ?>
-        <div class="form-field">
-            <label for="lsd_itemprop"><?php esc_html_e('Schema Property', 'listdom'); ?></label>
-            <?php echo LSD_Form::text([
-                'name' => 'lsd_itemprop',
-                'id' => 'lsd_itemprop',
-                'placeholder' => 'additionalProperty',
-            ]); ?>
-            <p class="description"><?php esc_html_e("Schema Item Property (https://schema.org/)", 'listdom'); ?></p>
-        </div>
-    <?php endif; ?>
-        <?php
+        <?php $this->archive_shortcode_add_field(); ?>
+        <?php if (!$this->isPro()): ?>
+            <div class="form-field">
+                <?php echo LSD_Base::alert($this->missFeatureMessage(esc_html__('SEO Schema', 'listdom')), 'warning'); ?>
+            </div>
+        <?php else: ?>
+            <div class="form-field">
+                <label for="lsd_schema"><?php esc_html_e('Schema Type', 'listdom'); ?></label>
+                <?php echo LSD_Form::text([
+                    'name' => 'lsd_schema',
+                    'id' => 'lsd_schema',
+                    'placeholder' => 'LocationFeatureSpecification',
+                ]); ?>
+                <p class="description"><?php esc_html_e("Schema Type (https://schema.org/)", 'listdom'); ?></p>
+            </div>
+            <div class="form-field">
+                <label for="lsd_itemprop"><?php esc_html_e('Schema Property', 'listdom'); ?></label>
+                <?php echo LSD_Form::text([
+                    'name' => 'lsd_itemprop',
+                    'id' => 'lsd_itemprop',
+                    'placeholder' => 'additionalProperty',
+                ]); ?>
+                <p class="description"><?php esc_html_e("Schema Item Property (https://schema.org/)", 'listdom'); ?></p>
+            </div>
+        <?php endif;
+        wp_nonce_field('lsd_save_feature_meta', 'lsd_feature_meta_nonce');
     }
 
     public function edit_form($term)
     {
         $icon = get_term_meta($term->term_id, 'lsd_icon', true);
+        $schema = get_term_meta($term->term_id, 'lsd_schema', true);
         $itemprop = get_term_meta($term->term_id, 'lsd_itemprop', true);
         ?>
         <tr class="form-field">
@@ -102,7 +121,22 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
                 <p class="description"><?php esc_html_e("The icon will show on the website frontend next to the feature.", 'listdom'); ?></p>
             </td>
         </tr>
+        <?php $this->archive_shortcode_edit_field($term); ?>
         <?php if ($this->isPro()): ?>
+        <tr class="form-field">
+            <th scope="row">
+                <label for="lsd_schema"><?php esc_html_e('Schema Type', 'listdom'); ?></label>
+            </th>
+            <td>
+                <?php echo LSD_Form::text([
+                    'name' => 'lsd_schema',
+                    'id' => 'lsd_schema',
+                    'value' => $schema,
+                    'placeholder' => 'LocationFeatureSpecification',
+                ]); ?>
+                <p class="description"><?php esc_html_e("Schema Type (https://schema.org/)", 'listdom'); ?></p>
+            </td>
+        </tr>
         <tr class="form-field">
             <th scope="row">
                 <label for="lsd_itemprop"><?php esc_html_e('Schema Property', 'listdom'); ?></label>
@@ -117,8 +151,9 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
                 <p class="description"><?php esc_html_e("Schema Item Property (https://schema.org/)", 'listdom'); ?></p>
             </td>
         </tr>
-        <?php endif; ?>
-        <?php
+        <?php endif;
+        $this->seo_schema_edit_warning();
+        wp_nonce_field('lsd_save_feature_meta', 'lsd_feature_meta_nonce');
     }
 
     public function save_metadata($term_id)
@@ -126,11 +161,19 @@ class LSD_Taxonomies_Feature extends LSD_Taxonomies
         // It's quick edit
         if (!isset($_POST['lsd_icon'])) return;
 
-        $icon = sanitize_text_field($_POST['lsd_icon']);
-        $itemprop = isset($_POST['lsd_itemprop']) && trim($_POST['lsd_itemprop']) ? sanitize_text_field($_POST['lsd_itemprop']) : '';
+        $nonce = isset($_POST['lsd_feature_meta_nonce']) ? sanitize_text_field(wp_unslash($_POST['lsd_feature_meta_nonce'])) : '';
+        if (!$nonce || !wp_verify_nonce($nonce, 'lsd_save_feature_meta')) return;
 
-        update_term_meta($term_id, 'lsd_icon', $icon);
-        update_term_meta($term_id, 'lsd_itemprop', $itemprop);
+        $taxonomy = get_taxonomy(LSD_Base::TAX_FEATURE);
+        if (!$taxonomy || !current_user_can($taxonomy->cap->edit_terms)) return;
+
+        $icon = sanitize_text_field(wp_unslash($_POST['lsd_icon']));
+
+        LSD_Listings_Taxonomies::save_metadata((int) $term_id, ['icon' => $icon]);
+        $this->save_archive_shortcode($term_id);
+
+        if (isset($_POST['lsd_schema'])) LSD_Listings_Taxonomies::save_metadata((int) $term_id, ['schema' => $this->posted_scalar('lsd_schema')]);
+        if (isset($_POST['lsd_itemprop'])) LSD_Listings_Taxonomies::save_metadata((int) $term_id, ['itemprop' => $this->posted_scalar('lsd_itemprop')]);
     }
 
     public function filter_columns($columns)

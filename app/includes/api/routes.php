@@ -21,13 +21,22 @@ class LSD_API_Routes extends LSD_API
             'permission_callback' => [$i18n, 'guest'],
         ]);
 
+        // Price Classes Controller
+        $price_classes = new LSD_API_Controllers_PriceClasses();
+
+        register_rest_route($this->namespace, 'price-classes', [
+            'methods' => 'GET',
+            'callback' => [$price_classes, 'get'],
+            'permission_callback' => [$price_classes, 'guest'],
+        ]);
+
         // Register Controller
         $register = new LSD_API_Controllers_Register();
 
         register_rest_route($this->namespace, 'register', [
             'methods' => 'POST',
             'callback' => [$register, 'perform'],
-            'permission_callback' => [$register, 'guest'],
+            'permission_callback' => [$register, 'authentication_permission'],
         ]);
 
         // Login Controller
@@ -36,8 +45,17 @@ class LSD_API_Routes extends LSD_API
         register_rest_route($this->namespace, 'login', [
             'methods' => 'POST',
             'callback' => [$login, 'perform'],
-            'permission_callback' => [$login, 'guest'],
+            'permission_callback' => [$login, 'authentication_permission'],
         ]);
+
+        foreach (['login/challenge' => 'challenge', 'login/enroll' => 'enroll', 'login/enroll/confirm' => 'confirm_enrollment'] as $route => $callback)
+        {
+            register_rest_route($this->namespace, $route, [
+                'methods' => 'POST',
+                'callback' => [$login, $callback],
+                'permission_callback' => [$login, 'authentication_permission'],
+            ]);
+        }
 
         register_rest_route($this->namespace, 'login/key', [
             'methods' => 'POST',
@@ -90,6 +108,30 @@ class LSD_API_Routes extends LSD_API
             'methods' => 'PUT',
             'callback' => [$profile, 'update'],
             'permission_callback' => [$profile, 'permission'],
+        ]);
+
+        register_rest_route($this->namespace, 'account/deletion-request', [
+            'methods' => 'POST',
+            'callback' => [$profile, 'deletion_request'],
+            'permission_callback' => [$profile, 'permission'],
+        ]);
+
+        register_rest_route($this->namespace, 'privacy-policy', [
+            'methods' => 'GET',
+            'callback' => [$profile, 'privacy_policy'],
+            'permission_callback' => [$profile, 'guest'],
+        ]);
+
+        $moderation = new LSD_API_Controllers_Moderation();
+        register_rest_route($this->namespace, 'moderation/report', [
+            'methods' => 'POST',
+            'callback' => [$moderation, 'report'],
+            'permission_callback' => [$moderation, 'permission'],
+        ]);
+        register_rest_route($this->namespace, 'moderation/blocked', [
+            ['methods' => 'GET', 'callback' => [$moderation, 'blocked'], 'permission_callback' => [$moderation, 'permission']],
+            ['methods' => 'POST', 'callback' => [$moderation, 'block'], 'permission_callback' => [$moderation, 'permission']],
+            ['methods' => 'DELETE', 'callback' => [$moderation, 'unblock'], 'permission_callback' => [$moderation, 'permission']],
         ]);
 
         // Taxonomies Controller
@@ -306,6 +348,15 @@ class LSD_API_Routes extends LSD_API
             'methods' => 'GET',
             'callback' => [$addons, 'get'],
             'permission_callback' => [$addons, 'guest'],
+        ]);
+
+        // Stripe Payments Controller
+        $stripe_payments = new LSD_API_Controllers_Payments_Stripe();
+
+        register_rest_route($this->namespace, 'payments/stripe/webhook', [
+            'methods' => 'POST',
+            'callback' => [$stripe_payments, 'webhook'],
+            'permission_callback' => '__return_true',
         ]);
     }
 }

@@ -85,8 +85,7 @@ class LSD_Customizer_Dashboard extends LSD_Customizer
                     'left' => $defaults['border']['left'] ?? 1,
                     'style' => $defaults['border']['style'] ?? 'solid',
                     'color' => $defaults['border']['color'] ?? '#0ab0fe',
-                    'radius' => $defaults['border']['radius'] ?? 5,
-                ],
+                ] + self::corners($defaults['border'] ?? [], 10),
             ],
             'typography' => [
                 'type' => 'typography',
@@ -98,6 +97,8 @@ class LSD_Customizer_Dashboard extends LSD_Customizer
                     'size' => $defaults['typography']['size'] ?? 'inherit',
                     'line_height' => $defaults['typography']['line_height'] ?? 'inherit',
                 ],
+                'size_units' => ['px', 'em', 'rem', '%'],
+                'line_height_units' => ['px', 'em', 'rem', '%'],
             ],
         ];
 
